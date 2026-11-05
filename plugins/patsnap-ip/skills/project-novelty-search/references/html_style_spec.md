@@ -45,7 +45,7 @@
 ### 3. 报告头部（.report-header）
 - 渐变背景：`linear-gradient(135deg, #0d3b5e, #1a5276)`
 - 白色文字
-- `.header-meta strong` 必须 `color: #fff`（修复深蓝背景上看不清的问题）
+- `.header-meta strong` 必须 `color: #fff`（确保深蓝背景上的可读性）
 
 ### 4. 摘要卡片（.summary-cards）
 - 4列网格：`grid-template-columns: repeat(4, 1fr)`
@@ -61,7 +61,7 @@
 ### 6. 引用块（blockquote）
 - 背景：`#fdf2e9`（浅橙）
 - 左边框：4px `#e67e22`
-- `blockquote strong` 必须 `color: #b9420f`（对比度 5.4:1，修复浅橙背景上看不清的问题）
+- `blockquote strong` 必须 `color: #b9420f`（对比度 5.4:1，确保浅橙背景上的可读性）
 
 ### 7. 源标记链接（.ref-link）
 - 内联超链接样式，11px 加粗

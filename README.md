@@ -14,15 +14,19 @@ s-search-agent-plugins/
 │       └── skills/
 │           ├── competitor-patent-report/  # 竞对技术与专利 HTML 报告
 │           ├── patent-report-review/      # 既有专利报告审核
-│           ├── lixiangchaxin/             # 立项查新，Markdown + HTML
+│           ├── project-novelty-search/             # 立项查新，Markdown + HTML
 │           ├── patent-rd-layout-allinone/  # 研发布局，十阶段与13章报告
-│           └── patent-mining-agent/       # 专利挖掘，九类场景与四块十步
+│           └── patent-mining/       # 专利挖掘，九类场景与四块十步
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
 ```
 
-市场名称为 `patsnap-plugins`，当前包含 `patsnap-ip` 插件。`patsnap-ip` 面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘和报告审核工作流。当前随包提供的 Skill 见下文。
+市场名称为 `patsnap-plugins`，包含 `patsnap-ip` 插件。
+
+面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘和报告审核工作流。
+
+当前随包提供的 Skill 见下文。
 
 ## MCP 说明
 
@@ -50,9 +54,9 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
 
-### lixiangchaxin：项目立项查新
+### project-novelty-search：项目立项查新
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/lixiangchaxin/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/project-novelty-search/SKILL.md)
 
 包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
 
@@ -62,9 +66,9 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`aggregate_patents`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
 
-### patent-mining-agent：专利挖掘
+### patent-mining：专利挖掘
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-mining-agent/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-mining/SKILL.md)
 
 支持九类场景、快速/深度模式、CP-0确认快照、四块十步、条件触发的风险与规避分析，以及路线图和Markdown/HTML交付。专利链接采用工具真实返回值，不自行拼接详情地址。
 
@@ -136,11 +140,11 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 > 使用 patsnap-ip 插件中的 patent-report-review 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
 
-> 使用 lixiangchaxin，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
+> 使用 project-novelty-search，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
 
 > 使用 patent-rd-layout-allinone，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
 
-> 使用 patent-mining-agent，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
+> 使用 patent-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
 
 检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
 
