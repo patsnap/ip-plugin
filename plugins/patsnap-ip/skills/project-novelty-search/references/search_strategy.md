@@ -9,8 +9,8 @@
 ### 1.1 工具发现
 
 1. 按业务能力定位检索与统计工具，并核对其当前参数和返回字段
-2. 调用 `search_patent` 获取专利明细，调用 `aggregate_patents` 获取全量计数与聚合统计；参数与可用性处理遵循 `SKILL.md`「数据与工具」
-3. 已构建的完整 Boolean 检索式传给 `search_patent` 的 `boolean_query`，使用 `search_strategy=["boolean"]`；申请人、地域、时间等限定写入该式，不额外混入其他策略或过滤参数。`aggregate_patents` 按自身 schema 表达相同的查询范围与计数口径
+2. 调用 `search_patent` 获取专利明细，调用 `field_analysis` 获取全量计数与聚合统计；参数与可用性处理遵循 `SKILL.md`「数据与工具」
+3. 已构建的完整 Boolean 检索式传给 `search_patent` 的 `boolean_query`，使用 `search_strategy=["boolean"]`；申请人、地域、时间等限定写入该式，不额外混入其他策略或过滤参数。`field_analysis` 按自身 schema 表达相同的查询范围与计数口径
 
 ### 1.2 检索式构建
 
@@ -36,14 +36,14 @@
 | 高被引专利 | 同上，使用 `search_patent` 按实际支持的被引次数字段排序 | 核心专利清单（3-5件） | 检索返回记录，非聚合统计 |
 | 竞争对手专利 | 同上+申请人筛选 | 竞争对手专利布局 | 全量统计 |
 
-**重要：** 全量计数、年度趋势、申请人排名与分布统一调用 `aggregate_patents`，按实际支持的维度执行；核心专利清单使用 `search_patent` 获取，并按需用 `fetch_patent` 核实详情。不得基于样本推断全量，聚合工具不可用时按主文件披露缺口。
+**重要：** 全量计数、年度趋势、申请人排名与分布统一调用 `field_analysis`，按实际支持的维度执行；核心专利清单使用 `search_patent` 获取，并按需用 `fetch_patent` 核实详情。不得基于样本推断全量，聚合工具不可用时按主文件披露缺口。
 
 ### 1.4 分页策略
 
 - `search_patent` 首页使用 `limit=20`（研究深度任务），按实际工具 schema 设置排序和 `offset`
 - 如结果饱和且仍有相关证据，按运行时工具定义的分页上限继续翻页
 - 变更查询角度（而非无限翻页）来覆盖未覆盖的技术分支
-- 本地记录`matched_total`时读取实际`data.total_hits`，本页返回量读取`data.returned_count`；全量聚合总数读取`aggregate_patents`的`source_resolution.matched_count`。缺失不补0，字段名不可混作MCP入参
+- 本地记录`matched_total`时读取实际`data.total_hits`，本页返回量读取`data.returned_count`；全量聚合总数读取`field_analysis`的`source_resolution.matched_count`。缺失不补0，字段名不可混作MCP入参
 
 ### 1.5 数据记录要求
 
@@ -118,7 +118,7 @@
 | 项目 | 内容 |
 | :--- | :--- |
 | 检索数据库与渠道 | 智慧芽全球专利数据库、智慧芽文献数据库（专利与文献工具）；产业/标准资料另列实际来源与读取范围 |
-| 统计方式 | `aggregate_patents` 全量聚合统计，非样本推断；未取得的指标明确标注 |
+| 统计方式 | `field_analysis` 全量聚合统计，非样本推断；未取得的指标明确标注 |
 | 检索日期 | 2026年xx月xx日 |
 | 数据性质 | 全量数据，非样本推断 |
 ```

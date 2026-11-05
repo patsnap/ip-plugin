@@ -58,8 +58,8 @@ description: 面向研发项目的专利布局分析与HTML报告生成Skill（�
 |------|------|---------|-----------|
 | P1 | 边界定义与技术拆解 | 技术树 + 关键词体系 + 排除边界 | layout-report-method |
 | P2 | 检索策略构建 | S0/S1/S2/S3 + NOISE + FINAL 展开式 | search-strategy-method |
-| P3 | 全量专利检索 | 全量数据集（公开号级）+ 竞对数字 | `search_patent` + `aggregate_patents` |
-| P4 | 竞对态势分析 | 申请趋势图 + 申请人排名 + 技术聚焦 | `aggregate_patents` |
+| P3 | 全量专利检索 | 全量数据集（公开号级）+ 竞对数字 | `search_patent` + `field_analysis` |
+| P4 | 竞对态势分析 | 申请趋势图 + 申请人排名 + 技术聚焦 | `field_analysis` |
 | P5 | 自有专利画像 | 逐件核查结果（模块分布+法律状态）| `fetch_patent` + `fetch_patent_lifecycle` |
 | P6 | 行业动态与非专利文献 | 政策/标准 + 学术论文影响分析 | `search_literature` + `fetch_literature`；政策/标准分析可用来源 |
 | P7 | 创新点挖掘（四块十步）| CP-0确认卡 + Block1-3输出 + 创新点清单 | mining-method |
@@ -124,8 +124,8 @@ description: 面向研发项目的专利布局分析与HTML报告生成Skill（�
 
 | 阶段 | 工具 | 用途 |
 |---|---|---|
-| P3 全量专利检索 | `search_patent`、`aggregate_patents` | 分别获取明细与统计，核对范围与计数口径 |
-| P4 竞对态势 | `aggregate_patents` | 趋势、申请人排名、地域与技术分布 |
+| P3 全量专利检索 | `search_patent`、`field_analysis` | 分别获取明细与统计，核对范围与计数口径 |
+| P4 竞对态势 | `field_analysis` | 趋势、申请人排名、地域与技术分布 |
 | P5 自有画像 | `search_patent`、`fetch_patent`、`fetch_patent_lifecycle` | 逐件读取著录、原文与法律记录 |
 | P6 行业动态 | `search_literature`、`fetch_literature`及可用网页能力 | 论文、政策、标准与产业材料 |
 
@@ -138,7 +138,7 @@ description: 面向研发项目的专利布局分析与HTML报告生成Skill（�
 | 缺失能力 | 降级处理 | 报告标注要求 |
 |-----------|---------|------------|
 | 专利检索或详情工具不可用 | 受影响的P3/P5先分析已有回执和用户材料；补充来源须核对文献身份、版本及覆盖，无数据时说明缺口 | 封面与第04、06章标注「本次未接入全量专利数据源，件数为样本级，不代表全量」；逐项披露缺失字段 |
-| `aggregate_patents` 不可用或不支持所需维度 | 受影响的 P3/P4 统计改由已取得的 P3 结果集自行聚合；未取回全量时只能报告样本统计，不得输出全量排名 | 第04章及相关图表注明缺失能力、统计范围及是否全量；不得将返回样本外推为全量 |
+| `field_analysis` 不可用或不支持所需维度 | 受影响的 P3/P4 统计改由已取得的 P3 结果集自行聚合；未取回全量时只能报告样本统计，不得输出全量排名 | 第04章及相关图表注明缺失能力、统计范围及是否全量；不得将返回样本外推为全量 |
 | `search_literature` / `fetch_literature` 不可用，或缺少所需文献字段 | P6使用已有证据或可核验的补充来源；引证字段不足时保留分析栏目并标注未取得 | 第03章注明缺失能力、实际来源与覆盖限制 |
 
 > ⚠️ 核心原则 1「数字严格可溯」在降级场景下依然适用：降级不等于允许估算，只允许缩小口径并如实标注口径边界。
