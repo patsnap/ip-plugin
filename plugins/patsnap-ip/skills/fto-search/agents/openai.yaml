@@ -1,0 +1,4 @@
+interface:
+  display_name: "FTO Search"
+  short_description: "开展可追溯的FTO检索、筛选、强证据权项比对、报告生成与既有报告复核"
+  default_prompt: "使用 $fto-search，按我的目标、事实、国家和语言范围完成检索、Screening、CC策略、强证据比对和报告。"
