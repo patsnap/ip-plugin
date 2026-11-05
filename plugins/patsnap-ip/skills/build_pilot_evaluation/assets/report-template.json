@@ -1,0 +1,38 @@
+{
+  "template_version": "1.0",
+  "title": "会话调用评估报告",
+  "sections": [
+    {
+      "key": "session", "heading": "一 会话概况",
+      "tables": [{"key": "scope", "caption": "评估范围", "columns": ["项目", "内容"], "widths": [1.25, 5.75]}]
+    },
+    {"key": "conclusion", "heading": "二 评估结论", "tables": []},
+    {
+      "key": "statistics", "heading": "三 调用统计",
+      "tables": [
+        {"key": "metrics", "caption": "整体指标", "columns": ["指标", "数值", "口径及覆盖"], "widths": [1.65, 1.25, 4.1]},
+        {"key": "tools", "caption": "按工具统计", "columns": ["工具及统计层", "请求数", "执行状态分布", "重试轮询分页", "已知耗时秒"], "widths": [1.5, 0.6, 1.85, 1.55, 1.5]}
+      ]
+    },
+    {
+      "key": "process", "heading": "四 调用过程",
+      "tables": [{"key": "stages", "caption": "执行阶段", "columns": ["阶段及调用", "目标与依赖", "实际执行与衔接", "评价及证据"], "widths": [1.15, 1.55, 2.2, 2.1]}]
+    },
+    {
+      "key": "results", "heading": "五 调用结果",
+      "tables": [{"key": "outcomes", "caption": "关键业务结果", "columns": ["任务或产物", "预期与实际结果", "完成及采用情况", "证据与限制"], "widths": [1.15, 2.1, 1.65, 2.1]}]
+    },
+    {
+      "key": "value", "heading": "六 质量效率与成本",
+      "tables": [{"key": "dimensions", "caption": "分项评价", "columns": ["维度", "评价或数值", "依据与计算口径", "基线及限制"], "widths": [0.8, 1.3, 2.8, 2.1]}]
+    },
+    {
+      "key": "improvements", "heading": "七 问题与改进",
+      "tables": [{"key": "issues", "caption": "改进清单", "columns": ["问题及程度", "事实与证据", "影响", "建议行动"], "widths": [1.2, 2.1, 1.5, 2.2]}]
+    },
+    {
+      "key": "appendix", "heading": "八 调用明细",
+      "tables": [{"key": "calls", "caption": "范围内请求明细", "columns": ["编号与工具", "操作及任务关联", "时间耗时与状态", "结果及采用", "证据定位"], "widths": [1.25, 1.35, 1.6, 1.65, 1.15]}]
+    }
+  ]
+}
