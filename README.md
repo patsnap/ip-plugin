@@ -77,7 +77,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/fto-search/SKILL.md)
 
-支持新方案、已有查询、候选名单和既有报告接入，保留范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取、关键词、构式、筛选和CC使用对应工具；方案整理、固定样本诊断和报告在本地完成。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
+支持新方案、已有查询、候选名单和既有报告接入，保留范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选材料筛选使用`bulk_filter`，权项覆盖比对使用`claim_chart`；先搜索取回候选，读取完整分析结果后接力。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
 
 ### 文件职责
 

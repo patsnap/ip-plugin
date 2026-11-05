@@ -6,14 +6,14 @@
 <table><thead><tr><th scope="col">步骤</th><th scope="col">业务节点</th><th scope="col">执行与交接</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td>输入与范围</td><td>确定产品、行为、实际国家、检索受理局、时点与语言；选择接入路径。</td></tr>
 <tr><th scope="row">1 · 按需</th><td>方案整理</td><td>本地读取图文，保留事实、未知与原件定位。</td></tr>
-<tr><th scope="row">2</th><td>技术特征</td><td>fto_feature_extraction → 实际 search_elements。</td></tr>
-<tr><th scope="row">3</th><td>关键词扩展</td><td>fto_keyword_expansion → 核对可供构式使用的关键词数组。</td></tr>
-<tr><th scope="row">4</th><td>查询构建与执行检查</td><td>fto_query_generation；已有／修订式通过本地范围检查及 search_patent 执行。</td></tr>
+<tr><th scope="row">2</th><td>技术特征</td><td>feature_extract（search模式）→ 可追溯特征。</td></tr>
+<tr><th scope="row">3</th><td>关键词扩展</td><td>本地关键词与同义表达 → 保留特征及术语来源。</td></tr>
+<tr><th scope="row">4</th><td>查询构建与执行检查</td><td>按字段指南构式或 build_patent_boolean_query；search_patent 执行并取得候选。</td></tr>
 <tr><th scope="row">5 · 按需</th><td>固定样本迭代</td><td>search_patent 与 fetch_patent 提供证据，本地计算样本覆盖和诊断；最多5次主要改式及1次补召回。</td></tr>
 <tr><th scope="row">5.5 · 按需</th><td>字段初筛</td><td>区分硬限定与优先关注；保留未知、余集及窗口边界。</td></tr>
-<tr><th scope="row">6</th><td>专利筛选</td><td>fto_patent_screening；查询／PN入口二选一，保存完整回执和原顺序。</td></tr>
+<tr><th scope="row">6</th><td>专利筛选</td><td>bulk_filter 处理已取得的候选材料；读全结果，保留判断、证据和未知项。</td></tr>
 <tr><th scope="row">6.5</th><td>用户确定两项策略</td><td>全部／部分进入CC，与是否预先说明书全文分析分别落实；复用已有明确选择。</td></tr>
-<tr><th scope="row">7</th><td>分批权项比对</td><td>按需 fetch_patent 取得全文；fto_cc_analysis 每批最多10件，完整原文、译文与本地复核分存。</td></tr>
+<tr><th scope="row">7</th><td>分批权项比对</td><td>按需 fetch_patent 取得全文；claim_chart（claim_coverage、all_claims），本地按每批10件核验，完整原文、译文与本地复核分存。</td></tr>
 <tr><th scope="row">8</th><td>报告交付</td><td>本地按六部分模板生成和读取核对文件；完整呈现采用名单、证据及缺口。</td></tr>
 <tr><th scope="row">9</th><td>异常与恢复</td><td>失败停止依赖链，复用有效结果，只重做受变更影响的节点。</td></tr>
-</tbody></table><aside><strong>范围与证据</strong><p>“全部”指本次筛选返回的完整候选；每批10件是调用上限。样本覆盖不等于真实查全率，未纳入或缺证对象不等于低风险。本地解释和文件生成与工具原始结果分开保存。</p><a href="../SKILL.md">查看完整执行规则</a></aside></main></body></html>
+</tbody></table><aside><strong>范围与证据</strong><p>“全部”指本次筛选返回的完整候选；每批10件是本地核验大小。样本覆盖不等于真实查全率，未纳入或缺证对象不等于低风险。本地解释和文件生成与工具原始结果分开保存。</p><a href="../SKILL.md">查看完整执行规则</a></aside></main></body></html>

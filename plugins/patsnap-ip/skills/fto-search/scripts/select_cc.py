@@ -21,51 +21,85 @@ def check_failure(value):
         raise ValueError("Screening 回执包含失败标志；不能生成可提交的 CC 名单。")
 
 
-def screening_items(receipt):
-    """Accept only the envelope and business shapes bound by this skill."""
-    check_failure(receipt)
-    value = receipt
-    if isinstance(receipt, dict) and "structuredContent" in receipt:
-        value = receipt["structuredContent"]
-    elif isinstance(receipt, dict) and "content" in receipt:
-        if not isinstance(receipt["content"], list):
-            raise ValueError("MCP content 必须为数组。")
-        candidates = []
-        for block in receipt["content"]:
-            if isinstance(block, dict) and block.get("type") == "text":
-                try:
-                    candidates.append(json.loads(block["text"]))
-                except (KeyError, TypeError, json.JSONDecodeError):
-                    continue
-        if len(candidates) != 1:
-            raise ValueError("没有唯一可解析的 JSON 业务载荷。")
-        value = candidates[0]
-    check_failure(value)
-    if isinstance(value, dict) and "result" in value:
-        value = value["result"]
-    check_failure(value)
-    if isinstance(value, dict) and "results" in value:
-        unresolved = value.get("unresolved_pns")
-        if not isinstance(unresolved, list):
-            raise ValueError("PN 模式缺少合法 unresolved_pns；须先核对契约。")
-        if unresolved:
-            raise ValueError("最终 Screening 仍有未解析 PN；处理后再冻结名单。")
-        value = value["results"]
-    if not isinstance(value, list):
-        raise ValueError("不是当前契约支持的 Screening 名单结构。")
-    seen = set()
-    for item in value:
-        if not isinstance(item, dict):
-            raise ValueError("名单须为对象数组，不能混入 ID 字符串数组。")
-        pid = item.get("patent_id")
-        if not isinstance(pid, str) or not pid.strip():
-            raise ValueError("Screening 条目缺少合法 patent_id。")
-        if pid in seen:
-            raise ValueError("同一最终回执存在重复 ID；不能静默去重改变位置。")
-        seen.add(pid)
-        if "pn" not in item or not isinstance(item["pn"], str):
-            raise ValueError("Screening pn 须为字符串，可为空；不能自造身份。")
+def evidence_value(document, pointer):
+    """Resolve a JSON Pointer without assuming a service output schema."""
+    if not isinstance(pointer, str) or not pointer.startswith("/"):
+        raise ValueError("证据须定位到实际结果中的非根 JSON Pointer。")
+    value = document
+    for token in pointer[1:].split("/"):
+        if any(i + 1 == len(token) or token[i + 1] not in "01" for i, char in enumerate(token) if char == "~"):
+            raise ValueError("JSON Pointer 转义无效。")
+        token = token.replace("~1", "/").replace("~0", "~")
+        if isinstance(value, list):
+            if not token.isdigit() or str(int(token)) != token:
+                raise ValueError("JSON Pointer 数组索引无效。")
+            index = int(token)
+            if index >= len(value):
+                raise ValueError("证据定位超出结果范围。")
+            value = value[index]
+        elif isinstance(value, dict) and token in value:
+            value = value[token]
+        else:
+            raise ValueError("证据定位不存在。")
+    if value is None or value == "" or value == [] or value == {}:
+        raise ValueError("证据定位指向空内容。")
     return value
+
+
+def screening_items(receipt):
+    """Read a local, source-linked record; never guess bulk_filter output fields."""
+    check_failure(receipt)
+    if not isinstance(receipt, dict) or receipt.get("schema_version") != "fto-screening-evidence-1":
+        raise ValueError("须先核对完整 bulk_filter 结果并建立本地筛选记录。")
+    if receipt.get("results_complete") is not True:
+        raise ValueError("任务或结果分页未完成，不能冻结候选目录。")
+    sources = receipt.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("缺少原始结果来源。")
+    documents, paths = [], set()
+    for source in sources:
+        if not isinstance(source, dict) or not isinstance(source.get("path"), str):
+            raise ValueError("结果来源须有真实文件与散列。")
+        actual, raw = file_record(source["path"])
+        if source != actual or actual["path"] in paths:
+            raise ValueError("结果来源已变更、记录不符或重复。")
+        paths.add(actual["path"])
+        value = json.loads(raw)
+        check_failure(value)
+        documents.append(value)
+    submitted = receipt.get("submitted_patent_ids")
+    if not isinstance(submitted, list) or not all(isinstance(x, str) and x.strip() for x in submitted) or len(set(submitted)) != len(submitted):
+        raise ValueError("提交身份须为不重复的实际 ID 列表。")
+    records = receipt.get("records")
+    if not isinstance(records, list):
+        raise ValueError("缺少逐项筛选记录。")
+    seen, selected = set(), []
+    for position, item in enumerate(records, 1):
+        if not isinstance(item, dict):
+            raise ValueError("筛选记录须为对象。")
+        pid = item.get("patent_id")
+        if not isinstance(pid, str) or not pid.strip() or pid in seen:
+            raise ValueError("筛选身份缺失或重复。")
+        seen.add(pid)
+        if not isinstance(item.get("pn"), str):
+            raise ValueError("PN 须为核对后的字符串，可为空。")
+        decision = item.get("decision")
+        if not isinstance(decision, str) or decision not in {"retained", "excluded", "unknown", "failed"}:
+            raise ValueError("本地筛选处置无效。")
+        if decision == "failed":
+            raise ValueError("筛选仍有失败对象；处理后再冻结名单。")
+        refs = item.get("evidence_refs")
+        if not isinstance(refs, list) or not refs:
+            raise ValueError("每项判断必须有实际结果定位。")
+        for ref in refs:
+            if not isinstance(ref, dict) or type(ref.get("source_index")) is not int or not 1 <= ref["source_index"] <= len(documents):
+                raise ValueError("证据来源序号无效。")
+            evidence_value(documents[ref["source_index"] - 1], ref.get("pointer"))
+        if decision != "excluded":
+            selected.append({"patent_id": pid, "pn": item["pn"], "screening_decision": decision, "source_position": position})
+    if seen != set(submitted):
+        raise ValueError("结果未覆盖完整提交集合，或混入其他对象。")
+    return selected
 
 
 def sha(raw):
@@ -90,17 +124,19 @@ def collect_candidates(paths):
             raise ValueError("同一 Screening 文件不能作为两个分组。")
         items = screening_items(json.loads(raw))
         sources.append({**source, "returned_count": len(items)})
-        for position, item in enumerate(items, 1):
+        for item in items:
             pid, pn = item["patent_id"], item["pn"]
-            origin = {"source_index": group, "screening_position": position}
+            origin = {"source_index": group, "screening_position": item["source_position"]}
             if pid in by_id:
                 row = by_id[pid]
                 if row["pn"] != pn:
                     raise ValueError("跨回执同 ID 的 PN 不一致，先核对身份。")
                 row["origins"].append(origin)
+                if item["screening_decision"] == "unknown":
+                    row["screening_decision"] = "unknown"
             else:
                 row = {"row_id": f"S{len(candidates) + 1:03d}", "patent_id": pid,
-                       "pn": pn, "origins": [origin]}
+                       "pn": pn, "screening_decision": item["screening_decision"], "origins": [origin]}
                 candidates.append(row)
                 by_id[pid] = row
     return sources, candidates
@@ -113,7 +149,7 @@ def prepare_catalog(paths, case_id, input_version, scope, language="zh", metadat
         raise ValueError("案件、输入版本和范围说明不能为空。")
     sources, candidates = collect_candidates(paths)
     if not sources:
-        raise ValueError("必须提供真实 Screening 回执。")
+        raise ValueError("必须提供有真实结果来源的本地筛选记录。")
     if metadata is not None:
         display = metadata.get("by_patent_id") if isinstance(metadata, dict) else None
         if not isinstance(display, dict):
@@ -129,7 +165,7 @@ def prepare_catalog(paths, case_id, input_version, scope, language="zh", metadat
         "scope": scope, "output_language": language, "batch_limit": 10,
         "status": "awaiting_user_strategy" if candidates else "no_candidates",
         "sources": sources, "candidate_count": len(candidates), "candidates": candidates,
-        "order": "official_order" if len(sources) == 1 else "group_order_not_global_rank",
+        "order": "source_order" if len(sources) == 1 else "group_order_not_global_rank",
     }
     catalog["catalog_sha256"] = sha(canonical(catalog))
     return catalog
@@ -146,9 +182,9 @@ def check_catalog(catalog):
         raise ValueError("源回执已改变；须重建目录并由用户重新选择。")
     identities = [{k: v for k, v in x.items() if k != "display"} for x in catalog["candidates"]]
     if rows != identities or catalog["candidate_count"] != len(rows):
-        raise ValueError("目录与原始 Screening 不符。")
+        raise ValueError("目录与有来源的筛选记录不符。")
     if catalog.get("batch_limit") != 10:
-        raise ValueError("单次 CC 上限为 10。")
+        raise ValueError("本地核验批次大小为 10。")
     expected = "awaiting_user_strategy" if rows else "no_candidates"
     if catalog.get("status") != expected:
         raise ValueError("目录状态无效。")
@@ -256,7 +292,7 @@ def ready_batch(selection, batch_number, evidence=None):
         raise ValueError("批次不存在。")
     ids = selection["batches"][batch_number - 1]["patent_ids"]
     if not 0 < len(ids) <= 10:
-        raise ValueError("单次 CC 必须为 1–10 篇。")
+        raise ValueError("本流程每个核验批次须为 1–10 篇。")
     if selection["evidence_mode"] == "fulltext":
         if not isinstance(evidence, dict) or evidence.get("schema_version") != "fto-fulltext-review-1" or evidence.get("selection_sha256") != sha(canonical(selection)):
             raise ValueError("全文模式需要与本次选择版本一致的取证／分析记录。")

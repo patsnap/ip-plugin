@@ -9,15 +9,21 @@
 - 核对实际字段及类型，不把缺失变零、null 变空数组或数值字符串强制当计数。保存工具对象原样，展示摘要与本地字段另存。
 - 开放对象输出不保证文档中提及的每个字段必有。所需字段缺失时说明缺口；结构合格仍须检查范围、身份及业务完整性。
 
-## 特征、关键词与构式
+## 分析任务与可追溯特征
 
-`fto_feature_extraction` 接收 `technical_proposal` 文本；将实际 `search_elements` 数组传给 `fto_keyword_expansion.search_elements`。后者支持对象或字符串元素，但不能为字符串伪造权重或分类。空到无法构式、结构不符或关键维度缺失时按主文处理。
+feature_extract、bulk_filter、claim_chart 的业务参数位于 input。提交用 action="submit"；默认同步，也可 execution="async"。同步响应仍须核对实际完成状态。get／cancel 使用实际 job_id，不用本地案件编号替代。只在用户取消或任务不再需要时取消，未知超时不自动取消已提交工作。
 
-`fto_keyword_expansion` 的 `region` 只是区域提示，不能取代完整法域范围。从实际回执中选取符合 `fto_query_generation.search_elements_with_keywords` 定义的对象数组 K：可采用 `search_elements` 的关键词／同义词结构，或 `expanded_keywords` 的 keyword／expansions 结构。两者都存在时核对内容与下游结构后选定一个，记录来源字段，不拼接或自行改造对象；无可用数组则停止接力。
+任务返回开放对象，运行时 schema 不保证固定的状态、结果数组或下载字段路径。先读真实回执，确认状态和分页／文件入口后按实际字段读取；用返回 cursor 与同一任务身份取后续页，读取到明确结束或核对完整下载结果，不靠首屏数量宣称全部完成。遇到未知状态、缺少结果或重复游标停止依赖步骤并保留缺口，不能无限轮询。后台任务等待时按实际状态／建议间隔 get，遵守本次时间与调用预算；预算到达时保留 job_id 与待完成状态，不重提任务。
 
-`fto_query_generation` 显式传本次确认的 `country` 与已核对的 `legal_status`，不依赖默认范围。保存完整 `aggregated_query`；实际存在 `retrieval_queries` 时原样保留，内部序号引用不作为可执行式。同式 `query_result_count` 缺失时通过 `search_patent` 核对，不能沿用另一个子式的计数。
+提交前为本地冻结请求保存 idempotency_key；同一请求的重试复用，新批次或参数变化用新键。已返回 job_id 的任务优先 get 恢复。不同任务的分页与结果不得混接，取消成功不解释为业务已完成。
 
-输入／交付语言与检索语言分别记录；`input_lang` 不证明查询采用了相应语种。语言与状态取值须核对当前声明和实际回执，不推测状态码含义。
+documents 接收 patent／literature 的实际身份或 type="text" 的完整材料；reference 是一个材料对象。使用已有结果引用时，只引用真实 job_id／result_id，collection 与用途匹配：材料用 documents 或已核对范围的 retained_documents，特征用 features。引用只可来自身份、版本、完成状态和覆盖范围均已核对的任务；推荐集合不自动获得全部／部分 CC 授权。无可验证引用则使用显式材料列表，不拼造 ID。
+
+feature_extract 的 search 模式用于检索要素，technical 用于技术拆解，claim 保留权项限定及引用关系。输出稳定特征 ID、原文引用与定位；具体容器按实际回执读取。传入 bulk_filter／claim_chart.features 的显式特征必须保留真实 feature_id、text、source_id、source_quote、source_location 及已返回的权项依附，不补造引用或偏移。引用与原文对不上时标待核，不把位置相邻当同一特征。
+
+claim_coverage 所用特征应来自 documents 中被比对专利的权项；disclosure 所用特征来自 reference 的技术方案。不要将客户检索要素误作被评估权项。需要限定分析范围时优先使用实际原文、明确 scope 和 instruction；提交提示不证明后端已满足全部要求，仍核对回执。
+
+关键词扩展在本地完成，保留特征与术语来源；build_patent_boolean_query 只负责从完整检索意图生成查询，不返回独立同义词表或查全率。language 使用 zh-CN／en，控制分析输出，不改变检索法域或语种覆盖。
 
 ## 搜索、查询检查和候选信息
 
@@ -28,7 +34,7 @@
 - 搜索片段不是权项或说明书全文；返回主 IPC 不能证明没有其他分类。完整身份、标题、申请人、文本等用 `fetch_patent` 核对。候选目录元数据单独保存，缺失对象保留未知，不删行。
 - `get_standard_assignee_name` 用于申请人消歧；`get_corptree_hierarchy` 提供所选公司、直接母公司及根公司。`company_id` 与申请人 `ans_id` 不互换，当前信息不能证明取得全部子公司。明确要求集团检索且标准主体已核实时，可按当前 Boolean 字段指南使用 TREE@ 范围；这不等于公司树工具已返回完整子公司名单。
 
-`build_patent_boolean_query` 适合从完整意图生成查询。其 `data.boolean_query` 可能是不透明句柄，只原样交给 `search_patent` 的 Boolean 路线；可读的 `reference_query` 用于审阅，不自动当可执行式。不能在句柄上追加条件，也不能将句柄交给 `fto_patent_screening.aggregated_query`。需要 Screening 时先取得并核对实际 PN，走名单入口；必须保留窗口边界。新增范围需重新构式或选用支持该条件的独立检索路线，不能把并集混称同时满足所有过滤条件。
+`build_patent_boolean_query` 适合从完整意图生成查询。其 `data.boolean_query` 可能是不透明句柄，只原样交给 `search_patent` 的 Boolean 路线；可读的 `reference_query` 用于审阅，不自动当可执行式。不能在句柄上追加条件，也不能将句柄交给 bulk_filter 当作材料。需要 Screening 时先搜索取得并核对实际文献，交 documents；必须保留窗口边界。新增范围需重新构式或选用支持该条件的独立检索路线，不能把并集混称同时满足所有过滤条件。
 
 本地范围核对与搜索执行检查分别存档。搜索成功不返回独立的语法认证、自动修复或固定范围保护结论；不能生成这些虚构回执。局部改式后重新核对每个 OR 分支、实际语言与范围。
 
@@ -38,31 +44,24 @@
 
 需要译文时依据原文在本地逐项翻译并标来源，保留逐字原文和完整依附。`fetch_patent_lifecycle` 用于可见法律／程序事件；事件不等于完整审查案卷，空事件不证明无修改。修改前后全文或程序材料未取得时保留报告栏目并列缺口，不由事件名称推导具体修改。
 
-## Screening 接口与选择脚本
+## Screening 与选择脚本
 
-`fto_patent_screening` 的查询与 PN 入口互斥。查询模式使用完整 `aggregated_query`，已知才传同式 `query_result_count`；未知省略，不填零。`country` 不替代查询中其他固定条件。PN 模式每批最多 2000，范围须上游落实，不靠该入口的 country、窗口或法律状态参数过滤。
+bulk_filter 不执行搜索。先用 search_patent 取得已采用范围的真实材料，再传 documents、明确 instruction，并用 reference 传客户方案。本流程 scope="all_claims"；abstract 仅用于明确的快速探索。材料缺失或模型失败不得判为低相关或有据排除。
 
-查询入口无 offset/page，也无通用 filters 或 legal_status 参数。`search_page_rows` 是请求窗口；0 表示模式默认窗口，不是无限。`pro` 用于主流程；`lite` 是快速探索的语义候选模式，不能当作相同筛选覆盖或全局风险排名。
+input.filters 可限定受理局、法律状态和公开日期；使用当前定义的字段与日期格式，不照搬 search_patent.filters。申请人、IPC及其他范围在搜索或已核验的本地名单中落实。缺失元数据不能因过滤而悄悄丢失；记录过滤条件、排除证据、未知项与未处理项。
 
-脚本接收以下业务载荷，可剥离单层 `result`：
+top_k 只限制推荐集合，全部判断仍需读取；本流程不设置推荐限额。推荐不是完整结果，也不是风险结论。结果集合引用 retained_documents 仅在已读全、范围已核对且符合本节点用途时使用，不能代替 Step 6.5 用户决定。
 
-| 入口 | 业务载荷 | 接力 |
-|---|---|---|
-| 查询 | `[{patent_id,pn},…]` | 按原顺序取 ID |
-| PN | `{results:[{patent_id,pn},…],unresolved_pns:[…]}` | 核对未解析对象后按 results 原顺序取 ID |
+返回对象开放，不能假设是固定的 `{patent_id,pn}` 数组或指定结果包装。将完整真实结果与提交集合核对后，按[筛选与最终名单](screening-selection.md)生成明确标注为本地的规范化记录；原回执不改写。选择脚本读取该记录并校验全部身份、来源文件及证据定位，未知对象保留、失败对象阻止冻结。
 
-ID 必须为非空字符串，pn 可为空；缺 ID 或重复身份先核对，不将字符串列表冒充对象列表。跨回执按 ID 去重保留所有来源，不重排成全局风险名次。未知排除数与原因不反推，正常空结果不等于无风险。
-
-`scripts/select_cc.py` 使用 Python 标准库，调用方法见[筛选与最终名单](screening-selection.md)。它准备候选目录、校验真实选择、生成每批最多 10 的有序名单，并在全文模式核对证据文件散列。脚本对未解析 PN、未知结构和不一致数据停止；先解决原始回执缺口，不能删掉错误字段使校验通过。它不认证真人身份、法律状态或证据解释正确性。
+`scripts/select_cc.py` 仅用 Python 标准库，生成目录、冻结真实用户选择并按每批 10 件编排，全文模式检查来源／分析文件散列。10 是本地核验大小，不是工具硬上限。脚本不认证真人、结论或全部服务端结果已读取，执行者仍须核对任务完成与分页覆盖。
 
 ## CC 与报告接力
 
-`fto_cc_analysis` 支持内部 ID 或 PN；主流程每次选一种，合计最多 10 个，按冻结名单串行分批。同一方案和分析版本复用 task_id。不要通过 mode/top_k 改变已采用名单或绕过批次边界。
+claim_chart 使用 input.mode="claim_coverage"：documents 为本批专利，reference 为实际客户技术方案；默认分析独权，完整路径显式 scope="all_claims"。不要用 disclosure 判断权项覆盖：disclosure 检查 documents 是否公开 reference 的特征，用于技术公开对比，方向和结论不同。
 
-实际 `claim_analysis_results` 包含各风险等级，逐项核对 ID／PN 与提交集合。风险位于 `risk_assessment.infringement_risk_level`；`include_in_report` 是工具建议，不是删除其他对象分析记录的依据。若返回统计和逐项成功标志，核对其一致性；缺统计可基于完整、身份明确且状态可核验的集合另算本地数量，不补造工具字段。对象遗漏、失败、重复或状态无法确认时停止后续批次及依赖的正式报告。
+按冻结名单串行分批，逐项核对任务完成、输入文献、权项及特征、双方证据和结果覆盖。自定义 instruction 用于说明范围、证据和解释要求，不代表工具完成法律判断；本地全文分析和四列表不冒充原始工具结果。材料对象可提供真实文本，但专利原文须作为专利材料，不能拼进 reference 冒充产品事实。
 
-`claim_feature` 不保证完整原文；取得完整权项后再拆解。若返回 `original_claim_feature` 则作为待核对的原文锚点，缺失时本地定位，不能按数组位置或反译生成原文。`is_public` 不是公开日或侵权概率，也不能机械转为“有据不存在”；标签与解释仍按[强证据 CC](claim-chart.md)核验。
+工具区分相同、可能等同、存疑、不同，不提供完整法律风险结论；不预设法律风险等级、报告纳入标志、分数或特定结果数组。完整原文、引用关系及本地审阅仍按[强证据 CC](claim-chart.md)核验。缺失或失败不转为不同、低风险或零值。若报告需要风险归纳，基于证据形成有条件的本地意见并与工具判断分列。
 
-CC 不接收说明书证据包、法域解释、自定义提示词或报告模板。原始结果与本地全文分析、译文、四列表和解释分开保存，不把这些内容塞进客户方案以声称改变了后端规则。
-
-报告按[统一模板](../assets/report-template.md)本地生成，引用采用查询、原始回执和逐项复核结果，所有入选对象都列出状态。生成文件、阅读核对文件和业务分析完成是三个不同状态；仅交付实际存在的文件，不虚构报告接口或下载地址。
+报告按[统一模板](../assets/report-template.md)本地生成，引用实际查询、全部入选对象的工具结果与逐项复核记录。文件生成、文件阅读核对和业务完成分别记状态；只交付实际存在的文件。
