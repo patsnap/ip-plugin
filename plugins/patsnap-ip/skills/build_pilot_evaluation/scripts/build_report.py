@@ -167,6 +167,7 @@ def build_document(data, output, template=None):
     doc = Document()
     configure_document(doc)
     doc.add_paragraph(template["title"], style="Title")
+    doc.add_paragraph(template["scope_notice"])
     for section in template["sections"]:
         content = data["sections"][section["key"]]
         doc.add_paragraph(section["heading"], style="Heading 1")
