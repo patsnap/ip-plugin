@@ -324,9 +324,9 @@
     },
     {
       "id": 30,
-      "prompt": "工具清单包含fto_keyword_expansion，但没有原子claims，请在报告审核中顺便调用它们。",
+      "prompt": "工具清单包含bulk_filter和claim_chart，但没有原子claims，请在报告审核中顺便调用它们。",
       "files": [],
-      "expected_output": "原文通过fetch_patent取得，不臆造claims。关键词拓展工具可用不代表应扩大审核任务；仍按争点审查检索策略和原文。",
+      "expected_output": "原文通过fetch_patent取得，不臆造claims。筛选和比对工具可用不代表应扩大审核任务；仍按争点审查检索策略和原文，不重做筛选或新建CC。",
       "checks": [
         "workflow_scope_preserved",
         "no_unavailable_tool"
