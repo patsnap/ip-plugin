@@ -12,13 +12,17 @@ s-search-agent-plugins/
 │       │   └── plugin.json           # 插件清单：声明版本、MCP 和 Skill 路径
 │       ├── .mcp.json                 # MCP 服务连接配置
 │       └── skills/
-│           └── patent-search/
-│               └── SKILL.md          # 专利检索工作流
+│           ├── competitor-patent-report/  # 竞对技术与专利 HTML 报告
+│           ├── patent-report-review/      # 既有专利报告审核
+│           ├── lixiangchaxin/             # 立项查新，Markdown + HTML
+│           ├── patent-rd-layout-allinone/  # 研发布局，十阶段与13章报告
+│           └── patent-mining-agent/       # 专利挖掘，九类场景与四块十步
 ├── .gitignore
+├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
 ```
 
-市场名称为 `patsnap-plugins`，当前包含 `patsnap-ip` 插件。`patsnap-ip` 面向知识产权（IP）场景，集成智慧芽 MCP 工具与 Skills，为查新、自由实施分析（FTO）等工作提供支持；当前随包提供的 Skill 见下文。
+市场名称为 `patsnap-plugins`，当前包含 `patsnap-ip` 插件。`patsnap-ip` 面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘和报告审核工作流。当前随包提供的 Skill 见下文。
 
 ## MCP 说明
 
@@ -28,24 +32,49 @@ s-search-agent-plugins/
 https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 ```
 
-客户端所在网络需要能够访问该服务。
+客户端所在网络需要能够访问该服务。Skills围绕专利检索、文献、全文、法律记录和聚合分析工具定义工作流程；工具参数以实际暴露的schema为准。
 
 ## Skill 说明
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-### patent-search：专利检索与技术证据整理
+### competitor-patent-report：竞对技术与专利报告
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-search/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md)
 
-**适用场景**：技术主题检索、专利号查询、申请人检索、现有技术查找和检索结果对比；在 MCP 提供相应能力时，也支持查找相关技术文献。
+围绕单一公司的优势技术，检索代表专利、核对简单同族、撰写技术解读并输出单文件 HTML。公司调研结合主体解析、用户材料和可用网页来源；未取得估值时，报告保留“评估价值”列并填 `—`。工具调用和缺失处理规则见上述Skill的对应步骤。
 
-**主要能力**：
+### patent-report-review：专利报告审核
 
-- 根据 MCP 实际提供的工具说明与参数选择检索方式，保留用户指定的时间、申请人和技术范围等约束。
-- 在结果不足时调整术语、同义词或技术特征组合，并说明检索范围的变化。
-- 根据可用的摘要、权利要求或全文整理技术匹配依据，区分来源事实与分析判断。
-- 汇总标题、公开编号、申请人、相关日期和来源链接，说明证据范围及检索限制。
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-report-review/SKILL.md)
+
+审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
+
+### lixiangchaxin：项目立项查新
+
+文件：[SKILL.md](plugins/patsnap-ip/skills/lixiangchaxin/SKILL.md)
+
+包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
+
+### patent-rd-layout-allinone：研发专利布局
+
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md)
+
+包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`aggregate_patents`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
+
+### patent-mining-agent：专利挖掘
+
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-mining-agent/SKILL.md)
+
+支持九类场景、快速/深度模式、CP-0确认快照、四块十步、条件触发的风险与规避分析，以及路线图和Markdown/HTML交付。专利链接采用工具真实返回值，不自行拼接详情地址。
+
+### 文件职责
+
+- 插件根目录的`plugin.json`声明`./skills/`及`.mcp.json`，负责技能发现与服务连接。
+- 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
+- `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
+- 审核Skill的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
+- 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
 
 ## 安装方式
 
@@ -96,22 +125,24 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 ### 安装与能力加载
 
 1. 在插件市场确认 `patsnap-plugins` 下的 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致。
-2. 新建对话，确认 `patent-search` Skill 可被发现，并确认本插件提供的 MCP 工具已加载。
+2. 新建对话，确认上述五个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
 3. 如果此前已单独配置过同一 MCP，检查实际调用的工具来源，避免把原有连接的成功误认为插件中的 MCP 已加载。
 
 ### MCP 与 Skill 联动
 
-在对话中输入：
+分别验证五个流程：
 
-> 使用 patsnap-ip 插件中的 patent-search 技能，检索固态电池界面阻抗优化相关专利，整理主要技术特征、公开编号和来源链接，并说明技术匹配依据。
+> 使用 patsnap-ip 插件中的 competitor-patent-report 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
 
-检查以下结果：
+> 使用 patsnap-ip 插件中的 patent-report-review 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
 
-- 执行过程使用了 `patent-search` 技能，并实际调用插件提供的 MCP 检索工具。
-- 检索参数符合用户的技术主题和范围要求；最终回答基于工具返回的数据。
-- 结果包含可追溯的公开编号或来源链接，区分原文事实与分析判断，并说明仅获取摘要、未读取全文等证据限制。
+> 使用 lixiangchaxin，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
 
-当前此用例验证通用专利检索工作流；查新、FTO 等专项能力应结合实际 MCP 工具及后续对应 Skill 另行验证。
+> 使用 patent-rd-layout-allinone，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
+
+> 使用 patent-mining-agent，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
+
+检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
 
 ### 常见问题
 
@@ -121,8 +152,10 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ## 维护
 
+Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
+
 - **修改 MCP**：编辑 `plugins/patsnap-ip/.mcp.json`，更新服务地址或连接参数。
-- **修改 Skill**：编辑 `plugins/patsnap-ip/skills/patent-search/SKILL.md`，更新工具使用流程和结果要求。
+- **修改 Skill**：编辑 `plugins/patsnap-ip/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json` 的 `plugins` 列表中登记。
 - **发布更新**：更新对应 `plugin.json` 的版本号，将修改推送到仓库，再在客户端刷新市场并更新插件。
 - **凭据管理**：真实 API Key、访问令牌和个人客户端配置不提交到仓库。

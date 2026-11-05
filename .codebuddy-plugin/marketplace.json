@@ -7,7 +7,7 @@
     {
       "name": "patsnap-ip",
       "source": "./plugins/patsnap-ip",
-      "description": "面向知识产权（IP）场景，集成智慧芽 MCP 工具与 Skills，为查新、自由实施分析（FTO）等工作提供支持。"
+      "description": "面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘和报告审核工作流。"
     }
   ]
 }
