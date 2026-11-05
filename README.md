@@ -16,7 +16,8 @@ s-search-agent-plugins/
 │           ├── patent-report-review/      # 既有专利报告审核
 │           ├── project-novelty-search/             # 立项查新，Markdown + HTML
 │           ├── patent-rd-layout-allinone/  # 研发布局，十阶段与13章报告
-│           └── patent-mining/       # 专利挖掘，九类场景与四块十步
+│           ├── patent-mining/       # 专利挖掘，九类场景与四块十步
+│           └── fto-search/          # FTO检索、筛选、权项比对与报告
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
@@ -24,7 +25,7 @@ s-search-agent-plugins/
 
 市场名称为 `patsnap-plugins`，包含 `patsnap-ip` 插件。
 
-面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘和报告审核工作流。
+面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘、FTO检索与分析和报告审核工作流。
 
 当前随包提供的 Skill 见下文。
 
@@ -72,12 +73,18 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 支持九类场景、快速/深度模式、CP-0确认快照、四块十步、条件触发的风险与规避分析，以及路线图和Markdown/HTML交付。专利链接采用工具真实返回值，不自行拼接详情地址。
 
+### fto-search：FTO 检索与分析
+
+文件：[SKILL.md](plugins/patsnap-ip/skills/fto-search/SKILL.md)
+
+支持新方案、已有查询、候选名单和既有报告接入，保留范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取、关键词、构式、筛选和CC使用对应工具；方案整理、固定样本诊断和报告在本地完成。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
+
 ### 文件职责
 
 - 插件根目录的`plugin.json`声明`./skills/`及`.mcp.json`，负责技能发现与服务连接。
 - 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
 - `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
-- 审核Skill的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
+- Skill中的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
 - 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
 
 ## 安装方式
@@ -129,12 +136,12 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 ### 安装与能力加载
 
 1. 在插件市场确认 `patsnap-plugins` 下的 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致。
-2. 新建对话，确认上述五个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
+2. 新建对话，确认上述六个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
 3. 如果此前已单独配置过同一 MCP，检查实际调用的工具来源，避免把原有连接的成功误认为插件中的 MCP 已加载。
 
 ### MCP 与 Skill 联动
 
-分别验证五个流程：
+分别验证六个流程：
 
 > 使用 patsnap-ip 插件中的 competitor-patent-report 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
 
@@ -145,6 +152,8 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 > 使用 patent-rd-layout-allinone，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
 
 > 使用 patent-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
+
+> 使用 fto-search，对我提供的技术方案进行FTO检索与分析，落实实际国家与检索语言，筛选后确认CC范围和全文策略，再分批比对并生成报告。
 
 检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
 
