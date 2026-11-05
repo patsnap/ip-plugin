@@ -1,0 +1,13 @@
+{
+  "name": "patsnap-plugins",
+  "owner": {
+    "name": "PatSnap"
+  },
+  "plugins": [
+    {
+      "name": "patsnap-ip",
+      "source": "./plugins/patsnap-ip",
+      "description": "智慧芽知识产权 MCP 与专利检索工作流"
+    }
+  ]
+}

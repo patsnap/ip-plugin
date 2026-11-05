@@ -1,0 +1,10 @@
+{
+  "name": "patsnap-ip",
+  "version": "0.1.0",
+  "description": "PatSnap intellectual property MCP and patent search workflow / 智慧芽知识产权检索",
+  "author": {
+    "name": "PatSnap"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
