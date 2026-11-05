@@ -1,6 +1,6 @@
 ---
 name: patent-mining
-description: 专利挖掘工作流——面向企业研发工程师，输入技术领域与挖掘目的，以确认卡驱动、分阶段推进四块十步专利挖掘全流程，生成结构化专利挖掘报告。支持快速模式与深度模式，结合专利、文献与分析工具，并分析用户已有资料，覆盖九类挖掘场景。
+description: "A patent mining workflow for enterprise R&D engineers. Given a technical field and mining objective, use confirmation cards and staged progression through a four-block, ten-step patent mining workflow to generate structured reports. Support quick and deep modes, combine patent, literature and analysis tools with user-provided materials, and cover nine patent mining scenarios."
 ---
 
 

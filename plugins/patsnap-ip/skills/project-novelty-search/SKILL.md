@@ -1,6 +1,6 @@
 ---
 name: project-novelty-search
-description: 科技项目立项审查报告生成工具。基于专利大数据、科技文献和产业信息，按GB/T 39551-2020《专利导航指南》研发活动类导航框架，融合GB/T 22900-2022技术就绪度评价和GB/T 44731-2024科技成果评估规范，生成结构化立项审查参考报告（MD+HTML双格式），供研发人员嵌入开题报告使用。
+description: "Generate review reports for proposed science and technology R&D projects using patent data, scientific literature and industry information. Follow the R&D-oriented patent navigation framework of GB/T 39551-2020, incorporating the technology readiness assessment of GB/T 22900-2022 and the scientific and technological achievement evaluation of GB/T 44731-2024. Produce structured project initiation review reference reports in Markdown and HTML for researchers to incorporate into project proposals."
 ---
 
 

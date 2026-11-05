@@ -1,6 +1,6 @@
 ---
 name: patent-rd-layout-allinone
-description: 面向研发项目的专利布局分析与HTML报告生成Skill（全内置版，零外部Skill依赖）。输入技术主题与目标企业，自动执行十阶段SOP：技术边界定义→检索策略构建→全量检索→竞对分析→自有画像→行业动态→创新点挖掘→规避设计→布局矩阵→集群设计→HTML报告生成。内置检索策略、四块十步挖掘法、四策略规避设计、布局报告规范四套完整方法论，适用于任意研发项目和分析主体，输出可直接用于技术评审的纯净HTML报告。
+description: "Analyze R&D patent portfolios and generate HTML reports with built-in methods and no external Skill dependencies. Given a technology topic and target company, run a ten-stage SOP covering technical boundaries, search strategy, comprehensive search, competitor analysis, the company patent profile, industry developments, invention mining, design-around, portfolio matrices, patent cluster design and HTML reporting. Includes four complete methods for search strategy, four-block ten-step patent mining, four-strategy design-around and portfolio reporting. Applicable across R&D projects and organizations; deliver clean HTML reports ready for technical review."
 ---
 
 

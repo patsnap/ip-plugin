@@ -1,6 +1,6 @@
 ---
 name: patent-report-review
-description: 面向IPR审核专利检索、查新、新创性、FTO、EoU及无效检索报告；通过检索与原文核验，审查词义覆盖、检索式及技术逻辑，核查入选结果、事实与原文比对，交付结构化书面意见。Use when 用户要求报告复核、质检、验收，或审核已有检索词表、检索式及推导。暂不审核筛选过程，不从零执行完整检索或代替律师出具法律意见。
+description: "Review patent search, novelty, novelty and inventive-step, freedom-to-operate (FTO), evidence-of-use (EoU) and invalidity search reports for IP reviewers. Use search and source-text verification to assess terminology coverage, queries and technical logic, check selected references and facts against source texts, and deliver structured written review comments. Use when users request report review, quality checks or acceptance review, or an audit of existing search terms, queries and their derivation. Excludes screening-process review, full searches from scratch and legal opinions in place of counsel."
 metadata:
   version: "1.0.0"
   edition: "fusion-mcp"

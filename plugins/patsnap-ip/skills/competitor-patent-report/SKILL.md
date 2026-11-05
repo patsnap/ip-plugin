@@ -1,6 +1,6 @@
 ---
 name: competitor-patent-report
-description: 面向单一竞争对手公司的"优势技术提炼 → 代表性专利检索 → 逐件技术解读 → 单文件 HTML 研判报告"一体化流程。当用户给出一个公司名（可选附带其产品/技术线索），要求检索其相关技术、总结若干个最典型的优势技术、并完成技术背后最相关专利检索与成文报告时使用。输出为可离线打开分享的单文件 HTML 报告，含公司介绍章节、每个技术方向的代表专利表（含逐件技术描述句、法律状态、评估价值、布局国家）、综合研判对比表与检索口径诚信声明。触发词：竞对技术专利报告、公司优势技术专利检索、技术专利研判报告、公司专利技术分析、HTML专利报告。
+description: "Analyze a single competitor from core technical strengths through representative patent search and individual patent interpretation to a standalone HTML report. Use when a user provides a company name, optionally with product or technology clues, and requests its most distinctive technical strengths, related patents and a written assessment. Deliver an offline, shareable HTML report with a company introduction, representative patent tables for each technology area, individual technical descriptions, legal status, valuation, jurisdictional coverage, a comparative assessment and a statement of search scope and counting conventions. Triggers include competitor technology and patent reports, company technology strengths, patent research and HTML patent analysis reports."
 ---
 
 # 竞对技术—专利—HTML 研判报告
