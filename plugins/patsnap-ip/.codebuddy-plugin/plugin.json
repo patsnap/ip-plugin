@@ -1,7 +1,7 @@
 {
   "name": "patsnap-ip",
   "version": "0.1.0",
-  "description": "PatSnap intellectual property MCP and patent search workflow / 智慧芽知识产权检索",
+  "description": "面向知识产权（IP）场景，集成智慧芽 MCP 工具与 Skills，为查新、自由实施分析（FTO）等工作提供支持。",
   "author": {
     "name": "PatSnap"
   },
