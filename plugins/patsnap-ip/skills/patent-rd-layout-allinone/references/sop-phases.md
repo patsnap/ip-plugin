@@ -122,7 +122,7 @@ OR
 
 ### 执行动作
 
-通过 `search_patent` 获取明细，使用 `aggregate_patents` 获取全量计数；参数与计数口径遵循 `SKILL.md`「工具与数据要求」。
+通过 `search_patent` 获取明细，使用 `field_analysis` 获取全量计数；参数与计数口径遵循 `SKILL.md`「工具与数据要求」。
 
 1. 执行 FINAL_BALANCED_EXPANDED，记录全球总量
 2. 执行申请人过滤检索，获取各竞对件数：
@@ -158,7 +158,7 @@ OR
 
 ### 执行动作
 
-以下趋势、排名与分布统计统一调用 `aggregate_patents`，按实际 schema 选择支持的维度；代表专利用 `search_patent` / `fetch_patent` 补充。聚合能力缺失时遵循 `SKILL.md` 降级规则。
+以下趋势、排名与分布统计统一调用 `field_analysis`，按实际 schema 选择支持的维度；代表专利用 `search_patent` / `fetch_patent` 补充。聚合能力缺失时遵循 `SKILL.md` 降级规则。
 
 1. 申请趋势图（全球年度申请量 + 年度授权量，近10年）
 2. 申请人排名图（Top10—15，严格升序排列）

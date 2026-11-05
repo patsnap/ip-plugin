@@ -65,7 +65,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md)
 
-包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`aggregate_patents`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
+包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`field_analysis`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
 
 ### patent-mining：专利挖掘
 

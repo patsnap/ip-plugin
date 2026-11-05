@@ -198,7 +198,7 @@ Choose retrieval operations according to the available tools (see [工具使用�
 
 - Expand natural-language concepts with build_patent_boolean_query when appropriate; do not send an existing executable query to the builder.
 - Read technical terms and classifications from actual search_patent/fetch_patent records and user-provided definitions; do not invent unavailable classification helpers.
-- Execute formulas through search_patent; inspect aggregate_patents for supported classification and applicant dimensions.
+- Execute formulas through search_patent; inspect field_analysis for supported classification and applicant dimensions.
 - Keep sample sets, local labels, formula variants and coverage comparisons in local files. Local tables are sufficient for sample comparison.
 
 ## Field Selection Principles

@@ -37,7 +37,7 @@ description: "Generate review reports for proposed science and technology R&D pr
 
 ### 数据与工具
 
-专利明细使用`search_patent`，总量、趋势和分布使用`aggregate_patents`，原文和法律记录分别使用`fetch_patent`与`fetch_patent_lifecycle`；论文使用`search_literature`和`fetch_literature`。
+专利明细使用`search_patent`，总量、趋势和分布使用`field_analysis`，原文和法律记录分别使用`fetch_patent`与`fetch_patent_lifecycle`；论文使用`search_literature`和`fetch_literature`。
 
 全量统计缺失时说明缺口，不能用检索样本推断全量。产业、市场与标准资料需结合用户材料或网页来源核实；论文提及某标准不证明该标准现行有效。
 
@@ -49,11 +49,11 @@ description: "Generate review reports for proposed science and technology R&D pr
 
 ### Step 2: 专利检索
 
-使用 `search_patent` 完成全球专利检索，使用 `aggregate_patents` 获取专利聚合统计。
+使用 `search_patent` 完成全球专利检索，使用 `field_analysis` 获取专利聚合统计。
 
-1. 定位 `search_patent` 与 `aggregate_patents` 并检查实际参数 schema
+1. 定位 `search_patent` 与 `field_analysis` 并检查实际参数 schema
 2. **必须用关键词+IPC分类号构建组合检索式**（不可仅用关键词检索）
-3. **全量计数、年度趋势、申请人排名及分布必须调用 `aggregate_patents` 获取**，按实际支持的统计维度执行（不可基于样本推断全量）
+3. **全量计数、年度趋势、申请人排名及分布必须调用 `field_analysis` 获取**，按实际支持的统计维度执行（不可基于样本推断全量）
 4. 获取 Top 20 申请人排名、技术分支分布、年度趋势
 5. 筛选高被引专利和核心专利清单
 

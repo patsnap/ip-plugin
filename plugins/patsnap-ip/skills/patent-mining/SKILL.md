@@ -169,7 +169,7 @@ description: "A patent mining workflow for enterprise R&D engineers. Given a tec
 
 动作：基于用户输入，检索目标领域近 5 年核心申请人、技术密集区（禁区）、技术空白区（机会区），建立情报锚点。
 
-工具：统一使用 专利与文献工具。专利检索调用 `search_patent`，文献检索调用 `search_literature`；申请人排名、技术趋势、技术分布等专利分析调用 `aggregate_patents`。统计维度与参数查运行时工具定义，口径规则见[工具使用要点](references/tool-usage.md)；不可用时说明缺口，不把检索样本当成全量统计。
+工具：统一使用 专利与文献工具。专利检索调用 `search_patent`，文献检索调用 `search_literature`；申请人排名、技术趋势、技术分布等专利分析调用 `field_analysis`。统计维度与参数查运行时工具定义，口径规则见[工具使用要点](references/tool-usage.md)；不可用时说明缺口，不把检索样本当成全量统计。
 
 **检索策略说明**（此处可使用技术分类编号，须加括号注释）：
 - 关键词检索：核心技术术语（中英文）
@@ -362,7 +362,7 @@ description: "A patent mining workflow for enterprise R&D engineers. Given a tec
 ## 工具调用规范
 
 - 专利扫描及现有技术检索使用`search_patent`与`search_literature`；原文证据使用`fetch_patent`与`fetch_literature`。
-- 申请人排名、年度趋势及技术分布使用`aggregate_patents`，区分全量统计与分页样本。
+- 申请人排名、年度趋势及技术分布使用`field_analysis`，区分全量统计与分页样本。
 - 主体消歧和公司关系分别使用`get_standard_assignee_name`、`get_corptree_hierarchy`；不能将公司ID当作申请人ID或自动扩大集团范围。
 - 风险争点需要法律事件时使用`fetch_patent_lifecycle`，风险与规避判断仍须结合具体权项和产品证据。
 - 调用要点见[工具使用要点](references/tool-usage.md)。产品、市场及公司资料可用网页能力补充；缺少证据时标注缺口，不用聚合结论替代具体文献对照。
