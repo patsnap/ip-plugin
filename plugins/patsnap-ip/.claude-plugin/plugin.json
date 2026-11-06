@@ -1,0 +1,10 @@
+{
+  "name": "patsnap-ip",
+  "version": "0.6.2",
+  "description": "面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘、FTO检索与分析、报告审核和插件内 MCP 调用评估工作流。",
+  "author": {
+    "name": "PatSnap"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
