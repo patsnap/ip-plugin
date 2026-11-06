@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the fixed session evaluation template. Requires python-docx."""
+"""Render the fixed evaluation template and charts. Requires python-docx and Pillow."""
 
 import argparse
 import io
@@ -14,6 +14,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
+from report_charts import STATUSES, number, render_dashboard, summarize, validate_chart_data
+
 
 TEMPLATE_PATH = Path(__file__).resolve().parents[1] / "assets" / "report-template.json"
 INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
@@ -21,6 +23,13 @@ INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]
 
 def load_template():
     return json.loads(TEMPLATE_PATH.read_text(encoding="utf-8"))
+
+
+def plugin_servers():
+    plugin_root = Path(__file__).resolve().parents[3]
+    manifest = json.loads((plugin_root / ".codebuddy-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    configuration = json.loads((plugin_root / manifest["mcpServers"]).read_text(encoding="utf-8"))
+    return set(configuration["mcpServers"])
 
 
 def exact_keys(value, keys, location):
@@ -34,40 +43,55 @@ def check_text(value, location):
 
 
 def validate_report(data, template):
-    exact_keys(data, {"template_version", "sections"}, "report")
+    exact_keys(data, {"template_version", "chart_data", "sections"}, "report")
     if data["template_version"] != template["template_version"]:
         raise ValueError("template_version does not match the bundled template")
+    validate_chart_data(data["chart_data"], plugin_servers())
+    if data["chart_data"]["reason"] is not None:
+        check_text(data["chart_data"]["reason"], "chart_data.reason")
     exact_keys(data["sections"], {s["key"] for s in template["sections"]}, "sections")
     for section in template["sections"]:
         key = section["key"]
         content = data["sections"][key]
         exact_keys(content, {"paragraphs", "tables"}, key)
         paragraphs = content["paragraphs"]
-        if not isinstance(paragraphs, list) or not paragraphs:
-            raise ValueError(f"{key}.paragraphs must be a nonempty list")
+        if not isinstance(paragraphs, list) or (key == "conclusion" and not paragraphs):
+            raise ValueError(f"{key}.paragraphs must be a list; conclusion requires text")
         for index, paragraph in enumerate(paragraphs):
             check_text(paragraph, f"{key}.paragraphs[{index}]")
-        exact_keys(content["tables"], {t["key"] for t in section["tables"]}, f"{key}.tables")
-        for table in section["tables"]:
+        manual_tables = [t for t in section["tables"] if not t.get("generated")]
+        exact_keys(content["tables"], {t["key"] for t in manual_tables}, f"{key}.tables")
+        for table in manual_tables:
             rows = content["tables"][table["key"]]
-            if not isinstance(rows, list) or not rows:
+            if not isinstance(rows, list) or (not rows and not table.get("allow_empty")):
                 raise ValueError(f"{key}.{table['key']} must contain at least one row")
             for row_index, row in enumerate(rows):
                 if not isinstance(row, list) or len(row) != len(table["columns"]):
                     raise ValueError(f"{key}.{table['key']} row {row_index}: wrong column count")
                 for column, cell in enumerate(row):
                     check_text(cell, f"{key}.{table['key']}[{row_index}][{column}]")
+    calls = data["chart_data"]["calls"]
+    if calls:
+        ledger = data["sections"]["appendix"]["tables"]["calls"]
+        ledger_ids = [row[0].splitlines()[0].strip() for row in ledger]
+        if len(ledger_ids) != len(calls) or set(ledger_ids) != {call["id"] for call in calls}:
+            raise ValueError("Chart request IDs must exactly match the complete call ledger")
+    elif data["chart_data"]["coverage"] == "complete":
+        ledger = data["sections"]["appendix"]["tables"]["calls"]
+        if len(ledger) != 1 or ledger[0][0].strip() != "无调用":
+            raise ValueError("Complete zero-call scope requires a single ledger row starting with 无调用")
 
 
 def blank_report(template):
     return {
         "template_version": template["template_version"],
+        "chart_data": {"coverage": "unknown", "reason": "模板预览尚无调用数据，不绘制示意数值。", "calls": []},
         "sections": {
             section["key"]: {
-                "paragraphs": ["待填写本节评价及依据。"],
+                "paragraphs": ["待填写总体结论与关键行动。"] if section["key"] == "conclusion" else [],
                 "tables": {
                     table["key"]: [[f"待填写{column}" for column in table["columns"]]]
-                    for table in section["tables"]
+                    for table in section["tables"] if not table.get("generated")
                 },
             }
             for section in template["sections"]
@@ -158,7 +182,36 @@ def add_table(doc, spec, rows):
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
-def build_document(data, output, template=None):
+def generated_tool_rows(chart_data):
+    facts = summarize(chart_data)
+    rows = []
+    for item in facts["tools"]:
+        status = "／".join(f"{label} {item['statuses'][key]}" for key, (label, _) in STATUSES.items() if item["statuses"][key])
+        rows.append([
+            item["label"], str(item["count"]), status,
+            f"{number(item['seconds'])} 秒" if item["known"] else "未知",
+            f"{item['known']}/{item['count']}",
+        ])
+    return rows
+
+
+def add_charts(doc, chart_data, font_path=None):
+    if not chart_data["calls"]:
+        doc.add_paragraph("范围内无插件 MCP 调用，图表不适用。" if chart_data["coverage"] == "complete" else
+                          f"图表暂不可用：{chart_data['reason']}")
+        return
+    png, mapping = render_dashboard(chart_data, font_path)
+    inline = doc.add_picture(png, width=Inches(7))
+    facts = summarize(chart_data)
+    inline._inline.docPr.set("descr", f"本插件已观察请求 {facts['count']} 次；成功 {facts['statuses']['success']}，失败 {facts['statuses']['failed']}；已知耗时覆盖 {facts['known']}/{facts['count']}。完整数值见附录按工具统计表。")
+    doc.add_paragraph("；".join(mapping))
+    if len(facts["tools"]) > 6:
+        doc.add_paragraph("次数与耗时分别展示前六种工具，其余合并展示；完整数据见附录。")
+    if chart_data["coverage"] != "complete":
+        doc.add_paragraph(f"覆盖限制：{chart_data['reason']}")
+
+
+def build_document(data, output, template=None, chart_font=None):
     template = template or load_template()
     validate_report(data, template)
     output = Path(output)
@@ -175,8 +228,12 @@ def build_document(data, output, template=None):
             added = doc.add_paragraph(paragraph)
             if section["tables"] and index == len(content["paragraphs"]) - 1:
                 added.paragraph_format.keep_with_next = True
+        if section["key"] == "statistics":
+            add_charts(doc, data["chart_data"], chart_font)
         for table in section["tables"]:
-            add_table(doc, table, content["tables"][table["key"]])
+            rows = generated_tool_rows(data["chart_data"]) if table.get("generated") else content["tables"][table["key"]]
+            if rows:
+                add_table(doc, table, rows)
     buffer = io.BytesIO()
     doc.save(buffer)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -191,11 +248,12 @@ def main():
     source.add_argument("--input", type=Path, help="Evaluation JSON matching the fixed template")
     source.add_argument("--template", action="store_true", help="Create a blank template preview only")
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--chart-font", type=Path, help="Local Chinese TTF/OTF/TTC font for chart labels")
     args = parser.parse_args()
     try:
         template = load_template()
         data = blank_report(template) if args.template else json.loads(args.input.read_text(encoding="utf-8"))
-        print(build_document(data, args.output, template))
+        print(build_document(data, args.output, template, args.chart_font))
     except (ValueError, OSError) as error:
         parser.exit(2, f"Cannot generate report: {error}\n")
 
