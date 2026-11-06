@@ -188,7 +188,12 @@ git switch "$branch"
 pwd
 ```
 
-在桌面端打开 `pwd` 输出的仓库根目录作为项目，重启客户端。打开 **Plugins / 插件**，选择 **PatSnap Plugins → PatSnap IP → ＋ / Install**，完成连接提示后新建对话。
+1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
+2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
+3. 在 **Git ref / 分支** 中按语言选择对应分支：中文版为 `main`，英文版为 `release-en`，与上方切换的本地分支保持一致。
+4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
+5. 在市场列表选择 **PatSnap Plugins**，找到 **PatSnap IP**，点击 **＋ / Install** 安装。
+6. 完成连接提示，确认插件已安装并启用，然后新建对话。
 
 ### CLI：Marketplace → 插件
 
@@ -252,24 +257,22 @@ git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/p
 
 ## 本地安装
 
-### 界面：Marketplace → 插件
+### CLI：直接加载插件（开发调试）
 
-在已有仓库中选择中文或英文分支：
+在已有仓库中切换语言分支，直接加载插件目录，无需添加 Marketplace：
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
 branch=main # 中文版；英文版改为 release-en
 git switch "$branch"
-pwd
+claude --plugin-dir "$(pwd)/plugins/patsnap-ip"
 ```
 
-1. 在 VS Code 的 Claude Code 面板输入 `/plugins`，打开 **Manage plugins**。
-2. 在 **Marketplaces** 页添加 `pwd` 输出的仓库根目录。
-3. 在 **Plugins** 页找到 `patsnap-ip`，点击 **Install → Install for you**。
+插件仅在本次终端会话生效，不会持久安装到桌面端。
 
-使用 Claude 桌面端时，先在仓库根目录执行 `claude plugin marketplace add "$(pwd)"`，再打开 **Code → + → Add plugins**，选择 `patsnap-ip` 并安装到 **User** 范围。
+### CLI：安装插件（供后续本地会话使用）
 
-### CLI：Marketplace → 插件
+此方式通过本地 Marketplace 安装，需要先登记市场，再安装插件：
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
@@ -279,31 +282,31 @@ claude plugin marketplace add "$(pwd)"
 claude plugin install patsnap-ip@patsnap-plugins --scope user
 ```
 
-安装完成后新建 Claude Code 会话。
+安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
 
 ## GitLab 安装
 
-### 界面：VS Code 扩展 → Marketplace → 插件
+### 界面：从仓库安装插件
 
-本机需具备公司 GitLab 的访问权限和 SSH 凭据。
+此方式先同步仓库中的 Marketplace，再选择插件安装。同步环境的出站网络策略必须允许访问 `git.patsnap.com`；仅本机能访问 GitLab 并不足够。使用仓库默认分支，默认分支为 `main` 时安装中文版。
 
-1. 在 VS Code 的 Claude Code 面板输入 `/plugins`，打开 **Manage plugins**。
-2. 切换到 **Marketplaces** 页，填入以下中文或英文市场地址，添加市场。URL 末尾的 `#main` / `#release-en` 用于指定分支，两者选择其一。
-3. 切换到 **Plugins** 页，找到 `patsnap-plugins` 中的 `patsnap-ip`，点击 **Install → Install for you**。
+1. 打开 **Claude 桌面应用 → Code**，点击输入框旁 **＋ → Add plugins**，进入 **Directory → Plugins**。
+2. 点击 **Filter by** 右侧的 **＋（Add marketplace）**，选择 **Add from a repository**。
+3. 展开 **URL / Select a repository**，在 **Search GitHub or paste a repository URL** 中粘贴以下 GitLab 仓库地址，并选中该地址：
 
-中文版：
+   ```text
+   https://git.patsnap.com/search-engine/search-service/s-search-agent-plugins.git
+   ```
 
-```text
-git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#main
-```
+4. 点击 **Sync**，等待市场同步完成；此页面没有单独的分支选择字段。
+5. 在插件目录中搜索 `patsnap-ip`，确认来源为 `patsnap-plugins`，点击 **＋ / Install**，按提示完成安装。
+6. 完成 MCP 连接提示后，在 **Code** 页新建会话。
 
-英文版：
+出现 `Network access to "git.patsnap.com" is blocked by egress settings.` 时，表示同步请求被出站网络策略拦截，市场尚未添加成功。需要由管理该同步环境的管理员核查域名访问策略；不要反复点击 Sync。可选择本机 CLI 安装，或在允许上传插件的账号中上传单插件 ZIP。
 
-```text
-git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#release-en
-```
+### CLI：从 GitLab 安装插件
 
-### CLI：Marketplace → 插件
+由本机 Git 拉取仓库。本机需能访问 `git.patsnap.com`，并已配置具有仓库读取权限的 SSH 凭据。此方式需要先登记 Marketplace，再安装插件：
 
 ```bash
 branch=main # 中文版；英文版改为 release-en
@@ -311,13 +314,13 @@ claude plugin marketplace add "git@git.patsnap.com:search-engine/search-service/
 claude plugin install patsnap-ip@patsnap-plugins --scope user
 ```
 
-安装完成后新建 Claude Code 会话。
+安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
 
 ## ZIP 安装
 
-### CLI：直接加载插件（仅当前会话）
+### 界面：上传单插件 ZIP
 
-在仓库根目录打包单插件。目标分支须已提交 `.claude-plugin/plugin.json`；`git archive` 不包含未提交修改。
+在仓库根目录打包单插件，无需打包或添加 Marketplace。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
@@ -325,20 +328,36 @@ branch=main # 中文版；英文版改为 release-en
 git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
 ```
 
-将 ZIP 手动传到安装机器，在终端加载：
+1. 打开 **Claude 桌面应用 → Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选择 **Cowork**，再打开 **Customize**。
+2. 选择 `patsnap-ip-main.zip`（中文）或 `patsnap-ip-release-en.zip`（英文），按提示完成上传并启用插件。
+3. 在同一 Claude 账号下启动新的 Code 会话，确认插件已同步并可用，再按提示连接服务。
+
+此入口将插件保存到 Claude 账号。同步到 Claude Code 需 v2.1.273 或更高版本、使用 Claude 账号登录，且组织允许插件同步；API Key 或云服务商登录不支持该账号同步方式。上传成功不等于已在 Code 中加载，需在目标会话确认。
+
+### CLI：直接加载插件 ZIP（仅当前会话）
+
+在仓库根目录打包单插件。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
+```
+
+将 ZIP 手动传到安装机器，在终端直接加载，无需解压或添加 Marketplace：
 
 ```bash
 branch=main # 中文版；英文版改为 release-en
 claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
 ```
 
-此方式直接加载单插件，仅用于本次会话。
+插件仅在本次终端会话生效，不会持久安装到桌面端。
 
 # 验证与维护
 
 ## 切换语言或安装来源
 
-通过 Marketplace 安装的中文、英文及不同来源共用同一市场和插件标识。切换时先卸载已有插件、移除旧市场，再执行目标安装方式的完整步骤。Codex 通过 ZIP 上传的插件在插件详情中管理，无需移除本地 Marketplace。
+通过 Marketplace 安装的中文、英文及不同来源共用同一市场和插件标识。切换时先卸载已有插件、移除旧市场，再执行目标安装方式的完整步骤。Codex 及 Claude 通过界面上传的插件在各自插件管理界面中管理，无需移除本地 Marketplace。
 
 | 客户端 | 卸载插件 | 移除市场 |
 | --- | --- | --- |
@@ -406,8 +425,9 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 - [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
 - [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
 - [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
-- [Claude Code：VS Code 插件与市场管理](https://code.claude.com/docs/en/vs-code#manage-marketplaces)
-- [Claude Code：插件发现与安装](https://code.claude.com/docs/en/discover-plugins)
+- [Claude Code：桌面端插件安装](https://code.claude.com/docs/en/desktop#install-plugins)
+- [Claude：上传插件与账号同步要求](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+- [Claude Code：插件安装与私有市场](https://code.claude.com/docs/en/plugins/install)
 - [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
 - [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
 - [Git：git archive](https://git-scm.com/docs/git-archive)
