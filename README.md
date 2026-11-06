@@ -204,6 +204,20 @@ codex plugin add patsnap-ip@patsnap-plugins
 
 ## GitLab 安装
 
+### 界面：Marketplace → 插件
+
+本机需具备公司 GitLab 的访问权限和 SSH 凭据。
+
+1. 打开 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
+2. 在 **Source / 来源** 中填写以下 GitLab 仓库地址。
+3. 在 **Git ref** 中填写所需语言分支：`main` 为中文版，`release-en` 为英文版。
+4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
+5. 选择 **PatSnap Plugins → PatSnap IP → ＋ / Install**，完成连接提示后新建对话。
+
+```text
+git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
+```
+
 ### CLI：Marketplace → 插件
 
 ```bash
@@ -268,6 +282,26 @@ claude plugin install patsnap-ip@patsnap-plugins --scope user
 安装完成后新建 Claude Code 会话。
 
 ## GitLab 安装
+
+### 界面：VS Code 扩展 → Marketplace → 插件
+
+本机需具备公司 GitLab 的访问权限和 SSH 凭据。
+
+1. 在 VS Code 的 Claude Code 面板输入 `/plugins`，打开 **Manage plugins**。
+2. 切换到 **Marketplaces** 页，填入以下中文或英文市场地址，添加市场。URL 末尾的 `#main` / `#release-en` 用于指定分支，两者选择其一。
+3. 切换到 **Plugins** 页，找到 `patsnap-plugins` 中的 `patsnap-ip`，点击 **Install → Install for you**。
+
+中文版：
+
+```text
+git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#main
+```
+
+英文版：
+
+```text
+git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#release-en
+```
 
 ### CLI：Marketplace → 插件
 
@@ -372,6 +406,7 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 - [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
 - [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
 - [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
+- [Claude Code：VS Code 插件与市场管理](https://code.claude.com/docs/en/vs-code#manage-marketplaces)
 - [Claude Code：插件发现与安装](https://code.claude.com/docs/en/discover-plugins)
 - [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
 - [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
