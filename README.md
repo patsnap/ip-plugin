@@ -1,16 +1,22 @@
 # PatSnap Plugins
 
+面向研发与知识产权团队的插件市场，提供专利检索、分析与报告工作流。
+
 ## 目录结构
 
 ```text
 s-search-agent-plugins/
-├── .codebuddy-plugin/
-│   └── marketplace.json              # 市场清单：声明市场名称和插件来源
+├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy 市场
+├── .claude-plugin/marketplace.json    # Claude Code 市场
+├── .agents/plugins/marketplace.json   # Codex 市场
 ├── plugins/
 │   └── patsnap-ip/
-│       ├── .codebuddy-plugin/
-│       │   └── plugin.json           # 插件清单：声明版本、MCP 和 Skill 路径
-│       ├── .mcp.json                 # MCP 服务连接配置
+│       ├── plugin.json              # 标准插件清单，供 ZIP 上传及兼容客户端读取
+│       ├── mcp.json                 # 标准 MCP 配置
+│       ├── .codebuddy-plugin/plugin.json # WorkBuddy / CodeBuddy 插件清单
+│       ├── .claude-plugin/plugin.json    # Claude Code 插件清单
+│       ├── .codex-plugin/plugin.json     # Codex 插件清单
+│       ├── .mcp.json                 # 兼容客户端的 MCP 配置
 │       └── skills/
 │           ├── competitor-patent-report/  # 竞对技术与专利 HTML 报告
 │           ├── patent-report-review/      # 既有专利报告审核
@@ -26,13 +32,9 @@ s-search-agent-plugins/
 
 市场名称为 `patsnap-plugins`，包含 `patsnap-ip` 插件。
 
-面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘、FTO检索与分析、报告审核和插件内 MCP 调用评估工作流。
-
-当前随包提供的 Skill 见下文。
-
 ## MCP 说明
 
-`plugins/patsnap-ip/.mcp.json` 定义 `patsnap-ip` 服务，使用远程 HTTP 连接：
+`plugins/patsnap-ip/mcp.json` 与兼容配置 `.mcp.json` 定义同一个 `patsnap-ip` 服务，分别使用 `streamable-http` 和 `http` 传输标识，连接地址保持一致：
 
 ```text
 https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
@@ -90,7 +92,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ### 文件职责
 
-- 插件根目录的`plugin.json`声明`./skills/`及`.mcp.json`，负责技能发现与服务连接。
+- 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单分别声明 `./skills/` 及 `./.mcp.json`，共享相同的技能和服务配置；清单放在各自隐藏目录中。
 - 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
 - `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
 - Skill中的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
@@ -98,53 +100,227 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ## 安装方式
 
-### WorkBuddy 国内版：本地安装
+[WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
-1. 将仓库克隆或下载到本机。
-2. 打开「专家·技能·连接器 → 技能 → 插件」。部分版本直接显示「插件」入口。
-3. 点击市场列表旁的「＋ / 添加市场」。
-4. 填写仓库根目录的绝对路径，例如 `/Users/xxx/wk/s-search-agent-plugins`。
-5. 选择 `patsnap-plugins` 市场，安装并启用 `patsnap-ip`。
+- 中文版：`main`；英文版：`release-en`。两版仅描述语言不同，业务正文、模板和报告语言规则保持一致。
+- 市场：`patsnap-plugins`；插件：`patsnap-ip`。同一客户端选择一个语言版本安装。
+- 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。GitLab 安装需要公司网络访问权限及 SSH 凭据。
+- 命令在终端执行，示例适用于 macOS / Linux / Git Bash。ZIP 由本地打包并手动传输，不使用远程下载链接。
 
-### WorkBuddy 国内版：Git 安装
+# WorkBuddy（国内版）
 
-1. 打开「专家·技能·连接器 → 技能 → 插件」，点击「＋ / 添加市场」。
-2. 填写仓库地址：
+## 本地安装
 
-   ```text
-   git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
-   ```
+### 界面：Marketplace → 插件
 
-3. 添加成功后，选择 `patsnap-plugins` 市场，安装并启用 `patsnap-ip`。
+在已有仓库中选择中文或英文分支：
 
-### WorkBuddy AI 国际版：本地安装
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+pwd
+```
 
-1. 将仓库克隆或下载到本机。
-2. 打开 `Experts · Skills · Connectors → Skills → Plugins`。
-3. 点击市场列表旁的 `+ / Add Marketplace`。
-4. 填写仓库根目录的绝对路径，例如 `/Users/xxx/wk/s-search-agent-plugins`。
-5. 选择 `patsnap-plugins` 市场，安装并启用 `patsnap-ip`。
+1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
+2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
+3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
 
-### WorkBuddy AI 国际版：Git 安装
+## GitLab 安装
 
-1. 打开 `Experts · Skills · Connectors → Skills → Plugins`，点击 `+ / Add Marketplace`。
-2. 填写仓库地址：
+### 界面：Marketplace → 插件
 
-   ```text
-   git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
-   ```
+1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
+2. 在 **市场源** 填入以下仓库地址，点击 **提交**。
+3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
 
-3. 添加成功后，选择 `patsnap-plugins` 市场，安装并启用 `patsnap-ip`。
+```text
+git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
+```
 
-本地安装填写的是包含 `.codebuddy-plugin/marketplace.json` 的仓库根目录。Git 安装前需将插件文件推送到远端，并确保本机能够访问该私有仓库、已配置对应的 SSH 访问权限。
+该方式安装仓库默认分支；选择指定中文 / 英文版本时，在本地切换分支后添加目录。
+
+# WorkBuddy AI（国际版）
+
+## 本地安装
+
+### 界面：Marketplace → 插件
+
+在已有仓库中选择中文或英文分支：
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+pwd
+```
+
+1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
+2. 在 **Marketplace Source** 填入 `pwd` 输出的仓库根目录，点击 **Submit**。
+3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+
+## GitLab 安装
+
+### 界面：Marketplace → 插件
+
+1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
+2. 在 **Marketplace Source** 填入以下仓库地址，点击 **Submit**。
+3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+
+```text
+git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
+```
+
+该方式安装仓库默认分支；选择指定中文 / 英文版本时，在本地切换分支后添加目录。
+
+# Codex（ChatGPT 桌面端）
+
+## 本地安装
+
+### 界面：Marketplace → 插件
+
+在已有仓库中选择中文或英文分支：
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+pwd
+```
+
+在桌面端打开 `pwd` 输出的仓库根目录作为项目，重启客户端。打开 **Plugins / 插件**，选择 **PatSnap Plugins → PatSnap IP → ＋ / Install**，完成连接提示后新建对话。
+
+### CLI：Marketplace → 插件
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+codex plugin marketplace add "$(pwd)"
+codex plugin add patsnap-ip@patsnap-plugins
+```
+
+安装完成后重启桌面端并新建对话。
+
+## GitLab 安装
+
+### CLI：Marketplace → 插件
+
+```bash
+branch=main # 中文版；英文版改为 release-en
+codex plugin marketplace add 'git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git' --ref "$branch"
+codex plugin add patsnap-ip@patsnap-plugins
+```
+
+安装完成后重启桌面端并新建对话。
+
+## ZIP 安装
+
+### 界面：上传单插件 ZIP
+
+在仓库根目录打包单插件。目标分支须已提交所需的插件清单和 MCP 配置；`git archive` 不包含暂存区或未提交修改。
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
+```
+
+本仓库同时保留两种受支持的格式：Agent Plugins 格式使用根目录 `plugin.json`、`mcp.json` 和 `skills/`；Codex 兼容格式使用 `.codex-plugin/plugin.json` 引用 `skills/` 和 `.mcp.json`。前者的根清单须声明 Agent Plugins 1.0 schema；兼容格式不要求额外的根清单。打包整个插件目录即可，无需包含仓库级 Marketplace 清单，也无需手动解压。
+
+1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Upload plugin archive / 上传插件压缩包**。
+2. 选择生成的 `patsnap-ip-main.zip`（中文）或 `patsnap-ip-release-en.zip`（英文），点击 **Add plugin / 添加插件**。
+3. 上传完成后，在插件详情中安装或确认已安装，按提示连接 MCP，然后新建对话。
+
+工作空间需允许上传插件及包含自定义 MCP 的插件。
+
+# Claude Code（CC）
+
+## 本地安装
+
+### 界面：Marketplace → 插件
+
+在已有仓库中选择中文或英文分支：
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+pwd
+```
+
+1. 在 VS Code 的 Claude Code 面板输入 `/plugins`，打开 **Manage plugins**。
+2. 在 **Marketplaces** 页添加 `pwd` 输出的仓库根目录。
+3. 在 **Plugins** 页找到 `patsnap-ip`，点击 **Install → Install for you**。
+
+使用 Claude 桌面端时，先在仓库根目录执行 `claude plugin marketplace add "$(pwd)"`，再打开 **Code → + → Add plugins**，选择 `patsnap-ip` 并安装到 **User** 范围。
+
+### CLI：Marketplace → 插件
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git switch "$branch"
+claude plugin marketplace add "$(pwd)"
+claude plugin install patsnap-ip@patsnap-plugins --scope user
+```
+
+安装完成后新建 Claude Code 会话。
+
+## GitLab 安装
+
+### CLI：Marketplace → 插件
+
+```bash
+branch=main # 中文版；英文版改为 release-en
+claude plugin marketplace add "git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#$branch"
+claude plugin install patsnap-ip@patsnap-plugins --scope user
+```
+
+安装完成后新建 Claude Code 会话。
+
+## ZIP 安装
+
+### CLI：直接加载插件（仅当前会话）
+
+在仓库根目录打包单插件。目标分支须已提交 `.claude-plugin/plugin.json`；`git archive` 不包含未提交修改。
+
+```bash
+cd /absolute/path/s-search-agent-plugins
+branch=main # 中文版；英文版改为 release-en
+git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
+```
+
+将 ZIP 手动传到安装机器，在终端加载：
+
+```bash
+branch=main # 中文版；英文版改为 release-en
+claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
+```
+
+此方式直接加载单插件，仅用于本次会话。
+
+# 验证与维护
+
+## 切换语言或安装来源
+
+通过 Marketplace 安装的中文、英文及不同来源共用同一市场和插件标识。切换时先卸载已有插件、移除旧市场，再执行目标安装方式的完整步骤。Codex 通过 ZIP 上传的插件在插件详情中管理，无需移除本地 Marketplace。
+
+| 客户端 | 卸载插件 | 移除市场 |
+| --- | --- | --- |
+| WorkBuddy / WorkBuddy AI | 在插件管理中卸载 `patsnap-ip` | 在市场管理中移除 `patsnap-plugins` |
+| Codex（ChatGPT 桌面端） | `codex plugin remove patsnap-ip@patsnap-plugins` | `codex plugin marketplace remove patsnap-plugins` |
+| Claude Code | `claude plugin uninstall patsnap-ip@patsnap-plugins --scope user` | `claude plugin marketplace remove patsnap-plugins` |
+
+Claude Code 命令对应本文的用户安装范围；其他范围应使用实际安装范围。切换后新建会话，核对插件描述语言及来源分支。
 
 ## 验证
 
-本地安装与 Git 安装使用相同的验证步骤。
+安装后检查插件、Skills 和 MCP 工具是否可用。
 
 ### 安装与能力加载
 
-1. 在插件市场确认 `patsnap-plugins` 下的 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致。
+1. 在插件管理中确认 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-plugins`。
 2. 新建对话，确认上述七个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
 3. 如果此前已单独配置过同一 MCP，检查实际调用的工具来源，避免把原有连接的成功误认为插件中的 MCP 已加载。
 
@@ -178,17 +354,25 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ## 维护
 
+客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` / `release-en` 仅承担已有的描述语言分发职责。
+
 Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
 
-- **修改 MCP**：编辑 `plugins/patsnap-ip/.mcp.json`，更新服务地址或连接参数。
+- **修改 MCP**：同步编辑 `plugins/patsnap-ip/mcp.json` 和 `.mcp.json`，保持服务名称、地址及连接参数一致。
 - **修改 Skill**：编辑 `plugins/patsnap-ip/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
-- **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json` 的 `plugins` 列表中登记。
-- **发布更新**：更新对应 `plugin.json` 的版本号，将修改推送到仓库，再在客户端刷新市场并更新插件。
+- **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
+- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`，再同步到 `release-en` 并保留英文描述；两个分支的 README 保持相同。提交并推送后，再让用户刷新市场、更新插件。
 - **凭据管理**：真实 API Key、访问令牌和个人客户端配置不提交到仓库。
 
 ## 参考
 
-- [WorkBuddy 国内版插件格式与组件配置](https://www.workbuddy.cn/docs/cli/plugins-reference)
-- [WorkBuddy 国内版插件市场清单与分发](https://www.workbuddy.cn/docs/cli/plugin-marketplaces)
-- [WorkBuddy 国内版插件说明](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI 国际版快速入门](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
+- [WorkBuddy：插件](https://www.workbuddy.cn/docs/workbuddy/Plugins)
+- [WorkBuddy AI：快速开始](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
+- [Codex（ChatGPT 桌面端）：插件结构与本地市场](https://developers.openai.com/plugins/build/plugins)
+- [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
+- [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
+- [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
+- [Claude Code：插件发现与安装](https://code.claude.com/docs/en/discover-plugins)
+- [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
+- [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
+- [Git：git archive](https://git-scm.com/docs/git-archive)

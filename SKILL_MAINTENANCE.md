@@ -28,8 +28,9 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 
 插件配置统一维护：
 
-- 三份插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-ip/.codex-plugin/plugin.json)分别声明相同的插件名称、版本、Skill 目录和 MCP 配置路径。客户端适配共存，不复制业务内容。
-- [MCP 配置](plugins/patsnap-ip/.mcp.json)负责服务连接，不在每个 Skill 中重复配置服务地址或凭据。
+- 标准清单：[plugin.json](plugins/patsnap-ip/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持名称、版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
+- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-ip/.codex-plugin/plugin.json)分别声明相同的插件名称、版本、Skill 目录和 MCP 配置路径。客户端适配共存，不复制业务内容。
+- [标准 MCP 配置](plugins/patsnap-ip/mcp.json)与[兼容 MCP 配置](plugins/patsnap-ip/.mcp.json)分别使用 `streamable-http` 和 `http` 传输标识，服务名称、地址及连接参数须同步；不在每个 Skill 中重复配置服务地址或凭据。
 - 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
 
 ## 描述怎么写
@@ -42,7 +43,7 @@ Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“�
 
 ### 描述的语言版本
 
-`main`维护中文描述，`release-en`用于英文描述发布。英文分支同步主版本后，翻译三份插件清单和三份市场插件条目的`description`、各`SKILL.md`的`description`，以及已有展示元数据的`short_description`。翻译保留完整能力、适用场景和排除范围。README与维护说明在两个分支中保持相同内容。Codex 的品牌名、`interface.shortDescription` 等通用展示字段保持两分支一致；主描述的语言由 `description` 区分。
+`main`维护中文描述，`release-en`用于英文描述发布。英文分支同步主版本后，翻译标准插件清单、三份兼容插件清单和三份市场插件条目的`description`、各`SKILL.md`的`description`，以及已有展示元数据的`short_description`。翻译保留完整能力、适用场景和排除范围。README与维护说明在两个分支中保持相同内容。Codex 的品牌名、`interface.shortDescription` 等通用展示字段保持两分支一致；主描述的语言由 `description` 区分。
 
 两个分支仅允许上述`description`及`short_description`字段的语言不同。插件名称、Skill名称、目录、版本、业务正文、模板、工具配置和报告语言规则保持一致。共同改动先在主版本提交，再同步到英文分支并保留英文描述；同步后检查完整分支差异，确认没有其他文件或字段差异。用户选择对应分支安装，不将分支分发表述为客户端自动切换语言；英文描述也不表示报告已支持英文输出。
 
