@@ -1,0 +1,21 @@
+{
+  "name": "patsnap-plugins",
+  "interface": {
+    "displayName": "PatSnap Plugins"
+  },
+  "plugins": [
+    {
+      "name": "patsnap-ip",
+      "source": {
+        "source": "local",
+        "path": "./plugins/patsnap-ip"
+      },
+      "description": "For R&D and intellectual property teams, combines PatSnap patent search, scientific literature, and analysis tools with workflows for project novelty searches, competitor patent analysis, R&D patent planning, patent mining, FTO search and analysis, report review, and evaluation of this plugin's MCP tool calls.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
