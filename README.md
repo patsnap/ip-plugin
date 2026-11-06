@@ -84,9 +84,9 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/build_pilot_evaluation/SKILL.md)
 
-引导客户端 Agent 根据本次会话记录，仅纳入本插件配置的 MCP 服务及其工具，汇总调用次数、耗时、状态、执行过程、结果采用及质量效率与成本，按固定八章模板交付可编辑的 Word 文档。区分请求数与业务任务数、正常轮询与无效重复、执行成功与业务完成；评估自身调用不混入业务统计，缺失记录不补造。其他 MCP、客户端内置工具及本地工具均不评估，归属无法确认时披露覆盖限制。无需新增 MCP 工具或日志采集服务。
+引导客户端 Agent 根据本次会话记录，仅纳入本插件配置的 MCP 服务及其工具，按固定八章模板交付 Word 简报：以状态分布、调用次数和已知耗时图展示概况，配合短结论与紧凑表格，附录保留完整工具统计和调用明细。区分请求数与业务任务数、正常轮询与无效重复、执行成功与业务完成；评估自身调用不混入业务统计，缺失记录不补造。其他 MCP、客户端内置工具及本地工具均不评估，归属无法确认时披露覆盖限制。无需新增 MCP 工具或日志采集服务。
 
-随包提供[模板预览](plugins/patsnap-ip/skills/build_pilot_evaluation/assets/report-template.docx)和生成脚本，脚本需要 Python 与 `python-docx`；依赖不足时可使用客户端可用的 Word 生成能力，保持同一模板。名称按产品要求保留下划线。
+随包提供[模板预览](plugins/patsnap-ip/skills/build_pilot_evaluation/assets/report-template.docx)和生成脚本，脚本需要 Python、`python-docx`、Pillow 及本地中文字体；图表与工具统计由同一份逐次调用数据生成。依赖不足时可使用客户端可用的 Word／图表能力，保持同一模板和口径。名称按产品要求保留下划线。
 
 ### 文件职责
 
