@@ -1,97 +1,98 @@
-# Skill 维护说明
+# Skill Maintenance
 
-本说明用于维护本仓库插件中的 Skills。安装与客户端验证见 [README](README.md)；本文件供维护者使用，无需让每个 Skill 在执行业务时加载。
+This guide is for maintainers of the repository’s plugin skills. See [README](README.md) for installation and client verification. Skills do not need to load this guide during business execution.
 
-## 修改范围
+## Scope of changes
 
-- 修改前明确是业务变更、工具适配、结构整理还是展示信息调整。
-- 工具适配仅调整工具选择、调用衔接、关键参数规则、返回结果解释及能力缺失处理。保留原有能力、适用场景、业务步骤、确认节点、分析方法和交付要求。
-- 工具无法直接提供某项证据时，说明缺口及受影响的结论；不因接口缺失而悄悄删去业务栏目，也不把样本、摘要或模型判断当作完整证据。
-- 只有业务范围确实改变时，才相应修改 Skill 的能力说明、触发描述和流程。
+- Identify whether a change concerns business behavior, tool adaptation, structure or presentation.
+- Tool adaptation changes tool selection, handoffs, essential parameter rules, result interpretation and missing-capability handling. Preserve capabilities, scenarios, business steps, confirmation points, methods and deliverables.
+- When a tool cannot provide evidence, disclose the gap and affected conclusions. Do not silently remove report sections or substitute samples, abstracts or model judgments for complete evidence.
+- Change capability descriptions, triggers and workflows only when the business scope actually changes.
 
-## 目录与文件职责
+## Directory and file responsibilities
 
-Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKILL.md` 中的 `name` 保持一致，使用小写字母、数字和连字符。
+Skills live in `plugins/<plugin-name>/skills/<skill-name>/`. The directory and `SKILL.md` name must match, using lowercase letters, digits and hyphens. `build_pilot_evaluation` retains its product-specified underscore name; generic naming validation may flag this exception, but all other checks still apply.
 
-`build_pilot_evaluation` 按产品指定名称保留下划线；通用命名校验会报告该项例外，其他结构与内容检查仍需通过。此例外不改变其他 Skill 的命名约定。
+Prefer names describing business capabilities and explain responsibilities through concrete execution steps.
 
-名称优先描述业务能力，正文以业务职责和执行步骤说明其行为。
+| File/directory | Responsibility | Retention rule |
+| --- | --- | --- |
+| `SKILL.md` | Name, triggers, inputs, workflow, key rules and deliverables | Required |
+| `references/` | Longer methods, output specifications or tool guidance | Link from relevant steps and explain when to read |
+| `assets/` | Report templates, styles and delivery resources | Keep when actually used |
+| `scripts/` | Local conversion or repeatable processing | State purpose, dependencies and invocation |
+| `agents/openai.yaml` | Optional client presentation metadata | Keep for target clients; does not replace workflow |
+| `evals/` | Business review and behavior cases | Keep useful cases; not routine business inputs |
 
-| 文件或目录 | 职责 | 保留条件 |
-|---|---|---|
-| `SKILL.md` | 名称、触发描述、输入、业务流程、关键规则和交付要求 | 必需 |
-| `references/` | 较长的方法、输出规范或工具使用要点 | 按需；从相关步骤引用并说明阅读时机 |
-| `assets/` | 报告模板、样式等交付资源 | 实际用于生成输出时保留 |
-| `scripts/` | 本地转换或稳定重复的处理程序 | 有明确用途，并注明依赖和调用方法 |
-| `agents/openai.yaml` | 客户端展示信息等可选元数据 | 按目标客户端需要保留，不代替业务流程 |
-| `evals/` | 业务审核或行为验证用例 | 有维护价值时保留，不作为日常业务输入 |
+Maintain plugin configuration centrally:
 
-插件配置统一维护：
+- [Standard manifest](plugins/patsnap-ip/plugin.json) uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Keep identity, version, description and display metadata aligned with compatibility manifests. The Codex compatibility format also remains supported; this repository packages both formats.
+- [WorkBuddy/CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json), [Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json) and [Codex](plugins/patsnap-ip/.codex-plugin/plugin.json) manifests declare the same plugin name, version, skills and MCP paths. Client adapters coexist without duplicating business content.
+- [Standard MCP configuration](plugins/patsnap-ip/mcp.json) and [compatibility configuration](plugins/patsnap-ip/.mcp.json) use `streamable-http` and `http` respectively. Synchronize service names, endpoints and connection parameters. Do not duplicate endpoints or credentials in individual skills.
+- [WorkBuddy/CodeBuddy](.codebuddy-plugin/marketplace.json), [Claude Code](.claude-plugin/marketplace.json) and [Codex](.agents/plugins/marketplace.json) marketplace files register the same plugin directory and description in each client’s format.
 
-- 标准清单：[plugin.json](plugins/patsnap-ip/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持名称、版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
-- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-ip/.codex-plugin/plugin.json)分别声明相同的插件名称、版本、Skill 目录和 MCP 配置路径。客户端适配共存，不复制业务内容。
-- [标准 MCP 配置](plugins/patsnap-ip/mcp.json)与[兼容 MCP 配置](plugins/patsnap-ip/.mcp.json)分别使用 `streamable-http` 和 `http` 传输标识，服务名称、地址及连接参数须同步；不在每个 Skill 中重复配置服务地址或凭据。
-- 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
+## Writing descriptions
 
-## 描述怎么写
+Plugin `description` states the audience, main capabilities and workflows. Keep manifests, marketplace entries and README consistent in scope; a low-level tool capability is not automatically a complete skill workflow.
 
-插件的 `description` 说明面向谁、提供哪些主要能力和工作流。插件清单、市场清单及 README 的介绍在能力范围上保持一致，避免将某个底层工具的能力表述为已提供完整 Skill 流程。
+Skill `description` explains what it does and when to use it. Put detailed methods and tool rules in the body or references. Tool adaptation should not incidentally change business positioning.
 
-Skill 的 `description` 说明该 Skill 做什么、何时使用；详细方法和调用规则放在正文或参考文件。工具适配不应顺带改写其业务定位。
+Avoid repeatedly stating the plugin name, service endpoint, MCP compatibility or “only use this MCP.” Describe the tools actually available; explain dependencies or limitations at the affected step.
 
-Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“只能使用指定 MCP”。围绕实际可用工具编写执行规则即可；确有依赖或限制影响业务执行时，在相关步骤说明。
+### Language branches
 
-### 描述的语言版本
+`main` is the Chinese edition; `release-en` is the English edition. The English edition localizes the entire delivered package: manifest and marketplace descriptions, skill bodies, references, agent prompts, README, maintenance guidance, templates, script messages, generated document labels and evaluation materials. Default reports and interactions are English, unless the user explicitly requests another language.
 
-`main`维护中文描述，`release-en`用于英文描述发布。英文分支同步主版本后，翻译标准插件清单、三份兼容插件清单和三份市场插件条目的`description`、各`SKILL.md`的`description`，以及已有展示元数据的`short_description`。翻译保留完整能力、适用场景和排除范围。README与维护说明在两个分支中保持相同内容。Codex 的品牌名、`interface.shortDescription` 等通用展示字段保持两分支一致；主描述的语言由 `description` 区分。
+Keep identifiers, paths, tool names, schema keys, API enum values, versions and business capabilities aligned. Preserve source evidence verbatim, original bibliographic titles, executable multilingual search terms, explicit Chinese UI dictionaries and Unicode test data where they serve a real purpose. Translate the surrounding guidance and label original-language evidence. Output language never determines jurisdictions or search language automatically.
 
-两个分支仅允许上述`description`及`short_description`字段的语言不同。插件名称、Skill名称、目录、版本、业务正文、模板、工具配置和报告语言规则保持一致。共同改动先在主版本提交，再同步到英文分支并保留英文描述；同步后检查完整分支差异，确认没有其他文件或字段差异。用户选择对应分支安装，不将分支分发表述为客户端自动切换语言；英文描述也不表示报告已支持英文输出。
+Shared functional changes enter `main` first, then are synchronized to `release-en` with the corresponding localization. Review semantic parity and the complete branch diff; language differences are expected throughout the package, not only in description fields. Do not overwrite English templates or output defaults during synchronization. Users select a branch when installing; this is not automatic client language switching.
 
-## 工具使用说明保留到什么程度
+English is the bundled generator default. For an explicitly requested language that a generator does not implement, localize its visible labels consistently or use available document-generation capabilities under the same output contract. Translating input alone is insufficient if fixed labels remain English.
 
-修改工具调用前，读取目标 MCP 的当前工具列表和相关工具定义，核对输入、输出及限制。不要凭旧工具名、历史回执或其他服务的接口推断当前能力。仅在验证具体调用行为确有必要时执行范围明确的检索。
+## Tool guidance depth
 
-Skill 中保留三类内容：
+Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
 
-1. **调用衔接**：何时调用、先后顺序，以及前一步的结果如何传给下一步。
-2. **关键参数规则**：会改变业务结果或容易误用的组合，例如布尔检索与其他策略不能混用、公开件与同族折叠口径的选择。
-3. **必要字段含义**：后续分析依赖的字段，例如命中总量与本页返回数量、公司身份与申请人身份、参考表达式与可执行查询的区别。
+Keep three types of guidance:
 
-完整参数列表、类型、默认值、分页上限、语言枚举和返回结构以运行时工具定义为准。无需将接口文档或工具列表快照复制进 Skill；也不维护不存在的旧字段或历史工具别名。
+1. Handoffs: when and in what order to call tools, and how results feed the next step.
+2. Essential parameter rules: combinations affecting results or prone to misuse, such as Boolean versus other strategies and publication versus family counting.
+3. Necessary field meanings: totals versus returned-page counts, company versus applicant identities, and reference expressions versus executable queries.
 
-工具返回、用户材料和 Skill 自行计算的报告字段要明确区分。缺失字段不能当作零值；链接不等于已读内容；工具执行成功不等于分析结论成立。
+Full parameter lists, types, defaults, pagination limits, language enums and result structures are governed by runtime definitions. Do not copy interface snapshots, obsolete fields or historical aliases into skills.
 
-## 是否需要独立工具参考文件
+Distinguish tool results, user materials and locally calculated report fields. Missing is not zero; a link is not proof of reading; tool success does not establish a conclusion.
 
-独立工具参考文件不是必需配置。按内容决定：
+## Separate tool reference files
 
-- 规则简短或与主流程高度重复：直接放入 `SKILL.md` 对应步骤。
-- 规则较长、涉及多个阶段且有独立阅读价值：放入 `references/tool-usage.md`，链接名称使用“工具使用要点”。
-- 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
-- 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
+A separate reference file is optional:
 
-例如，[竞对报告](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md)将规则放在主体确认、分方向检索等步骤；[报告审核的工具使用要点](plugins/patsnap-ip/skills/patent-report-review/references/tool-usage.md)独立保存查询复核与证据处理规则。
+- Put short rules in the relevant `SKILL.md` step.
+- Put longer, independently useful rules spanning phases in `references/tool-usage.md`, linked as “Tool usage”.
+- Maintain a rule once where practical; keep the call purpose in the workflow and link to details.
+- Do not create identical files solely for uniformity or require every reference to be read at startup.
 
-## 新增、删除与整理
+For example, the [competitor report](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md) embeds tool rules in company confirmation and area searches; [report review tool guidance](plugins/patsnap-ip/skills/patent-report-review/references/tool-usage.md) separately covers query verification and evidence handling.
 
-新增 Skill 时，先核对业务范围和资源用途，再整理为包含 `SKILL.md` 的目录。导入的 `.skill` 文件如为压缩包，检查目录结构后解包，避免多套一层目录；清理缓存、临时产物和无实际用途的附带文件。
+## Adding, deleting and organizing
 
-删除文件前检查 Markdown 链接、正文中的路径、脚本依赖、模板引用和用例输入。重复安装说明、独立连接配置、过期接口快照可在用途已由其他文件承接后删除；方法文档、模板、脚本和有效用例不能仅因不在主流程中直接引用就删除。
+Check business scope and resource purpose before adding a skill directory containing `SKILL.md`. Inspect imported `.skill` archives before extraction, avoid extra directory nesting, and remove caches, temporary outputs and unused attachments.
 
-重命名或删除 Skill 时，同步更新 README 的目录、说明和验证示例，以及其他文件中的引用。插件已通过目录声明加载 Skills 时，无需另建逐个 Skill 的注册清单。
+Before deleting files, check Markdown links, prose paths, script dependencies, template references and evaluation inputs. Remove duplicate installation instructions, connection configurations or obsolete interface snapshots only after their purpose is covered elsewhere. Do not delete useful methods, templates, scripts or cases just because the main workflow does not link them directly.
 
-文档描述当前能力、使用方法和维护规则。变更历史、测试执行流水和临时排障记录由版本控制或任务记录保存。
+When renaming/deleting a skill, update README structure, descriptions, verification examples and other references. Directory-based discovery does not require a separate per-skill registry.
 
-## 修改后的检查
+Document current capabilities, usage and maintenance rules. Keep change histories, test execution logs and temporary troubleshooting notes in version control or task records.
 
-按改动范围检查：
+## Checks after changes
 
-- **结构与引用**：`SKILL.md` 的 YAML 可解析且包含 `name`、`description`；目录与名称一致；JSON 配置有效；链接、路径和资源引用存在。
-- **业务范围**：工具适配前后，场景、业务步骤、确认节点、方法和交付要求保持一致；工具缺失的处理不虚构能力或证据。
-- **工具使用**：名称与衔接符合当前定义，关键参数组合有效，命中、样本、同族及本地计算口径区分清楚。
-- **资源改动**：修改脚本时运行代表性输入；修改模板时检查生成结果；修改审核规则时使用相关业务用例验证。
-- **客户端验证**：发布前按 README 检查 Skill 发现、工具加载及受影响流程。文档和格式检查通过不能表述为已完成真实业务联调。
+- Structure/references: parse YAML frontmatter with `name` and `description`; verify directory names, JSON, links, paths and resources.
+- Business scope: preserve scenarios, steps, confirmation points, methods and deliverables; never invent capabilities or evidence to fill tool gaps.
+- Tool usage: check names, handoffs and key combinations; distinguish hits, samples, families and local calculations.
+- Resources: run representative script inputs; inspect generated templates; use relevant business cases for rule changes.
+- Localization: check every distributed text file and DOCX XML. Classify remaining non-English text by purpose, verify English output defaults, and test English heading recognition, navigation, references and document layout.
+- Client verification: before release, verify discovery, tool loading and affected workflows per README. Documentation and format checks are not live business integration tests.
 
-可使用当前环境提供的 Skill 校验工具检查结构，并运行 `git diff --check` 检查补丁格式。验证应针对实际改动；仅修改描述或链接时，无需重跑全部业务检索。
+Use available skill validators where appropriate and run `git diff --check`. Match verification to the changes; description/link edits alone do not require complete business searches.
 
-发布时更新插件版本，确认市场描述、README 和实际内容一致，再按仓库发布流程提交并分发。普通本地文档整理无需逐次递增版本；真实凭据和个人客户端配置不提交到仓库。
+Update plugin versions for publication, verify marketplace/README/package agreement, then commit and distribute according to the release process. Routine local document edits do not require a version bump. Never commit real credentials or personal client configuration.

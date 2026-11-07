@@ -1,49 +1,50 @@
-# CC 前的说明书全文分析（可选）
+# Optional description review before CC
 
-仅当客户选择 `evidence_mode=fulltext` 时执行；此处“召回”指取得已选专利的说明书全文，不是另找新专利或扩大候选池。全部／部分 CC 策略均可选择本模式。`claims` 表示不预先逐篇全文分析，不取消完整权项、逐项翻译或必要的解释补证。
+Run only for `evidence_mode=fulltext`. Retrieval here means obtaining selected patents' full descriptions, not new patents or a broader pool. Both all/partial strategies may use it. `claims` skips advance per-patent description review but still requires complete claims, itemwise translation and necessary interpretive evidence.
 
-## 文本获取与边界
+## Acquisition and limits
 
-按[工具使用要点](tool-usage.md)获取文本，优先复用身份和版本相同的原回执：
+Follow [tool usage](tool-usage.md), preferring identical-identity/version receipts:
+
 ```python
 fetch_patent(patent_id=PID, format="json")
 ```
-仅有 PN 时先用 search_patent 查得对应内部 ID，核对完整公开件身份；不假定 patent_id 参数支持直接传 PN。默认内容包含 response.bibliography、response.claims、response.description；不要传 `include=["fulltext"]`，它不是支持值。核对实际返回的权项和说明书是否完整，保留采用文献、原文语种、版本、完整回执及来源。不能用相关同族文本静默替代，不能用技术摘要冒充全文。需要译文时在本地逐项翻译并标明来源，不覆盖原文。
 
-claim_chart 使用 documents 中的专利材料与 reference 中的客户方案进行 claim_coverage 比对，可通过 scope 和 instruction 明确权项范围与解释要求。全文增强先在本地取得、阅读并记录说明书证据；如需提交实际文本，作为对应专利材料提供并核对身份、版本和权项完整性，不将专利正文混入客户方案。工具可接收材料不等于已读全或已采用本地解释，仍以双方证据与回执核对。
+Resolve PNs through search to verified internal IDs; do not assume patent_id accepts PN. Defaults include response.bibliography/claims/description. `include=["fulltext"]` is unsupported. Check actual completeness and retain document, language, version, full receipt and provenance. No silent family-text substitution or summary-as-fulltext. Translate locally with provenance while preserving originals.
 
-## 每篇的最小分析记录
+claim_chart compares patent documents against customer reference in claim_coverage mode with explicit scope/instruction. Fulltext enhancement first acquires/reads/records descriptions locally. If submitting actual text, supply it as the corresponding patent material with verified identity/version/complete claims, never as customer facts in reference. Input capability does not prove full reading or adoption of local interpretation; check evidence/receipts.
 
-1. **取得状态**：核对 PN／PID、采用权项版本、来源、原文是否可用。空内容、仅摘要、错误或可见截断不标全文取得成功。长文本可分段读取，保存覆盖区间和原文定位；未读部分不能称分析完毕。
-2. **解释线索**：从全文定位术语定义、部件及作用关系、可选／必要配置、功能性描述对应的结构或步骤、适用参数／条件，以及明确排除／区别陈述。记录原句、段／页／字符位置和适用权项／行号。
-3. **支持与冲突**：同时保留支持对应和反向证据；普通实施例不自动限缩权利要求，说明书披露不等于权项限定，专利内容也不是客户实际产品事实。分析是否改变原解释及原因，未知保持未知。
-4. **交接**：原始全文文件与简短解释证据表分开保存。完整权项仍按原文拆解；说明书证据填入 CC 四列表的“解释依据”，详情折叠到行下／附录，不把主表扩成全文堆叠。
+## Minimum per-patent analysis
 
-按当前 CC 批次先取证分析，再调该批官方 CC 并结合证据复核；无需等所有150篇都读完才处理首批。已选全文增强但该批有缺失时，保持该批待补证并说明具体对象；可继续独立资料整理，不默认为已完成全文模式。客户可针对明确缺口选择等待、改为基础模式或交付有边界的本地稿；改变模式记录新版本，不把接受缺口写成证据已取得。
+1. Acquisition: PN/PID, claim version, source and original availability. Empty/abstract-only/error/truncated content is not acquired fulltext. Long texts may be read in segments with coverage intervals/locations; unread parts are not analyzed.
+2. Interpretation clues: locate definitions, components/relationships, optional/required configurations, structures/steps supporting functional language, parameters/conditions and explicit exclusions/distinctions. Record exact quote/location and applicable claim/row.
+3. Support/conflict: preserve both. Ordinary embodiments do not automatically narrow claims; description disclosure is not a claim limitation or customer product fact. Explain changes to interpretation; unknown remains unknown.
+4. Handoff: separate raw text files from concise interpretation tables. Claims still decompose from originals; put description evidence in the CC interpretation column and details below/appendix, not a fulltext dump in the main table.
 
-## 可检查的本地记录
+Acquire/analyze the current batch, then official CC and review; do not wait for all 150 before batch 1. Missing selected fulltext keeps that batch pending with specific objects. Continue independent preparation, not false fulltext completion. Users may wait, explicitly switch to claims mode or accept bounded local delivery. Mode changes create versions; gap acceptance is not acquisition.
 
-`fulltext-review.json` 是本地资产，不是 MCP 返回值：
+## Verifiable local record
+
+`fulltext-review.json` is local, not an MCP result:
+
 ```json
 {
   "schema_version": "fto-fulltext-review-1",
-  "selection_sha256": "cc-selection.json 对象的规范 JSON SHA-256",
-  "reviews": [
-    {
-      "patent_id": "已选 PID",
-      "status": "complete",
-      "source_record": {"path": "/绝对路径/官方全文回执.json", "sha256": "文件SHA-256"},
-      "analysis_record": {"path": "/绝对路径/全文分析.md", "sha256": "文件SHA-256"}
-    }
-  ]
+  "selection_sha256": "canonical-selection-object-sha256",
+  "reviews": [{
+    "patent_id": "selected-PID", "status": "complete",
+    "source_record": {"path": "/absolute/path/official-fulltext.json", "sha256": "actual-file-sha256"},
+    "analysis_record": {"path": "/absolute/path/fulltext-analysis.md", "sha256": "actual-file-sha256"}
+  }]
 }
 ```
-`complete` 必须基于实际取得和完成的分析，不因工具调用成功就填写。缺失／部分分析写 `missing/partial/failed` 及原因；脚本不会把它们当完成。散列算法见本地脚本 `sha(canonical(selection))`，`canonical` 为 UTF-8 JSON，键排序，无额外分隔空白，中文不转义。
 
-CC 前：
+Complete requires actual acquisition and finished analysis, not successful calls alone. Missing/partial/failed states include reasons and do not validate as complete. Hash with the script's `sha(canonical(selection))`: UTF-8 JSON, sorted keys, compact separators, Unicode unescaped.
+
 ```bash
-python3 scripts/select_cc.py validate --catalog /绝对路径/cc-catalog.json --selection /绝对路径/cc-selection.json --batch 1 --evidence /绝对路径/fulltext-review.json
+python3 scripts/select_cc.py validate --catalog /absolute/path/cc-catalog.json --selection /absolute/path/cc-selection.json --batch 1 --evidence /absolute/path/fulltext-review.json
 ```
-脚本检查该批 IDs、记录版本、来源／分析文件散列及完成状态；不自动证明文档真实、全文完整或解释正确，仍需上述核验。其他批未完成不阻塞本批已完成记录的校验；失败批不跳过伪装整案完成。
 
-报告分别列说明书“已取得／已分析／缺失”及覆盖对象、来源和对意见的影响。报告按统一模板在本地生成，分别标明工具结果与本地证据、解释和复核意见。全文可加强解释证据，不能预先保证准确率提高多少。
+The script checks batch IDs, record versions, source/analysis hashes and completion, not authenticity/fulltext completeness/interpretation correctness. Other incomplete batches do not block a ready batch's validation; skipped failures cannot be called whole-case completion.
+
+Report description acquired/analyzed/missing separately with objects, sources and effects on opinions. Use the shared local report template and distinguish official results from local evidence/interpretation/review. Fulltext may strengthen interpretation; do not promise a predetermined accuracy gain.

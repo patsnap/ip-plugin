@@ -1,91 +1,91 @@
-# FTO 分析／复核报告
+# FTO analysis / review report
 
-案件：{{案件名称}} ｜ 版本：{{报告版本}} ｜ 日期：{{交付日期}}
+Case: {{CASE_NAME}} | Version: {{REPORT_VERSION}} | Date: {{DELIVERY_DATE}}
 
-> 模板提示（生成后删除）：按本模板固定六部分，从已采用资料填入。未知写“未取得／待核”，未执行写“未执行”；不要为了填满章节而补造内容。替换全部占位符并删除模板提示。局部任务标题注明范围；全部标题、标签、说明、备注和意见用输入卡的 output_language，证据原文另行保留并逐项翻译。下方中文只是模板文案。本地报告明确区分工具原始结果与本地复核意见。第 4 部分必须复用已核验的逐行 CC，不能为压缩篇幅再次摘要化。
+> Template instruction — remove before delivery: retain these six sections and use adopted materials only. Unknown means “Unavailable / pending verification”; unexecuted means “Not executed.” Replace all placeholders; do not invent content. Label partial-task scope in the title. Use the input card's output_language throughout headers, notes and opinions (English by default), preserving evidence originals with itemwise translations. Separate original tool results from local review. Section 4 directly reuses verified CC rows without summarizing them again.
 
-## 1. 本次任务与事实基础
+## 1. Task and factual basis
 
-| 项目 | 本次采用 |
+| Item | Adopted for this report |
 |---|---|
-| 决策目标／研发阶段 | {{目标}} |
-| 产品、配置、模块／行为 | {{对象与行为}} |
-| 法域、评估时点、资料截止日 | {{范围与时间}} |
-| EP 与具体国家范围 | {{target_markets／search_authorities、澄清来源；EP 实际国家效力另列已核验／待核，不适用时省略}} |
-| 未覆盖的市场／法域 | {{客户原始目标中未执行、尚待明确或本阶段明确排除的地区及依据；不得只列已完成 CN 掩盖全球需求}} |
-| 输入语种／交付语言 | {{input_language／output_language；工具中间语言不同则说明}} |
-| 检索语言与覆盖依据 | {{search_languages；实际 Q／语义路线／索引依据及仍缺的语种，不从分析输出语言推断}} |
-| 技术事实及来源 | {{关键事实与来源；客户陈述和独立核验分清}} |
-| 关键假设／未知 | {{推断、计划、客户未确定事项}} |
-| 本版变更 | {{相对上版变化；首版写首版}} |
-| 执行路径／资料来源 | {{简化、完整或局部路径；采用的资料与回执引用}} |
-| 本次 CC 策略 | {{全部／部分、申请人／法律状态等条件或手动名单、实际数量、客户决定及最终 Screening 回执；每批≤10是本地核验大小，不是总额或接口硬限制}} |
-| 说明书全文策略 | {{预先逐篇全文分析／不预先全文分析；实际取得、已分析、未完成对象与缺口}} |
+| Decision / R&D stage | {{OBJECTIVE}} |
+| Product, configuration, module / activity | {{OBJECT_AND_ACTIVITY}} |
+| Jurisdictions, assessment date, evidence cutoff | {{SCOPE_AND_DATES}} |
+| EP and actual countries | {{TARGET_MARKETS_SEARCH_AUTHORITIES_AND_CLARIFICATION; separately show national-effect checks/pending items; omit if inapplicable}} |
+| Uncovered markets | {{UNEXECUTED_PENDING_OR_EXPLICITLY_EXCLUDED_REGIONS_AND_BASIS; do not hide worldwide requirements behind completed CN work}} |
+| Input / output language | {{INPUT_OUTPUT_LANGUAGES_AND_DIFFERENT_TOOL_INTERMEDIATE_LANGUAGE}} |
+| Search languages / coverage | {{ACTUAL_QUERY_SEMANTIC_OR_INDEX_BASIS_AND_LANGUAGE_GAPS; do not infer from analysis language}} |
+| Technical facts / sources | {{KEY_FACTS; distinguish customer assertions from independent verification}} |
+| Assumptions / unknowns | {{INFERENCES_PLANS_UNSETTLED_FACTS}} |
+| Changes | {{CHANGES_SINCE_PREVIOUS_VERSION_OR_FIRST_VERSION}} |
+| Route / sources | {{SIMPLIFIED_FULL_OR_PARTIAL_ROUTE_AND_ADOPTED_RECEIPTS}} |
+| CC strategy | {{ALL_OR_PARTIAL_CRITERIA_OR_LIST_COUNT_USER_DECISION_AND_SCREENING_RECEIPT; batches≤10 are local verification, not total/API limits}} |
+| Description strategy | {{ADVANCE_FULLTEXT_YES_NO_AND_ACQUIRED_ANALYZED_UNFINISHED_OBJECTS_GAPS}} |
 
-首页范围摘要：{{产品版本与配置；制造／销售／使用国家与时点；实际完成的专利和权项；决定性未知。局部结论只适用于此范围，不扩展为整体产品放行}}
+Front-page scope: {{PRODUCT_VERSION_CONFIGURATION_COUNTRIES_ACTIVITIES_DATE_ACTUAL_PATENTS_CLAIMS_AND_DECISIVE_UNKNOWNS; partial conclusions are not product-wide clearance}}
 
-产品证据表：{{引用输入卡的逐要素证据表；存在／不存在／未知、材料定位及配置必须可回查}}
+Product evidence: {{REFERENCE_ELEMENTWISE_CARD_WITH_PRESENT_ABSENT_UNKNOWN_LOCATIONS_AND_CONFIGURATION}}
 
-步骤状态：{{按 Step 1–8 列完成／复用／按模式未执行／受阻；另列5.5字段初筛未启用／复用／完成／受阻、6.5等待策略／已确认／暂不分析、全文取得与分析状态。未执行润色或迭代明确，局部路径不称全八步完成}}
+Step states: {{1–8 completed/reused/not executed under mode/blocked; separately 5.5 disabled/reused/completed/blocked, 6.5 awaiting/confirmed/not analyzing, and description acquisition/analysis; partial routes are not all-eight-step completion}}
 
-## 2. 检索与筛选范围
+## 2. Search and Screening scope
 
-采用查询／名单：{{内容或可定位引用}}
+Adopted query/list: {{CONTENT_OR_RETRIEVABLE_REFERENCE}}
 
-字段初筛：{{未启用则写未启用；启用时列原查询／池、字段条件与AND-OR逻辑、需求依据、硬限定／优先分组、初筛后的查询／PN入口与版本，未知／余集及未纳入范围。详情引用prefilter.json与真实回执，不把字段未返回对象写成无风险}}
+Field prefilter: {{DISABLED_OR_ORIGINAL_POOL_QUERY_FIELDS_AND_OR_LOGIC_BASIS_HARD_LIMIT_PRIORITY_GROUP_NEW_QUERY_PNS_VERSION_UNKNOWNS_REMAINDER_EXCLUSIONS; cite prefilter.json and real receipts; absent metadata is not no risk}}
 
-范围、来源、官方排序与窗口：{{实际条件、工具、原始顺序、批次、截断情况}}
+Scope, provenance, official order and window: {{CONDITIONS_TOOLS_ORIGINAL_ORDER_BATCHES_TRUNCATION}}
 
-原查询命中／初筛后命中或已取得PN数／请求窗口／已知实际处理／Screening返回／最终选定／未解析：{{逐项写有来源的数字；未启用初筛标不适用；初筛后命中与取得PN数不可混同，请求上限不等于实际处理量，不可得的不推算}}
+Original hits / filtered hits or retrieved PNs / requested window / known processed / Screening returned / selected / unresolved identities: {{SOURCED_COUNTS; unused prefilter is not applicable; distinguish hits, retrieved objects and requested limits; do not infer missing counts}}
 
-筛选调整及边界：{{采用规则、局部复筛、工具未返回或未处理范围}}
+Screening adjustments/limits: {{ADOPTED_RULES_LOCAL_RESCREENING_UNRETURNED_OR_UNPROCESSED_SCOPE}}
 
-窗口及法域覆盖决定：{{本次按完整候选覆盖计划执行，或已采用的有限窗口；分片未完成与窗口外明确披露}}
+Window/jurisdiction decision: {{COMPLETE_COVERAGE_PLAN_OR_ADOPTED_LIMITED_WINDOW; disclose unfinished shards and outside-window scope}}
 
-选定依据与未选清单：{{用户明确选择的编号／PN、真实选择来源、候选版本及散列；多组来源／最终归并回执；其余筛选返回对象及清单引用。没有用户选择不生成 CC 结论；未选不等于已排除或低风险}}
+Selection and unselected list: {{ACTUAL_USER_CHOICE_IDS_PNS_PROVENANCE_CATALOGUE_VERSION_HASH_GROUP_SOURCES_AND_MERGE_RECORD; retain other candidates. No choice means no CC conclusion; unselected is not excluded/low risk}}
 
-## 3. 分析结果概览
+## 3. Results overview
 
-本次选定／已完成／未完成分析：{{只针对冻结名单，有来源的数量或名单；不沿用历史更大集合的统计}}
+Selected / completed / unfinished: {{COUNTS_OR_LISTS_FOR_FROZEN_SELECTION_ONLY; no stale larger-pool statistics}}
 
-官方 CC 状态／强证据审阅状态：{{分别列完成范围与缺口；官方成功不代表已核验适用原文、完整翻译、产品证据和解释条件。待核及重大矛盾单列，不转换成低风险}}
+Official CC state / strong-evidence review state: {{SEPARATE_COVERAGE_AND_GAPS; official success does not verify applicable originals, full translation, product evidence or interpretation; list pending/major contradictions without converting to low risk}}
 
-风险数量：{{有证据的本地高／中／低风险归纳及待核数量、依据和适用条件；工具的相同／可能等同／存疑／不同单独呈现，不能直接换算为法律风险}}
+Risk counts: {{CONDITIONAL_EVIDENCE_BASED_LOCAL_RISK_AND_PENDING_COUNTS_WITH_BASIS; separately show identical/possibly equivalent/uncertain/different tool labels, not automatic legal-risk conversion}}
 
-| 官方批次／顺序 | 文献号与采用权项 | 工具比对判断 | 本次复核及证据缺口 |
+| Official batch / order | Document / adopted claims | Tool judgment | Local review / evidence gaps |
 |---|---|---|---|
-| {{保留原顺序，多批不称全局排名}} | {{PN／权项／版本}} | {{原标签}} | {{复核意见、来源、未知}} |
+| {{ORIGINAL_ORDER_NOT_GLOBAL_RANK}} | {{PN_CLAIM_VERSION}} | {{ORIGINAL_LABEL}} | {{OPINION_SOURCE_UNKNOWNS}} |
 
-指定必查对象：{{标来源及是否纳入采用名单，不伪装成官方排名，不自动添加名单外对象}}
+Required objects: {{SOURCE_AND_WHETHER_IN_ADOPTED_LIST; not official rank and no automatic out-of-list additions}}
 
-## 4. 权项比对
+## 4. Claim comparison
 
-文献／采用文本／权项及依附：{{本组身份}}<br>
-版本对照基线：{{申请公开／最初提交／修订文本及日期，或待核}}<br>
-本组覆盖范围：{{已比对与未完成的权项／单元；仅摘录时明确“限定摘录／局部核验”}}
+Document / adopted text / claims and dependencies: {{GROUP_IDENTITY}}<br>
+Version baseline: {{PUBLISHED_APPLICATION_ORIGINAL_FILING_OR_AMENDMENT_DATE_OR_PENDING}}<br>
+Coverage: {{COMPARED_AND_UNFINISHED_CLAIMS_UNITS; label excerpts as partial verification}}
 
-采用配置与解释：{{复用输入卡的配置／版本、实际陈述或假设条件；仅在有争点时列采用解释及待定分支}}
+Configuration and interpretation: {{REUSE_CASE_VERSION_ACTUAL_OR_HYPOTHETICAL_FACTS; list disputed adopted/pending interpretations only when relevant}}
 
-| 权项限定（原文／翻译） | 解释依据 | 客户方案 | 比对意见 |
+| Claim limitation (original / translation) | Interpretive evidence | Customer implementation | Comparison opinion |
 |---|---|---|---|
-| {{行号＋原文定位}}<br>原文：{{完整原文单元，逐字保留，不缩写；仅增加变动显示标记}}<br>翻译：{{同一单元完整译文，使用交付语言，对应标示变动}}<br>译文来源：{{工具机器译文／AI 翻译或校译／人工；同语种原文省略翻译与译文来源}} | {{依据原句与定位；解释条件短写，本地解释意见另标，无引文则注明}} | {{产品要素ID、对应证据原句或图示、来源位置、认知状态；有决定性反向证据时同时列示}} | {{对应／差异／待补证／解释待定／等同候选及一句依据；不凭未知判不存在}} |
+| {{ROW_ID_AND_LOCATION}}<br>Original: {{COMPLETE_VERBATIM_UNIT_NO_ABBREVIATION; display-only change marks}}<br>Translation: {{COMPLETE_SAME_UNIT_IN_OUTPUT_LANGUAGE_WITH_MATCHING_MARKS}}<br>Translation source: {{ACTUAL_TOOL_AI_REVISED_OR_HUMAN_SOURCE; omit duplicate translation/source for same-language original}} | {{ACTUAL_QUOTE_LOCATION_AND_CONDITIONS; label local interpretation, disclose absent quotes}} | {{PRODUCT_ELEMENT_ID_QUOTE_OR_IMAGE_LOCATION_SOURCE_KNOWLEDGE_STATE_AND_DECISIVE_COUNTEREVIDENCE}} | {{CORRESPONDENCE_DIFFERENCE_PENDING_EVIDENCE_INTERPRETATION_OR_EQUIVALENCE_AND_REASON; unknown is not absent}} |
 
-**备注（{{行号}}）**：{{变更内容＋公开到授权或授权后阶段＋依据；缺材料标待核}}。详情见附录 {{证据编号}}。
+**Note ({{ROW_ID}}):** {{CHANGE_STAGE_APPLICATION_TO_GRANT_OR_POST_GRANT_AND_EVIDENCE; missing is pending}}. Details: appendix {{EVIDENCE_ID}}.
 
-{{仅在相关时加入行下展开内容：支持／反向证据、FWR 的具体方式与差异、解释分支、关联行和继承来源。不要为每行填空栏目，也不增设主表列。}}
+{{WHEN_RELEVANT_ADD_EXPANDABLE_SUPPORT_COUNTEREVIDENCE_CONCRETE_FWR_WAY_DIFFERENCES_INTERPRETATION_BRANCHES_LINKED_ROWS_AND_INHERITANCE; no empty boilerplate or extra main columns}}
 
-> 模板提示（生成后删除）：按原文顺序重复行以覆盖所选权项全文，继承限定明确引用对应原文行；再对冻结名单的全部入选对象重复本组，不按风险意见省略对象。保持四列，备注放在对应行下。禁止省略号、近义改写或概述冒充原文／译文；概览中的摘要不代替本表。可折叠整项权利要求，展开及导出内容必须齐全。附录保存采用权项全文、版本前后全文、履历和定位。缺少 CC 时明确未完成，不以空表证明无风险。
+> Template instruction — remove: repeat rows in original order to cover complete selected claims and inherited limitations, then repeat the group for every selected patent regardless of risk. Keep four columns and notes below rows. No ellipses/paraphrases/summaries in original/translation cells. Expandable claims must retain complete expanded/exported content. Appendix includes full adopted/before-after text, history and locations. Missing CC is incomplete, not an empty-table proof of no risk.
 
-## 5. 结论与待补证
+## 5. Conclusions and further evidence
 
-{{结论仅针对已完成范围及采用配置／解释；列决定性证据、关键未知及下一步，不由检索或文件生成成功推出自由实施。工具判断与本地意见存在分歧时列明；影响结论的重大矛盾未解决则不采用相关正式结论，可交付问题复核稿}}
+{{CONCLUSIONS_ONLY_FOR_COMPLETED_SCOPE_AND_ADOPTED_CONFIGURATION_INTERPRETATION; decisive evidence, unknowns and next actions. Search/file success does not establish freedom to operate. Show tool/local disagreements; unresolved major contradictions suspend formal affected conclusions, while bounded issue-review drafts may be delivered}}
 
-{{区分原检索范围、字段初筛限定、Screening窗口和全部／部分 CC 范围；全部采用对象完成不代表初筛前全池或全球 FTO 已完成。说明书证据能支持的解释和剩余缺口分开，不承诺全文增强必然提高准确率。}}
+{{DISTINGUISH_ORIGINAL_SEARCH_PREFILTER_SCREENING_WINDOW_AND_ALL_PARTIAL_CC_SCOPE; completing selected objects is not whole-pool/global FTO. Separate description-supported interpretation from gaps; no promised accuracy gain}}
 
-复核任务另列：{{原报告主张／位置 → 本次核验依据 → 分歧及影响；不适用时省略本行}}
+For review tasks: {{ORIGINAL_REPORT_CLAIM_LOCATION → VERIFICATION_BASIS → DISAGREEMENT_AND_IMPACT; omit if inapplicable}}
 
-## 6. 证据附录
+## 6. Evidence appendix
 
-{{按证据编号列：文献与权项身份、采用权项完整原文与依附来源、原文区间到 CC 行号的对应、修改前后原文／译文及定位、程序材料与日期、客户证据、原件／回执引用、审核状态。附录必须实际包含内容或可访问的文件与定位，不能仅写“见原文”。未取得材料逐项注明；原文、推断与法律影响分开}}
+{{BY_EVIDENCE_ID: document/claim identity, complete adopted originals and inherited sources, source-span-to-row mapping, before/after originals/translations/locations, procedural material/dates, customer evidence, originals/receipts and review state. Include actual content or accessible located files, not merely “see original.” Identify missing materials individually; separate originals, inference and legal effect}}
 
-交付核验：{{文件是否已读取核对；数量和版本一致；CC 原文逐字对应且覆盖所选权项与依附限定；译文逐项完整对应；正文／表头／备注／意见同语种；高亮或替代标记、备注、附录与未知可回查；同一配置、证据状态、解释条件、逐行意见与风险结论一致。每项记录通过／未通过／未核验及缺口；未通过的对象不标完整 CC}}
+Delivery checks: {{FILE_READBACK_COUNTS_VERSIONS_VERBATIM_FULL_CLAIM_AND_DEPENDENCY_COVERAGE_COMPLETE_TRANSLATIONS_CONSISTENT_NARRATIVE_LANGUAGE_CHANGE_MARKS_NOTES_APPENDIX_AND_UNKNOWNS; configuration/evidence/interpretation/row opinions/risk conclusions agree. Record pass/fail/not checked and gaps for each; failed objects are not complete CC}}

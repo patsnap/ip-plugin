@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!--
-  竞对技术—专利—HTML 研判报告 · 版式模板
-  占位符约定：{{COMPANY}} {{COMPANY_EN}} {{INDUSTRY}} {{REPORT_DATE}}
+  Competitor technology and patent assessment HTML layout template
+  Placeholder conventions: {{COMPANY}} {{COMPANY_EN}} {{INDUSTRY}} {{REPORT_DATE}}
   {{TECH_N_TITLE}} {{TECH_N_CORE}} {{TECH_N_ROWS}} {{TECH_N_MONITOR}}
-  技术方向按确认数量增删章节、基线行和导航；t1 / t2 / t3 配色可循环复用。
+  Add or remove sections, baseline rows and navigation to match the confirmed areas; cycle t1/t2/t3 colors.
 -->
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{COMPANY}} — {{INDUSTRY}} 核心技术专利研究报告</title>
+<title>{{COMPANY}} — {{INDUSTRY}} Core Technology Patent Research Report</title>
 <style>
   :root {
     --brand: #0a3d62;
@@ -108,7 +108,7 @@
     display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: 11px;
     font-weight: 600; border-radius: 10px; padding: 1px 8px;
   }
-  /* 专利技术描述句 —— 每件专利必填，勿删此样式 */
+  /* Technical description required for every patent; retain this style. */
   .tech-desc {
     display: block; margin-top: 5px; font-size: 12px; color: #5f6b7c;
     font-style: italic; line-height: 1.5;
@@ -135,127 +135,127 @@
 
 <div class="report-header">
   <div class="label">Patent Intelligence Report · {{INDUSTRY}}</div>
-  <h1>{{COMPANY}} — {{INDUSTRY}} 核心技术专利研究报告</h1>
-  <div class="subtitle">{{TECH_DIRECTION_COUNT}} 个优势技术方向 · 实际列出 {{LISTED_PATENT_COUNT}} 件代表专利 · 基于智慧芽专利数据库</div>
+  <h1>{{COMPANY}} — {{INDUSTRY}} Core Technology Patent Research Report</h1>
+  <div class="subtitle">{{TECH_DIRECTION_COUNT}} technology strengths · {{LISTED_PATENT_COUNT}} representative patents listed · Based on PatSnap patent data</div>
   <div class="meta">
-    <span>📅 报告日期：{{REPORT_DATE}}</span>
-    <span>🏢 研究对象：{{COMPANY_EN}}</span>
-    <span>🔍 数据来源：智慧芽 Patsnap · {{APPLICANT_FIELD}} 字段检索</span>
-    <span>📋 检索范围：{{SCOPE}}</span>
+    <span>📅 Report date: {{REPORT_DATE}}</span>
+    <span>🏢 Company: {{COMPANY_EN}}</span>
+    <span>🔍 Source: PatSnap · Search field: {{APPLICANT_FIELD}}</span>
+    <span>📋 Search scope: {{SCOPE}}</span>
   </div>
 </div>
 
 <div class="container">
 
-<!-- ══ 公司介绍：三段正文 + 档案卡 ══ -->
-<div class="section-title">公司介绍</div>
+<!-- ══ Company profile: three paragraphs and profile cards ══ -->
+<div class="section-title">Company profile</div>
 <div class="company-card">
   <h2>{{COMPANY_EN}}</h2>
-  <p>{{PARA_1_定位与起源}}</p>
-  <p>{{PARA_2_产品与里程碑}}</p>
-  <p>{{PARA_3_竞争逻辑：按战略地位三层展开；某层证据不足时写明，不虚构壁垒或护城河}}</p>
+  <p>{{PARA_1_POSITION_AND_ORIGIN}}</p>
+  <p>{{PARA_2_PRODUCTS_AND_MILESTONES}}</p>
+  <p>{{PARA_3_COMPETITIVE_LOGIC}}</p>
   <div class="profile-grid">
-    <!-- 重复 6–8 次 -->
+    <!-- Repeat 6–8 times. Explain three strategic layers in paragraph 3; disclose evidence gaps and do not invent barriers. -->
     <div class="profile-item">
-      <div class="pi-label">{{标签}}</div>
-      <div class="pi-value">{{值}}</div>
+      <div class="pi-label">{{LABEL}}</div>
+      <div class="pi-value">{{VALUE}}</div>
     </div>
   </div>
 </div>
 
-<!-- ══ 检索基线表 ══ -->
-<div class="section-title">检索基线</div>
+<!-- ══ Search baseline table ══ -->
+<div class="section-title">Search baseline</div>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>检索口径</th><th>数量</th><th>说明</th></tr></thead>
+  <thead><tr><th>Search basis</th><th>Count</th><th>Notes</th></tr></thead>
   <tbody>
-    <tr><td>公司基线 <code>{{BASELINE_QUERY}}</code></td><td>{{RAW}}</td><td>{{BASELINE_SCOPE_NOTE}}</td></tr>
-    <tr><td>技术一专项</td><td>{{M1}} 命中 / {{R1}} 返回 / {{F1}} 原始同族 / {{E1}} 合格同族 / {{L1}} 列出</td><td>关键词 + 申请人双限定</td></tr>
-    <tr><td>技术二专项</td><td>{{M2}} 命中 / {{R2}} 返回 / {{F2}} 原始同族 / {{E2}} 合格同族 / {{L2}} 列出</td><td>关键词 + 申请人双限定</td></tr>
-    <tr><td>技术三专项</td><td>{{M3}} 命中 / {{R3}} 返回 / {{F3}} 原始同族 / {{E3}} 合格同族 / {{L3}} 列出</td><td>关键词 + 申请人双限定</td></tr>
+    <tr><td>Company baseline <code>{{BASELINE_QUERY}}</code></td><td>{{RAW}}</td><td>{{BASELINE_SCOPE_NOTE}}</td></tr>
+    <tr><td>Technology area 1</td><td>{{M1}} matched / {{R1}} returned / {{F1}} raw families / {{E1}} eligible families / {{L1}} listed</td><td>Keyword and applicant constraints</td></tr>
+    <tr><td>Technology area 2</td><td>{{M2}} matched / {{R2}} returned / {{F2}} raw families / {{E2}} eligible families / {{L2}} listed</td><td>Keyword and applicant constraints</td></tr>
+    <tr><td>Technology area 3</td><td>{{M3}} matched / {{R3}} returned / {{F3}} raw families / {{E3}} eligible families / {{L3}} listed</td><td>Keyword and applicant constraints</td></tr>
   </tbody>
 </table>
 </div>
 <div class="note-box">
-  上表各方向数值为当次查询范围内 matched_total，非去重后总量，方向之间存在结果重叠。
+  The matched_total for each area is the hit count within that query scope, not a deduplicated total. Results overlap across areas.
 </div>
 
-<!-- ══ 技术方向区块按确认数量重复：t1 / t2 / t3 配色可循环 ══ -->
-<div class="section-title">技术一：{{TECH_1_TITLE}}</div>
+<!-- ══ Repeat technology blocks for the confirmed number of areas; cycle t1/t2/t3 colors. ══ -->
+<div class="section-title">Technology area 1: {{TECH_1_TITLE}}</div>
 <div class="tech-card">
-  <span class="tech-tag tag-t1">技术一 · {{战略地位}}</span>
+  <span class="tech-tag tag-t1">Area 1 · {{STRATEGIC_ROLE}}</span>
   <h3>{{TECH_1_TITLE}}</h3>
-  <p>{{TECH_1_CORE：技术内核段，加粗关键构件与机制，末句点明本方向在整体布局中的定位}}</p>
+  <p>{{TECH_1_CORE}}</p>
 </div>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>#</th><th>专利号</th><th>公开/授权日</th><th>管辖</th><th>标题 · 技术描述</th><th>状态</th><th>评估价值</th><th>布局国家</th></tr>
+    <tr><th>#</th><th>Patent number</th><th>Publication/grant date</th><th>Jurisdiction</th><th>Title and technical description</th><th>Status</th><th>Estimated value</th><th>Countries covered</th></tr>
   </thead>
   <tbody>
-    <!-- 按真实 listed_count 生成 0–10 行；不足 10 件时不得复制同族件或弱相关件补足 -->
+    <!-- Generate 0–10 rows from the actual listed_count; never pad with duplicate family members or weak matches. In the core paragraph, bold key components/mechanisms and end with the area’s portfolio role. -->
     <tr>
       <td>1</td>
       <td><a href="{{URL}}" target="_blank">{{PUB_NO}}</a></td>
       <td>{{DATE}}</td>
       <td>{{JURIS}}</td>
       <td>
-        {{TITLE_原文照抄}}
-        <span class="tech-desc">{{技术描述句：保护对象 + 技术特征 + 技术关联，12–60字}}</span>
+        {{TITLE_VERBATIM}}
+        <span class="tech-desc">{{TECH_DESCRIPTION_20_TO_50_WORDS}}</span>
       </td>
-      <td><span class="status-ok">{{STATUS：无数据填—}}</span></td>
-      <td>{{VALUATION：按实际来源注明单位与单件或族级口径；无数据填—}}</td>
-      <td>{{MARKETS：辖区数量或国别代码；无数据填—}}</td>
+      <td><span class="status-ok">{{STATUS_OR_DASH}}</span></td>
+      <td>{{VALUATION_WITH_UNIT_AND_PATENT_OR_FAMILY_BASIS_OR_DASH}}</td>
+      <td>{{JURISDICTION_COUNT_OR_CODES_OR_DASH}}</td>
     </tr>
   </tbody>
 </table>
 </div>
 <div class="note-box">
-  当次查询命中 {{MATCHED_TOTAL}} 件、返回 {{RETURNED_COUNT}} 件，原始独立同族 {{INDEPENDENT_FAMILY_COUNT}} 个，相关性审核合格 {{ELIGIBLE_FAMILY_COUNT}} 个，本表实际列出 {{LISTED_COUNT}} 件。
-  只从合格同族中最多列出 10 件，不凑数；评估价值与布局国家无返回时保留列并填“—”。
+  This query matched {{MATCHED_TOTAL}} records and returned {{RETURNED_COUNT}} records: {{INDEPENDENT_FAMILY_COUNT}} raw independent families, {{ELIGIBLE_FAMILY_COUNT}} relevance-qualified families and {{LISTED_COUNT}} patents actually listed.
+  List at most 10 patents from eligible families without padding. Retain the value and country columns with “—” when data is unavailable.
 </div>
 <div class="monitor-box">
-  <strong>技术监控重点：</strong>{{TECH_1_MONITOR：须落到具体专利族名或专利号}}
+  <strong>Monitoring priorities: </strong>{{TECH_1_MONITOR_WITH_SPECIFIC_FAMILY_OR_PATENT_NUMBERS}}
 </div>
 
-<!-- ══ 综合研判 ══ -->
-<div class="section-title">综合研判</div>
+<!-- ══ Overall assessment ══ -->
+<div class="section-title">Overall assessment</div>
 <div class="summary-card">
-  <h2>关注技术方向与专利格局</h2>
+  <h2>Technology priorities and patent landscape</h2>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>优势技术</th><th>战略地位</th><th>代表专利核心族</th><th>专利时间跨度</th></tr></thead>
+    <thead><tr><th>Technology strength</th><th>Strategic role</th><th>Representative core families</th><th>Patent date range</th></tr></thead>
     <tbody>
-      <tr><td>{{T1}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
-      <tr><td>{{T2}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
-      <tr><td>{{T3}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
+      <tr><td>{{T1}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
+      <tr><td>{{T2}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
+      <tr><td>{{T3}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="monitor-box"><strong>🔍 近期最活跃方向：</strong>{{结论1}}</div>
-  <div class="monitor-box"><strong>⚠️ 竞争对手对标点：</strong>{{结论2}}</div>
-  <div class="monitor-box"><strong>🏭 产品系列化信号：</strong>{{结论3}}</div>
+  <div class="monitor-box"><strong>🔍 Most active recent area: </strong>{{CONCLUSION_1}}</div>
+  <div class="monitor-box"><strong>⚠️ Competitor benchmarks: </strong>{{CONCLUSION_2}}</div>
+  <div class="monitor-box"><strong>🏭 Product series signals: </strong>{{CONCLUSION_3}}</div>
 </div>
 
-<!-- ══ 检索说明（Gate B 强制章节，不得删除）══ -->
-<div class="section-title">检索说明</div>
+<!-- ══ Search notes (mandatory Gate B section; do not remove)══ -->
+<div class="section-title">Search notes</div>
 <div class="note-box">
   <ul>
-    <li>各技术方向为独立关键词组合查询，结果集之间存在大量重叠，故不呈现合并占比图表。</li>
-    <li>matched_total 为当次查询范围内命中数，非去重后的分类专利数。</li>
-    <li>专利号、公开日、法律状态均取自数据工具 的真实返回值；公司资料注明用户材料或MCP来源，未经独立核实的事实显式标注。</li>
-    <li>未取得金额估值时，评估价值填“—”；布局国家由 fetch_patent 返回的简单同族成员统计，并说明成员完整性与辖区口径。缺失值不代表零。</li>
-    <li>每方向最多列出 10 件；不足 10 个合格同族时按合格数量列出，不跨方向借用、不重复同族成员、不降低相关度凑数。</li>
-    <li>专利技术描述句基于专利标题、摘要及专利族上下文综合研判，不构成权利要求解释。</li>
-    <li>公司认证、里程碑与规格参数的来源和核验状态：{{COMPANY_FACT_VERIFICATION_NOTE}}</li>
-    <li>同族口径统一表述为「简单同族去重」。</li>
+    <li>Each area uses an independent keyword query. Results overlap substantially, so no combined share chart is presented.</li>
+    <li>matched_total is the hit count within the executed query scope, not a deduplicated classification count.</li>
+    <li>Patent numbers, publication dates and legal status come from actual tool results. Company facts identify user-material or MCP sources; facts not independently verified are labeled.</li>
+    <li>Use “—” when monetary valuation is unavailable. Countries are counted from simple-family members returned by fetch_patent; disclose member completeness and jurisdiction basis. Missing values are not zero.</li>
+    <li>List at most 10 patents per area. If fewer than 10 families qualify, list only those: do not borrow across areas, repeat family members or weaken relevance to fill a quota.</li>
+    <li>Technical descriptions combine title, abstract and family context. They are not claim construction.</li>
+    <li>Sources and verification status for certifications, milestones and specifications: {{COMPANY_FACT_VERIFICATION_NOTE}}</li>
+    <li>The consistent family basis is “simple-family deduplication”.</li>
   </ul>
 </div>
 
 </div>
 
 <div class="report-footer">
-  {{COMPANY}} 核心技术专利研究报告 · 生成于 {{REPORT_DATE}} · 数据来源：智慧芽 Patsnap
+  {{COMPANY}} Core Technology Patent Research Report · Generated on {{REPORT_DATE}} · Source: PatSnap
 </div>
 
 </body>

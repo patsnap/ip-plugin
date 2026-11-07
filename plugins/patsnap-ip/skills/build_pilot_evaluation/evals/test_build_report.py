@@ -29,8 +29,8 @@ class ReportTests(unittest.TestCase):
         data["chart_data"]["calls"].extend([
             {**data["chart_data"]["calls"][0], "id": f"LONG-{i}", "tool": "bulk_filter",
              "status": "unknown", "duration_seconds": None, "business_status": "unknown",
-             "adoption": "unknown", "time": "未知", "operation": "结果读取",
-             "result_summary": "较长结果说明" * 35, "evidence": f"原始消息 {i}"}
+             "adoption": "unknown", "time": "Unknown", "operation": "Result retrieval",
+             "result_summary": "Long result explanation " * 35, "evidence": f"Original message {i}"}
             for i in range(40)
         ])
         with tempfile.TemporaryDirectory() as directory:
@@ -61,7 +61,7 @@ class ReportTests(unittest.TestCase):
             lambda d: d["chart_data"]["calls"][0].update(business_status="success"),
             lambda d: d["chart_data"]["calls"][0].update(adoption="yes"),
             lambda d: d["chart_data"]["calls"][0].update(result_summary="bad\x00value"),
-            lambda d: d["sections"]["appendix"]["tables"].update(calls=[["C001", "x", "999秒／失败", "x", "x"]]),
+            lambda d: d["sections"]["appendix"]["tables"].update(calls=[["C001", "x", "999 s / Failed", "x", "x"]]),
             lambda d: d["chart_data"]["calls"].append(copy.deepcopy(d["chart_data"]["calls"][0])),
         ]
         with tempfile.TemporaryDirectory() as directory:
@@ -99,7 +99,7 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(sum(x[key] for x in selected), sum(x[key] for x in rows))
 
     def test_complete_zero_and_missing_data_do_not_create_misleading_charts(self):
-        for coverage, reason in (("complete", None), ("unknown", "历史调用记录不可取得")):
+        for coverage, reason in (("complete", None), ("unknown", "Historical call records unavailable")):
             with self.subTest(coverage=coverage), tempfile.TemporaryDirectory() as directory:
                 data = MODULE.blank_report(self.template)
                 data["chart_data"] = {"coverage": coverage, "reason": reason, "calls": []}
@@ -107,31 +107,45 @@ class ReportTests(unittest.TestCase):
                 doc = Document(path)
                 self.assertEqual(len(doc.inline_shapes), 0)
                 text = "\n".join(p.text for p in doc.paragraphs)
-                self.assertIn("图表不适用" if coverage == "complete" else reason, text)
+                self.assertIn("charts are not applicable" if coverage == "complete" else reason, text)
 
     def test_request_business_and_adoption_are_independent_in_output(self):
         call = self.data["chart_data"]["calls"][0]
         call.update(status="success", duration_seconds=0.672, business_status="queued",
-                    adoption="pending", result_summary="任务已受理，等待处理。")
+                    adoption="pending", result_summary="Task accepted; awaiting processing.")
         MODULE.validate_report(self.data, self.template)
         row = MODULE.generated_call_rows(self.data["chart_data"])[0]
-        self.assertIn("0.672 秒／请求成功", row[2])
-        self.assertIn("业务：排队中", row[3])
-        self.assertIn("采用：待采用", row[3])
+        self.assertIn("0.672 s / Request: Success", row[2])
+        self.assertIn("Business: Queued", row[3])
+        self.assertIn("Adoption: Pending adoption", row[3])
         self.assertEqual(row[4], call["evidence"])
         call.update(duration_seconds=None, status="failed")
         row = MODULE.generated_call_rows(self.data["chart_data"])[0]
-        self.assertIn("耗时未知／请求失败", row[2])
+        self.assertIn("Duration unknown / Request: Failed", row[2])
         self.assertNotIn("0.672", row[2])
         # No manually supplied ledger can override these generated columns.
-        self.data["sections"]["appendix"]["tables"]["calls"] = [["C001", "x", "999秒", "失败", "x"]]
+        self.data["sections"]["appendix"]["tables"]["calls"] = [["C001", "x", "999 s", "Failed", "x"]]
         with self.assertRaises(ValueError):
             MODULE.validate_report(self.data, self.template)
+
+    def test_english_labels_and_original_unicode_evidence(self):
+        data = copy.deepcopy(self.data)
+        original = "Original quote: 温度超过60℃"
+        data["chart_data"]["calls"][0]["evidence"] = original
+        with tempfile.TemporaryDirectory() as directory:
+            doc = Document(MODULE.build_document(data, Path(directory) / "english.docx"))
+            text = "\n".join([p.text for p in doc.paragraphs] +
+                             [c.text for t in doc.tables for r in t.rows for c in r.cells])
+            self.assertIn("Session Tool Evaluation Report", text)
+            self.assertIn("Business: Complete", text)
+            self.assertIn("Adoption: Adopted", text)
+            self.assertIn(original, text)
+            self.assertNotRegex(text.replace(original, ""), r"[\u4e00-\u9fff]")
 
     def test_font_preflight_happens_before_output(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "font.docx"
-            with self.assertRaisesRegex(ValueError, "Chinese font"):
+            with self.assertRaisesRegex(ValueError, "report font"):
                 MODULE.build_document(self.data, output, chart_font=Path(directory) / "missing.ttf")
             self.assertFalse(output.exists())
 

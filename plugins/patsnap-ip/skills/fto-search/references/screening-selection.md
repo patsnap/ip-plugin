@@ -1,184 +1,167 @@
-# 范围、Screening 与 CC 策略
+# Scope, Screening and CC strategy
 
-## 目录
+Read before Steps 4–6.5. Connect user scope, official Screening receipts, user decisions and the current CC list. All record formats and strategy interaction are local orchestration, not new MCP parameters/tools.
 
-- 法域与语言范围
-- 字段初筛
-- Screening 入口和窗口
-- Step 6.5 交互策略
-- 选择包与回滚
+## 1. Confirm jurisdictions while preparing technical input
 
-Step 4–6.5 前读取。目标是把客户范围、官方筛选回执、用户选择和本次 CC 名单接起来。记录字段及 6.5 交互均是本地编排，不是新增 MCP 参数或工具。
+Map manufacturing/import/sales/use to `activity | requested scope | adopted authorities/regions | pending regions | source/adoption decision | status`.
 
-## 1. 法域先落实，技术输入可先整理
+- China manufacturing plus worldwide sales are two scope requirements. Unresolved global scope is not agreement to CN-only first; do not complete CN CC before asking about overseas coverage.
+- Execute all-authority search only if explicitly supported and verifiable, with database limits recorded. Otherwise resolve markets or explicit interim scope before Step 4. Do not invent ALL/GLOBAL or assume empty/null/omitted country means worldwide.
+- US/EP/JP/KR are discussion examples, not global coverage. EP search differs from national effects/unitary protection; WO/PCT is not a globally enforceable right.
+- Whenever EP appears, check country clarification. Ask before search if actual countries are unknown, or confirm EP-documents-only intent. Reuse explicit answers. Europe/EU/EPC are not the same scope.
+- For adopted GB/FR/DE markets, authorities will typically include EP/GB/FR/DE. Add only adopted countries, not all Europe. Verify national effect/applicable claims separately in CC. Respect explicit EP-only scope and disclose absent national routes.
+- Added countries create a scope version: retain old Q/C, choice and additions; reuse technical expressions. Establish the authorized new Q0 before Step 4 checks. Do not reject authorized expansion against stale EP-only baselines or silently remove scope protection. Recheck all OR branches/new C and invalidate affected candidate/Screening/selection versions.
+- While global scope is pending, continue technical preparation in 1–3. An explicit first-branch instruction permits bounded work with gaps recorded. Do not re-ask settled scope.
+- Keyword-region hints do not alter C. Check actual query/provenance in 4/5/6; multi-country scope must not collapse to one country.
+- A verified combined query may cover multiple authorities. Keep separate receipts for branches. C listing several countries does not prove the retrieved window contains them: inspect candidate origins. If one authority fills the window, retrieve/screen adopted markets through appropriate branches and merge, without arbitrary equal quotas. Blocked branches remain gaps, not removed scope. CC follows actual all/partial choice, with no total cap of ten.
 
-把制造、进口、销售、使用地映射为本次法域表：`行为｜用户范围｜本次受理局／地区｜待定地区｜来源／采用决定｜状态`。
+Verify current status-code meanings for pending/active; retaining codes is not semantic verification. Record assessment date/source update time; execution date is not legal-event effective date.
 
-- “中国制造、全球销售”包括两个范围要求。全球尚未具体化不等于客户选择了“先只做 CN”；不得直接完成 CN 的 CC 后才补问海外。
-- 若官方接口明确支持且数据范围可核验，可执行其已声明的全部受理局检索，并记录数据库覆盖边界。否则在 Step 4 前补问实际销售市场或由用户明确接受阶段性范围；不能发明 `ALL`／`GLOBAL`，也不能假定 `country=[]`、null 或省略表示全球。
-- US／EP／JP／KR 等可作为讨论市场的例子，不能自动等同全球。EP 检索与各生效国、单一专利等法律覆盖需另核对；WO／PCT 不是一项全球可执行权利。
-- **出现 EP 就检查国家澄清状态**：实际制造／销售／使用国家未明确时，在检索前询问具体国家或是否仅限 EP 文献；国家已明确或客户已明确只查 EP 时复用记录，不重复问。EP 是受理局，欧洲、欧盟和 EPC 不是同一范围。
-- 客户采用英法德市场时，记录市场 `GB/FR/DE`，检索受理局通常补充为 `EP/GB/FR/DE`；只添加实际采用国家，不自行展开所有欧洲国家。CC 另查 EP 在各目标国的效力与适用权项。明确仅查 EP 文献时尊重限定，并标明未做国家途径覆盖。
-- 补充国家属于范围版本变更：保留旧 Q／C、用户选择和新增国家，尽量复用技术子式。先建立已批准新范围的基准 Q0，再按 Step 4 进行本地范围核对与搜索执行检查；不能拿旧 EP-only 固定字段基准反复拒绝已获授权的扩大，也不能静默取消范围保护。所有 OR 分支与新 C 再核对，受影响的候选、Screening 和选择版本失效。
-- 全球范围待定时可继续 Step 1–3 的通用技术整理；若用户明确先做某分支，保存该决定及未覆盖清单，按有限任务推进。不重复追问已经明确的范围。
-- 本地关键词表的区域提示不改变 C。Step 4／5／6 核对实际查询与候选来源，不能把多国范围缩成单国。
-- 多法域可使用一个已验证的联合查询；需要分组时各检索分支保留独立回执。不能仅凭 C 包含多国就宣称读取窗口覆盖多国：按受理局检查取得及筛选候选的来源，单一受理局占满窗口时按采用市场分路取数／筛选并归并，不机械等额分配。分支阻断不能将其他范围删除；CC 按客户最终全部／部分策略执行，无固定 10 篇总额。
+## 2. Three query checks
 
-“申请中和有效”必须核对当前接口码表来源；沿用原始状态码不等于核实了代码含义。记录评估时点及来源更新时间，不能以运行日期代替法律事件有效日期。
+1. **Scope:** jurisdiction/status constraints cover every OR branch and branch unions cover adopted scope. Syntax success does not prove intent.
+2. **Key concepts:** record `element | expression/query location | omission reason`. Routes may include words, synonyms, classes, alternate retrieval or intentional deferral to Screening; not every feature needs AND. Repair clear unintended omissions locally and execute-check. Recall priority does not waive checks, while no dedicated clause does not prove zero coverage.
+3. **Actual languages:** check each concept in Q or evidenced index/alternate coverage, not just K. Equivalent Chinese/English terms normally use OR. Analysis language does not constrain search. Recheck adopted queries: complete terms plus CN-only AUTHORITY is still CN-only search.
 
-## 2. 检索式通过三项检查
+Ordinary gaps do not automatically enable Step 5. If sample diagnosis is needed, record why and the five-round limit. Passing sample coverage does not resolve Step 6 windows; overly broad queries with one retrieved window remain incomplete.
 
-1. **范围一致**：采用的法域、状态等条件覆盖所有 OR 分支；多分支并集覆盖本次采用范围。语法校验通过不代表意图一致。
-2. **关键要素有交代**：简记 `要素｜表达途径／查询定位｜未采用原因`。途径可以是词语、同义表达、分类号、另一路召回或明确留待 Screening；无需每个要素都 AND 进同一式。遗漏明确且非有意时局部修订并语法校验，不能以“查全优先”跳过检查，也不能因无独立子句就断言零覆盖。
-3. **语言实际落实**：按输入卡逐概念核对 Q 的多语表达或有依据的索引／替代召回覆盖，不只核对本地词表 K。中文和英文通常 OR；`input.language="zh-CN"` 不限制检索词和法域。检查后的采用查询 也要检查；词语齐备而 AUTHORITY 仍仅 CN，仍是 CN 检索。
+<a id="field-prefilter"></a>
+## 2.5. Step 5.5 — Field prefilter before official Screening
 
-Step 5 不因发现普通缺口自动启用。若需语义样本诊断，记录启用理由及最多 5 轮规则；样本覆盖达标仍需检查 Step 6 的可达窗口。为了样本数好看扩成过宽查询，不能忽略后续只取得一个窗口的现实。
+Applicable to queries from 4/5, official auxiliary search candidates or supplied PN lists without requiring 5. Reuse upstream conditions; skip if none. This selects objects **sent to Screening**; 6.5 selects objects **sent from Screening to CC**. Archive separately.
 
-<a id="字段初筛"></a>
-## 2.5. Step 5.5：先按字段初筛，再做官方 Screening
-
-本节点可用于 Step 4／5 的查询、官方辅助搜索取得的候选或客户 PN 清单，不要求先跑 Step 5。条件已在上游落实就复用；没有额外条件就跳过。这里控制**送入 Screening 的对象**，Step 6.5 控制**Screening 后进入 CC 的对象**，两份选择分别存档。
-
-### 字段与决策
-
-| 字段／依据 | 官方可用路径 | 初筛边界 |
+| Field | Official route | Boundary |
 |---|---|---|
-| 申请人／标准申请人 | `get_standard_assignee_name` 消歧；`search_patent.filters.assignees/assignee_ids` | 标准申请人 ID 与 company_id 不互换；申请人字段不当然代表当前权利人 |
-| 公司树／集团 | `get_corptree_hierarchy` 查已识别公司的根／直接母公司及各自映射 | 不是完整子公司清单；只采用需求已涵盖且身份核实的主体，集团覆盖缺口保留 |
-| IPC | `filters.ipc`，或已验证的布尔分类号子式 | 用户指定／采用的限定可用；AI 预测、词表中的分类号默认只是检索线索。返回的主分类号不足以证明文献没有其他相关分类 |
-| 受理局 | `filters.jurisdiction`，或已验证的 AUTHORITY 子式 | 复用 C；EP 与具体市场规则不变，分组不删除其他采用法域 |
-| 法律状态 | `filters.legal_status`，或当前码表支持的布尔条件 | 搜索过滤与材料筛选各自按声明取值，不混用字段或状态码；未知／过期状态不自动判不符合 |
-| 日期 | `filters.date_type/date_from/date_to`，或已验证日期子式 | 区分申请、公开、优先权、授权等日期及边界；不自行按“近20年”替代有效性核查 |
-| 专利号／申请号 | `filters.pn/apno`，或已核对的 PN 名单 | 采用完整文献身份；不因同族或 A/B 去重丢掉适用国家和权项版本 |
+| Assignee/standard assignee | get_standard_assignee_name; search_patent.filters.assignees/assignee_ids | Assignee ID is not company_id; applicant field is not necessarily current owner. |
+| Group/company tree | get_corptree_hierarchy for selected/direct-parent/root mappings | Not a full subsidiary list; use verified identities within requested scope and retain group gaps. |
+| IPC | filters.ipc or verified Boolean class expression | Adopted user limits are allowed; AI predictions/vocabulary classes are clues. Main IPC does not exclude other classes. |
+| Authority | filters.jurisdiction or verified AUTHORITY clause | Reuse C and EP/country rules; grouping cannot delete other adopted markets. |
+| Legal status | filters.legal_status or supported Boolean status codes | Search/material schemas differ; unknown/stale status is not automatic noncompliance. |
+| Dates | filters.date_type/date_from/date_to or verified date expression | Distinguish filing/publication/priority/grant and boundaries; “last 20 years” does not replace validity checks. |
+| Publication/application numbers | filters.pn/apno or verified list | Preserve full identities; family/A-B deduplication cannot erase relevant countries/claim versions. |
 
-只用当前声明支持的字段；专利类型等如需使用，先核对所选官方端点／布尔字段指南，不往 structured filters 塞入未声明字段。申请人身份、字段码表、检索语言及过滤规则保留来源。
+Use declared fields only. Verify patent-type/other fields against the chosen endpoint/Boolean guide before use. Preserve sources for identity, code tables, language and filter rules.
 
-- **硬限定**：需求已明确“只查某申请人／国家／状态／日期范围”等，或客户采用了具体规则，可形成较小送筛池。已有明确条件不反复确认；“希望先看看／重点关注”不构成独占限定。范围排除只表示未纳入本次，不表示无风险。
-- **优先分组**：先处理重点公司或分类组，余集和未知组保留在采用计划内，组内沿用官方排序。可用重叠子查询并保留原范围补查路线；在已完整取得的集合上可直接分组。没有覆盖余集就不能标全部 Screening 完成；不得把优先组伪装成新的官方全局风险排序。
-- **仅线索／未知**：不确定结构、AI 推断、相似度阈值、分类预测只作探索或复核线索。不得据此直接剔除；“与在先文献95%相似”不在此节点自动排除侵权候选。
+- **Hard limits:** explicit exclusive requirements/adopted rules may narrow the pool. Reuse known conditions. “Prioritize/first look at” is not exclusive. Out of scope is not no risk.
+- **Priority groups:** process priority companies/classes first while retaining remainder/unknown groups within the plan and official within-group order. Overlapping queries may be used with an original-scope remainder route, or group a fully retrieved set. Uncovered remainder prevents complete Screening claims; priority is not a new official global risk ranking.
+- **Clues/unknowns:** uncertain structures, AI inference, similarity thresholds and predicted classes cannot directly exclude. “95% similar to prior art” does not remove an infringement candidate here.
 
-只在“优先还是仅限”、主体身份或条件逻辑会改变范围且仍不明确时补问。明确多条件的 AND／OR 及否定关系；不能把用户说的“公司 A 或分类 B”悄悄执行成两者交集。初筛是可选能力，不要求每个案件都做一轮字段操作。
+Ask only unresolved scope-changing priority/exclusive, identity or logical questions. Preserve AND/OR/negation: “company A or class B” is not their intersection. Prefiltering is optional.
 
-### 两种实际接法
+### Two routes
 
-1. **可执行查询 → 材料名单**：保存初筛前 Q/N，保留技术子式与多语表达，局部加入合法字段条件。按 Step 4 核对完整范围并执行 search_patent，保存新 Q/N，再分页取回实际文献，形成 Step 6 的 documents。字段约束覆盖所有 OR 分支；范围变更保留新旧基准与用户依据，不沿用旧 N。
-2. **结构化字段／混合检索／已有名单 → 材料名单**：按[工具使用要点](tool-usage.md)使用 search_patent 或核验已有名单，解析真实 ID／PN、范围、分页及未取得对象。本流程将已核验名单交给 bulk_filter 的 documents 分支，不把查询当材料；简化 search 入口的采用条件见工具使用要点。材料分支的 input.filters 只在采用范围明确且字段和值受支持时使用。不能将搜索的 filters 对象原样复制给材料筛选。已有名单只在原集合内筛，除非另有扩展检索需求。
+1. **Executable query → documents:** save original Q/N, preserve technical/language expressions, add lawful field clauses, check all OR branches and execute under 4. Save new Q/N, paginate actual documents for 6. Record old/new scope baselines and user basis; never reuse old N.
+2. **Structured/mixed search/existing list → documents:** follow [tool usage](tool-usage.md), resolve actual IDs/PNs/scope/paging/gaps. Pass verified materials to bulk_filter.documents, not a query. Alternative search-entry rules are in tool usage. Use input.filters only for supported fields/values within adopted scope, never copying search filters unchanged. Existing lists stay within their original set unless expansion is requested.
 
-查询改写条件不能表达、字段语义或逻辑尚未核实时，保留原输入并处理该具体缺口，不猜参数、不中途换成自由摘要筛。负向条件仅在官方布尔语法及缺失值语义已核对时下推，或对已取得的完整名单按证据本地筛；仅使用工具声明的参数。
+If conditions cannot be expressed or semantics/logic are unverified, preserve original input and resolve the specific gap; do not guess parameters or switch to freeform summary screening. Push negative conditions only with verified Boolean/missing-value semantics, or filter a fully retrieved set locally from evidence.
 
-**缺失值分两层处理**：已取得名单按“满足／有据不满足／未知”记录，未知保留送筛或待核，不用补数值判断。数据库字段过滤可能根本不返回缺失元数据的文献；不能声称这些未知项已保守保留。若需求包括这些对象，需保留不带该新增条件的补查路线，并遵守窗口计划；否则在采用范围中明确该字段限定的覆盖边界。过滤后未返回不等于已取得证据证明不符合，也可能是窗口或调用问题。
+**Two layers of missingness:** retrieved lists record matches/evidenced nonmatches/unknowns, retaining unknowns for screening/review without invented values. Database filtering may omit missing-metadata documents before retrieval; do not claim those unknowns were retained. If required, keep a supplementary route without that condition under the window plan; otherwise disclose the field-defined coverage limit. Not returned may mean missing metadata, window truncation or call failure, not proven noncompliance.
 
-### 记录与回滚
+### Records and rollback
 
-在 `case.md` 引用 `prefilter.json`（本地资产，不是 MCP 参数），至少包含：原 Q／名单及来源版本；规则的字段、值、组合逻辑、用途（硬限定／优先分组）、需求依据；实际请求、采用 Q/N 或 PN、未知项与未纳入范围；分页／窗口、回执引用、规则版本及受影响节点。若全池未落地，保存原查询／回执／窗口即可，不伪造完整原池。
+Reference local `prefilter.json` from case.md: original Q/list and version; fields/values/logic/purpose/user basis; requests/adopted Q/N or PNs/unknowns/exclusions; pagination/window/receipts/version/affected nodes. If the full pool was never saved, retain query/receipts/window, not a fabricated pool.
 
-展示：`原查询命中｜初筛条件与用途｜初筛后命中或已取得PN数｜未覆盖／未知｜送入Screening的实际入口`。命中数用对应工具字段，名单数仅统计已取得集合；不从不同时间／重叠窗口的计数相减推断已排除数。分组并集按身份去重并留来源，不将组计数直接相加。接口或分页失败不记零命中。
+Show original hits, conditions/purpose, filtered hits or retrieved PN count, uncovered/unknowns and actual Screening entry. Use matching response counts; count lists only when obtained. Do not subtract overlapping/time-varying counts to infer exclusions. Deduplicate grouped unions by identity with provenance; do not sum group counts. Failures are not zeroes.
 
-放宽／撤销规则时从保存的原查询／池恢复，复用未改变的技术输入和有效回执，重做受影响的取数、Screening、目录与策略核对；不默认从 Step 1 重来。技术、范围、查询／名单、模式／窗口等请求输入相同才复用 Screening；新候选不能自动沿用旧逐项勾选。只改 CC 名单或全文选项不反向重跑初筛。
+Relaxed/revoked rules restore the saved original query/pool, reuse unchanged technical input/valid receipts and redo affected retrieval/Screening/catalogue/strategy checks, not Step 1 by default. Reuse Screening only with identical technical/scope/query-list/mode-window input. New candidates do not inherit old itemwise choices. CC-list/evidence-depth changes alone do not rerun prefilters.
 
-初筛改变查询后，旧样本查全率只属于旧查询及其样本，不转作新池指标；需要重新诊断时明确新评估版本，不因此自动开启五轮调优。初筛把 N 降到 W 以内也不证明原范围全部覆盖。完成本节点后仍须调用或有效复用官方 Screening。
+Old sample metrics belong only to their query/sample. New diagnosis needs an explicit evaluation version, not automatic five-round optimization. Reducing N below W does not establish original-scope completeness. Official Screening or valid reuse is still required.
 
-## 3. 调用 Screening 前选择窗口策略
+## 3. Window strategy before Screening
 
-W=1000 是本地候选获取计划的窗口，N 是对应搜索的实际命中数。先通过 search_patent 取数，再给 bulk_filter 材料；请求窗口不等于取得或处理数量。bulk_filter 一次同步返回分析结果，逐项核对对象覆盖并记录缺项。
+W=1000 is a local retrieval-planning window; N is corresponding actual search hits. Retrieve with search then supply bulk_filter materials. Requested window, retrieved count and processed count differ. Reconcile synchronous results object by object.
 
-| 条件 | 处理 |
+| Condition | Action |
 |---|---|
-| 已知 N≤W | 没有已知的窗口超限；仍核对调用错误、回执和后端可见覆盖信息，不能仅凭 N≤W 声称逐件处理完整 |
-| N>W | 在 CC 前采用明确的有限窗口复核范围，或执行有验证和工作量边界的分片／取数计划 |
-| N 未知 | 先取可用计数及窗口证据；仍未知则按范围不明处理，不能假定全部已筛 |
+| Known N≤W | No known window overflow; still check errors/receipts/visible coverage before claiming complete processing. |
+| N>W | Adopt explicit limited-window review or a verified, workload-bounded sharding/retrieval plan before CC. |
+| Unknown N | Obtain available counts/window evidence; if still unknown, treat scope as unresolved, not fully screened. |
 
-窗口策略从需求卡复用：已明确快速评审／窗口抽查可继续，无需重复确认；用户要求完整范围且尚未选择有限窗口时，不能自行把它降格。可以先整理覆盖计划，不能先做 150 篇 CC 再说明截断。
+Reuse explicit quick-review/window-sampling decisions. Do not downgrade requested full scope without a choice. Prepare coverage first, not 150 CC analyses followed by a truncation disclaimer.
 
-需要补齐候选时，只用已连接官方能力：
+Use connected official capabilities only:
+- Shard executable queries by supported authorities/dates with verified union coverage and boundary/missing-value treatment. Overlap is allowed with deduplication/provenance. IPC is multivalued, not inherently disjoint; a few classes cannot silently omit the remainder.
+- Retrieve PNs through supported strategies and runtime pagination/offset limits. Boolean handles remain exclusive. Beyond reachable windows, use verified authorized shards or label a limited window, never a full list.
+- Batch actual materials into bulk_filter within runtime input limits and budget, saving inputs/full results/provenance. Documents cannot recover unsearched objects.
+- Estimate shard count, reachable bounds and budget first. Resolve a feasible plan before large work with unknown budget; do not recursively exhaust data or add unsupported technical exclusions merely to fit a window.
 
-- 可执行查询分片：以已支持的法域、日期等条件分解原查询，逐片校验；并集须覆盖原范围，包含边界／缺失值的处理。分片允许重叠，去重并记录来源；IPC 是多值，不能宣称天然互斥，也不能只选几个 IPC 丢掉余集。
-- 通过官方 Search 取得 PN：semantic、keyword、filter 及允许的组合或 Boolean 都按当次 `search_patent` schema 分页；页大小与可达偏移上限以运行时定义为准，记录实际取数边界。Boolean 句柄必须独占调用，不能同时传 semantic、keyword、filters 或 domain。超过可达窗口时按已确认字段做可核验覆盖的分片，或明确标为有限窗口；不能当完整名单。
-- bulk_filter 按实际候选材料分批提交，批量和输入长度按运行时限制及本次预算确定。记录每次分析的输入、完整结果及原始来源。显式材料分支不能补回未搜索对象。
-- 先列预计分片数、可达边界与预算。预算不明且需要大量调用时先确定可执行计划，不自动递归切分直到耗尽全部数据。不能仅为了塞入可达窗口而增加未经依据的技术排除条件。
+All hits from one query still do not prove 100% true recall; this addresses known-result window coverage only.
 
-即使完整取得原查询所有命中，也不证明真正查全率为 100%；此处解决的是已知查询结果的窗口覆盖。
+## 4. Preserve official Screening evidence
 
-## 4. 必须留下官方筛选证据
+New search paths require actual bulk_filter or valid old receipts for the same proposal/scope/query/mode. Save tool, full credential-free request, input version, response, success state, query/window and returned list. Narrative completion or search/semantic ranking cannot replace receipts.
 
-新建检索路径必须实际调用 `bulk_filter`，或引用同方案／范围／查询／模式的有效旧回执。保存工具名、完整请求参数（不含凭据）、输入版本、回执文件、是否成功、查询／窗口、返回名单。不能用叙述“筛选完成”或搜索／语义排序结果替代回执。
+Use explicit instruction/reference and all_claims. Check material retrieval/evidence scope individually; do not assume undeclared IPC/similarity subprocesses. Rescreen saved actual materials with explicit revised criteria and new request versions. User-directed company/module/experience rules may guide rescreening with old/new pools and rationale; field prefilters never replace Screening. Retain remainder for priorities and exclusions for hard scope. IPC, semantic scores, context and unknowns alone do not justify exclusion.
 
-筛选按明确 instruction 和 reference 判断，主流程显式 scope="all_claims"。逐项核对材料是否取得及证据范围；不假定工具执行了未声明的 IPC／相似度子流程。需要复筛时对保存的实际材料明确调整条件，另建请求版本。
+Explicit direct comparison of named patents may enter 7 with “Screening not executed: specified-object comparison.” Generic lists/search results/supplier reports do not automatically qualify. Pure review of existing CC may reuse old results.
 
-可以按客户明确的公司、模块或经验规则定向复筛，保存原池／新池和规则依据。字段初筛按第2.5节，不能用它替代 Screening；优先分组保留余集，明确的范围限定另记未纳入部分。IPC、语义分数、行业背景或未知事实不能单独成为无据排除条件。
+Keep hits, requested window, returned candidates, selected count and actual CC count distinct. If a bare list omits processed counts/exclusion reasons, state “Not returned”; 1000−150 does not prove 850 excluded. Returning 150 does not prove only those deserve attention.
 
-客户明确要求直接比对指定专利时可从 Step 7 接入，标 `Screening 未执行（指定对象直接比对）`；一般候选清单、搜索结果或供应链报告不自动获得这个例外。已有 CC 的纯复核可复用旧结果。
+## 5. Step 6.5 — Independent strategy interaction
 
-只写可证实数字：命中数、请求窗口、已返回候选数、选定数及实际 CC 数分别记录。裸名单不返回实际处理数和排除理由时写“工具未返回”，不能由 1000−150 推导已排除 850 件。筛选返回 150 件也不证明只有这 150 件值得关注。
+State chain: `Screening success → awaiting_user_strategy → user_confirmed → optional full-text review → batched CC`. All/some applies to returned Screening objects, not the earlier search pool. No fixed total; ≤10 per batch is local verification, not an API limit.
 
-## 5. Step 6.5：独立交互策略
+Two independent choices may be answered together:
+- CC scope: all current catalogue, or some by assignee/status/authority/manual selection/explicit combination.
+- Evidence depth: full-description acquisition/analysis before CC, or no advance full-description analysis while retaining complete claims and necessary interpretive evidence.
 
-**状态链：`Screening 成功 → awaiting_user_strategy → user_confirmed → 按需全文分析 → 分批 CC`。** 这里的全部／部分明确作用于 Screening 返回对象，不改变更早的原始检索池。没有固定总额；每批最多 10 是本地核验编排规则，不是接口声明的上限。
+Fulltext works with either scope. Wait for missing choices; default neither to all nor first ten. Explicit “all 150, no advance fulltext” needs no itemwise re-confirmation.
 
-### 两个独立决定，可一次回答
+### Catalogue and partial selection
 
-| 决定 | 选项及含义 |
-|---|---|
-| CC 范围 | **全部**：采用当前完整目录；**部分**：按申请人、法律状态、法域、手动勾选或明确组合选择 |
-| 证据深度 | **全文增强**：CC 前取得并分析所选对象的说明书全文；**不预先全文增强**：仍取得完整权项并按需补关键解释证据 |
+- Include all returned candidates in actual source order with provenance. Group order is not global risk rank. Deduplicate cross-group IDs while preserving locations; do not merge distinct national family rights. Do not force new Screening merely for selection UI.
+- Rows show stable ID, PN, title, assignee, jurisdiction/status and original order; abstracts may expand. Fetch metadata under tool rules, retaining unknown rows. Distinguish exact/standardized names, owner/applicant, company-tree scope and status source/date. Current tree data does not establish all descendants.
+- Clarify AND/OR and assignee matching. Current UI uses OR within a field, AND across fields; text search changes display only. UI supports assignee/status/authority/manual choices; other rules can be recorded in dialogue as reviewable IDs.
+- Unknown/unverified metadata does not automatically fail filters. Preview conservatively retains potentially matching unknowns for review; users may explicitly include/exclude them. Unselected means not in this CC, not no risk.
+- Before confirmation show total/selected count and list, conditions/unknowns, batches ≤10 and evidence option. Resolve actual budget/workload conflicts without invented prices/times or automatic truncation.
+- Resolve one-authority-dominated multi-market windows first under sections 1–3. Selecting all cannot recover unsearched countries/window-external objects.
 
-全文增强不是与全部／部分互斥的第三条路径；两类范围都可以开启。默认等待客户决定，不默认全部、不默认前 10。客户明确“全部150篇、不预先全文”后直接落实，不能再要求逐篇勾选或多次确认。
+### Local helper (not MCP)
 
-### 目录与部分选择
-
-- 实际返回多少就提供多少，按完整结果的实际来源顺序排列并保留定位，分组结果不冒充全局风险排名。跨组按 ID 去重并保留各处位置；同族不同国家的权利不合并掉。无需为了用户选片强制重跑 Screening。
-- 行包含稳定编号、PN、标题、申请人、法域／法律状态与原始顺序；摘要可展开。用[工具使用要点](tool-usage.md)中的候选信息工具补显示信息，缺失保留未知行。申请人名称精确／标准化、当前权利人与原申请人、公司树范围、法律状态来源／时间不可混同。当前公司树连接只证明所选公司、直接父公司和根公司；不得据此声称已覆盖全部子公司或 descendants。
-- 部分选择先明确条件是 AND 还是 OR、申请人如何匹配。当前页面按同字段多个值 OR、跨字段 AND；文本搜索只查找显示内容，不代表法律／技术排除。UI 支持申请人、法律状态和法域条件，以及勾选；其他规则在对话中明确并保存可复核的 ID 集合。
-- 元数据缺失或状态未核对的对象，不能自动当作不满足条件。过滤预览保守保留可能符合的未知项并标待核；客户可明确勾选／排除这些对象。任何筛去仅表示本次 CC 策略未纳入，不是无风险。
-- 确认前展示全部候选数、将进入 CC 的数量与名单、条件与未知项、每批≤10的计划，以及全文选项。采用预算不足或工作量与用户预期冲突时解决具体冲突，不臆造精确费用／时长、不擅自截为10篇。
-- 多市场联合窗口被单一受理局占据时，先按第1–3节落实覆盖；“全部候选进入 CC”不能补回窗口外或未检索国家。
-
-### 本地辅助脚本（不是 MCP）
-
-先读完各 bulk_filter 任务的全部结果并核对提交集合，再保存本地 `step6-final.json`；以下是选择脚本的输入格式，不是 MCP 返回结构：
+Read every bulk_filter result fully and reconcile submissions before writing local `step6-final.json`. This is script input, not a tool response schema:
 
 ```json
 {
   "schema_version": "fto-screening-evidence-1",
   "results_complete": true,
-  "sources": [{"path": "/绝对路径/bulk-filter-result.json", "sha256": "实际文件SHA-256"}],
-  "submitted_patent_ids": ["真实内部ID"],
+  "sources": [{"path": "/absolute/path/bulk-filter-result.json", "sha256": "actual-file-sha256"}],
+  "submitted_patent_ids": ["actual-internal-id"],
   "records": [{
-    "patent_id": "真实内部ID",
-    "pn": "核对后的PN，可为空",
+    "patent_id": "actual-internal-id", "pn": "verified-PN-or-empty",
     "decision": "retained",
-    "evidence_refs": [{"source_index": 1, "pointer": "/实际结果路径"}]
+    "evidence_refs": [{"source_index": 1, "pointer": "/actual/result/path"}]
   }]
 }
 ```
 
-sources 保存真实任务回执与读取的结果文件，不能以自行编写的判断冒充工具结果。pointer 是对应 JSON 源文件中的真实 JSON Pointer；嵌套文本 JSON 可单独解析保存并保留原始回执。所有源文件都留散列，映射记录每一提交对象，不能只填推荐 Top K；只有确认分析结束、同步回执或下载结果完整且身份覆盖一致才填 results_complete=true。
+Sources are real receipts/read result files, never locally invented tool judgments. Pointers are real JSON Pointers into those files. Nested text JSON may be separately parsed/saved with original receipts retained. Hash every source, map every submitted object rather than top K, and set results_complete only after completion/full reading/identity coverage checks.
 
-decision 是本地规范化处置：retained（保留）、excluded（有证据排除）、unknown（待核保留）、failed（处理失败）。根据实际判断和证据映射，不能默认 unknown 或 failed 为 excluded。每条必须有真实证据引用；排除需有明确依据，脚本只检查引用存在，不判断理由是否成立。记录完整结果，再将保留与未知对象供用户选择；失败和未解析身份先解决，不删掉失败记录骗过校验。
+Local decisions: retained, excluded with evidence, unknown retained for review, failed. Map actual judgments/evidence; unknown/failed cannot default to excluded. Every row needs actual evidence; the script checks references, not exclusion validity. Record all results, then expose retained/unknowns. Resolve failures/unparsed identities, never delete failed rows to pass validation.
 
-`prepare` 准备完整目录和未选策略页面：
 ```bash
-python3 scripts/select_cc.py prepare --screening /绝对路径/step6-final.json --case-id 案件编号 --input-version v1 --scope '实际国家、检索受理局、窗口及未覆盖范围' --language zh --out /绝对路径/cc-catalog.json --html /绝对路径/cc-select.html
+python3 scripts/select_cc.py prepare --screening /absolute/path/step6-final.json --case-id case-id --input-version v1 --scope 'Actual countries, authorities, window and gaps' --language en --out /absolute/path/cc-catalog.json --html /absolute/path/cc-select.html
 ```
-执行者还须核对本地 decision 与原始逐项判断和证据一致；脚本不验证这一语义映射。页面将 unknown 标为筛选待核，不隐藏对象。
 
-元数据可加 `--metadata`，结构为 `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}`；多份本地筛选记录重复 `--screening`，各自保留原始结果来源，不伪造工具合并回执。zh/en 页面之外的交付语言须先本地化。
+The operator verifies semantic mapping to original judgments. Unknown rows remain visible. Optional metadata: `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}` via --metadata. Repeat --screening for multiple normalized records with their own provenance, not a fabricated merged official receipt. Localize other requested UI languages beyond existing zh/en before delivery.
 
-用户实际回复或提交页面生成的 JSON 后：
+After actual user reply or submitted UI JSON:
+
 ```bash
-python3 scripts/select_cc.py confirm --catalog /绝对路径/cc-catalog.json --choice /绝对路径/user-choice.json --user-action /绝对路径/真实用户回复.txt --out /绝对路径/cc-selection.json
-python3 scripts/select_cc.py validate --catalog /绝对路径/cc-catalog.json --selection /绝对路径/cc-selection.json --batch 1
+python3 scripts/select_cc.py confirm --catalog /absolute/path/cc-catalog.json --choice /absolute/path/user-choice.json --user-action /absolute/path/actual-user-reply.txt --out /absolute/path/cc-selection.json
+python3 scripts/select_cc.py validate --catalog /absolute/path/cc-catalog.json --selection /absolute/path/cc-selection.json --batch 1
 ```
-选择包为 `fto-cc-choice-3`，包含目录散列、`strategy=all/subset`、`selected_patent_ids`、`evidence_mode=claims/fulltext`；部分选择另存 `subset_method=manual/filters` 和条件。全部策略要求集合等于完整目录；没有任一决定不能自动生成可提交批次。脚本生成有序批次，每批≤10；全文模式的 `validate` 还需 `--evidence`，具体见全文分析参考文件。
 
-脚本校验本地格式、全部提交身份、结果与来源文件散列、证据定位、选择集合；不认证真人、全部服务端结果已读全、排除理由、市场覆盖或法律判断。不得代造实际用户回复。已有真实选择可复用其名单，只补问尚未明确的全文决定并保存对应记录；自动选片不能冒充用户选择。
+Choice schema `fto-cc-choice-3`: catalogue hash, strategy=all/subset, selected_patent_ids, evidence_mode=claims/fulltext; subsets also retain subset_method=manual/filters and conditions. All must equal the whole catalogue. Missing either choice prevents runnable batches. Ordered batches contain ≤10; fulltext validation also needs --evidence under the full-text reference.
 
-目录、方案或范围变化后保存新版本并复核受影响策略；筛选条件可复用，但新候选不自动取得原有逐项选择授权。仅证据深度改变时不重跑检索和 Screening；已完成官方 CC 可复用，新增说明书证据改变解释时复核相关行并记录意见变化，若需工具采用新增材料／解释要求，另建明确的 input.documents／instruction 请求并核对实际回执；不得仅因重调就宣称证据已被采用。
+The script validates format, all submitted identities, source/result hashes, pointers and selection sets. It cannot authenticate humans, full server-result reading, exclusions, market coverage or legal opinions. Never fabricate actual replies. Reuse real choices and ask only missing fulltext decisions; automated picks are not user choices.
 
-## 6. 交接与交付
+Catalogue/proposal/scope changes create versions and require affected strategy review. Criteria may be reused, but new candidates do not inherit itemwise authorization. Evidence-depth-only changes do not rerun search/Screening. Reuse completed official CC; new description evidence changing interpretation requires row review and opinion history. If backend adoption is needed, submit explicit new documents/instruction and check actual receipts; rerunning alone does not prove adoption.
 
-进入 Step 7 前显示：`实际国家／检索语言／未覆盖地区｜采用的初筛条件及边界（如有）｜N｜窗口 W｜Screening 返回 M｜全部／部分及实际数量｜全文选项与准备状态｜批次计划｜真实用户决定`。已确认内容不反复询问。未定策略只能交付候选和问题，不声明 CC／报告完成。
+## 6. Handoff and delivery
 
-全部入选对象均做规定的原文／译文强证据 CC，不按本地风险意见省略对象。未选对象保留清单，标“未纳入本次 CC”；入选但未完成对象标具体原因，不填低风险。
+Before 7 show countries/search languages/gaps, prefilter scope if any, N/W, returned M, all/partial/count, fulltext/readiness, batch plan and actual user decision. Do not re-ask settled matters. Pending strategy permits candidates/questions, not CC/report completion.
 
-Step 8 只使用与采用名单按 ID 一致的官方结果并保留原字段；全文证据和本地复核另存。统计分母是采用对象，不能把全部返回候选完成 CC 写成全部检索命中或全部市场风险已评估。
+Every selected object gets the required original/translation/evidence CC regardless of local risk opinion. Retain unselected lists labeled “Not included in this CC”; selected unfinished objects need concrete reasons, never low-risk placeholders.
+
+Step 8 uses ID-matched official results for the adopted list with original fields unchanged; store full-text/local review separately. Denominators are adopted objects. CC completion on returned candidates is not completion of all hits or markets.

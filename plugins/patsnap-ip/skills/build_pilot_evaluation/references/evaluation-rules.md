@@ -1,55 +1,55 @@
-# 统计与评价口径
+# Measurement and evaluation rules
 
-## 范围和证据
+## Scope and evidence
 
-先依据所属插件清单引用的 MCP 配置建立服务范围，再按客户端提供的实际来源关联工具；当前服务为 `patsnap-ip`。服务别名或工具命名空间须有可核对的映射，同名工具、同品牌其他 MCP、由本 Skill 调用过的外部工具均不自动纳入。归属不明的请求不进入统计或明细，只说明归属缺口和受限结论，不推定其属于本插件。无需为确认来源执行新的业务调用。
+Establish service scope from the MCP configuration referenced by the owning plugin manifest, then attribute tools using actual client provenance. The current service is `patsnap-ip`. Aliases/namespaces require a verifiable mapping. Identical names, shared branding and external tools used by this skill do not establish membership. Exclude unattributed requests from counts and details; disclose attribution gaps and resulting limits. Do not run new business calls just to establish provenance.
 
-以下次数、耗时、状态、任务、质量和费用规则只作用于已确认属于本插件 MCP 的调用。其他 MCP、内置工具与本地工具完全排除，不另建外部工具评价表。其返回内容最多作为本插件输入或结果使用的上下文；不因依赖关系将外部工具纳入。
+All count, duration, status, task, quality and cost rules below apply only to attributed plugin MCP calls. Exclude other MCP, built-in and local tools entirely; do not create an external-tool evaluation table. Their output may supply context for plugin inputs/adoption. Dependencies do not expand scope.
 
-记录来源、会话起止位置、时间与时区，以及完整／部分／无法判断的覆盖状态。范围内没有调用且记录完整时请求数为 0；记录缺失时写已观察到的数量或“至少 N 次”，不冒充全量。来源中的真实调用 ID 优先作为证据定位；无 ID 时可编号 C001 等，但说明是本地编号并保留原消息位置。
+Record provenance, session boundaries, timestamps/timezone and complete/partial/unknown coverage. Complete records with no in-scope calls mean zero; missing records mean observed counts or “at least N,” not exhaustive totals. Prefer real source call IDs. Otherwise assign local C001-style IDs, explicitly labeled and mapped to original messages.
 
-一个请求的多个事件（开始、增量、完成）按相同调用 ID 合并；不能因参数相同合并不同请求。ID 可能在不同会话或子任务重复时使用来源和 ID 的组合。工具结果和任务状态更新应归入对应请求，不另计请求。Skill 的读取／执行流程与实际工具请求分开，不能把一次 Skill 使用等同于一次 API 调用。
+Merge start/incremental/completion events with the same call ID. Do not merge separate requests just because their parameters match. Where IDs repeat across sessions/subtasks, use provenance plus ID. Attach results and task status updates to their request; they are not additional requests. Skill loading/execution is distinct from tool requests: one skill use is not one API call.
 
-## 次数
+## Counts
 
-| 项目 | 口径 |
+| Item | Convention |
 |---|---|
-| 实际工具请求 | 每次发起记 1；失败、取消和重试均计入。仅计划或提及工具不计 |
-| 业务任务 | 按业务任务标识关联；同一任务的提交、轮询、分页读取不拆成多个任务 |
-| 重试 | 有关联或明确上下文证据的再次尝试；参数相同不自动证明重试 |
-| 轮询 | 为取得已提交任务状态而发起的请求；正常等待不自动判浪费 |
-| 分页 | 获取下一页的请求；单次流式分片不作为分页调用 |
-| 批处理 | 一次请求与处理对象数分别记录；100 个对象不是 100 次请求 |
-| 子调用 | 只纳入可确认属于本插件 MCP 的工具请求；父调用在范围内不代表所有子调用都在范围内 |
-| 复用 | 使用已有结果而未发起请求时，不增计请求；说明复用对象即可 |
+| Actual tool request | Count each issued request once, including failures, cancellations and retries; exclude planned or merely mentioned calls. |
+| Business task | Link by task identity; submission, polling and page retrieval do not create separate business tasks. |
+| Retry | Requires a relationship or explicit contextual evidence; matching parameters alone are insufficient. |
+| Polling | Requests for an already submitted task's status; normal waiting is not automatically waste. |
+| Pagination | Requests for subsequent pages; streaming chunks are not pagination calls. |
+| Batch | Record request count and object count separately; 100 objects are not 100 requests. |
+| Child call | Include only attributable plugin MCP requests; an in-scope parent does not make all children in scope. |
+| Reuse | Using an existing result without a request adds no count; identify the reused result. |
 
-默认总数采用客户端暴露的本插件 MCP 工具请求层。本地或外部编排包装调用不计数，其内部可识别的本插件 MCP 请求分别计数；混合批次中的其他请求排除。MCP 服务内部的后端请求不另计为客户端工具请求，可作为解释该工具返回结果的背景，不扩展为内部依赖工具评价。没有子请求记录时不根据包装调用推断数量或把整个包装耗时分配给插件。
+Default totals use the client-exposed plugin MCP request layer. Do not count local/external wrappers; count their identifiable in-scope MCP requests individually and exclude other requests in mixed batches. Backend requests inside an MCP service are not extra client tool requests. They may explain output but do not expand evaluation to internal dependencies. Without child records, do not infer counts or allocate the wrapper's entire duration to this plugin.
 
-执行状态使用互斥分类：成功、失败、取消、未完成、未知。请求总数应等于这些状态之和。重试、轮询、分页是附加分类，可能重叠，不能再相加作为请求总数。状态未返回或含义不明时不可推定成功。
+Execution states are mutually exclusive: success, failed, cancelled, pending, unknown. Their sum must equal the request total. Retry/polling/pagination are overlapping additional classifications and must not be added to totals. Missing/ambiguous status cannot imply success.
 
-如展示成功率，默认分母为同一层已知完成结果的请求（成功 + 失败），同时展示分子、分母及取消／未完成／未知数量，注明这是请求执行成功率。业务成功率须另有任务完成判定；不把传输成功或 HTTP 成功直接作为任务完成。
+If showing success rate, default denominator is known completed outcomes at the same layer: success + failed. Show numerator, denominator and cancelled/pending/unknown counts, labeled request execution success rate. Business success needs separate completion criteria; transport or HTTP success does not establish business completion.
 
-## 时间
+## Time
 
-- 单次耗时取记录中的持续时间，或同一时钟和时区下的结束减开始；异常时间写未知并说明。
-- 工具累计耗时只加同一层、已知耗时的请求，注明有耗时记录的请求数／总数。缺少部分记录时不能称完整累计耗时。
-- 会话起止时间仅用于定位评估范围，不作为插件耗时指标。不得把外部工具耗时或整段会话经过时间归因于本插件。
-- 工具活动时长可按该层调用时间区间的并集计算；并行调用不重复计算重叠区间，且不把这一时长当作会话总时间。
-- 仅报告能归属于本插件的执行或等待耗时；其他工具、客户端模型生成和人工操作不单独评价。跨工具重叠也不从本插件请求的实际持续时间中扣除，插件活动时长只取范围内区间并集。
-- 有未结束请求时，已观察到的等待时长与最终完成耗时分开。
+- Use recorded duration or end minus start on the same clock/timezone. Mark anomalous times unknown and explain.
+- Sum only known durations at the same request layer. Show requests with duration / total requests; incomplete coverage is not full cumulative duration.
+- Session boundaries locate scope, not plugin duration. Never attribute external time or total session elapsed time to the plugin.
+- Plugin activity duration may use the union of in-scope intervals, avoiding double-counted parallel overlap. It is not total session duration.
+- Report only attributable execution/waiting time. Do not separately evaluate other tools, client model generation or human actions. Do not subtract overlap with other tools from actual plugin-request durations; activity time uses only the union of in-scope intervals.
+- Separate observed waiting time for unfinished requests from final completion duration.
 
-## 结果与成效
+## Results and effectiveness
 
-每项本插件承担的业务结果记录预期、实际产物、完成状态、采用情况、证据和限制。工具成功返回空集合可以是有效结果；提交成功但未取回结果属于业务未完成；返回成功但部分对象失败属于部分完成。完整记录中没有本插件 MCP 调用时，计数为 0，相关过程、结果和成效为不适用；即便其他工具已完成用户目标，也不据此评价本插件成功或失败。
+For each assigned plugin outcome, record expected/actual artifact, completion, adoption, evidence and limits. A successful empty result may be valid. Submission without retrieved results is incomplete business work; successful returns with failed objects are partial completion. Complete records with no plugin MCP calls mean zero counts and not-applicable process/results/value, regardless of whether external tools fulfilled the user's goal.
 
-评价以当时可知信息及用户最后确认的范围为依据，不事后要求 Agent 完成未授权或未要求的范围。用户中途取消不直接记为工具失败。重点关注需求遗漏、参数／范围错误、证据未读全、结果错误接力、重复处理与未经支撑的结论。
+Evaluate information known at the time and the user's last confirmed scope. Do not retrospectively demand unauthorized/unrequested work. User cancellation is not inherently tool failure. Focus on missed requirements, wrong parameters/scope, unread evidence, incorrect result handoffs, duplicate processing and unsupported conclusions.
 
-每个问题至少包含事实、证据定位、对目标的影响和可执行改进。严重程度按影响：高＝影响关键结论或主要交付；中＝可局部修复且不推翻主要结果；低＝呈现或轻微效率问题。不依据记录缺失直接判定实际过程错误，而是限制可评价范围。
+Every issue needs facts, evidence location, impact and actionable improvement. Severity: high affects key conclusions/main delivery; medium is locally repairable without overturning main results; low concerns presentation/minor efficiency. Missing records limit evaluation; they do not prove execution defects.
 
-## 用量、费用与基线
+## Usage, cost and baselines
 
-只汇总本插件 MCP 工具请求实际归属的用量与费用。工具服务返回的可归属模型用量可作为该工具成本依据；客户端整体模型用量、其他服务费用、会话总账及文档生成成本不纳入，也不按次数比例分摊。累计快照和单次用量不能重复相加；已包含在工具总价中的内部成本不重复计费。token 数缺失不填零，不从字数推导精确 token；费用不同币种不得直接合计。
+Aggregate only usage/cost attributable to plugin MCP requests. Attributable model usage returned by the service may support that tool's costs. Exclude client-wide model usage, other services, session totals and document-generation costs; do not allocate by call share. Avoid double-counting cumulative snapshots and individual usage, or internal costs already included in tool prices. Missing tokens are unknown, not zero; character counts cannot establish exact tokens. Do not sum different currencies directly.
 
-实测费用与估算费用分列。估算需写明输入／输出／缓存等实际适用项的数量、单价及版本或日期、币种和计算公式，不把未计价部分当作免费。缺少单价时可只报告用量与次数。
+Separate measured and estimated cost. Estimates disclose applicable input/output/cache quantities, unit prices and version/date, currency and formula. Unpriced components are not free. Without prices, report usage/counts only.
 
-效率或成本收益只与目标、范围、质量要求相当的基线比较。节省率为（基线值 − 本次值）／基线值，要求基线大于 0 且口径一致。缺乏基线时写“无法比较”，不虚构人工耗时、准确率、召回率或 ROI。
+Compare efficiency/cost only with a baseline of equivalent objectives, scope and quality. Savings = (baseline − current) / baseline; the baseline must be positive and measurement conventions identical. Without a baseline, state “Unable to compare”; do not invent manual effort, accuracy, recall or ROI.

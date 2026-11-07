@@ -9,19 +9,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 STATUSES = {
-    "success": ("成功", "#187B68"),
-    "failed": ("失败", "#BD4D43"),
-    "cancelled": ("取消", "#A96C13"),
-    "pending": ("未完成", "#3D6FA4"),
-    "unknown": ("未知", "#747D8C"),
+    "success": ("Success", "#187B68"),
+    "failed": ("Failed", "#BD4D43"),
+    "cancelled": ("Cancelled", "#A96C13"),
+    "pending": ("Pending", "#3D6FA4"),
+    "unknown": ("Unknown", "#747D8C"),
 }
 BUSINESS_STATUSES = {
-    "queued": "排队中", "running": "运行中", "complete": "完成", "partial": "部分完成",
-    "failed": "失败", "unknown": "未知", "not_applicable": "不适用",
+    "queued": "Queued", "running": "Running", "complete": "Complete", "partial": "Partial",
+    "failed": "Failed", "unknown": "Unknown", "not_applicable": "Not applicable",
 }
 ADOPTION_STATUSES = {
-    "adopted": "已采用", "partial": "部分采用", "not_adopted": "未采用",
-    "pending": "待采用", "unknown": "未知", "not_applicable": "不适用",
+    "adopted": "Adopted", "partial": "Partially adopted", "not_adopted": "Not adopted",
+    "pending": "Pending adoption", "unknown": "Unknown", "not_applicable": "Not applicable",
 }
 
 
@@ -97,7 +97,7 @@ def select_rows(rows, metric, limit=6):
         return ordered
     tail = ordered[limit:]
     return ordered[:limit] + [{
-        "label": f"其余 {len(tail)} 种工具合计",
+        "label": f"Other {len(tail)} tools combined",
         **{key: sum(row[key] for row in tail) for key in ("count", "known", "seconds")},
     }]
 
@@ -105,6 +105,9 @@ def select_rows(rows, metric, limit=6):
 def load_font(size, custom_path=None):
     candidates = [custom_path] if custom_path else [
         "/Library/Fonts/Arial Unicode.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "C:/Windows/Fonts/arial.ttf",
         "/System/Library/Fonts/STHeiti Light.ttc",
         "C:/Windows/Fonts/msyh.ttc",
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
@@ -114,12 +117,12 @@ def load_font(size, custom_path=None):
         if candidate and Path(candidate).is_file():
             try:
                 font = ImageFont.truetype(str(candidate), size)
-                # A Latin-only font renders these as identical missing-glyph boxes.
-                if len({(font.getmask(c).size, bytes(font.getmask(c))) for c in "本报告专利"}) == 5:
+                # Confirm basic Latin glyphs; a custom font can support other output languages.
+                if len({(font.getmask(c).size, bytes(font.getmask(c))) for c in "Ab1Wm"}) == 5:
                     return font
             except (OSError, ValueError):
                 continue
-    raise ValueError("No usable Chinese font found; supply --chart-font for both document and charts")
+    raise ValueError("No usable report font found; supply --chart-font for both document and charts")
 
 
 def number(value):
@@ -137,21 +140,21 @@ def render_dashboard(data, font_path=None):
     height = count_y + 140 + max(len(counts), len(durations)) * row_height
     image = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(image)
-    fonts = {size: load_font(round(size * 1.35), font_path) for size in (21, 23, 25, 29, 42)}
+    fonts = {size: load_font(round(size * 1.15), font_path) for size in (21, 23, 25, 29, 42)}
 
     def text(x, y, value, size=25, color="#192638"):
         draw.text((x, y), value, font=fonts[size], fill=color)
 
     partial = data["coverage"] != "complete"
-    text(35, 8, "已观察到的插件请求" if partial else "插件请求总数", 23)
+    text(35, 8, "Observed plugin requests" if partial else "Total plugin requests", 23)
     text(35, 43, str(facts["count"]), 42)
-    text(535, 8, "执行状态", 23)
-    text(535, 50, f"成功 {facts['statuses']['success']}  /  失败 {facts['statuses']['failed']}", 29)
-    text(1080, 8, "已知累计耗时", 23)
-    text(1080, 43, f"{number(facts['seconds'])} 秒" if facts["known"] else "未知", 42)
-    text(1080, 115, f"耗时记录 {facts['known']}/{facts['count']}", 21, "#536174")
+    text(535, 8, "Request status", 23)
+    text(535, 50, f"OK {facts['statuses']['success']}  /  Failed {facts['statuses']['failed']}", 29)
+    text(1080, 8, "Known cumulative time", 23)
+    text(1080, 43, f"{number(facts['seconds'])} s" if facts["known"] else "Unknown", 42)
+    text(1080, 115, f"Timing coverage {facts['known']}/{facts['count']}", 21, "#536174")
 
-    text(35, 150, "执行状态分布", 29)
+    text(35, 150, "Request status distribution", 29)
     x = 35
     for key, (_, color) in STATUSES.items():
         count = facts["statuses"][key]
@@ -200,27 +203,27 @@ def render_dashboard(data, font_path=None):
             draw.line((x, start - 6, x, start + len(rows) * row_height - 15), fill="#E3E8EE", width=2)
         for index, row in enumerate(rows):
             top = start + index * row_height
-            label = code_map.get(row["label"], "其余")
+            label = code_map.get(row["label"], "Other")
             text(origin, top, label, 25)
             unknown = metric == "seconds" and row["known"] == 0
             if unknown:
-                text(left, top, "未知", 25, "#747D8C")
+                text(left, top, "Unknown", 25, "#747D8C")
             else:
                 length = (right - left) * row[metric] / upper
                 if length:
                     draw.rectangle((left, top + 5, left + length, top + 32), fill=color)
                 else:
                     draw.line((left, top + 5, left, top + 32), fill=color, width=3)
-            label = (f"{row['count']} 次" if metric == "count" else
-                     "未知" if unknown else number(row['seconds']) + " 秒")
+            label = (f"{row['count']} calls" if metric == "count" else
+                     "Unknown" if unknown else number(row['seconds']) + " s")
             text(origin + 555, top, label, 23)
             if metric == "seconds":
-                text(origin + 555, top + 36, f"{row['known']}/{row['count']} 有耗时", 21, "#536174")
+                text(origin + 555, top + 36, f"{row['known']}/{row['count']} timed", 21, "#536174")
 
-    bars(counts, 35, "按工具调用次数  次", "count", "#3A71AE")
-    bars(durations, 835, "已知累计耗时  秒", "seconds", "#358576")
+    bars(counts, 35, "Calls by tool", "count", "#3A71AE")
+    bars(durations, 835, "Known cumulative time  s", "seconds", "#358576")
     if partial:
-        text(35, height - 38, "部分记录，非会话全量", 21, "#536174")
+        text(35, height - 38, "Partial records; not the complete session", 21, "#536174")
     buffer = io.BytesIO()
     image.save(buffer, format="PNG", dpi=(220, 220))
     buffer.seek(0)

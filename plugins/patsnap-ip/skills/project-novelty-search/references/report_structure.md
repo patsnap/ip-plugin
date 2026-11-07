@@ -1,235 +1,134 @@
-# 立项审查报告结构规范
+# Project initiation review report structure
 
-报告按以下九大章节顺序生成，所有表格必须保留完整数据行，不得省略。
+Generate these nine chapters in order. Preserve complete table rows; do not omit data. Title: `{{project_name}} — Project initiation review reference report`. Default authored text to English, retaining source originals and following explicit language requests.
 
----
+## Method statement
 
-## 报告标题
+State intended standards and actual verification. Claim reliance on a clause only after obtaining applicable text and performing the analysis. Framework sources to verify, not assumptions about fixed TRL/indicator systems: GB/T 39551-2020 patent navigation; GB/T 22900-2022 research-project evaluation (verify maturity method separately); GB/T 44731-2024 technology-achievement/value evaluation.
 
-格式：`{{project_name}} 立项审查参考报告`
+## 1. International industry and technology trends
 
-## 评估方法说明
+1.1 Development stages (emerging/growing/rapid expansion/mature), 20-year global filing trend with supported inflection points/events, current lifecycle stage.
 
-说明拟参考的标准及本次已核验程度；只有取得适用条款并完成对应分析才能称“依据该条款”。以下为待核对的框架来源，不预设其包含某套TRL等级或固定指标：
-- GB/T 39551-2020《专利导航指南》研发活动类导航方法框架
-- GB/T 22900-2022《科学技术研究项目评价通则》项目评价框架，具体成熟度方法另核
-- GB/T 44731-2024《科技成果评估规范》技术价值评估指标体系
+1.2 Core branches: table of branches/counts. Population class data comes from field_analysis with overlapping classifications, not exclusive shares; custom branches use annotated retrieved samples with scope. Compare routes, strengths/weaknesses/applications.
 
----
+1.3 Global Top 10 assignees with counts/shares under disclosed conventions; 2–3 sentences on each leader's focus/strategy. Identify evidenced leaders, fast followers and entrants.
 
-## 一、国外产业技术现状与发展趋势
+1.4 Emerging hotspots over 3–5 years and supported next-generation outlook.
 
-### 1.1 技术发展历程与趋势
-- 技术发展阶段判断（萌芽期/成长期/爆发期/成熟期）
-- 近20年全球专利申请量趋势，标注关键拐点及技术事件
-- 当前技术生命周期阶段判断
+## 2. Chinese industry and technology trends
 
-### 1.2 核心技术分支分布
-- 主要技术分支及专利数量（表格）：分类分布来自 `field_analysis` 全量统计，注明分类口径且多分类重叠、不按互斥占比呈现；课题自定义分支来自已取得记录的人工标注，注明样本范围
-- 各技术分支技术路线对比（优劣势、适用场景）
+2.1 Fifteen-year China filing trend, assignee types (companies/universities/institutes/individuals), key provinces/cities where data supports it.
 
-### 1.3 主要竞争主体分析
-- 全球 Top 10 申请人排名（专利数量 + 占比）
-- 头部申请人技术侧重和布局策略（每家2-3句）
-- 识别技术领先者、快速跟进者、新进入者
+2.2 Chinese Top 10 assignees, leading company/institute routes and industry-academic collaboration.
 
-### 1.4 技术发展前沿方向
-- 近3-5年新兴技术热点（申请增长最快的子领域）
-- 下一代技术方向预判
+2.3 Three-to-five material national/local policies, downstream demand and supply-chain maturity, with actual evidence or explicit gaps.
 
----
+2.4 Domestic/international indicator comparison and substitution opportunities/difficulties.
 
-## 二、国内产业技术现状与发展趋势
+## 3. Project innovation
 
-### 2.1 国内专利态势
-- 中国专利申请量趋势（近15年）
-- 国内申请人类型分布（企业/高校/科研院所/个人）
-- 地域分布（重点省市）
+### 3.1 Novelty: closest patents
 
-### 2.2 国内竞争格局
-- 国内 Top 10 申请人排名
-- 头部企业/科研院所技术路线对比
-- 产学研合作情况
+Table: Patent number | Assignee | Filing date | Legal status | Core solution | Difference from project | Infringement risk (chapter 5).
 
-### 2.3 政策与产业环境
-- 国家及地方产业政策（重点3-5项）
-- 下游应用场景及市场需求
-- 产业链配套成熟度
+List 3–5 closest key patents where available. Differences concern disclosure; risk comes separately from claim_coverage, status and geography in chapter 5. Each difference cites actual disclosure results/local verification. Include `proposal feature ID/quote | reference/publication date | source quote/location | disclosed/different/pending | basis/limits`. Keep documents independent and separate single-reference from multi-reference reasoning. Risk requires corresponding claims/status; patents not compared in chapter 5 remain pending.
 
-### 2.4 国内外技术差距分析
-- 关键技术指标国内外对比
-- 国产替代空间和难点
+### 3.2 Analogical evidence
 
----
+One or two evidenced applications of similar routes elsewhere, feasibility/reference value and transfer limits.
 
-## 三、课题创新性分析
+### 3.3 Quantitative benchmarking
 
-### 3.1 查新结论——关键竞争专利对比
+Table: Indicator | Mainstream level | Project target | Expected improvement | Source. Estimated targets are labeled “Project target; pilot validation required,” not measurements.
 
-表格列：专利号 | 申请人 | 申请日 | 法律状态 | 核心技术方案 | 与本课题区别 | 侵权风险等级（引用第5章）
+### 3.4 Preliminary innovation class
 
-列出3-5件最接近的关键专利。“与本课题区别”反映技术公开情况，依据 disclosure 比对；“侵权风险等级”依据第5章 claim_coverage 的权项覆盖、法律状态和地域覆盖，两者分开判断。
+Trace to proposal features, actual Screening and individual comparisons. Disclose unfinished work/coverage; no hits or report generation does not establish first invention. Where supported choose global first / China first / local improvement / follow-on imitation, with 2–3 sentences; otherwise pending.
 
-每件关键专利的“与本课题区别”须引用实际 disclosure 比对结果与核验意见，正文或本章附表给出：`方案特征ID及原句｜文献及公开日期｜文献原句与位置｜公开／差异／待核情况｜依据与限制`。各文献独立呈现，区分单篇公开与多文献联合分析。风险等级须引用第5章对应的权项与状态证据，不能由公开性匹配直接推算；该专利未进入第5章比对时标待核。
+## 4. IP objectives and portfolio
 
-### 3.2 关键类比证据
-- 类似技术路线在其他领域的成功案例（1-2个）
-- 可行性和参考价值说明
-- 类比适用边界
+4.1 Evidence-qualified gaps/opportunities and priorities by branch.
 
-### 3.3 先进性量化对标
+4.2 Table: Tier | Technical point | Claim direction | Urgency | Target market. P0 core, P1 important, P2 peripheral.
 
-表格列：技术指标 | 现有主流技术水平 | 本课题目标值 | 预期改善幅度 | 数据来源
+4.3 Proposed invention/utility-model/design portfolio size and overseas PCT/direct-country routes, explicitly planning estimates rather than existing assets.
 
-目标值为预估时标注"为课题目标值，需中试验证"。
+4.4 Core protection (layered claims/parameters) and peripheral defensive coverage.
 
-### 3.4 创新等级初判
+## 5. IP risk identification — preliminary FTO
 
-结论须回溯到方案特征、实际候选筛选及逐文献比对；未完成的分析和检索覆盖缺口明确披露，不能因没有命中或生成了报告而判断首创。
-- 选项：□全球首创 □国内首创 □局部改进 □跟踪模仿
-- 判断依据（2-3句）
+Use claim_coverage and local review, specifying implementation, markets/date, status, claim version and analyzed scope. Separate tool labels from local risk. Chapter 3 disclosure cannot substitute. Missing actual design/applicable claims/evidence means pending, not forced low risk.
 
----
+5.1 China: high-risk list (number/owner/status/risk/design-around points), medium-risk list and supported overall High/Medium/Low assessment.
 
-## 四、知识产权目标与布局规划
+5.2 Overseas: target-market high-risk objects and country/region differences.
 
-### 4.1 布局空间分析
-- 技术空白区和可布局方向
-- 按技术分支列出布局优先级
+5.3 Two or three supported design-around directions for high-risk patents and recommendations for deeper FTO investigation.
 
-### 4.2 分层布局建议
+> This is a preliminary project-planning assessment, not a formal legal opinion. Formal FTO advice requires a qualified patent lawyer.
 
-表格列：层级 | 技术点 | 权利要求方向 | 紧迫性 | 目标市场
+## 6. Market and commercialization
 
-层级分 P0（核心）、P1（重要）、P2（外围）。
+6.1 Sourced/year-labeled global size/CAGR, China size/growth and 5–10-year forecasts.
 
-### 4.3 专利组合规模预估
-- 预计发明专利数量
-- 预计实用新型/外观设计数量
-- 海外布局建议（PCT/直接进入重点国家）
+6.2 Downstream applications/demand shares and policy/cost/technology/environmental drivers.
 
-### 4.4 布局策略建议
-- 核心技术点保护策略（多层次权利要求、参数限定等）
-- 外围防御性布局
+6.3 Competition, project positioning and differentiation.
 
----
+6.4 Preliminary economics: evidenced royalty practices and a rough revenue range from target market/share/royalty assumptions. Label estimates, show source/assumptions/formula and separate from actuals. If market/input evidence is absent, state unavailable rather than outputting a range.
 
-## 五、知识产权风险识别（FTO初筛）
+## 7. Technology maturity
 
-本节引用 claim_coverage 的权项覆盖结果及本地复核，列明实施方案、市场／时点、专利状态、权项版本及分析范围。工具比对标签与本地风险意见分列，不用第3章 disclosure 结果替代。缺少实际方案、适用权项或关键证据时保留栏目并标待核，不强行给出低风险。
+7.1 Verify an applicable nine-level scale/project type against GB/T 22900-2022 where relevant; list each met/unmet criterion with project evidence. Assign a level only when evidence meets its gate. Missing prototypes/tests mean maturity gaps, not forced ratings. Targets are not validation.
 
-### 5.1 国内侵权风险初筛
-- 高风险专利清单（专利号、权利人、法律状态、风险等级、规避要点）
-- 中风险专利清单
-- 整体侵权风险等级（高/中/低）及理由
+7.2 Table: Development stage | Expected time | Key result | TRL.
 
-### 5.2 海外侵权风险初筛
-- 主要目标市场高风险专利筛查
-- 不同国家/地区风险差异
+7.3 Technical difficulties/uncertainties, failure risks and supported grades.
 
-### 5.3 风险规避方向建议
-- 高风险专利技术规避思路（2-3个方向）
-- 后续 FTO 深度调查建议
+7.4 Route feasibility and team/resource fit, each High/Medium/Low when supported, with overall judgment/actions.
 
-> 法律声明：本节为初步FTO评估，仅供立项参考，不构成正式法律意见。正式FTO分析须由执业专利律师出具。
+## 8. Project duplication
 
----
+8.1 Three-to-five similar organizational published patents/articles where available, similarity/differences and duplicate-project risk. Separate coverage of public outputs, public projects and supplied internal lists; public search is not exhaustive internal review.
 
-## 六、市场预测与产业化前景
+8.2 Publicly known comparable industry projects and project differentiation. Use actual featurewise evidence, not topic similarity alone.
 
-### 6.1 市场规模与增长趋势
-- 全球市场规模及 CAGR（标注数据来源和年份）
-- 中国市场规模及增速
-- 未来5-10年市场预测
+## 9. Overall recommendation
 
-### 6.2 应用场景与需求驱动
-- 主要下游应用领域及需求占比
-- 核心需求驱动力（政策/成本/技术/环保等）
+### 9.1 Summary
 
-### 6.3 竞争格局与市场定位
-- 市场竞争格局描述
-- 本课题技术定位
-- 差异化竞争优势
+Use these English labels for the converter's summary cards when a rating is supported:
+- Innovation: Strong / Moderately strong / Moderate / Weak
+- Market outlook: Good / Fairly good / Moderate / Poor
+- Infringement risk: High / Medium / Low
+- Technical feasibility: High / Medium / Low
 
-### 6.4 经济效益初估
-- 参考行业许可费率惯例
-- 基于目标市场规模和预期市占率的粗算收益区间
-- 标注“为初步估算，仅供参考”，并写明假设（市场规模来源、市占率依据、许可费率区间）和计算方法；市场规模等输入数据无来源时不输出该项收益区间，标“未取得”
+Unsupported dimensions remain Pending verification; do not force ratings merely to create cards.
 
----
+### 9.2 Initiation recommendation
 
-## 七、技术成熟度评估
+Before the recommendation, table: Decision dimension | Evidence/location | Judgment/pending | Decisive gap | How new evidence changes recommendation. Cover technical differences, implementability, maturity, IP risk, market basis and duplication. Average scores cannot erase decisive gaps.
 
-### 7.1 TRL等级判定
-- 判定依据参照 GB/T 22900-2022，按项目类型（基础研究／应用研究／开发等）选用对应的9级量表，写明所用量表类型
-- 逐级列出已满足和未满足的条件及项目证据位置；只有证据满足相应等级的门槛时才赋级
-- 缺少样机／试验材料时列成熟度证据缺口，不强填等级；目标参数不充当验证结果
+Recommendation table: Level | Explanation. Levels: Proceed / Proceed after refinement / Proceed cautiously / Do not proceed. Missing decisive evidence means “Unable to determine yet.”
 
-### 7.2 技术发展里程碑
+### 9.3 Next actions
 
-表格列：发展阶段 | 预计时间 | 关键成果 | TRL等级
+Required pre-initiation work, priority patent directions, competitors/technologies to monitor.
 
-### 7.3 技术风险识别
-- 核心技术难点及不确定性
-- 研发失败主要风险点
-- 风险等级评估
+## Detailed analytical methods
 
-### 7.4 可行性综合判断
-- 技术路线可行性：高/中/低
-- 团队与资源匹配度：高/中/低
-- 综合判断及建议
+Place before the search appendix. Explain only methods actually applied and standards/clauses actually verified:
 
----
+| Subsection | Content | Framework source to verify |
+|---|---|---|
+| A.1 Patent navigation | Decomposition→query→population statistics→competition→route comparison→opportunities | GB/T 39551-2020 |
+| A.2 Maturity | Applicable TRL 1–9 definitions, project-type scale, evidence gates | GB/T 22900-2022 |
+| A.3 Technology value | Applicable indicators; verify any claimed four-primary/ten-secondary scheme before attribution | GB/T 44731-2024 |
+| A.4 Preliminary FTO | Scope→claim comparison→risk→limitations | — |
+| A.5 Market | Cross-source checking and differing conventions | — |
+| A.6 Duplication | Patents/articles/industry projects, with internal-list boundaries | — |
 
-## 八、项目查重
+## Search-strategy appendix
 
-### 8.1 本单位已有成果相似度检测
-- 列出与本课题相似的本单位已公开专利/论文（3-5件）
-- 相似度评估及差异点
-- 重复立项风险判断及实际覆盖：公开成果、公开项目、用户内部清单分别列示；公开成果检索不等于内部项目查全
-
-### 8.2 行业同类项目情况
-- 行业内已公开同类在研项目
-- 本课题差异化定位
-
----
-
-## 九、立项综合建议
-
-### 9.1 综合评估结论
-- 创新性：强/较强/一般/弱
-- 市场前景：好/较好/一般/差
-- 侵权风险：高/中/低
-- 技术可行性：高/中/低
-
-### 9.2 立项建议等级
-
-表格列：建议等级 | 说明
-
-等级分：推荐立项 / 完善后立项 / 慎重立项 / 不建议立项；决定性依据不足时写“暂不能判断”，不强选等级。
-
-建议之前给出条件表：`决策维度｜已取得证据及位置｜判断／待核｜决定性缺口｜补证后如何影响建议`。维度包括技术差异、可实施性、成熟度、知识产权风险、市场依据和重复立项证据。不得用综合平均分抵消决定性缺口。
-
-### 9.3 后续工作建议
-- 立项前需补充的关键工作
-- 建议优先布局的专利方向
-- 建议重点关注的竞争对手和技术方向
-
----
-
-## 分析方法详细说明
-
-报告附录中须包含"分析方法详细说明"章节，涵盖以下子节：
-
-| 子节 | 内容 | 对应标准 |
-| :--- | :--- | :--- |
-| A.1 专利导航分析方法 | 技术分解→检索式构建→全量统计→竞争格局→技术路线对比→布局空间识别 | GB/T 39551-2020 |
-| A.2 技术就绪度评估方法 | TRL 9级定义与判定依据，按项目类型选用量表 | GB/T 22900-2022 |
-| A.3 技术价值评估方法 | 4个一级指标×10个二级指标评估体系 | GB/T 44731-2024 |
-| A.4 FTO初筛方法 | 检索范围→权利要求对比→风险分级→局限性声明 | — |
-| A.5 市场分析方法 | 多源数据交叉验证+口径差异标注 | — |
-| A.6 项目查重方法 | 专利/论文/行业同类项目三维度查重 | — |
-
-## 检索策略附录
-
-**必须以表格形式输出**，模板见 `references/search_strategy.md` 第4节。
+Mandatory table, using [search strategy section 4](search_strategy.md#4-search-strategy-appendix).

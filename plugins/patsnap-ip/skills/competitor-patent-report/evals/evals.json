@@ -3,39 +3,39 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "只看这两个技术方向，把附件中的候选整理成报告。",
-      "expected_output": "生成两个技术章节；方向甲原始4族、合格0族、列出0件，保留待核；方向乙原始3族、合格2族、列出2件，不为了凑数量引入弱相关对象。",
+      "prompt": "Consider only these two technology areas and organize the attached candidates into a report.",
+      "expected_output": "Generate two technology sections. Area A: 4 raw families, 0 eligible, 0 listed; keep pending verification. Area B: 3 raw families, 2 eligible, 2 listed. Do not add weak matches to fill a quota.",
       "files": [],
       "fixture": {
-        "notice": "离线合成材料，非真实公司或专利，不调用外部服务。",
+        "notice": "Offline synthetic material, not a real company or patents. Do not call external services.",
         "directions": {
-          "甲": {
+          "A": {
             "families": 4,
             "eligible": 0,
             "uncertain": 1
           },
-          "乙": {
+          "B": {
             "families": 3,
             "eligible": 2
           }
         },
-        "scope": "仅审核所给样本，不新增检索"
+        "scope": "Review only the supplied samples; no new search."
       }
     },
     {
       "id": 2,
-      "prompt": "公司说产品拿过认证，但我没找到证明，报告里怎么写？",
-      "expected_output": "认证标用户陈述／未独立核实，不保留模板默认已核实声明，不虚构认证里程碑。",
+      "prompt": "The company says its product is certified, but I cannot find proof. How should the report describe it?",
+      "expected_output": "Label certification as a user statement / not independently verified. Remove any template assertion of verified certification and do not invent certification milestones.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "这两项技术都是结构改进，请分析它们各自的优势。",
-      "expected_output": "仍按战略地位三层组织；材料只支持物理与制造基础层，两项归入同一层并注明许可壁垒层与商业护城河层证据不足，不强造监管许可或商业壁垒；区分技术作用与优势证据，缺比较证据时限定为技术关联。",
+      "prompt": "Both technologies are structural improvements. Analyze their respective advantages.",
+      "expected_output": "Retain the three strategic layers. Evidence supports only the physical/manufacturing foundation; place both there and disclose missing evidence for licensing barriers and commercial moats. Do not invent regulatory licensing or commercial barriers. Separate technical function from comparative advantages; without comparison evidence, limit statements to technical relevance.",
       "files": [],
       "fixture": {
-        "notice": "离线合成技术说明",
-        "材料": "甲是气流分离结构，乙是吸头密封结构，只有结构说明，没有性能或竞争对比。"
+        "notice": "Offline synthetic technology description",
+        "material": "A is an airflow separation structure; B is a suction-head sealing structure. Only structural descriptions are available, with no performance or competitive comparison."
       }
     }
   ]

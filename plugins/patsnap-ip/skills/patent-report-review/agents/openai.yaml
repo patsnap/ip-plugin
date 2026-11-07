@@ -1,6 +1,6 @@
 interface:
   display_name: "Patent Report Review"
   short_description: "Review patent search reports, queries and supporting evidence"
-  default_prompt: "使用 $patent-report-review 审核我提供的专利报告。在本次范围内，根据审核争点选择检索与全文工具，按实际能力复核用词、检索式及逻辑推导；只审入选结果，不审筛选过程；核对事实与原文，按质量概览、主要问题、修订建议简洁交付。"
+  default_prompt: "Use $patent-report-review to review my patent report. Within the agreed scope, choose search and full-text tools based on the disputed issues and actual capabilities; review terminology, queries and reasoning. Review selected results, excluding the screening process. Verify facts against original sources and deliver a concise quality overview, key issues and revision recommendations."
 policy:
   allow_implicit_invocation: true

@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-"""
-md_to_html.py - 立项审查报告 Markdown → HTML 转换器
-
-功能：
-1. 读取 Markdown 报告文件，使用 markdown 库（含 tables 扩展）完整转换为 HTML
-2. 生成左侧固定侧边栏目录（260px，position: sticky），滚动联动高亮
-3. 将 [S#] 源标记转为可点击锚点链接，跳转到底部参考文献列表
-4. 自动提取参考文献条目，含原始 URL 可点击链接
-5. 页面底部全宽 footer（生成工具 + 检索日期 + 免责声明）
-6. 仅适配桌面端（最大宽度 1600px），不做移动端响应式
-
-用法：
-  python md_to_html.py --input report.md --output report.html --date 2026年8月10日
-
-依赖：
-  pip install markdown>=3.5
-"""
+"""Convert a project novelty review Markdown report to styled desktop HTML. Includes sticky navigation, source links, references, summary cards and a footer. Requires markdown>=3.5. Example: python md_to_html.py -i report.md -o report.html --date 2026-08-10"""
 
 import re
 import sys
@@ -31,7 +15,7 @@ except ImportError:
     sys.exit(1)
 
 
-# ─── CSS 样式模板 ───────────────────────────────────────────────
+# ─── CSS template ───────────────────────────────────────────────
 
 CSS_TEMPLATE = r"""
 :root {
@@ -292,11 +276,11 @@ body {
 }
 """
 
-# ─── JavaScript 模板 ─────────────────────────────────────────────
+# ─── JavaScript template ─────────────────────────────────────────────
 
 JS_TEMPLATE = r"""
 <script>
-// 滚动联动高亮：浏览到某章节时，左侧对应目录项自动高亮
+// Highlight the active section in the sidebar while scrolling.
 document.addEventListener('DOMContentLoaded', function() {
   var tocLinks = document.querySelectorAll('.toc a');
   var sections = [];
@@ -318,7 +302,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
   sections.forEach(function(s) { observer.observe(s.el); });
 
-  // 点击 [S#] 锚点跳转 + 高亮闪烁
+  // Scroll to and highlight the clicked [S#] source.
   document.querySelectorAll('.ref-link').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.preventDefault();
@@ -337,10 +321,10 @@ document.addEventListener('DOMContentLoaded', function() {
 """
 
 
-# ─── 辅助函数 ───────────────────────────────────────────────────
+# ─── Helpers ───────────────────────────────────────────────────
 
 def slugify(text: str) -> str:
-    """将标题文本转为合法的 HTML id 锚点。"""
+    """Convert heading text into an HTML anchor ID."""
     import unicodedata
     text = unicodedata.normalize('NFKC', text).strip().lower()
     text = re.sub(r'[^\w\u4e00-\u9fff\- ]', '', text)
@@ -349,7 +333,7 @@ def slugify(text: str) -> str:
 
 
 def extract_headings(md_text: str) -> list:
-    """从 Markdown 文本提取所有标题（h2/h3/h4），返回 [(level, text, slug)] 列表。"""
+    """Extract h2/h3/h4 headings as (level, text, slug) tuples."""
     headings = []
     for line in md_text.split('\n'):
         m = re.match(r'^(#{2,4})\s+(.+)$', line)
@@ -363,10 +347,7 @@ def extract_headings(md_text: str) -> list:
 
 
 def extract_references(md_text: str) -> list:
-    """
-    从 Markdown 文本提取所有 [S#] 引用标记。
-    返回排序去重后的列表 [(s_id, full_match)]。
-    """
+    """Return sorted unique source numbers found in [S#] markers."""
     refs = set()
     for m in re.finditer(r'\[S(\d+)\]', md_text):
         s_id = int(m.group(1))
@@ -375,29 +356,17 @@ def extract_references(md_text: str) -> list:
 
 
 def build_ref_url(s_id: int) -> tuple:
-    """
-    根据引用编号返回 (来源名称, 原始URL)。
-    编号规则见 SKILL.md 源标记规则（三段制）：
-      S1-S99   → 专利检索结果（智慧芽专利数据库）
-      S100-S199 → 非专利文献检索结果（论文/产业报告/标准）
-      S200+    → 项目查重检索结果
-    具体来源 URL 优先从 MD 报告内容中提取，此函数仅提供回退默认值。
-    """
+    """Return a fallback source label and empty URL. S1–S99: patents; S100–S199: non-patent literature; S200+: project duplication checks. Actual URLs must come from the report, never from an inferred ID."""
     if 1 <= s_id <= 99:
-        return ("专利检索结果", "")
+        return ("Patent search result", "")
     elif 100 <= s_id <= 199:
-        return ("非专利文献检索结果", "")
+        return ("Non-patent literature search result", "")
     else:
-        return ("项目查重检索结果", "")
+        return ("Project duplication search result", "")
 
 
 def extract_ref_entries_from_md(md_text: str) -> dict:
-    """
-    从 MD 报告内容中尝试提取引用来源条目。
-    读取独立条目、列表或表格行中的 [S#]，保留实际来源 URL。
-    正文中的行内引用不覆盖来源条目；不根据编号生成网址。
-    返回 {s_id: (description, url)} 字典。
-    """
+    """Read standalone, list or table [S#] entries, preserving actual URLs. Inline body citations do not override source entries. Return {source_id: (description, url)}."""
     entries = {}
     pattern = r'^\s*(?:[-*]\s+|\|\s*)?\[S(\d+)\]\s*(.*)$'
     for m in re.finditer(pattern, md_text, re.MULTILINE):
@@ -418,7 +387,7 @@ def extract_ref_entries_from_md(md_text: str) -> dict:
 
 
 def make_ref_links(html_content: str) -> str:
-    """将 HTML 内容中的 [S#] 文本替换为可点击的锚点链接。"""
+    """Replace [S#] markers with clickable source anchors."""
     def replacer(m):
         s_num = m.group(1)
         return f'<a class="ref-link" data-ref="S{s_num}" href="#ref-S{s_num}">[S{s_num}]</a>'
@@ -426,11 +395,7 @@ def make_ref_links(html_content: str) -> str:
 
 
 def inject_heading_ids(html_content: str, headings: list) -> str:
-    """在 HTML 标题标签中注入 id 属性，用于 TOC 锚点跳转。
-
-    使用正则匹配所有 <hN>...</hN> 标签，根据标题文本的 slug 化结果注入 id。
-    支持标题中包含 <code> 等内联标签的情况。
-    """
+    """Inject IDs into h2/h3/h4 tags based on heading slugs, including headings containing inline code."""
     slug_map = {}
     for level, text, slug in headings:
         plain_text = re.sub(r'`', '', text)
@@ -464,12 +429,12 @@ def inject_heading_ids(html_content: str, headings: list) -> str:
     )
     return html_content
 
-# ─── 主转换逻辑 ─────────────────────────────────────────────────
+# ─── Conversion ─────────────────────────────────────────────────
 
 def build_toc_sidebar(headings: list) -> str:
-    """构建左侧侧边栏目录 HTML。"""
+    """Build the left sidebar table of contents."""
     if not headings:
-        return '<div class="sidebar"><h3>目录</h3><ul class="toc"><li><a>无标题</a></li></ul></div>'
+        return '<div class="sidebar"><h3>Contents</h3><ul class="toc"><li><a>No headings</a></li></ul></div>'
 
     toc_items = []
     for level, text, slug in headings:
@@ -477,13 +442,13 @@ def build_toc_sidebar(headings: list) -> str:
         toc_items.append(
             f'<li><a class="{css_class}" data-target="{slug}" href="#{slug}">{text}</a></li>'
         )
-    # 在目录末尾添加"引用来源说明"
+    # Append the references entry to the contents.
     toc_items.append(
-        '<li><a class="toc-h2" data-target="references-section" href="#references-section">引用来源说明</a></li>'
+        '<li><a class="toc-h2" data-target="references-section" href="#references-section">References</a></li>'
     )
     return (
         '<div class="sidebar">\n'
-        '  <h3>报告目录</h3>\n'
+        '  <h3>Report contents</h3>\n'
         '  <ul class="toc">\n'
         + '\n'.join(toc_items) + '\n'
         '  </ul>\n'
@@ -492,11 +457,7 @@ def build_toc_sidebar(headings: list) -> str:
 
 
 def build_references_section(ref_ids: list, md_text: str = "") -> str:
-    """构建底部参考文献列表 HTML（表格形式，4列：标记/来源/说明/原始链接）。
-
-    优先从 MD 内容提取来源信息，回退到默认映射。
-    使用 <tr id="ref-S#"> 作为锚点目标，确保 [S#] 点击跳转有效。
-    """
+    """Build a four-column source table with marker, source, description and original link. Prefer report entries, then fallback labels. Each ref-S# row is the citation target."""
     if not ref_ids:
         return ''
 
@@ -507,7 +468,7 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
         s_label = f"S{s_id}"
         if s_id in md_refs:
             desc, url = md_refs[s_id]
-            source_name = desc if desc else f"来源 S{s_id}"
+            source_name = desc if desc else f"Source S{s_id}"
             description = desc
         else:
             source_name, url = build_ref_url(s_id)
@@ -526,10 +487,10 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
 
     return (
         '<div class="references-section" id="references-section">\n'
-        '  <h2 id="引用来源说明">引用来源说明</h2>\n'
-        '  <p>本报告中标记 <code>[S#]</code> 的引用来源如下，点击标记可跳转至此处：</p>\n'
+        '  <h2 id="References">References</h2>\n'
+        '  <p>Sources cited as <code>[S#]</code> are listed below. Click a citation marker to jump to its source.</p>\n'
         '  <table>\n'
-        '    <thead><tr><th>标记</th><th>来源</th><th>说明</th><th>原始链接</th></tr></thead>\n'
+        '    <thead><tr><th>Marker</th><th>Source</th><th>Description</th><th>Original link</th></tr></thead>\n'
         '    <tbody>\n'
         + '\n'.join(rows) + '\n'
         '    </tbody>\n'
@@ -539,35 +500,32 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
 
 
 def build_footer(date_str: str) -> str:
-    """构建页面底部全宽 footer。"""
+    """Build the full-width footer."""
     return (
         '<div class="footer">\n'
-        f'  <strong>报告生成工具：Eureka（智慧芽）</strong>'
+        f'  <strong>Report generated with Eureka (PatSnap)</strong>'
         f'  <span class="footer-divider">|</span>'
-        f'  <strong>检索日期：{date_str}</strong>\n'
+        f'  <strong>Search date: {escape(date_str)}</strong>\n'
         '  <br>\n'
-        '  本报告仅供立项参考，不构成正式法律意见。\n'
+        '  This report supports project planning and does not constitute a formal legal opinion.\n'
         '</div>'
     )
 
 
 def build_summary_cards(md_text: str) -> str:
-    """
-    从报告内容提取四象限摘要卡片（创新性/市场前景/侵权风险/技术可行性）。
-    如果无法提取，返回空字符串。
-    """
+    """Extract four explicit English ratings. Return no cards when any rating is absent or unrecognized."""
     cards = []
-    # 尝试从 9.1 综合评估结论 提取
+    # Extract explicit ratings from the assessment.
     patterns = [
-        (r'创新性[：:]\s*(强|较强|一般|弱)', '创新性', 'good'),
-        (r'市场前景[：:]\s*(好|较好|一般|差)', '市场前景', 'good'),
-        (r'侵权风险[：:]\s*(高|中|低)', '侵权风险', 'warn'),
-        (r'技术可行性[：:]\s*(高|中|低)', '技术可行性', 'good'),
+        (r'Innovation\s*:\s*(Moderately strong|Strong|Moderate|Weak)\b', 'Innovation', 'good'),
+        (r'Market outlook\s*:\s*(Fairly good|Good|Moderate|Poor)\b', 'Market outlook', 'good'),
+        (r'Infringement risk\s*:\s*(High|Medium|Low)\b', 'Infringement risk', 'warn'),
+        (r'Technical feasibility\s*:\s*(High|Medium|Low)\b', 'Technical feasibility', 'good'),
     ]
     for pat, label, css in patterns:
-        m = re.search(pat, md_text)
+        m = re.search(pat, md_text, re.IGNORECASE)
         if m:
-            val = m.group(1)
+            val = m.group(1).capitalize()
             cards.append(
                 f'<div class="summary-card {css}">'
                 f'<div class="label">{label}</div>'
@@ -580,55 +538,48 @@ def build_summary_cards(md_text: str) -> str:
 
 
 def convert_md_to_html(input_path: str, output_path: str, date_str: str):
-    """
-    主转换函数：读取 MD 文件，转换为带完整样式的 HTML 文件。
-
-    Args:
-        input_path: 输入 Markdown 文件路径
-        output_path: 输出 HTML 文件路径
-        date_str: 检索日期字符串（如 "2026年8月10日"）
-    """
-    # 1. 读取 MD 文件
+    """Read UTF-8 Markdown and write a complete styled HTML report. date_str is the search date, e.g. 2026-08-10."""
+    # 1. Read Markdown
     md_path = Path(input_path)
     if not md_path.exists():
         print(f"ERROR: Input file not found: {input_path}", file=sys.stderr)
         sys.exit(1)
     md_text = md_path.read_text(encoding='utf-8')
 
-    # 2. 提取标题和引用标记
+    # 2. Extract headings and source markers
     headings = extract_headings(md_text)
     ref_ids = extract_references(md_text)
 
-    # 3. 使用 markdown 库转换（含 tables 扩展，确保表格完整转换）
+    # 3. Convert Markdown, including tables
     html_body = md_lib.markdown(
         md_text,
         extensions=['tables', 'fenced_code', 'nl2br', 'sane_lists'],
         output_format='html5'
     )
 
-    # 4. 注入标题 id（用于 TOC 锚点跳转）
+    # 4. Inject heading IDs for navigation
     html_body = inject_heading_ids(html_body, headings)
 
-    # 5. 将 [S#] 标记替换为可点击锚点链接
+    # 5. Make source markers clickable
     html_body = make_ref_links(html_body)
 
-    # 6. 构建各组件
+    # 6. Build page components
     toc_sidebar = build_toc_sidebar(headings)
     references_section = build_references_section(ref_ids, md_text)
     footer = build_footer(date_str)
     summary_cards = build_summary_cards(md_text)
 
-    # 7. 提取报告标题（第一个 # 标题或文件名）
+    # 7. Use the first h1 or filename as report title
     title_match = re.search(r'^#\s+(.+)$', md_text, re.MULTILINE)
     report_title = title_match.group(1).strip() if title_match else md_path.stem
 
-    # 8. 组装完整 HTML 页面
+    # 8. Assemble the HTML page
     full_html = f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{report_title}</title>
+  <title>{escape(report_title)}</title>
   <style>
 {CSS_TEMPLATE}
   </style>
@@ -638,7 +589,7 @@ def convert_md_to_html(input_path: str, output_path: str, date_str: str):
     {toc_sidebar}
     <div class="main-content">
       <div class="report-header">
-        <h1>{report_title}</h1>
+        <h1>{escape(report_title)}</h1>
       </div>
       {summary_cards}
       {html_body}
@@ -651,56 +602,56 @@ def convert_md_to_html(input_path: str, output_path: str, date_str: str):
 </html>
 """
 
-    # 9. 写入输出文件
+    # 9. Write output
     out_path = Path(output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(full_html, encoding='utf-8')
 
-    # 10. 输出统计信息
+    # 10. Print conversion statistics
     table_count = html_body.count('<table>')
     tr_count = html_body.count('<tr>')
     cell_count = html_body.count('<th>') + html_body.count('<td>')
     toc_count = len(headings) + 1  # +1 for references section
     file_size = len(full_html.encode('utf-8'))
 
-    print(f"✅ HTML 转换完成")
-    print(f"   输入文件: {input_path}")
-    print(f"   输出文件: {output_path}")
-    print(f"   文件大小: {file_size:,} 字节")
-    print(f"   表格数量: {table_count}")
-    print(f"   表格行数: {tr_count}")
-    print(f"   单元格数: {cell_count}")
-    print(f"   TOC条目: {toc_count}")
-    print(f"   引用标记: {len(ref_ids)} 个 (S1-S{max(ref_ids) if ref_ids else 0})")
-    print(f"   检索日期: {date_str}")
+    print(f"✅ HTML conversion complete")
+    print(f"   Input file: {input_path}")
+    print(f"   Output file: {output_path}")
+    print(f"   File size: {file_size:,} bytes")
+    print(f"   Tables: {table_count}")
+    print(f"   Table rows: {tr_count}")
+    print(f"   Cells: {cell_count}")
+    print(f"   Contents entries: {toc_count}")
+    print(f"   Source markers: {len(ref_ids)} (S1-S{max(ref_ids) if ref_ids else 0})")
+    print(f"   Search date: {date_str}")
 
 
-# ─── 命令行入口 ─────────────────────────────────────────────────
+# ─── Command-line entry point ─────────────────────────────────────────────────
 
 def main():
     parser = argparse.ArgumentParser(
-        description='立项审查报告 Markdown → HTML 转换器',
+        description='Project novelty review Markdown to HTML converter',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-示例:
-  python md_to_html.py --input report.md --output report.html --date "2026年8月10日"
-  python md_to_html.py -i report.md -o report.html -d "2026年8月10日"
+Examples:
+  python md_to_html.py --input report.md --output report.html --date "2026-08-10"
+  python md_to_html.py -i report.md -o report.html -d "2026-08-10"
         """
     )
     parser.add_argument(
         '-i', '--input',
         required=True,
-        help='输入 Markdown 文件路径'
+        help='Input Markdown file path'
     )
     parser.add_argument(
         '-o', '--output',
         required=True,
-        help='输出 HTML 文件路径'
+        help='Output HTML file path'
     )
     parser.add_argument(
         '-d', '--date',
-        default=datetime.now().strftime('%Y年%m月%d日'),
-        help='检索日期（如 "2026年8月10日"），默认为今天'
+        default=datetime.now().strftime('%Y-%m-%d'),
+        help='Search date (e.g. "2026-08-10"); defaults to today'
     )
 
     args = parser.parse_args()

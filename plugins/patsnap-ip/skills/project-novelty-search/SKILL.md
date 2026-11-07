@@ -3,163 +3,118 @@ name: project-novelty-search
 description: "Generate review reports for proposed science and technology R&D projects using patent data, scientific literature and industry information. Follow the R&D-oriented patent navigation framework of GB/T 39551-2020, incorporating the technology readiness assessment of GB/T 22900-2022 and the scientific and technological achievement evaluation of GB/T 44731-2024. Produce structured project initiation review reference reports in Markdown and HTML for researchers to incorporate into project proposals."
 ---
 
+# R&D project novelty and initiation review
 
-## 工具使用
+## Tools and language
 
-按业务步骤选择工具；需要衔接查询、核对统计口径或处理证据限制时，阅读[工具使用要点](references/tool-usage.md)。完整参数和返回结构以运行时工具定义为准。公司、产品、产业和标准资料可结合用户材料及环境可用的网页检索/读取能力核实。能力或证据缺失时明确受限范围，不编造数据，不把摘要、样本或来源链接当作完整证据。
+Choose tools by business step. Read [tool usage](references/tool-usage.md) for handoffs, counting and evidence limits; runtime schemas govern parameters/results. Verify company/product/industry/standards information using user material and available web sources. Disclose missing evidence/capabilities; samples, abstracts and links are not complete evidence.
 
-## 适用场景
+Default reports, dialogue, templates and labels to English; honor explicit other-language requests. Preserve evidence originals with appropriate translations. Search languages remain independent. The bundled converter defaults to English; for another requested language, localize its fixed UI copy and the report consistently rather than translating only Markdown.
 
-当用户需要为拟立项研发课题生成专利导航+立项审查报告时使用本 skill。典型触发意图：
-- "帮我做一个立项审查报告"
-- "课题查新/项目查重"
-- "专利导航分析"
-- "立项前专利风险评估"
+## Applicability and input
 
-## 输入参数
+Use for patent navigation and project-initiation review of proposed R&D: project novelty/duplication checks, patent-navigation analysis and preliminary pre-project IP risk review.
 
-从用户提供的课题信息中提取以下字段：
+| Field | Required | Meaning |
+|---|---|---|
+| project_name | Yes | Project name; a proposal-derived provisional title is allowed. |
+| tech_field | Yes | Technical domain/direction. |
+| core_problem | Yes | Main technical problem. |
+| tech_route | Yes | Proposed technical route. |
+| keywords | Derivable | Chinese/English terms mapped to concepts; confirm new technical meaning. |
+| classification | No | IPC/CPC. |
+| target_market | Yes | Market/application. |
+| client_org | Before organization duplication review | Organization name; absence does not block independent technical analysis, but its duplication review remains unfinished. |
 
-| 参数 | 必填 | 说明 |
-| :--- | :--- | :--- |
-| project_name | 是 | 课题名称 |
-| tech_field | 是 | 技术领域/方向 |
-| core_problem | 是 | 拟解决的核心技术问题 |
-| tech_route | 是 | 拟采用的技术路线 |
-| keywords | 可推导 | 根据技术方案拟定中英文关键词，记录概念对应；新增技术含义需确认 |
-| classification | 否 | IPC/CPC分类号 |
-| target_market | 是 | 目标市场/应用场景 |
-| client_org | 查重前需明确 | 委托单位名称；暂缺不阻断技术分析，单位成果查重保持待完成 |
+Extract existing facts first. Ask once for missing problem/route/application facts that change technical understanding; derive keywords locally. Never invent an organization or claim its duplication review complete when unidentified.
 
-优先提取已有信息，课题名称可据用户方案拟题并标暂定。仅缺少会改变技术理解的问题、路线或应用场景时一次性补问；关键词可由本技能拟定。机构身份未明确时先完成独立技术分析，不编造委托单位或宣称单位查重完成。
+## Workflow
 
-## 工作流程
+Patent details: search_patent; totals/trends/distributions: field_analysis; originals/legal records: fetch_patent/fetch_patent_lifecycle; articles: search_literature/fetch_literature.
 
-### 数据与工具
+Novelty chain: proposal features → candidates → relevance screening → featurewise evidence comparison → conclusions, using feature_extract, bulk_filter and claim_chart. Reuse complete verifiable results only for identical proposal/document version/scope. Missing tools/material/failures remain analysis gaps, not locally summarized “completed tool analysis.” Read [analysis handoffs](references/tool-usage.md#novelty-analysis-handoffs) before calls. Missing population statistics cannot be inferred from samples. Industry/market/standards facts need sources; an article mentioning a standard does not prove it current.
 
-专利明细使用`search_patent`，总量、趋势和分布使用`field_analysis`，原文和法律记录分别使用`fetch_patent`与`fetch_patent_lifecycle`；论文使用`search_literature`和`fetch_literature`。
+### Step 1 — Confirm information
 
-查新分析按“方案特征 → 检索候选 → 相关性筛选 → 逐特征证据比对 → 结论”执行：分别调用 `feature_extract`、`bulk_filter` 和 `claim_chart`，完成条件见各步骤。相同方案、文献版本及分析范围已有可核验的完整结果时复用；缺工具、缺材料或调用失败时保留相应分析缺口，不以本地概述冒充已完成工具分析。调用前读取[工具使用要点](references/tool-usage.md#查新分析工具接力)。
+1. Extract required/derivable/duplication metadata and ask only material gaps.
+2. Freeze proposal original/version, separating established design, targets, alternatives and unknowns. Do not invent missing core structures/methods/relationships.
+3. Run feature_extract with original text in input.documents, mode="technical", scope="full_text" and explicit language. Verify quotes/locations, IDs, core combination, quantities/conditions and gaps; keywords do not replace features.
+4. Build local `feature ID | content/relationships | proposal quote/location | fact/target/alternative/pending | search expression`, without editing original feature receipts. Record/compare alternatives separately.
+5. Prepare queries from verified features/terms/classes. Proceed only on verified extraction or explicitly bounded independent work with extraction failures disclosed.
 
-全量统计缺失时说明缺口，不能用检索样本推断全量。产业、市场与标准资料需结合用户材料或网页来源核实；论文提及某标准不证明该标准现行有效。
+### Step 2 — Patent search
 
-### Step 1: 信息确认
+1. Discover search_patent/field_analysis and inspect actual schemas.
+2. Combine terms with evidence-supported IPC, plus an independent topic/mechanism route not restricted by the same class. If classes are unknown, search candidates then verify. Compare new relevant evidence from both routes; never make an unverified class the sole gateway.
+3. Obtain population totals, annual trends, assignee ranks and distributions through field_analysis, never sample extrapolation. Retrieve Top 20 assignees, class/branch distributions and trends under supported dimensions.
+4. Paginate real candidates with query/identity/coverage records. Run bulk_filter using candidate patents as documents, proposal as reference, explicit relevance criteria on core object/problem/structure-method/relationships, scope="full_text". Queries are not material; partial-feature relevant documents must not be excluded merely for lacking every feature.
+5. Read every synchronous judgment/evidence; record retained/evidenced excluded/unknown/failed. Failure is not irrelevance. Citations supplement importance, not relevance. Present 3–5 closest key patents while retaining other relevant/pending objects and unexpanded scope; do not pad conclusions.
+6. For selected key patents use claim_chart input mode="disclosure", scope="full_text", patents as documents, proposal as reference and verified proposal features. Check both sides' quotes, feature mapping, differences and unknowns independently per document for chapter 3. Never combine features from different references as one complete disclosure.
+7. For chapter 5 preliminary FTO, separately establish markets/date/status/applicable claims and run claim_chart input mode="claim_coverage", patents as documents and adopted implementation as reference. Use all_claims for complete review or disclose limited scope. Do not reuse disclosure conclusions/proposal feature arrays as claim-coverage evidence. Missing implementation/applicable claims stays pending.
 
-1. 提取输入参数，区分技术分析必需项、可推导项和查重元信息
-2. 按输入参数规则补问影响当前分析的缺项
-3. 锁定本次技术方案原文及版本，区分已确定方案、目标指标、备选路线和未知；材料不足以明确核心结构、方法或关系时，仅补问影响查新判断的缺项，不自行补造方案。
-4. 调用 `feature_extract`，以方案原文为 `input.documents`，使用 `mode="technical"`、`scope="full_text"`，提取可追溯技术特征。核对原文引用与定位，保留特征 ID、核心组合、数量／条件和已知缺口；检索关键词不是方案特征的替代品。
-5. 建立本地特征表：`特征ID｜特征内容及关系｜方案原句与定位｜事实／目标／备选／待定｜检索表达`。表内认知状态和检索表达是本地字段，不改写原始特征回执；不同备选路线分别记录和比对。
-6. 基于特征及已确认关键词、分类号预构建检索式。提取成功且原文对应已核对，或明确标明提取受阻及其影响后，再推进有依据的后续工作。
+Required data:
+- field_analysis population: patent total, 20-year filing trend, Top 20 assignees, China/overseas geography, IPC/CPC or level-2/3 theme classes, labeled overlapping classification distributions.
+- Local sample annotation: project-specific technical branches/effect matrix over actually retrieved/verified records, with sample scope. field_analysis has no effect dimension; level-1 theme is a broad discipline, not a custom project branch.
+- Search records: 3–5 highly cited patents as supplementary observations, not automatically closest prior art.
 
-### Step 2: 专利检索
+See [search strategy](references/search_strategy.md).
 
-使用 `search_patent` 完成全球专利检索，使用 `field_analysis` 获取专利聚合统计。
+### Step 3 — Nonpatent evidence
 
-1. 定位 `search_patent` 与 `field_analysis` 并检查实际参数 schema
-2. 构建关键词与有依据的IPC组合检索，并用不依赖同一分类的主题／机制检索补充覆盖；分类尚不明确时可先检索候选再核对分类。对比两路新增相关证据，不将单一分类未经验证地作为唯一入口
-3. **全量计数、年度趋势、申请人排名及分布必须调用 `field_analysis` 获取**，按实际支持的统计维度执行（不可基于样本推断全量）
-4. 获取 Top 20 申请人排名、技术分支分布、年度趋势
-5. 分页取得真实候选并记录查询、身份与覆盖范围；调用 `bulk_filter`，以候选专利为 `input.documents`、本课题方案为 `reference`，按核心对象、技术问题、结构／方法及关系给出明确相关性筛选条件，使用 `scope="full_text"`。不得把查询字符串当候选材料，也不得要求文献公开全部方案特征才保留。
-6. 读取完整同步回执中的全部筛选判断及证据，记录保留、有据排除、未知和失败对象；处理失败不自动当不相关。高被引仅用于补充重要性判断，不能代替技术相关性；报告列出3–5件最接近关键专利，保留其他相关或待核对象及未展开范围，不为凑数扩大结论。
-7. 对入选关键专利调用 `claim_chart`，显式使用 `mode="disclosure"`、`scope="full_text"`：documents 为对比专利，reference 为课题方案，features 复用已核验的方案特征。逐件检查双方引文、特征对应、差异与未知，形成报告第3章的证据底稿；不能把不同文献的特征拼成一篇文献完整公开的结论。
-8. 为第5章 FTO 初筛核对目标市场、时点、专利状态及采用权项，再对范围内需比对对象调用 `claim_chart(mode="claim_coverage")`（mode 放在 input），documents 为专利，reference 为实际采用方案。完整权项检查用 all_claims；局部检查明确所选范围。不得复用 disclosure 结论或方案特征数组作为权项覆盖判断，缺少实施方案或适用权项时保留待核。
+Search articles through search_literature for hotspots/breakthroughs, with actual PatSnap article URLs. Verify details via fetch_literature using actual data.docs[].id as paper_id. Obtain industry/policy/standards material from user/available web sources. Analyze market size/growth/players where sourced; retain missing sections with gaps. Verify standards' originals/version/effective information; without originals mark pending.
 
-**必须获取的数据：**
-- 全量统计（`field_analysis`）：专利总量 + 年度申请趋势（近20年）、Top 20 申请人排名、中国 vs 海外专利分布、分类分布（IPC／CPC 或技术主题二、三级，标明是分类口径，且多分类存在重叠）
-- 样本口径（对已取得并核对的记录人工标注）：课题自定义技术分支分布与功效矩阵；`field_analysis` 不提供功效维度，技术主题一级为学科大类，不能当作课题技术分支。标明样本范围，不称全量
-- 检索返回记录（`search_patent`）：高被引专利清单（3-5件），只作补充观察，不等于最接近的关键专利
+Read key webpage bodies, not snippets/URLs alone; if reading is unavailable request necessary content. Record original URL/date/read coverage and distinguish user assertions from independent checks.
 
-详细检索策略见 `references/search_strategy.md`。
+Novelty/duplication articles follow the same relevance bulk_filter and selected featurewise disclosure chain, using literature IDs or acquired text. Abstract-only analysis states its scope and leaves undisclosed features unknown; it does not prove absence from fulltext. Market/policy background does not enter this technical comparison chain.
 
-### Step 3: 非专利文献检索
+### Step 4 — Project duplication
 
-1. 论文使用`search_literature`；产业、政策和标准结合用户材料与环境可用的网页检索/读取能力
-2. 检索科技论文（研究热点、关键突破）
-3. 检索并分析产业报告（市场规模、增长率、主要玩家），无法取得时保留栏目并说明缺口
-4. 核对相关国家标准、行业标准的正文、版本与生效信息；未取得原文时标为待核实
-5. 关键网页需要读取正文，不能只依据摘要或URL下结论；读取能力不可用时请求必要材料
-6. **网页来源记录原始URL、日期和实际读取范围；用户材料与独立核验分开标注**
-7. **学术论文必须通过 `search_literature` 查找并给出智慧芽文献链接**；详情核实使用 `fetch_literature`，将检索返回的`data.docs[].id`作为`paper_id`传入
-8. 用于查新或项目查重的论文，按 Step 2 的相关性条件调用 `bulk_filter`；对入选技术证据用 `claim_chart` 的 disclosure 模式逐特征比对，documents 类型为 literature 或已取得正文的 text。仅有摘要时明确实际分析范围，对未披露特征保留未知，不声称全文未公开。产业规模、政策背景等非技术证据不进入此比对链。
+Search the identified organization's published patents by assignee and articles by affiliation. Separate public patents/articles, public project records and supplied internal project lists. No internal list means no exhaustive internal check.
 
-### Step 4: 项目查重检索
+Screen actual material against the same proposal features, then compare selected objects with disclosure mode to identify 3–5 highly similar results where available. Reuse earlier results only for identical document/version/proposal/scope. Assess duplicate-project risk from featurewise evidence/core combinations/differences; distinguish topic similarity, disclosure and infringement. Tool labels do not make the final project decision.
 
-1. 使用 `search_patent`，以委托单位名称为申请人检索其已公开专利
-2. 使用 `search_literature` 检索委托单位已发表的科技论文
-3. 查重范围区分公开专利／论文、公开项目资料与用户提供的内部项目清单；未取得内部清单不代表内部项目已查全。对本次查重取得的材料按相同方案特征执行 `bulk_filter`；入选对象调用 `claim_chart` 的 disclosure 模式，识别高度相似的已有成果（3-5件）。同一文献、版本、方案与范围在前述步骤已完成时引用结果，不重复提交。
-4. 基于逐特征证据、核心组合及区别评估重复立项风险；主题相似度、公开性对比和侵权风险分别说明，工具判断不直接作为最终项目决策。
+### Step 5 — Markdown report
 
-### Step 5: 报告生成（Markdown）
+Use the nine chapters in [report structure](references/report_structure.md). Preflight Python/Markdown dependencies/output directory and retain dual-format delivery via Step 6 fallback.
 
-按 `references/report_structure.md` 中定义的九大章节结构生成完整报告。
+Before novelty/duplication conclusions, verify proposal features, candidate coverage, all screening judgments, individual comparisons and originals. Submission-only receipts, unread results or material failures require “Analysis incomplete / pending verification.” Bounded reports may still be delivered, without claiming complete novelty review. Chapters 3/5/8 cite disclosure/claim-coverage/duplication evidence separately. Keep all chapters without unsupported ratings.
 
-生成前先检查本地Python、Markdown转换依赖及输出目录；按 Step 6 的备用方式保持双格式交付。
+All data needs [S#] provenance. Missing facts are unavailable/need verification. Estimates must disclose assumptions/method/sourced inputs and differ from measurements/targets; no unsupported numbers disguised as estimates, including markets, patent counts or TRL evidence. Add “Detailed analytical methods” before a **tabular** search-strategy appendix. Save to the requested directory or current workspace.
 
-生成查新／查重结论前，核对方案特征、候选范围、全部筛选判断、入选文献逐特征比对及原文引用是否齐备。只有提交回执、未读全结果或存在影响结论的失败时，相应栏目标“分析未完成／待核”，仍可交付有边界的报告，不声称完整查新已完成。第3章、第5章和第8章分别引用公开性比对、权项覆盖及项目查重依据；保持九章结构，不强行填写无依据等级。
+### Step 6 — HTML
 
-**关键规则：**
-- 所有数据标注来源标记 `[S#]`，S# 与检索步骤对应
-- 缺失事实标注“未取得／需进一步验证”。预测和测算可标注“初步估算”，但须写明假设和计算方法，输入数据注明来源；没有来源的单个数字不得出现，也不能用“预估”包装缺失的市场数字、专利数量或TRL证据
-- 报告末尾附"检索策略附录"，**必须以表格形式输出**（模板见 `references/search_strategy.md`）
-- 检索策略附录前须包含"分析方法详细说明"章节（模板见 `references/report_structure.md`）
-- 报告保存到用户指定目录，无指定时保存到当前会话工作区
-
-### Step 6: HTML 转换
-
-使用 `scripts/md_to_html.py` 将 MD 报告转换为带样式的 HTML 文件。
-
-**调用方式：**
 ```bash
-python scripts/md_to_html.py --input <md_file> --output <html_file> --date <检索日期>
+python scripts/md_to_html.py --input <md_file> --output <html_file> --date <search_date>
 ```
 
-HTML 样式规范详见 `references/html_style_spec.md`。转换器依赖本地Python与Markdown库，库不可用时保留MD并使用本地文件能力按同一版式生成HTML，不调用外部转换服务。
+Follow [HTML style](references/html_style_spec.md). Requires local Python/Markdown. If unavailable, retain MD and create equivalent HTML with local file tools, not an external conversion service.
 
-## 报告结构
+## Nine chapters and provenance
 
-报告包含九大章节，完整结构定义见 `references/report_structure.md`。概要如下：
+1. International industry/technology status and trends.
+2. Chinese industry/technology status and trends.
+3. Project innovation: key-patent comparison and quantitative benchmarking.
+4. IP objectives and portfolio planning, with priority tiers.
+5. IP risk identification: preliminary FTO.
+6. Market outlook and commercialization.
+7. Technology maturity: evidence-based TRL and milestones.
+8. Project duplication.
+9. Overall initiation recommendation.
 
-1. 国外产业技术现状与发展趋势
-2. 国内产业技术现状与发展趋势
-3. 课题创新性分析（含关键专利对比表、先进性量化对标表）
-4. 知识产权目标与布局规划（含分层布局表）
-5. 知识产权风险识别（FTO初筛）
-6. 市场预测与产业化前景
-7. 技术成熟度评估（TRL等级判定 + 里程碑表）
-8. 项目查重
-9. 立项综合建议（含建议等级表）
+Keep the original China/international analytical scope; English localization does not change target countries.
 
-## 源标记规则
+[S1]–[S99]: patent evidence; [S100]–[S199]: articles/industry/standards; [S200]+: duplication evidence. Each marker resolves to a source name and original URL in the references.
 
-- `[S1]`~`[S99]`：专利检索结果（智慧芽专利数据库）
-- `[S100]`~`[S199]`：非专利文献检索结果（论文/产业报告/标准）
-- `[S200]`+：项目查重检索结果
-- 每个标记对应参考文献列表中的一条，含来源名称和原始 URL
+## Quality checks
 
-## 质量自检清单
+Check located facts, disclosed gaps, estimates with sourced assumptions/methods; concrete technical comparisons; supported risk ratings; accurate IDs/assignees/numbers; proportionate inference; appropriate limitations; restrained professional language; correct standard identifiers/names; verified extraction/screening/comparison or valid reuse with all failures/unknowns; and separate disclosure/coverage, document/feature citations and actual material scope. HTML checks are in its style reference.
 
-输出前必须逐条检查：
+## Standards
 
-1. 事实是否有可定位来源？缺失事实是否标为未取得／待核？标注“初步估算”的数字是否写明假设、计算方法及输入来源，并与实测值、目标值分开？
-2. 技术对比是否具体？有没有空泛的"创新性强"而无证据？
-3. 风险等级判定是否有依据？不是拍脑袋的高/中/低？
-4. 专利号、申请人、数字等硬信息是否准确？
-5. 有没有超出数据支撑能力的过度推断？
-6. 免责声明是否到位？
-7. 语言是否专业克制，没有 AI 腔和营销话术？
-8. 方法论引用是否准确（标准编号 + 名称）？
-9. 是否有可核验的特征提取、筛选和比对结果或有效复用来源？同步返回的全部判断和对象是否核对完整、失败和未知是否披露？
-10. 公开性比对与权项覆盖是否区分，引用是否按文献和特征对应，结论是否超出实际材料范围？
+Verify number/name/version before use. State maturity scale/project type and actual evidence; methodology cannot replace evidence. Without originals, state clauses were not individually verified. Preserve original standard titles as source identifiers where needed, with English explanations:
 
-HTML 输出质量检查见 `references/html_style_spec.md`。
-
-## 标准依据
-
-引用标准前核对编号、名称和版本；TRL判定须写明所用量表类型及项目证据，标准方法不能代替项目证据。未取得标准原文时注明“条款未逐条核验”。
-
-| 标准编号 | 标准名称 | 用途 |
-| :--- | :--- | :--- |
-| GB/T 39551-2020 | 专利导航指南 | 研发活动类导航方法框架 |
-| GB/T 22900-2022 | 科学技术研究项目评价通则 | 技术就绪度（TRL）评价方法，按项目类型选用对应的9级量表 |
-| GB/T 44731-2024 | 科技成果评估规范 | 技术价值评估指标体系 |
+| Standard | Subject | Intended framework (verify applicability) |
+|---|---|---|
+| GB/T 39551-2020 | Patent navigation guidelines | R&D patent-navigation methods. |
+| GB/T 22900-2022 | General rules for evaluating scientific and technological research projects | Project evaluation/maturity method; verify the applicable nine-level scale for the project type. |
+| GB/T 44731-2024 | Evaluation specification for scientific and technological achievements | Technology-value evaluation indicators. |

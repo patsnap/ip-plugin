@@ -1,433 +1,358 @@
 # PatSnap Plugins
 
-面向研发与知识产权团队的插件市场，提供专利检索、分析与报告工作流。
+A plugin marketplace for R&D and intellectual property teams, providing patent search, analysis and reporting workflows.
 
-## 目录结构
+## Repository structure
 
 ```text
 s-search-agent-plugins/
-├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy 市场
-├── .claude-plugin/marketplace.json    # Claude Code 市场
-├── .agents/plugins/marketplace.json   # Codex 市场
+├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy marketplace
+├── .claude-plugin/marketplace.json    # Claude Code marketplace
+├── .agents/plugins/marketplace.json   # Codex marketplace
 ├── plugins/
 │   └── patsnap-ip/
-│       ├── plugin.json              # 标准插件清单，供 ZIP 上传及兼容客户端读取
-│       ├── mcp.json                 # 标准 MCP 配置
-│       ├── .codebuddy-plugin/plugin.json # WorkBuddy / CodeBuddy 插件清单
-│       ├── .claude-plugin/plugin.json    # Claude Code 插件清单
-│       ├── .codex-plugin/plugin.json     # Codex 插件清单
-│       ├── .mcp.json                 # 兼容客户端的 MCP 配置
+│       ├── plugin.json                  # Standard manifest for ZIP upload and compatible clients
+│       ├── mcp.json                     # Standard MCP configuration
+│       ├── .codebuddy-plugin/plugin.json
+│       ├── .claude-plugin/plugin.json
+│       ├── .codex-plugin/plugin.json
+│       ├── .mcp.json                    # Compatibility MCP configuration
 │       └── skills/
-│           ├── competitor-patent-report/  # 竞对技术与专利 HTML 报告
-│           ├── patent-report-review/      # 既有专利报告审核
-│           ├── project-novelty-search/             # 立项查新，Markdown + HTML
-│           ├── patent-rd-layout-allinone/  # 研发布局，十阶段与13章报告
-│           ├── patent-mining/       # 专利挖掘，九类场景与四块十步
-│           ├── fto-search/          # FTO检索、筛选、权项比对与报告
-│           └── build_pilot_evaluation/ # 会话调用评估与固定模板 Word 报告
+│           ├── competitor-patent-report/ # Competitor technology and patent HTML report
+│           ├── patent-report-review/     # Existing patent report review
+│           ├── project-novelty-search/   # Project novelty review, Markdown and HTML
+│           ├── patent-rd-layout-allinone/ # R&D portfolio, ten phases and 13 chapters
+│           ├── patent-mining/            # Nine scenarios, four blocks and ten steps
+│           ├── fto-search/               # FTO search, screening, claim charts and reports
+│           └── build_pilot_evaluation/   # Session tool evaluation and fixed Word template
 ├── .gitignore
-├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
+├── SKILL_MAINTENANCE.md
 └── README.md
 ```
 
-市场名称为 `patsnap-plugins`，包含 `patsnap-ip` 插件。
+The marketplace is `patsnap-plugins`; its plugin is `patsnap-ip`.
 
-## MCP 说明
+## MCP service
 
-`plugins/patsnap-ip/mcp.json` 与兼容配置 `.mcp.json` 定义同一个 `patsnap-ip` 服务，分别使用 `streamable-http` 和 `http` 传输标识，连接地址保持一致：
+`plugins/patsnap-ip/mcp.json` and `.mcp.json` define the same `patsnap-ip` service using the `streamable-http` and `http` transport labels respectively, with the same endpoint:
 
 ```text
 https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 ```
 
-客户端所在网络需要能够访问该服务。Skills围绕专利检索、文献、全文、法律记录和聚合分析工具定义工作流程；工具参数以实际暴露的schema为准。
+The client network must reach this service. Skills organize patent search, literature, full-text, legal-record and aggregation tools into workflows. Actual parameters follow the runtime tool schemas.
 
-## Skill 说明
+## Skills
 
-MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
+MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-### competitor-patent-report：竞对技术与专利报告
+| Skill | Workflow |
+| --- | --- |
+| [competitor-patent-report](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
+| [patent-report-review](plugins/patsnap-ip/skills/patent-report-review/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
+| [project-novelty-search](plugins/patsnap-ip/skills/project-novelty-search/SKILL.md) | Six steps: input confirmation, patent search, non-patent analysis, project duplication checks, Markdown report and HTML conversion; nine report chapters. Use user/web materials for industry, market and standards evidence, marking gaps pending verification. The local converter requires Python and `Markdown>=3.5`; otherwise retain Markdown and generate HTML locally as instructed. |
+| [patent-rd-layout-allinone](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
+| [patent-mining](plugins/patsnap-ip/skills/patent-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
+| [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart`; retrieve candidates first and read complete analysis results before handoff. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
+| [build_pilot_evaluation](plugins/patsnap-ip/skills/build_pilot_evaluation/SKILL.md) | Evaluate only this plugin’s MCP calls from the current session. Deliver an eight-section Word brief with status, count and known-duration charts, concise conclusions and a complete ledger. Distinguish requests from business tasks, polling from wasteful repetition, and execution success from business completion. Exclude evaluation activity, other MCPs, built-in/local tools and unverified attribution; disclose missing coverage. No extra MCP or logging service is required. |
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md)
+The evaluation skill includes a [Word template preview](plugins/patsnap-ip/skills/build_pilot_evaluation/assets/report-template.docx). Its generator requires Python, `python-docx`, Pillow and a local font supporting the output language. Charts and tool totals use the same per-request data. If dependencies are unavailable, use the client’s Word/chart capabilities under the same template and counting rules. The underscore in the skill name is intentional.
 
-围绕单一公司的优势技术，检索代表专利、核对简单同族、撰写技术解读并输出单文件 HTML。公司调研结合主体解析、用户材料和可用网页来源；未取得估值时，报告保留“评估价值”列并填 `—`。工具调用和缺失处理规则见上述Skill的对应步骤。
+### File responsibilities
 
-### patent-report-review：专利报告审核
+- The plugin’s root `plugin.json` uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Three hidden compatibility manifests declare `./skills/` and `./.mcp.json`, sharing the same skills and service.
+- `SKILL.md` defines scenarios, inputs, workflow, tool choice and deliverables. Short rules stay in the relevant step; longer rules may live in `references/tool-usage.md`. Runtime declarations govern full interfaces.
+- `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
+- `agents/openai.yaml` supplies optional display metadata; `evals/` contains review cases and is not used for routine report generation.
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-report-review/SKILL.md)
+## Installation
 
-审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
+[WorkBuddy](#workbuddy-domestic-edition) · [WorkBuddy AI](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
-### project-novelty-search：项目立项查新
+- Chinese edition: `main`; English edition: `release-en`. The English edition includes English skill instructions, references, templates, script labels and default reports. An explicit user language request overrides the default. Preserve original evidence and useful multilingual search terms.
+- Install one language edition per client; marketplace/plugin identifiers are shared.
+- Replace `/absolute/path/...` with actual paths. GitLab access requires the company network and SSH credentials.
+- Run commands in a terminal; examples target macOS, Linux or Git Bash. Package ZIPs locally and transfer them manually.
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/project-novelty-search/SKILL.md)
+# WorkBuddy domestic edition
 
-包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
+## Local installation
 
-### patent-rd-layout-allinone：研发专利布局
-
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md)
-
-包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`field_analysis`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
-
-### patent-mining：专利挖掘
-
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-mining/SKILL.md)
-
-支持九类场景、快速/深度模式、CP-0确认快照、四块十步、条件触发的风险与规避分析，以及路线图和Markdown/HTML交付。专利链接采用工具真实返回值，不自行拼接详情地址。
-
-### fto-search：FTO 检索与分析
-
-文件：[SKILL.md](plugins/patsnap-ip/skills/fto-search/SKILL.md)
-
-支持新方案、已有查询、候选名单和既有报告接入，保留范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选材料筛选使用`bulk_filter`，权项覆盖比对使用`claim_chart`；先搜索取回候选，读取完整分析结果后接力。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
-
-### build_pilot_evaluation：会话调用评估
-
-文件：[SKILL.md](plugins/patsnap-ip/skills/build_pilot_evaluation/SKILL.md)
-
-引导客户端 Agent 根据本次会话记录，仅纳入本插件配置的 MCP 服务及其工具，按固定八章模板交付 Word 简报：以状态分布、调用次数和已知耗时图展示概况，配合短结论与紧凑表格，附录保留完整工具统计和调用明细。区分请求数与业务任务数、正常轮询与无效重复、执行成功与业务完成；评估自身调用不混入业务统计，缺失记录不补造。其他 MCP、客户端内置工具及本地工具均不评估，归属无法确认时披露覆盖限制。无需新增 MCP 工具或日志采集服务。
-
-随包提供[模板预览](plugins/patsnap-ip/skills/build_pilot_evaluation/assets/report-template.docx)和生成脚本，脚本需要 Python、`python-docx`、Pillow 及本地中文字体；图表与工具统计由同一份逐次调用数据生成。依赖不足时可使用客户端可用的 Word／图表能力，保持同一模板和口径。名称按产品要求保留下划线。
-
-### 文件职责
-
-- 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单分别声明 `./skills/` 及 `./.mcp.json`，共享相同的技能和服务配置；清单放在各自隐藏目录中。
-- 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
-- `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
-- Skill中的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
-- 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
-
-## 安装方式
-
-[WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
-
-- 中文版：`main`；英文版：`release-en`。两版仅描述语言不同，业务正文、模板和报告语言规则保持一致。
-- 市场：`patsnap-plugins`；插件：`patsnap-ip`。同一客户端选择一个语言版本安装。
-- 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。GitLab 安装需要公司网络访问权限及 SSH 凭据。
-- 命令在终端执行，示例适用于 macOS / Linux / Git Bash。ZIP 由本地打包并手动传输，不使用远程下载链接。
-
-# WorkBuddy（国内版）
-
-## 本地安装
-
-### 界面：Marketplace → 插件
-
-在已有仓库中选择中文或英文分支：
+Select the language branch in an existing clone:
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 pwd
 ```
 
-1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
-2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
-3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
+1. Open **Experts · Skills · Connectors → Skills → Suites → Add Marketplace** (domestic UI: **专家·技能·连接器 → 技能 → 套件 → 添加市场**).
+2. Enter the repository root printed by `pwd` in **Marketplace Source / 市场源**, then click **Submit / 提交**.
+3. Select **patsnap-plugins → patsnap-ip → Install / 安装**, enable it and start a new task.
 
-## GitLab 安装
+## GitLab installation
 
-### 界面：Marketplace → 插件
-
-1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
-2. 在 **市场源** 填入以下仓库地址，点击 **提交**。
-3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
+Use the same marketplace UI, entering this source instead of a local path:
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
 ```
 
-该方式安装仓库默认分支；选择指定中文 / 英文版本时，在本地切换分支后添加目录。
+Install `patsnap-ip`, enable it and start a new task. This method uses the repository’s default branch. For a specific language edition, switch branches locally and add the directory.
 
-# WorkBuddy AI（国际版）
+# WorkBuddy AI international edition
 
-## 本地安装
-
-### 界面：Marketplace → 插件
-
-在已有仓库中选择中文或英文分支：
+## Local installation
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 pwd
 ```
 
-1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 在 **Marketplace Source** 填入 `pwd` 输出的仓库根目录，点击 **Submit**。
-3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+2. Enter the repository root printed by `pwd` in **Marketplace Source**, then click **Submit**.
+3. Select **patsnap-plugins → patsnap-ip → Install**, enable it and start a new task.
 
-## GitLab 安装
+## GitLab installation
 
-### 界面：Marketplace → 插件
-
-1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 在 **Marketplace Source** 填入以下仓库地址，点击 **Submit**。
-3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+Use the same UI with this marketplace source:
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
 ```
 
-该方式安装仓库默认分支；选择指定中文 / 英文版本时，在本地切换分支后添加目录。
+Install `patsnap-ip`, enable it and start a new task. This uses the default branch; use a local directory after switching branches to select a particular language edition.
 
-# Codex（ChatGPT 桌面端）
+# Codex ChatGPT desktop
 
-## 本地安装
+## Local installation
 
-### 界面：Marketplace → 插件
-
-在已有仓库中选择中文或英文分支：
+### Marketplace UI
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 pwd
 ```
 
-1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
-2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
-3. 在 **Git ref / 分支** 中按语言选择对应分支：中文版为 `main`，英文版为 `release-en`，与上方切换的本地分支保持一致。
-4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 在市场列表选择 **PatSnap Plugins**，找到 **PatSnap IP**，点击 **＋ / Install** 安装。
-6. 完成连接提示，确认插件已安装并启用，然后新建对话。
+1. Open **Plugins → Add → Add a marketplace**.
+2. Enter the absolute repository root in **Source**. It must contain `.agents/plugins/marketplace.json`.
+3. Set **Git ref** to `release-en` for English or `main` for Chinese, matching the local branch.
+4. Click **Add marketplace** and wait for loading.
+5. Select **PatSnap Plugins → PatSnap IP → ＋ / Install**.
+6. Complete connection prompts, confirm it is installed and enabled, and start a new chat.
 
-### CLI：Marketplace → 插件
+### Marketplace CLI
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 codex plugin marketplace add "$(pwd)"
 codex plugin add patsnap-ip@patsnap-plugins
 ```
 
-安装完成后重启桌面端并新建对话。
+Restart the desktop app and start a new chat.
 
-## GitLab 安装
+## GitLab installation
 
-### 界面：Marketplace → 插件
+### Marketplace UI
 
-本机需具备公司 GitLab 的访问权限和 SSH 凭据。
-
-1. 打开 **Plugins / 插件 → Add / 添加 → Add a marketplace / 添加市场**。
-2. 在 **Source / 来源** 中填写以下 GitLab 仓库地址。
-3. 在 **Git ref** 中填写所需语言分支：`main` 为中文版，`release-en` 为英文版。
-4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 选择 **PatSnap Plugins → PatSnap IP → ＋ / Install**，完成连接提示后新建对话。
+The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **PatSnap Plugins → PatSnap IP → ＋ / Install**, complete connection prompts and start a new chat.
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
 ```
 
-### CLI：Marketplace → 插件
+### Marketplace CLI
 
 ```bash
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 codex plugin marketplace add 'git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git' --ref "$branch"
 codex plugin add patsnap-ip@patsnap-plugins
 ```
 
-安装完成后重启桌面端并新建对话。
+Restart the desktop app and start a new chat.
 
-## ZIP 安装
+## ZIP installation
 
-### 界面：上传单插件 ZIP
-
-在仓库根目录打包单插件。目标分支须已提交所需的插件清单和 MCP 配置；`git archive` 不包含暂存区或未提交修改。
+Package one plugin from the repository root. The target branch must already contain committed manifests and MCP configuration; `git archive` excludes staged and uncommitted changes.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
 ```
 
-本仓库同时保留两种受支持的格式：Agent Plugins 格式使用根目录 `plugin.json`、`mcp.json` 和 `skills/`；Codex 兼容格式使用 `.codex-plugin/plugin.json` 引用 `skills/` 和 `.mcp.json`。前者的根清单须声明 Agent Plugins 1.0 schema；兼容格式不要求额外的根清单。打包整个插件目录即可，无需包含仓库级 Marketplace 清单，也无需手动解压。
+The repository maintains two supported formats. Agent Plugins uses root `plugin.json` with the Agent Plugins 1.0 schema, `mcp.json` and `skills/`. Codex compatibility uses `.codex-plugin/plugin.json` pointing to `skills/` and `.mcp.json`, without requiring an additional root manifest. Package the complete plugin directory; repository marketplace files and manual extraction are unnecessary.
 
-1. 打开桌面端 **Plugins / 插件 → Add / 添加 → Upload plugin archive / 上传插件压缩包**。
-2. 选择生成的 `patsnap-ip-main.zip`（中文）或 `patsnap-ip-release-en.zip`（英文），点击 **Add plugin / 添加插件**。
-3. 上传完成后，在插件详情中安装或确认已安装，按提示连接 MCP，然后新建对话。
+1. Open **Plugins → Add → Upload plugin archive**.
+2. Select `patsnap-ip-release-en.zip` (English) or `patsnap-ip-main.zip` (Chinese), then **Add plugin**.
+3. Install or confirm installation on the plugin detail page, connect MCP and start a new chat.
 
-工作空间需允许上传插件及包含自定义 MCP 的插件。
+The workspace must permit plugin uploads and plugins with custom MCP services.
 
-# Claude Code（CC）
+# Claude Code CC
 
-## 本地安装
+## Local installation
 
-### CLI：直接加载插件（开发调试）
-
-在已有仓库中切换语言分支，直接加载插件目录，无需添加 Marketplace：
+### Load directly for development
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 claude --plugin-dir "$(pwd)/plugins/patsnap-ip"
 ```
 
-插件仅在本次终端会话生效，不会持久安装到桌面端。
+This applies only to the current terminal session and does not persistently install the desktop plugin.
 
-### CLI：安装插件（供后续本地会话使用）
+### Install for subsequent local sessions
 
-此方式通过本地 Marketplace 安装，需要先登记市场，再安装插件：
+Register the local marketplace, then install:
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git switch "$branch"
 claude plugin marketplace add "$(pwd)"
 claude plugin install patsnap-ip@patsnap-plugins --scope user
 ```
 
-安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
+Open **Claude desktop → Code**, start a local project session under the same system user and complete MCP connection prompts.
 
-## GitLab 安装
+## GitLab installation
 
-### 界面：从仓库安装插件
+### Repository UI
 
-此方式先同步仓库中的 Marketplace，再选择插件安装。同步环境的出站网络策略必须允许访问 `git.patsnap.com`；仅本机能访问 GitLab 并不足够。使用仓库默认分支，默认分支为 `main` 时安装中文版。
+This first synchronizes the marketplace, then installs a selected plugin. The synchronization environment must allow outbound access to `git.patsnap.com`; local-machine access alone is insufficient. It uses the default branch, which installs Chinese when that branch is `main`.
 
-1. 打开 **Claude 桌面应用 → Code**，点击输入框旁 **＋ → Add plugins**，进入 **Directory → Plugins**。
-2. 点击 **Filter by** 右侧的 **＋（Add marketplace）**，选择 **Add from a repository**。
-3. 展开 **URL / Select a repository**，在 **Search GitHub or paste a repository URL** 中粘贴以下 GitLab 仓库地址，并选中该地址：
+1. Open **Claude desktop → Code → ＋ → Add plugins → Directory → Plugins**.
+2. Click **＋ / Add marketplace** beside **Filter by**, then **Add from a repository**.
+3. Expand **URL / Select a repository**, paste this into **Search GitHub or paste a repository URL**, and select it:
 
    ```text
    https://git.patsnap.com/search-engine/search-service/s-search-agent-plugins.git
    ```
 
-4. 点击 **Sync**，等待市场同步完成；此页面没有单独的分支选择字段。
-5. 在插件目录中搜索 `patsnap-ip`，确认来源为 `patsnap-plugins`，点击 **＋ / Install**，按提示完成安装。
-6. 完成 MCP 连接提示后，在 **Code** 页新建会话。
+4. Click **Sync**. This page has no separate branch selector.
+5. Search for `patsnap-ip`, verify the `patsnap-plugins` source and click **＋ / Install**.
+6. Complete MCP connection prompts and start a new **Code** session.
 
-出现 `Network access to "git.patsnap.com" is blocked by egress settings.` 时，表示同步请求被出站网络策略拦截，市场尚未添加成功。需要由管理该同步环境的管理员核查域名访问策略；不要反复点击 Sync。可选择本机 CLI 安装，或在允许上传插件的账号中上传单插件 ZIP。
+`Network access to "git.patsnap.com" is blocked by egress settings.` means synchronization was blocked and the marketplace was not added. Ask the environment administrator to check domain access policy instead of repeatedly syncing. Alternatives are local CLI installation or a single-plugin ZIP upload where permitted.
 
-### CLI：从 GitLab 安装插件
+### GitLab CLI
 
-由本机 Git 拉取仓库。本机需能访问 `git.patsnap.com`，并已配置具有仓库读取权限的 SSH 凭据。此方式需要先登记 Marketplace，再安装插件：
+Local Git requires access to `git.patsnap.com` and SSH credentials with repository read permission.
 
 ```bash
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 claude plugin marketplace add "git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#$branch"
 claude plugin install patsnap-ip@patsnap-plugins --scope user
 ```
 
-安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
+Open **Claude desktop → Code**, start a local project session under the same system user and connect MCP.
 
-## ZIP 安装
+## ZIP installation
 
-### 界面：上传单插件 ZIP
+### Upload through the UI
 
-在仓库根目录打包单插件，无需打包或添加 Marketplace。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
-git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
-```
-
-1. 打开 **Claude 桌面应用 → Customize → Plugins → Add → Upload plugin**；在 Cowork 布局中先选择 **Cowork**，再打开 **Customize**。
-2. 选择 `patsnap-ip-main.zip`（中文）或 `patsnap-ip-release-en.zip`（英文），按提示完成上传并启用插件。
-3. 在同一 Claude 账号下启动新的 Code 会话，确认插件已同步并可用，再按提示连接服务。
-
-此入口将插件保存到 Claude 账号。同步到 Claude Code 需 v2.1.273 或更高版本、使用 Claude 账号登录，且组织允许插件同步；API Key 或云服务商登录不支持该账号同步方式。上传成功不等于已在 Code 中加载，需在目标会话确认。
-
-### CLI：直接加载插件 ZIP（仅当前会话）
-
-在仓库根目录打包单插件。目标分支须已提交 `.claude-plugin/plugin.json`、Skills 和 MCP 配置；`git archive` 不包含未提交修改。
+Package one plugin; no marketplace archive is required. Commit `.claude-plugin/plugin.json`, skills and MCP configuration first because `git archive` excludes uncommitted changes.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
 ```
 
-将 ZIP 手动传到安装机器，在终端直接加载，无需解压或添加 Marketplace：
+1. Open **Claude desktop → Customize → Plugins → Add → Upload plugin**. In the Cowork layout, select **Cowork** first, then **Customize**.
+2. Select the English or Chinese ZIP, upload and enable it.
+3. Start a new Code session under the same Claude account, confirm synchronization and availability, then connect the service.
+
+This saves the plugin to the Claude account. Claude Code synchronization requires v2.1.273 or newer, Claude-account sign-in and organizational permission for plugin synchronization. API-key/cloud-provider sign-in does not support this account synchronization path. A successful upload does not prove loading in Code; verify in the target session.
+
+### Load a ZIP for the current CLI session
+
+Use the packaging command above, manually transfer the ZIP to the installation machine, then load it without extracting or adding a marketplace:
 
 ```bash
-branch=main # 中文版；英文版改为 release-en
+branch=release-en # English; use main for Chinese
 claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
 ```
 
-插件仅在本次终端会话生效，不会持久安装到桌面端。
+This affects only the current terminal session and does not persistently install the desktop plugin.
 
-# 验证与维护
+# Verification and maintenance
 
-## 切换语言或安装来源
+## Switching language or installation source
 
-通过 Marketplace 安装的中文、英文及不同来源共用同一市场和插件标识。切换时先卸载已有插件、移除旧市场，再执行目标安装方式的完整步骤。Codex 及 Claude 通过界面上传的插件在各自插件管理界面中管理，无需移除本地 Marketplace。
+Marketplace installations share the same identifiers across languages and sources. Uninstall the current plugin and remove its old marketplace before following the complete target installation procedure. Manage UI-uploaded Codex/Claude plugins in their respective plugin managers; removing a local marketplace is unnecessary for those uploads.
 
-| 客户端 | 卸载插件 | 移除市场 |
+| Client | Uninstall plugin | Remove marketplace |
 | --- | --- | --- |
-| WorkBuddy / WorkBuddy AI | 在插件管理中卸载 `patsnap-ip` | 在市场管理中移除 `patsnap-plugins` |
-| Codex（ChatGPT 桌面端） | `codex plugin remove patsnap-ip@patsnap-plugins` | `codex plugin marketplace remove patsnap-plugins` |
+| WorkBuddy / WorkBuddy AI | Uninstall `patsnap-ip` in plugin management | Remove `patsnap-plugins` in marketplace management |
+| Codex | `codex plugin remove patsnap-ip@patsnap-plugins` | `codex plugin marketplace remove patsnap-plugins` |
 | Claude Code | `claude plugin uninstall patsnap-ip@patsnap-plugins --scope user` | `claude plugin marketplace remove patsnap-plugins` |
 
-Claude Code 命令对应本文的用户安装范围；其他范围应使用实际安装范围。切换后新建会话，核对插件描述语言及来源分支。
+The Claude commands match this guide’s user scope; use the actual scope for other installations. Start a new session and verify the language and source branch.
 
-## 验证
+## Verification
 
-安装后检查插件、Skills 和 MCP 工具是否可用。
+1. Confirm `patsnap-ip` is installed/enabled and its version matches `plugin.json`. Marketplace installations should show `patsnap-plugins` as the source.
+2. Start a new chat and verify discovery of all seven skills and loading of this plugin’s MCP tools.
+3. If the same MCP was configured separately, check actual tool attribution; an existing connection’s success does not prove the plugin connection loaded.
 
-### 安装与能力加载
+Try the seven workflows individually:
 
-1. 在插件管理中确认 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-plugins`。
-2. 新建对话，确认上述七个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
-3. 如果此前已单独配置过同一 MCP，检查实际调用的工具来源，避免把原有连接的成功误认为插件中的 MCP 已加载。
+> Use competitor-patent-report from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
 
-### MCP 与 Skill 联动
+> Use patent-report-review from patsnap-ip to review my patent report, focusing on queries and original cited patent text.
 
-分别验证七个流程：
+> Use project-novelty-search to generate a project novelty review and HTML report for my R&D topic. Explicitly mark missing market or standards materials.
 
-> 使用 patsnap-ip 插件中的 competitor-patent-report 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
+> Use patent-rd-layout-allinone to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
 
-> 使用 patsnap-ip 插件中的 patent-report-review 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
+> Use patent-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
 
-> 使用 project-novelty-search，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
+> Use fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
 
-> 使用 patent-rd-layout-allinone，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
+> Use build_pilot_evaluation to evaluate only this plugin’s MCP calls before this request in the current session: counts, durations, process and results. Generate the fixed-template Word report without inventing unknown costs.
 
-> 使用 patent-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
+Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
 
-> 使用 fto-search，对我提供的技术方案进行FTO检索与分析，落实实际国家与检索语言，筛选后确认CC范围和全文策略，再分批比对并生成报告。
+For session evaluation, reconcile charts and statistics with the complete ledger, identify the cutoff, preserve all eight sections and open Word to inspect English labels and multipage tables. The evaluation itself does not require new business MCP calls.
 
-> 使用 build_pilot_evaluation，仅评估本次会话截至此请求之前本插件 MCP 工具的调用次数、耗时、过程与结果，按固定模板生成 Word 报告；未知费用不要估造。
+### Troubleshooting
 
-检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
+- **Marketplace addition fails:** check the local repository-root path or reachable Git URL, SSH permissions and pushed files.
+- **Skill missing:** check plugin enablement and the `skills` path; refresh the marketplace, update the plugin and open a new chat, then restart the client if needed.
+- **MCP connection/call fails:** inspect the `.mcp.json` endpoint, network and required authentication; diagnose the actual error.
 
-会话评估核对统计与调用明细一致、评估截止点清晰、固定八章完整，打开 Word 检查中文和跨页表格。该 Skill 本身不要求执行新的业务 MCP 调用。
+## Maintenance
 
-### 常见问题
+Client adapters coexist within each branch. `main` and `release-en` distribute Chinese and English editions, including localized documentation/templates and default output languages. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
 
-- **市场添加失败**：确认本地路径指向仓库根目录，或确认 Git 地址可访问、SSH 权限已配置且文件已推送。
-- **Skill 未加载**：检查插件启用状态及 `plugin.json` 中的 `skills` 路径；刷新市场、更新插件后重新打开对话，仍未加载时重启客户端。
-- **MCP 未连接或调用失败**：检查 `.mcp.json` 中的服务地址、客户端网络及服务要求的鉴权信息，根据实际错误排查。
+- **MCP changes:** synchronize `mcp.json` and `.mcp.json` service names, endpoints and parameters.
+- **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.
+- **New plugins:** create a directory under `plugins/` and register it in all three marketplace files.
+- **Releases:** synchronize versions in the standard and three compatibility manifests. Merge shared changes into `main`, then synchronize/localize `release-en`. Preserve English content and output defaults. Commit and push before asking users to refresh/update.
+- **Credentials:** never commit real API keys, access tokens or personal client configuration.
 
-## 维护
+## References
 
-客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` / `release-en` 仅承担已有的描述语言分发职责。
-
-Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
-
-- **修改 MCP**：同步编辑 `plugins/patsnap-ip/mcp.json` 和 `.mcp.json`，保持服务名称、地址及连接参数一致。
-- **修改 Skill**：编辑 `plugins/patsnap-ip/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
-- **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
-- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`，再同步到 `release-en` 并保留英文描述；两个分支的 README 保持相同。提交并推送后，再让用户刷新市场、更新插件。
-- **凭据管理**：真实 API Key、访问令牌和个人客户端配置不提交到仓库。
-
-## 参考
-
-- [WorkBuddy：插件](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI：快速开始](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
-- [Codex（ChatGPT 桌面端）：插件结构与本地市场](https://developers.openai.com/plugins/build/plugins)
-- [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
-- [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
-- [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
-- [Claude Code：桌面端插件安装](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude：上传插件与账号同步要求](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
-- [Claude Code：插件安装与私有市场](https://code.claude.com/docs/en/plugins/install)
-- [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
-- [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
-- [Git：git archive](https://git-scm.com/docs/git-archive)
+- [WorkBuddy plugins](https://www.workbuddy.cn/docs/workbuddy/Plugins)
+- [WorkBuddy AI quickstart](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
+- [Codex plugin structure and local marketplaces](https://developers.openai.com/plugins/build/plugins)
+- [Codex plugin UI](https://learn.chatgpt.com/docs/plugins)
+- [Codex and ChatGPT upload permissions](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
+- [Codex CLI commands](https://learn.chatgpt.com/docs/developer-commands)
+- [Claude Code desktop plugin installation](https://code.claude.com/docs/en/desktop#install-plugins)
+- [Claude uploads and account synchronization](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+- [Claude Code installation and private marketplaces](https://code.claude.com/docs/en/plugins/install)
+- [Claude Code marketplace hosting](https://code.claude.com/docs/en/plugins/host-marketplace)
+- [Claude Code plugin CLI](https://code.claude.com/docs/en/plugins/cli-reference)
+- [Git archive](https://git-scm.com/docs/git-archive)

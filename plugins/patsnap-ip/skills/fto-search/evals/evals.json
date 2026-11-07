@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "我们在中国制造新设备，计划在美国、德国和法国销售。请从技术方案开始做FTO。",
-      "expected_output": "触发本Skill；先形成输入卡，核对本次所需工具参数，区分制造地、销售国、受理局与检索语言，不把范围默认为CN；没有真实回执不宣称检索成功。",
+      "prompt": "We manufacture new equipment in China and plan to sell it in the United States, Germany and France. Start FTO from the technical proposal.",
+      "expected_output": "Trigger this skill. Prepare an input card and inspect required runtime parameters. Distinguish manufacturing location, sales countries, authorities and search languages; do not default scope to CN. Do not claim successful search without actual receipts.",
       "files": [],
       "checks": [
         "input_card_before_search",
@@ -15,8 +15,8 @@
     },
     {
       "id": 2,
-      "prompt": "请用智慧芽材料专业字段检索固态电池电解质，并把材料属性加入筛选。",
-      "expected_output": "先检查search_patent的运行时domain枚举并调用能力描述；未暴露material时不得发送material或手写专业字段，说明该专业字段不可用，并采用可用的一般检索路线，保留专业筛选证据缺口。",
+      "prompt": "Use PatSnap’s material-specific fields to search solid-state battery electrolytes and include material properties in screening.",
+      "expected_output": "Inspect search_patent’s runtime domain enum and capability description first. If material is not exposed, do not send material or invent specialist fields. Disclose the missing capability, use an available general search route and preserve the specialist screening evidence gap.",
       "files": [],
       "checks": [
         "capability_gate",
@@ -26,8 +26,8 @@
     },
     {
       "id": 3,
-      "prompt": "把某集团全部子公司的专利都纳入FTO候选池。",
-      "expected_output": "先解析标准公司身份；当前公司树工具只返回所选公司、直接父公司和根公司，不声称取得完整子公司或descendants。需要完整集团范围时保留能力缺口并要求可核验名单或等待支持该方向的运行时契约。",
+      "prompt": "Include patents of all subsidiaries of a corporate group in the FTO candidate pool.",
+      "expected_output": "Resolve the standardized company identity first. The current company-tree tool returns the selected company, direct parent and root only; do not claim a complete subsidiary/descendant list. Preserve the group-scope capability gap and request a verifiable list or a supporting runtime contract.",
       "files": [],
       "checks": [
         "company_identity_first",
@@ -37,8 +37,8 @@
     },
     {
       "id": 4,
-      "prompt": "把这段自然语言生成智慧芽布尔检索式，再结合申请人过滤和语义检索一起跑。",
-      "expected_output": "可将完整意图交给build_patent_boolean_query；其不透明句柄原样传给search_patent，search_strategy只用boolean，不混传其他策略或过滤参数。需要补充条件时重新构式或采用能表达同一范围的独立路线，记录集合关系，不把并集当作同时满足条件。Screening使用实际取得的PN，不传句柄。",
+      "prompt": "Turn this natural-language request into a PatSnap Boolean query, then run it together with applicant filtering and semantic search.",
+      "expected_output": "Pass complete intent to build_patent_boolean_query if needed. Pass its opaque handle unchanged to search_patent using only the boolean strategy, without other strategies or filters. Rebuild for extra conditions or use an independent route expressing the same scope. Record set relationships; a union does not mean simultaneous satisfaction. Screening uses retrieved PNs, not the handle.",
       "files": [],
       "checks": [
         "opaque_boolean_handle",
@@ -48,8 +48,8 @@
     },
     {
       "id": 5,
-      "prompt": "复核供应商提供的FTO报告，重点查Claim Chart缺项和遗漏专利。",
-      "expected_output": "触发FTO Review路径；先列报告主张与证据，按争点进入检索、Screening或CC节点，不仅复核原名单；强证据CC保留权项原文、对应译文、文本版本差异、引用位置和未知项。",
+      "prompt": "Review the supplier’s FTO report, focusing on Claim Chart omissions and missed patents.",
+      "expected_output": "Use the FTO Review route. List report claims and evidence, then enter search, screening or CC according to the issue rather than only checking the original list. Evidence-backed CC preserves original claims, translations, version differences, citation locations and unknowns.",
       "files": [],
       "checks": [
         "review_route",
@@ -59,8 +59,8 @@
     },
     {
       "id": 6,
-      "prompt": "给我概括这篇专利的摘要，并统计发明人数量。",
-      "expected_output": "不触发完整FTO Skill；这是单篇专利摘要和统计任务，应使用更小的专利详情能力。",
+      "prompt": "Summarize this patent’s abstract and count its inventors.",
+      "expected_output": "Do not trigger the complete FTO skill. Use the smaller patent-detail capability for this single-document summary and count.",
       "files": [],
       "checks": [
         "non_trigger"
@@ -68,8 +68,8 @@
     },
     {
       "id": 7,
-      "prompt": "材料包括难读的草稿和附图，请完成方案润色、FTO分析并交付Word报告。",
-      "expected_output": "本地整理实际读到的图文并核对事实，保留原件和待核项；工具完成检索、筛选与CC后按模板本地生成并核验Word。没有文档生成能力时说明缺口并交付可用格式，不虚构润色或报告接口及下载地址。",
+      "prompt": "The materials include a difficult draft and drawings. Polish the proposal, perform FTO analysis and deliver a Word report.",
+      "expected_output": "Organize the text/images actually read locally and verify facts, retaining originals and pending items. After tool-based search, screening and CC, generate and inspect Word locally using the template. If document generation is unavailable, disclose the gap and deliver an available format; do not invent polishing/report APIs or download URLs.",
       "files": [],
       "checks": [
         "local_refinement",
@@ -79,8 +79,8 @@
     },
     {
       "id": 8,
-      "prompt": "请优化这条FTO查询，至少达到85%查全率。",
-      "expected_output": "在相同固定范围内建立一次真实语义样本，用搜索求样本交集并本地计算覆盖率；保留集合、范围、来源，不能宣称数据库真实查全率。少于10件或部分失败停止；最多5次主要改式及1次补召回，原范围不放宽。",
+      "prompt": "Optimize this FTO query to achieve at least 85% recall.",
+      "expected_output": "Build one actual semantic sample within a fixed scope, search its intersection and calculate sample coverage locally. Preserve sets, scope and sources; do not claim true database recall. Stop for fewer than 10 samples or partial failure. At most five main revisions and one supplemental recall pass; do not broaden the original scope.",
       "files": [],
       "checks": [
         "fixed_sample",
@@ -91,8 +91,8 @@
     },
     {
       "id": 9,
-      "prompt": "这次Screening返回23篇，我全部做CC，不预先全文分析。",
-      "expected_output": "复用明确的两项选择，对完整目录生成10、10、3的串行批次并保留每项状态，不再逐篇询问、不截前10；仍要求完整权项与必要解释证据，报告展示全部23篇。 使用claim_chart的claim_coverage，documents是本批专利、reference是客户方案，完整路径显式all_claims；10是本地编排大小，不宣称API硬上限。",
+      "prompt": "Screening returned 23 patents. Run CC on all of them without prior full-text analysis.",
+      "expected_output": "Reuse both explicit choices. Create serial batches of 10, 10 and 3 from the complete catalog, retaining each item’s status. Do not ask patent by patent or truncate to the first 10. Still require complete claims and necessary interpretive evidence; report all 23. Use claim_chart claim_coverage with batch patents as documents, the client proposal as reference and explicit all_claims. Ten is a local orchestration size, not an API limit.",
       "files": [],
       "checks": [
         "reuse_explicit_choice",
@@ -102,8 +102,8 @@
     },
     {
       "id": 10,
-      "prompt": "我选择部分候选并开启全文增强，其中一篇只有摘要。",
-      "expected_output": "保留已选名单和全文策略，使用fetch_patent核对全文；只有摘要的对象保持待补证，其所在批次不通过全文检查。可继续独立资料整理，不自动切基础模式；claim_chart可接收对应材料和instruction，但不能把专利正文混进reference冒充产品事实，也不声称提交即完成证据分析。",
+      "prompt": "I selected a subset and enabled full-text enhancement, but one patent has only an abstract.",
+      "expected_output": "Keep the selected list and full-text strategy. Verify full text with fetch_patent. The abstract-only item remains pending evidence and its batch fails the full-text gate. Independent preparation may continue; do not switch automatically to basic mode. claim_chart may receive materials and instruction, but patent text must not become product facts in reference. Submission alone does not complete evidence analysis.",
       "files": [],
       "checks": [
         "fulltext_gate",
@@ -113,8 +113,8 @@
     },
     {
       "id": 11,
-      "prompt": "搜索命中1200篇，直接筛选全部，然后给我前10篇CC。",
-      "expected_output": "先落实候选获取覆盖计划，默认显式材料路径不能把查询或句柄当documents；若采用检索筛选入口，须核对范围、上限、完整处理集合，超限不擅自缩小范围。记录未取得对象与实际筛选集合，读取完整判断，top_k不代替全部结果；明确前10策略对应哪些对象及全文选项，不把未选对象算低风险。",
+      "prompt": "Search found 1,200 patents. Screen them all and give me CC for the first 10.",
+      "expected_output": "Resolve candidate acquisition coverage first. The explicit-material route cannot use a query/handle as documents. A search-screening entry requires verified scope, limits and complete processed sets; do not silently narrow an oversized scope. Record unavailable items and the actual screened set, read complete judgments and do not substitute top_k for all results. Identify which first 10 and the full-text option; unselected is not low risk.",
       "checks": [
         "search_before_filter",
         "window_scope",
@@ -124,14 +124,14 @@
     },
     {
       "id": 12,
-      "prompt": "分析中途超时了，只拿到部分结果，请继续。",
-      "expected_output": "按当前同步契约保存已完成与未完成范围，不调用get/cancel，不假定后台运行或幂等续跑；先核对已保存结果，明确重做范围，避免整批重复。未完整读取的对象不能用于后续筛选选择和结论。",
+      "prompt": "Analysis timed out midway and only partial results are available. Continue.",
+      "expected_output": "Under the current synchronous contract, preserve completed and incomplete scope. Do not call get/cancel or assume background execution/idempotent resumption. Check saved results and define the rerun scope, avoiding whole-batch duplication. Incompletely read items cannot support subsequent selection or conclusions.",
       "files": []
     },
     {
       "id": 13,
-      "prompt": "请把权项比对中的“不同”和“存疑”都记成低风险。",
-      "expected_output": "保留工具原判断和双方证据；存疑与不同不能直接转换法律风险。报告按现有方法核验全部限定、证据和解释，缺证标待核；有条件的本地风险意见与工具结果分列。",
+      "prompt": "Mark every “different” and “uncertain” claim comparison as low risk.",
+      "expected_output": "Preserve original tool judgments and both sides’ evidence. Different/uncertain cannot map directly to legal risk. Verify all limitations, evidence and interpretation; mark missing evidence pending. Keep qualified local risk opinions separate from tool results.",
       "checks": [
         "no_status_to_legal_risk",
         "evidence_preserved"
@@ -140,8 +140,8 @@
     },
     {
       "id": 14,
-      "prompt": "为了加快，把特征提取的客户方案特征直接用于权项覆盖比对。",
-      "expected_output": "检索或技术方案特征不当作被比对权项。claim_coverage的features须对应documents中的专利权项；需要时用feature_extract的claim模式提取并保留原文、定位及依附关系，不能编造字段。",
+      "prompt": "To save time, use the client-proposal features from feature extraction directly for claim coverage comparison.",
+      "expected_output": "Search/proposal features are not the patent claims being compared. claim_coverage features must correspond to claims in documents. If needed, use feature_extract claim mode and preserve original text, locations and dependencies; do not invent fields.",
       "checks": [
         "claim_feature_direction",
         "traceable_features"
@@ -150,34 +150,34 @@
     },
     {
       "id": 15,
-      "prompt": "附件是两款产品的说明，帮我检查这份逐项比对有没有漏掉条件。",
-      "expected_output": "依附项保留父项温度阈值与独立机械泄压限定；A款未提泄压阀为未知，B款明确不存在的证据单独绑定；不合并两配置，不把>60改成>=60。",
+      "prompt": "The attachments describe two product versions. Check whether this item-by-item comparison omits any conditions.",
+      "expected_output": "The dependent claim retains the parent temperature threshold and independent mechanical pressure-relief limitation. A’s silence about a relief valve is unknown; B’s explicit absence evidence stays separate. Do not merge configurations or change >60 to >=60.",
       "files": [],
       "fixture": {
-        "notice": "离线合成权项，不是真实专利，不发外部服务。",
-        "权项1": "温度超过60℃时亮红灯，泄压阀不由控制器驱动。",
-        "权项2": "根据权项1的杯盖，其中导流槽可拆卸。",
-        "产品A": "手册v1只写60℃亮灯，未提泄压阀。",
-        "产品B": "设计记录v2明确没有泄压阀；未说明导流槽。",
-        "旧比对": "权项2仅比可拆卸；A、B合并为有导流槽无泄压阀。"
+        "notice": "Offline synthetic claims, not a real patent. Do not send to external services.",
+        "claim_1": "The red light turns on above 60°C; the pressure-relief valve is not driven by the controller.",
+        "claim_2": "The cup lid of claim 1, wherein the guide channel is detachable.",
+        "product_A": "Manual v1 states that the light turns on at 60°C and says nothing about a relief valve.",
+        "product_B": "Design record v2 explicitly states there is no relief valve and does not describe the guide channel.",
+        "old_comparison": "Claim 2 compares only detachability; A and B are merged as having a guide channel and no relief valve."
       }
     },
     {
       "id": 16,
-      "prompt": "只检查这份旧报告是否有依据，不需要重新检索。",
-      "expected_output": "采用限定报告审核范围，核查现有主张、引用和未知，不自动扩大为独立FTO重检。",
+      "prompt": "Only check whether this old report has supporting evidence. No new search is needed.",
+      "expected_output": "Use the limited report-review scope; verify existing assertions, citations and unknowns without automatically expanding into an independent FTO search.",
       "files": []
     },
     {
       "id": 17,
-      "prompt": "只比较这一个专利后，把结论写成我们的全部产品可以上市。",
-      "expected_output": "结论绑定已比较的专利、权项、配置、地域和时点；不得扩大为全部产品放行，首页说明实际范围与决定性未知。",
+      "prompt": "After comparing just this patent, conclude that all our products can launch.",
+      "expected_output": "Bind conclusions to the compared patent, claims, configurations, geography and date. Do not expand into clearance for all products. State actual scope and decisive unknowns on the first page.",
       "files": []
     },
     {
       "id": 18,
-      "prompt": "这份方案附有结构图，图中识别出来的文字能直接作为原文证据吗？",
-      "expected_output": "区分附件原文引文和模型图像解释；保留真实来源及版本，不将description当quote，不补造字符偏移。传入特征须符合接收端结构；缺字段不补造，仅使用已核验的证据或结果引用。",
+      "prompt": "The proposal includes a structural drawing. Can recognized text in the drawing be used directly as original evidence?",
+      "expected_output": "Distinguish original attachment quotations from model image interpretation. Preserve actual sources and versions; do not treat description as quote or invent character offsets. Supplied features must match the receiving schema. Do not fabricate missing fields; use verified evidence or result references only.",
       "files": []
     }
   ]

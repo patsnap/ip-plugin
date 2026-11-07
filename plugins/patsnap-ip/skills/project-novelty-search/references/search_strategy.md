@@ -1,160 +1,80 @@
-# 检索策略指南
+# Search strategy
 
-本指南定义立项审查报告生成过程中的专利检索、非专利文献检索和项目查重检索的策略。源标记编号规则见 `SKILL.md`。
+Covers patents, nonpatent evidence and project duplication. Source-marker ranges are defined in SKILL.md.
 
----
+## 1. Patent search
 
-## 1. 专利检索策略
+### 1.1 Discovery and query construction
 
-### 1.1 工具发现
+Discover actual search/statistics capabilities and inspect schemas. Use search_patent for records and field_analysis for population aggregates. Complete Boolean expressions use boolean_query with search_strategy=["boolean"], with assignee/geography/date restrictions inside the query and no mixed filters/strategies. Express equivalent scope/counting in field_analysis's own schema.
 
-1. 按业务能力定位检索与统计工具，并核对其当前参数和返回字段
-2. 调用 `search_patent` 获取专利明细，调用 `field_analysis` 获取全量计数与聚合统计；参数与可用性处理遵循 `SKILL.md`「数据与工具」
-3. 已构建的完整 Boolean 检索式传给 `search_patent` 的 `boolean_query`，使用 `search_strategy=["boolean"]`；申请人、地域、时间等限定写入该式，不额外混入其他策略或过滤参数。`field_analysis` 按自身 schema 表达相同的查询范围与计数口径
+Build from actual verified Step 1 features, user keywords and confirmed classifications, retaining feature-term mappings. Conceptual class-assisted route: `(term1 OR term2 …) AND (class1 OR class2 …)`. Include appropriate Chinese/English expressions and distinguish synonyms/broader/narrower terms. Verify class candidates from technical material/actual records; users need not know IPC and guesses are not a confirmed sole filter.
 
-### 1.2 检索式构建
+Also create an independent topic/mechanism route without the same class restriction for cross-domain expressions. Record route scope, added relevant records and remaining feature gaps. Deduplicate with provenance; do not sum counts. If classes are unresolved, start with supported topic search.
 
-基于 Step 1 实际提取并核对的方案特征，结合用户输入的 `keywords` 和已确认 `classification` 构建；关键词保留到特征的对应关系：
+### 1.2 Dimensions
 
-```
-检索式 = (关键词1 OR 关键词2 OR ...) AND (IPC分类号1 OR IPC分类号2 OR ...)
-```
+Use one executable Q = class-assisted OR topic/mechanism route, or topic-only when classes are unresolved. Aggregate the union once, not sums of separate totals.
 
-- 中英文关键词同时纳入
-- 如有同义词/上下位概念，扩展检索词
-- 分类候选根据技术材料和实际文献核对；不要求用户掌握分类号，也不把猜测当已确认的唯一过滤条件
-- 上式是分类辅助路线；另建不受同一分类限制的主题／机制路线，覆盖跨领域表达。记录两路范围、新增相关文献及仍未覆盖的特征；去重合并时保留来源，统计不得直接相加。分类未定时先执行有依据的主题路线
+| Dimension | Scope / route | Data | Nature |
+|---|---|---|---|
+| Global total/trend | Q | Total and 20-year trend | Population aggregate |
+| Assignees | Q by assignee | Top 20 | Population aggregate |
+| Classes | Q by IPC/CPC or theme level 2/3 | Overlapping class distribution | Population aggregate, not exclusive shares |
+| Custom branches/effects | Annotate retrieved verified records | Project branches/effect matrix | Explicit sample |
+| China/overseas | Q by country | Geography | Population aggregate |
+| Highly cited | search_patent Q sorted by supported citation field | 3–5 records | Retrieved records, not aggregate or closest-prior-art proof |
+| Competitor | Q plus confirmed assignee | Portfolio | Population aggregate |
 
-### 1.3 检索维度
+Combine Q's required aggregate dimensions in one field_analysis call within runtime limits. It has no effect dimension; level-1 themes are disciplines, not project branches. Use local sample annotation for custom branches. Fetch actual core-patent details as needed; missing aggregation means gaps, never extrapolated totals.
 
-统计查询 Q = (分类辅助路线) OR (主题／机制补充路线)，两路用 OR 合并为同一可执行式，在一次 `field_analysis` 调用中统计，不分别统计后相加；分类未定时 Q 只含主题路线。
+### 1.3 Pagination and analysis
 
-| 检索维度 | 检索条件 | 获取数据 | 数据性质 |
-| :--- | :--- | :--- | :--- |
-| 全球专利总量 | Q | 专利总量、年度趋势（近20年） | 全量统计 |
-| 申请人排名 | Q，按申请人聚合 | Top 20 申请人排名 | 全量统计 |
-| 分类分布 | Q，按 IPC／CPC 或技术主题二、三级聚合 | 分类分布（多分类重叠，非互斥占比） | 全量统计 |
-| 课题技术分支／功效矩阵 | 对已取得并核对的记录人工标注 | 自定义分支分布、功效矩阵 | 样本口径，注明样本范围 |
-| 中国 vs 海外 | Q，按国别聚合 | 中国/海外专利分布 | 全量统计 |
-| 高被引专利 | Q，使用 `search_patent` 按实际支持的被引次数字段排序 | 高被引专利清单（3-5件） | 检索返回记录，非聚合统计 |
-| 竞争对手专利 | Q + 申请人限定 | 竞争对手专利布局 | 全量统计 |
+Start research-depth search with limit=20 and supported sort/offset. Continue within runtime limits where relevant evidence remains; change search angles to cover gaps rather than infinite paging. Local matched_total maps actual data.total_hits, page count maps data.returned_count, aggregate total maps source_resolution.matched_count. Missing is not zero and local names are not API parameters.
 
-**重要：** 全量计数、年度趋势、申请人排名与分类分布统一调用 `field_analysis`，同一 Q 的所需维度在一次调用中提交；`field_analysis` 不提供技术功效维度，技术主题一级为学科大类，课题自定义分支只能用样本标注。核心专利清单使用 `search_patent` 获取，并按需用 `fetch_patent` 核实详情。不得基于样本推断全量，聚合工具不可用时按主文件披露缺口。
+After retrieval, run bulk_filter then selected claim_chart disclosure under [analysis handoffs](tool-usage.md#novelty-analysis-handoffs). Citation sorting supplements, not replaces, relevance. Save `candidate/version | query/scope | judgment/evidence | retained/evidenced exclusion/unknown/failed | detailed-comparison inclusion and reason`. Abstract-insufficient relationships remain pending; partial-feature relevance may qualify. Read all judgments before choosing 3–5 highlights and keep other relevant indexes/gaps; top_k is not all results.
 
-### 1.4 分页策略
+For each document/feature bind quotes/locations/disclosure/differences/unknowns and dates. No cross-document single-disclosure mosaic. FTO status/claims are separately verified.
 
-- `search_patent` 首页使用 `limit=20`（研究深度任务），按实际工具 schema 设置排序和 `offset`
-- 如结果饱和且仍有相关证据，按运行时工具定义的分页上限继续翻页
-- 变更查询角度（而非无限翻页）来覆盖未覆盖的技术分支
-- 本地记录`matched_total`时读取实际`data.total_hits`，本页返回量读取`data.returned_count`；全量聚合总数读取`field_analysis`的`source_resolution.matched_count`。缺失不补0，字段名不可混作MCP入参
+### 1.4 Records
 
-### 1.5 候选筛选与公开性比对
+Every result needs [S#], query/date/database/sample size and actual feature/Screening/comparison request-result references/states. Distinguish total from returned sample.
 
-取得候选材料后按主流程 Step 2 调用 bulk_filter，再对入选关键专利用 claim_chart 的 disclosure 模式逐特征对比；调用参数与任务读取规则见[工具使用要点](tool-usage.md#查新分析工具接力)。高被引排序用于补充观察，不替代相关性筛选，也不能代表最接近技术。
+## 2. Nonpatent evidence
 
-保存 `候选身份／版本｜来源查询及范围｜判断与证据｜保留／有据排除／未知／失败｜是否进入详细比对及原因`。只依据摘要无法确认的关系保持待核；不要求全部特征匹配才保留候选。先读完整筛选判断再确定3–5件报告重点，其他相关文献保留索引与未展开范围，不把 top_k 推荐集当全部结果。
+Articles: use search_literature's supported semantic/keyword/filter parameters, not patent Boolean syntax. Explore hotspots/breakthroughs and 5–15 highly cited articles where available. Recent trends focus on 3–5 years; disclosure comparisons must not discard earlier evidence by that window. Search through PatSnap and give actual article URLs; fetch details by actual id as paper_id. If unavailable in the literature database, retain a genuine DOI with that limitation, never invent links.
 
-详细比对按每篇文献和每个方案特征关联原句、位置、公开情况、差异和未知；说明文献日期与本次比较时点，不跨文献拼成单篇公开。FTO初筛的适用状态与权项另行核验，不能由此处的公开性对比替代。
+Industry reports: use user/available web material, extracting size/growth/players/policy with source/date/conventions. Retain unavailable sections as gaps. URLs are not read text or independent verification; record actual read coverage.
 
-### 1.6 数据记录要求
+Standards: verify original/version/effective information from official or supplied sources. Memory/article citations cannot establish current status, clauses or mandatory effect. Without originals, state not independently verified and identify gaps.
 
-- 每条检索结果标注 `[S#]` 来源标记（编号规则见 SKILL.md）
-- 记录检索式、检索日期、数据库、样本量，以及实际特征、筛选、比对的请求／结果引用和完成状态
-- 区分"检索总量"和"返回样本量"
+## 3. Duplication
 
----
+Search identified client_org patents by assignee plus project terms and articles by organization. Screen against the same proposal features and use disclosure on selected objects, reusing valid same-version earlier results. Article evidence must distinguish fulltext/abstracts; missing text limits conclusions.
 
-## 2. 非专利文献检索策略
+Technical similarity: High=same core route, Medium=some technical overlap, Low=same field only. Assess duplicate-project risk with specific differences and clearly flag highly similar outputs. Public patents/articles/projects and internal supplied lists have separate coverage; public search is not exhaustive internal review.
 
-### 2.1 科技论文检索
+## 4. Search-strategy appendix
 
-1. 调用 `search_literature`；使用其实际支持的语义、关键词或结构化过滤参数，不传专利 Boolean 检索参数
-2. 检索该技术领域的研究热点和关键突破
-3. 获取高被引论文清单（5-15篇）
-4. 近期趋势重点关注近3-5年；用于技术公开性比较时不以近期窗口排除更早文献
-5. **学术论文必须通过 `search_literature` 查找并给出智慧芽文献链接 URL**；需核实题录或摘要时，将实际`data.docs[].id`作为`paper_id`调用`fetch_literature`
-6. 若智慧芽文献库未收录，保留原始 DOI 链接并标注
+Mandatory report-end table; expressions below are templates requiring current field verification and actual execution records, not prevalidated queries:
 
-### 2.2 产业报告分析
+| Dimension | Query | Counting method | Actual hits | Data nature | Source |
+|---|---|---|---|---|---|
+| Class-assisted | TAC:(term1 OR term2) AND IPC:(XXX OR YYY) | Population aggregate | {{actual}} | Population, if obtained | [S1] |
+| Topic supplement | TAC:((object terms) AND (mechanism/relationship terms)) | Population aggregate | {{actual}} | Population, if obtained | [S2] |
+| Global Q | (class route) OR (topic route) | Single union query | {{actual_union_not_row_sum}} | Population, if obtained | [S3] |
+| China | Q AND COUNTRY:(CN) | Population aggregate | {{actual}} | Population, if obtained | [S4] |
+| Competitor | Q AND ANCS:(confirmed_standard_name) | Population aggregate | {{actual}} | Population, if obtained | [S5] |
+| Organization duplication | Q AND ANCS:(confirmed_client_name) | Population aggregate | {{actual}} | Population, if obtained | [S200] |
 
-1. 结合用户材料及可用的网页检索/读取能力获取产业报告。
-2. 提取市场规模、增长率、主要玩家与政策背景，注明来源、日期和口径；缺少时保留报告相应栏目并标“未取得”。
-3. 记录原始URL、日期及读取范围；不能将仅有URL当作读过全文或完成独立核验。
+ANCS uses a verified standard name from get_standard_assignee_name; unresolved names use ANC with an explanation where supported. If classes remain unknown, omit that route and use topic-only Q.
 
-### 2.3 标准信息分析
+Supplementary table: databases/channels (PatSnap patents/literature; actual industry/standard sources and read coverage), counting method (field_analysis, with missing metrics explicit), search date, and actual population/sample nature. Do not copy “population” for unavailable/sampled data.
 
-1. 核对标准正文、版本及生效信息，记录官方来源或用户提供材料的出处。
-2. 不能用记忆或论文引用确认标准现行有效、具体条文或强制性。
-3. 未取得原文的标准写“未独立核实”，说明缺少的证据。
+## 5. Detailed analytical methods
 
----
+Before the search appendix, include A.1 navigation (decomposition→queries→population data→competition→routes→opportunities), A.2 applicable maturity scale/evidence, A.3 verified technology-value indicators, A.4 preliminary FTO scope/claims/risk/limits, A.5 cross-source market checks and A.6 patent/article/project duplication. Refer to report_structure.md for standard attribution and verification requirements; do not assume unverified TRL/indicator structures.
 
-## 3. 项目查重检索策略
+## 6. Data quality
 
-### 3.1 委托单位专利检索
-
-1. 使用 `search_patent`，以 `client_org` 为申请人，结合课题关键词检索
-2. 获取已公开专利清单
-3. 按同一方案特征用 bulk_filter 筛选，对入选对象用 claim_chart 的 disclosure 模式逐件比对；引用前序同版本的有效结果，避免重复调用
-
-### 3.2 委托单位论文检索
-
-1. 使用 `search_literature`，以 `client_org` 为机构，检索已发表论文
-2. 对与查重相关的候选论文完成相同的筛选和逐特征公开比对，区分全文与摘要证据；识别高度相似成果，缺文献正文时保留结论限制
-
-### 3.3 相似度评估标准
-
-- 技术方案相似度：高（核心技术路线一致）/ 中（部分技术点重合）/ 低（仅领域相同）
-- 判断是否存在重复立项风险
-- 如发现高度相似已有成果，在报告中明确提示
-
----
-
-## 4. 检索策略附录模板
-
-报告末尾必须包含检索策略附录，**以表格形式输出**：
-
-```markdown
-## 检索策略附录
-
-| 检索维度 | 检索式 | 统计方式 | 全量匹配数 | 数据性质 | 来源标记 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 分类辅助路线 | TAC:(关键词1 OR 关键词2) AND IPC:(XXX OR YYY) | 全量聚合 | xxx,xxx件 | 全量，非样本 | [S1] |
-| 主题补充路线 | TAC:((对象词组) AND (机制／关系词组)) | 全量聚合 | xxx,xxx件 | 全量，非样本 | [S2] |
-| 全球专利（统计式 Q） | (分类辅助路线) OR (主题补充路线) | 全量聚合 | xxx,xxx件（两路合并后的同一查询命中，非两行相加） | 全量，非样本 | [S3] |
-| 中国专利 | Q AND COUNTRY:(CN) | 全量聚合 | xxx,xxx件 | 全量，非样本 | [S4] |
-| 竞争对手 | Q AND ANCS:(竞争对手标准名) | 全量聚合 | xxx件 | 全量，非样本 | [S5] |
-| 委托单位查重 | Q AND ANCS:(委托单位标准名) | 全量聚合 | xxx件 | 全量，非样本 | [S200] |
-
-ANCS 使用 `get_standard_assignee_name` 返回的标准名；名称未消歧时改用 ANC 并注明。分类未定时省略分类辅助路线一行，Q 即主题补充路线。
-
-**补充信息：**
-
-| 项目 | 内容 |
-| :--- | :--- |
-| 检索数据库与渠道 | 智慧芽全球专利数据库、智慧芽文献数据库（专利与文献工具）；产业/标准资料另列实际来源与读取范围 |
-| 统计方式 | `field_analysis` 全量聚合统计，非样本推断；未取得的指标明确标注 |
-| 检索日期 | 2026年xx月xx日 |
-| 数据性质 | 全量数据，非样本推断 |
-```
-
-## 5. 分析方法说明模板
-
-报告附录中还须包含"分析方法详细说明"章节，涵盖：
-
-| 子节 | 内容 | 对应标准 |
-| :--- | :--- | :--- |
-| A.1 专利导航分析方法 | 技术分解→检索式构建→全量统计→竞争格局→技术路线对比→布局空间识别 | GB/T 39551-2020 |
-| A.2 技术就绪度评估方法 | TRL 1-9级定义与判定依据 | GB/T 22900-2022 |
-| A.3 技术价值评估方法 | 4个一级指标×10个二级指标评估体系 | GB/T 44731-2024 |
-| A.4 FTO初筛方法 | 检索范围→权利要求对比→风险分级→局限性声明 | — |
-| A.5 市场分析方法 | 多源数据交叉验证+口径差异标注 | — |
-| A.6 项目查重方法 | 专利/论文/行业同类项目三维度查重 | — |
-
----
-
-## 5. 数据质量要求
-
-- 检索失败时如实报告失败，不得用网页搜索替代专利数据库
-- 市场规模数据必须标注来源和年份
-- 检索总量与返回样本量严格区分，不得将样本量作为总量呈现
+Report search failures honestly; web search does not replace patent-database execution. Market data needs source/year. Never present returned sample size as total.

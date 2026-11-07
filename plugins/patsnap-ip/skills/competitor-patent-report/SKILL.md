@@ -3,134 +3,124 @@ name: competitor-patent-report
 description: "Analyze a single competitor from core technical strengths through representative patent search and individual patent interpretation to a standalone HTML report. Use when a user provides a company name, optionally with product or technology clues, and requests its most distinctive technical strengths, related patents and a written assessment. Deliver an offline, shareable HTML report with a company introduction, representative patent tables for each technology area, individual technical descriptions, legal status, valuation, jurisdictional coverage, a comparative assessment and a statement of search scope and counting conventions. Triggers include competitor technology and patent reports, company technology strengths, patent research and HTML patent analysis reports."
 ---
 
-# 竞对技术—专利—HTML 研判报告
+# Competitor technology and patent assessment — HTML report
 
-把"一个公司名"转化为一份可分享的技术专利研判报告。全流程六步，默认一次跑完，只在两个节点征求确认。
+Turn one company name into a shareable technology/patent assessment. Complete the six-step workflow by default, requesting confirmation only at the specified decision points.
 
-## 适用与不适用
+## Applicability
 
-**适用：** 单一公司（或单一集团主体）的技术优势研判；需要按技术方向组织专利、逐件说明专利与技术的关联；需要交付 HTML 报告。
+Use for one company/group's technical strengths, patents organized by technology area, individual explanations of technology relevance, and HTML delivery. Excludes novelty/patentability judgments, FTO infringement analysis, office-action responses and multi-company patent-metric benchmarking.
 
-**不适用：** 新颖性/可专利性判断、FTO 侵权分析、审查意见答复、多公司横向专利计量对比。
+## Tools and language
 
-## 工具使用
+Choose and connect tools by the steps below; runtime definitions govern full parameters and response structures. Verify company, product, industry and standards information using user material and available web search/read capabilities. Disclose capability/evidence limits; do not fabricate data or treat abstracts, samples or links as full evidence.
 
-按下述业务步骤选择和衔接工具。完整参数和返回结构以运行时工具定义为准。公司、产品、产业和标准资料可结合用户材料及环境可用的网页检索/读取能力核实。能力或证据缺失时明确受限范围，不编造数据，不把摘要、样本或来源链接当作完整证据。
+Default to English for dialogue, reports, templates and labels; honor an explicit requested output language. Preserve original evidence with translations as needed. Search language is independent of output language; keep useful Chinese/original-language search terms. Set HTML `lang` to the actual output language.
 
-## 执行门（Gates）
+## Gates
 
-### Gate A — 优势技术方向确认（阻断）
+### Gate A — Confirm technical strengths (blocking)
 
-提炼出候选技术方向后，**必须**先向用户展示方向清单并取得确认，再进入专利检索。展示格式：
+After identifying candidate areas, show the list and obtain confirmation before any patent search:
 
 ```text
-基于你的提示与公开信息，我提炼出以下 N 个候选优势技术方向：
-1. {方向名}（{一句话技术内核}）— 战略地位：{物理基础 / 许可壁垒 / 商业护城河}
+Based on your input and public information, I propose these N technical strengths:
+1. {Area} ({one-sentence technical core}) — strategic role: {physical foundation / licensing barrier / commercial moat}
 2. ...
-（某层证据不足时注明：“{层名}：证据不足，由{另一层}第二个方向替代”）
-是否按此清单进行专利检索？可增删或调整。
+{Where evidence for a layer is insufficient: name the gap and the second area from another layer used instead.}
+Shall I search patents for this list? You can add, remove or adjust areas.
 ```
 
-用户未确认前不得调用专利检索工具。若用户在初始提示中已明确点名技术方向（如"典型技术是 A、B、C"），可将其直接作为候选清单展示确认，不得跳过展示。
+Do not call patent search before confirmation. If the initial prompt names areas A/B/C, present those as the candidate list for confirmation; do not omit the display.
 
-### Gate B — 统计口径诚信门（阻断）
+### Gate B — Integrity of counting conventions (blocking)
 
-- 各技术方向的检索是**独立关键词组合查询**，结果集之间必然重叠。
-- **禁止**把各方向的 `matched_total` 做饼图、堆叠图、占比图或相加求和，**禁止**表述为"技术分布比例"。
-- 若确需分布图，唯一允许的数据源是同一结果集上的 IPC/CPC 分类 facet 统计，或去重后人工标注分类，且须在图注标明口径。
-- 需要IPC/CPC聚合时使用`field_analysis`，以已确认的自然语言范围或可执行式作为查询来源，同次分析合并提交所需维度；不向`source.query`传构建工具的不透明引用。检查截断和多分类重叠，不把桶数相加当作去重总量。
-- 报告末尾**必须**包含"检索说明"章节，明示：各方向为独立查询、存在重叠、matched_total 为当次查询范围内命中数而非去重分类数、技术描述句为综合研判不构成权利要求解释。
+- Technology areas use independent keyword-combination queries with overlapping results.
+- Never sum area `matched_total` values or turn them into pies, stacked charts, shares or a “technology distribution.”
+- Distribution charts may use only IPC/CPC facets over the same result set, or deduplicated manually classified results; state the convention in the caption.
+- For IPC/CPC aggregation, use `field_analysis` with confirmed natural-language scope or an executable query, combining required dimensions in one analysis. Do not pass a builder's opaque reference to `source.query`. Check truncation and overlapping classifications; summed buckets are not a deduplicated total.
+- End with “Search notes” explaining independent overlapping queries, `matched_total` as hits within that query's scope rather than deduplicated classes, and technical descriptions as assessments rather than claim construction.
 
-### Gate C — 交付完整性门
+### Gate C — Delivery completeness
 
-HTML 报告缺少以下任一项即不得声明完成：公司介绍章节、每个技术方向的技术卡片 + 专利表、每件专利的技术描述句、综合研判对比表、检索说明章节。每张代表专利表还必须固定包含“评估价值”和“布局国家”两列，并在表下披露 `matched_total`、`returned_count`、`independent_family_count`、`eligible_family_count` 与 `listed_count`。
+Do not claim completion without a company introduction, a technical card and patent table for each area, a technical description per patent, a comparative assessment table and search notes. Every representative table must retain “Assessed value” and “Jurisdictional coverage,” with `matched_total`, `returned_count`, `independent_family_count`, `eligible_family_count` and `listed_count` disclosed below it.
 
-## Step 1 — 公司与技术域调研
+## Step 1 — Research the company and technical domain
 
-1. 先读取用户已提供的公司背景、产品/技术资料；主体未确认时使用专利工具的`get_standard_assignee_name(query=公司名)`消歧，需要母公司/根公司关系时才使用`get_corptree_hierarchy(company_id=已确认ID)`。名称、别名及直接关联申请人可据真实返回整理；这些工具不提供完整公司档案、产品规格或认证事实，也不返回完整集团成员。成立年份、总部、技术来源、产品型号、认证里程碑与规格参数从已有材料提取并标注来源及核验状态，网页能力可用时核对官网与权威资料，记录来源和日期；不可用时注明未独立核实。
-2. 采信用户提示中的产品名与技术线索作为检索锚点，不要用自己的猜测替换。
-3. 产出**公司档案卡数据**（6–8 项键值），供报告 `profile-grid` 使用。保留公司介绍和产品/里程碑栏目；缺少数据填“待核实”并说明来源限制，不为凑齐档案编造。已有材料只能证明材料中的陈述，不能冒充专利工具独立核验。
-4. 仅有公司名且无法据已有材料提炼技术方向时，补问产品/技术线索或必要资料内容，继续可完成的主体确认；不能从公司名称猜出优势技术，也不能在Gate A确认前用专利搜索、聚合或FTO工具绕过方向确认。
+1. Read supplied background/product/technical material first. If identity is unresolved, use `get_standard_assignee_name(query=company_name)`; use `get_corptree_hierarchy(company_id=confirmed_id)` only when parent/root relationships are needed. Actual responses support names, aliases and directly linked assignees, not a complete company profile, product specifications, certifications or full group membership. Extract founding year, headquarters, technology origins, models, milestones and specifications from materials with provenance/verification status. Check official/authoritative web sources when available, recording dates; otherwise mark not independently verified.
+2. Use the user's product names and technical clues as search anchors; do not replace them with guesses.
+3. Prepare 6–8 company `profile-grid` key/value facts. Retain company and product/milestone fields; missing data is “To be verified” with source limits, never invented to fill cards. User material is evidence of its statements, not independent patent-tool verification.
+4. If only a company name is available and no areas can be supported, ask for product/technology clues or necessary material while continuing identity checks. Do not infer strengths from the name or bypass Gate A through patent search, aggregation or FTO tools.
 
-主体工具分别核对公司与申请人的匹配状态并保留依据；`resolved`表示首项已识别且可有备选，`ambiguous`不能默认选首项。`company_id`用于公司关系，专利筛选的`filters.assignee_ids`使用已确认的`ans_id`或直接关联`ans_ids`，不可互换或自动并入集团申请人。关系工具的`patent_signal.patent_count`不是检索基线命中数。
+Check company and assignee match states separately and retain evidence. `resolved` identifies the first match and may still include alternatives; `ambiguous` does not authorize selecting the first. Use `company_id` for corporate relationships and confirmed `ans_id`/directly linked `ans_ids` for `filters.assignee_ids`; do not interchange them or automatically include group assignees. Relationship-tool `patent_signal.patent_count` is not the search baseline.
 
-## Step 2 — 优势技术方向提炼
+## Step 2 — Identify technical strengths
 
-1. 提炼 **3 个**（默认；用户指定则从其数量）技术方向。每个方向须满足：可对应到具体工程实现、可被专利关键词捕获、方向之间在工程机制或产品作用上可区分。
-2. 默认按**战略地位三层**组织，每层对应一个方向，这是本技能的核心叙事骨架：
-   - **物理与制造基础层** — 产品之所以成立的结构/工艺内核
-   - **监管许可 / 认证壁垒层** — 决定能否合法商用的差异化项；非强监管行业可对应标准、强制认证、准入资质或客户认证体系，须有证据
-   - **商业化护城河层** — 产品系列化、场景耦合、系统集成
+1. Default to three areas, or the user's requested count. Each must map to concrete engineering, be searchable by patent keywords, and differ in mechanism or product role.
+2. Default narrative uses one area from each strategic layer:
+   - Physical/manufacturing foundation: the structure/process enabling the product.
+   - Regulatory licensing/certification barrier: differentiated conditions for lawful commercial use. In less-regulated sectors, standards, compulsory certification, market-entry qualifications or customer certification may apply, with evidence.
+   - Commercial moat: product families, application coupling and system integration.
+   Mark unsupported layers “Not applicable” or “Insufficient evidence,” replacing them with another area from a supported layer and labeling that layer. Do not invent barriers/moats to fill the structure. Classify user-specified areas by evidence without changing them.
+3. For each area, state technical core, product role, candidate evidence and strength assessment. Identify whether it came from the user, public evidence or this analysis. Support strength with technical differences, product role or sustained investment. Representative patents alone establish relevance, not leadership, licensing barriers or moats.
+4. Proceed to Gate A.
 
-   某层缺少证据时，标明该层“不适用”或“证据不足”，由其他层的第二个方向替代并标注所属层级；不为凑齐三层而虚构许可壁垒或护城河。用户已指定方向时，按证据归层，不改动用户的方向。
-3. 每方向写：技术内核、产品作用、候选证据及优势判断。标明方向来源是用户指定、公开资料支持或本次分析提出；优势判断须关联技术差异、产品作用或持续投入等证据。仅有代表专利时只说明技术关联，不自动称领先、许可壁垒或商业护城河。
-4. **进入 Gate A**。
+## Step 3 — Search patents by area
 
-## Step 3 — 分方向专利检索
+Run an independent search for each confirmed area:
 
-对每个已确认方向执行一次独立检索：
+1. Use `search_patent`. Boolean mode uses `search_strategy=["boolean"]` and `boolean_query`, without other strategies/filter parameters. Reuse executable queries unchanged; when building from natural language, pass `build_patent_boolean_query`'s `data.boolean_query` unchanged to search. Ordinary topic/company searches may combine keyword and filter with matching parameters. Do not add unconfirmed date, jurisdiction or status restrictions.
+2. First obtain one company-wide assignee-field baseline for the first “Search baseline” row. Use current-schema fields and record conventions. Confirm only actual identity ambiguity, not merely because a parameter needs an explicit value.
+3. Query structure: `assignee restriction AND area keyword group` (OR-expanded Chinese/English terms, abbreviations and synonyms), covering components, mechanisms, industry abbreviations and upstream/downstream processes.
+4. Retrieve the result pool under runtime pagination limits with explicit `collapse_family=false`. Folding changes both details and totals and is not automatically simple-family counting. If paging/return limits prevent full coverage, label family counts “within the returned sample.” Ten is a listing cap per area, not a target; see `references/report-spec.md`.
+5. Deduplicate simple families before selection. Results are publications, not independent inventions. Search currently does not return `simple_family_id`; send retrieved IDs to `fetch_patent(include=["relations"], format="json")`, verify simple-family membership and retain one representative (prefer granted and broad coverage). Establish independent-family counts before screening. Similar titles, equal valuations or common assignees do not establish family membership. Skipping deduplication creates false diversity.
+6. Review relevance within independent families, then select up to ten eligible representatives under the count tiers in `references/report-spec.md`. Never borrow across areas, relax assignees, lower relevance or add family siblings to meet a count.
+7. Distinguish all five counts. Read `matched_total` from `data.total_hits`; report `returned_count` as actually retrieved, document-deduplicated pool size while preserving each page's `data.returned_count`. The three family/listing counts are locally calculated from verified records. Do not sum hits across pages/expanded searches; missing values are `—`.
+8. Preserve raw `independent_family_count`, relevance-qualified `eligible_family_count` and actual `listed_count`. Unknown/weak relevance is not eligible; raw hits/families cannot force table filling. Follow the reference for zero results.
+9. Collect value and jurisdiction data before writing tables:
+   - Search/details tools do not return monetary valuations. Without an actual valuation source, keep “Assessed value” as `—` and explain; never zero or an inferred amount.
+   - Reuse actual `response.relations.simple_family` members from `fetch_patent`. Inspect actual member structures/completeness rather than assuming fields. Count genuine jurisdictions/publication prefixes; simple families only. Extended families and member counts cannot substitute for jurisdiction counts. Label EP/WO as regional/international offices.
+   - Disclose partial/missing membership; unverifiable coverage is `—`. If deduplication cannot be completed, mark counts unverified and deliver a bounded interim report, without complete-count formulas, false zeroes or completion claims.
+   - If valuations exist, verify units and document/family scope; do not assume batch capability or five-dimensional scores.
 
-1. 使用`search_patent`。布尔式采用`search_strategy=["boolean"]`与`boolean_query`，不混入其他策略或过滤参数；已有可执行式原样使用，需从自然语言构建时用`build_patent_boolean_query`并将其`data.boolean_query`原样传给搜索。普通主题加公司约束可组合keyword与filter，策略与参数对应，不增加未确认的时间、辖区或状态限制。
-2. 先跑一次全公司基线计数（申请人字段命中总量），作为报告"检索基线"表第一行。使用当前schema支持的申请人字段并记录口径；主体有歧义时才确认，不仅因参数需显式填写而追问。
-3. 每方向查询构造：`申请人限定 AND 方向关键词组（OR 展开，中英双语 + 缩写 + 同义表述）`。关键词组须覆盖：核心构件名、核心机制名、行业惯用缩写、上下游工艺词。
-4. 每方向按运行时分页限制取回结果池，显式用`collapse_family=false`（折叠会同时改变明细与命中总量，不能直接当作简单同族口径）；若接口分页或返回上限导致无法覆盖全部命中，必须将同族数标记为“返回样本内独立同族数”，不得冒充全量同族数。10 件只是每方向的列出上限，选取规则见 `references/report-spec.md`。
-5. **简单同族折叠（强制，先于代表专利筛选）**：检索返回的是公开件，不是独立发明。当前检索不返回`simple_family_id`，必须先将检索返回ID交给`fetch_patent(include=["relations"], format="json")`核对简单同族成员关系并折叠，每个同族只保留一件代表件（优先已授权、辖区覆盖广者），得到「独立同族数」后再进入筛选。同族认定依据真实成员关系，不按标题相似、估值相同或同一申请人推定。跳过此步会把同一发明的多个同族件当作多件代表专利，产出虚假丰富度。
-6. **数量按相关性合格的独立同族数呈现**：见 `references/report-spec.md`“代表专利数量分级处理规则”。独立同族中先审核相关性，再按合格同族数选取，最多列出 10 件；数量定义以 `references/report-spec.md` 为准。禁止跨方向借用、放宽申请人限定、降低相关度门槛或用同族件凑数。
-7. 记录每方向的 `matched_total`、`returned_count`、`independent_family_count`、`eligible_family_count` 与 `listed_count`，严格区分五者。`matched_total`读取`data.total_hits`；报告的`returned_count`为实际取回并按文献身份去重的结果池大小，同时保留各页`data.returned_count`。后三项是本地按真实记录计算的报告字段。分页或扩检的命中总量不能相加，缺失填`—`。
+## Step 4 — Write individual technical descriptions
 
+Use actual claims/descriptions from `fetch_patent` when original-text verification is needed; abstracts and summaries are not claim-scope interpretation.
 
-8. **相关性先于列出数量**：保存原始独立同族数 `independent_family_count`、相关性审核合格同族数 `eligible_family_count` 和实际列出数 `listed_count`。合格数不得包含未知或弱相关对象；不以命中总数或原始同族数强制填表。统计及零结果处理遵循 `references/report-spec.md`。
+Below every title, add one italic technical sentence, normally 20–50 English words (adapt naturally to another requested language). Never omit it or use generic filler. It must include:
 
-9. **价值与布局国家数据采集（强制，先于表格撰写）**：
-   - **评估价值**：检索和详情工具不返回金额估值。没有实际估值来源时该列填`—`，说明缺失；不得填0或由其他指标推算。
-   - **布局国家**：复用`fetch_patent`返回的`response.relations.simple_family`成员，成员对象按实际回执识别，不预设字段名或完整性，再按真实辖区或公开号统计；仅使用简单同族，不能用扩展同族或同族件数替代辖区数。EP/WO按地区/组织标注。
-   - 同族数据缺失或不完整时，注明已返回成员范围；无法核实布局时填`—`。无法完成去重时将独立同族数标为待核实，只交付阶段性结果，不套用完整数量公式，不把未知当0或宣称完整报告完成。
-   - 取得估值数据时核对单位及单件/同族口径，不默认支持批量或五维得分。
+1. Protected object: specific structure, mechanism or system level.
+2. Technical feature: concrete operating principle/construction, e.g. gravity, density difference, membrane separation or grid topology.
+3. Technical relevance: role in the area's strength, commercialization scenario or certification step.
 
-## Step 4 — 逐件技术描述句撰写
+Read `references/description-writing.md` before drafting for templates, layer-specific examples and prohibited claims.
 
-需要原文核验时使用`fetch_patent`的实际权项与说明书；摘要与技术总结不等于权利要求范围解释。
+## Step 5 — Comparative assessment
 
-每件专利在标题下方补一句 12–60 字的技术描述句。**这是本报告最高价值的部分，不得省略、不得套话。**
+1. Compare: Technology area | Strategic role | Core representative families | Patent date span.
+2. Create evidence-based conclusion cards, e.g. most active area over the last three application years, competitive benchmarks from highly cited foundational patents, and product-family signals from families directly linked to models.
+3. Anchor every conclusion in specific patent numbers or family names; avoid generalities.
 
-写作三要素（必须同时具备）：
+## Step 6 — Generate HTML
 
-1. **保护对象** — 这件专利具体保护什么结构/机制/系统层级
-2. **技术特征** — 它靠什么原理或构造实现（重力/密度差/膜分离/电网拓扑等具体机制）
-3. **技术关联** — 它在对应优势技术中承担什么角色，或对应到哪个商业化场景/认证环节
-
-详细模板、分层句式与反例见 `references/description-writing.md`。**撰写描述句前必须读取该 reference。**
-
-## Step 5 — 综合研判
-
-1. 各技术方向对比总结表：技术方向 | 战略地位 | 代表专利核心族 | 专利时间跨度。
-2. 按实际证据生成结论卡片，建议维度：近期最活跃方向（看近 3 年申请）、竞对对标点（看高被引基础专利）、产品系列化信号（看直接对应产品型号的专利族）。
-3. 每条结论须落到具体专利号或专利族名，禁止泛泛而谈。
-
-## Step 6 — 生成 HTML 报告
-
-1. 读取并复用 `assets/report_template.html`。若环境提供资源物化能力，可将模板物化到当前任务的 `reports/` 目录；否则直接复制模板或用可用的文件编辑工具生成目标文件。
-2. 按模板结构填充内容。优先使用当前环境原生的补丁或分段写入工具；不得为了生成 HTML 而临时编写包含整份 HTML 字符串的 Python/JavaScript 脚本。写入后必须检查占位符是否清零、专利表表头与每行单元格数量是否一致。
-3. 文件名：`reports/{company_slug}_patent_report.html`；若当前任务有约定的输出目录，则服从该目录。
-4. 章节顺序固定：页眉 → 公司介绍 → 检索基线表 → 按已确认数量重复技术方向章节 → 综合研判 → 检索说明 → 页脚。
-5. 交付时给出宿主支持的可点击文件链接（或已返回的artifact handle）+ 一张章节结构说明表；不得伪造handle。
+1. Read/reuse `assets/report_template.html`. Materialize it into the task's `reports/` folder if supported, otherwise copy/edit it with available tools.
+2. Fill its structure using native patch or incremental writing tools. Do not create a temporary Python/JavaScript program embedding the entire HTML merely to generate the report. Verify all placeholders are replaced and each patent row matches its header cell count.
+3. Save `reports/{company_slug}_patent_report.html`, unless the task specifies another output directory.
+4. Fixed order: header → company introduction → search baseline → confirmed number of technology sections → comparative assessment → search notes → footer.
+5. Deliver a host-supported clickable file link or actual returned artifact handle plus a section-structure table; never invent a handle.
 
 ## Guardrails
 
-- 所有计数必须来自当次工具返回，禁止手写、估算、跨查询合并。
-- 专利号、公开日、法律状态一律照抄工具返回；无数据填 `—`，不得留空或猜测。被引次数不是默认表格字段，除非用户明确要求展示。
-- 专利链接使用工具返回的完整可溯源 URL，不自行拼接；无链接时只列专利号并注明“未取得详情链接”。
-- 技术描述句是研判性表述，须在检索说明中声明其性质，不得写成权利要求范围结论。
-- 公司介绍中的认证/里程碑/规格类事实必须注明来源与时点；未核验的用户陈述标为“用户材料所述／未独立核实”。不能将专利中的技术公开当作产品已上市或已获认证的证据。
-- 用户明确说"不需要某个图/章节"后，后续所有版本均不得回退添加。
-- 报告中不得出现 `INPADOC` 字样；同族口径统一表述为"简单同族去重"。
-
-- 代表专利数量不足 10 件时，必须走 `references/report-spec.md` 的分级处理规则并在报告中披露实际命中数；禁止跨方向借用专利、放宽申请人限定凑数、用同一简单同族的多个同族件充作多件代表专利，或因命中数不足而隐藏该技术方向。
-- **数量真实优先原则**：10 件是上限参考值，不是达标线。扩检后合格同族不足 10 个时按合格数量列出，1 件也照实列 1 件，并在表下说明实际命中情况。禁止为凑数而降低相关度门槛——列入一件与该技术方向弱相关的专利，比少列一件的伤害更大。
-- 合格同族数为 0–4 件时，先执行三级扩检；扩检后仍少，直接如实呈现，只说明有依据的原因，无需回退 Gate A 阻断。扩检后仍为 0 时保留章节并说明缺口，只有需要改变已确认方向或范围时才回到 Gate A。
-
-
-- **代表专利表必含“评估价值”与“布局国家”两列（强制）**：两列不得因全列缺失而删除。数据来自当次可用的价值评估与同族工具，禁止手写、估算或跨专利推断；工具无返回或不可用时填 `—` 并披露原因，PCT 阶段件不得填 0。
-- **估值口径依实际工具确认**：无估值来源时填`—`；取得估值时，只有来源明确为简单同族级别才标注「族级数值」；数值相同不证明同族，须用实际同族关系确认。
-- **禁止按估值单一维度排序选件**：高估值可能仅由同族规模推高市场维度得分产生，与实际技术影响力无关。筛选保留「技术相关度 × 专利价值」双维，技术相关度为一级门槛；无金额估值时，按实际可得的被引、权利状态、简单同族布局及文本证据作定性价值研判并说明依据，不将其折算成金额或五维分数。
-- **数量口径披露**：每个技术方向的表格下方必须写明 `matched_total`、`returned_count`、`independent_family_count`、`eligible_family_count` 与 `listed_count` 五项口径（未知填`—`并说明）。若未取回全量结果，须将同族数标明为返回样本内口径；合格同族数不足10时，按选取规范披露扩检动作和结果。
+- Source counts from actual current responses or explicitly defined calculations over those records, never guesses or merged cross-query totals.
+- Copy publication numbers, publication dates and legal status from responses; missing values are `—`, never blank/guessed. Citation counts are not default table fields unless requested.
+- Use complete traceable URLs returned by tools, never constructed links. Without a URL, show the number and “Details link unavailable.”
+- State that technical descriptions are assessments, not conclusions about claim scope.
+- Company certifications/milestones/specifications need sources and dates. Label unverified user assertions “According to user materials; not independently verified.” Patent disclosure does not prove product launch/certification.
+- Preserve the user's removal of any chart/section across revisions.
+- Use “simple-family deduplication” in reports; do not use the label `INPADOC`.
+- Ten representatives is a cap, not a completion threshold. If fewer eligible families remain after expansion, list the actual number, even one. Never lower relevance, borrow across areas, broaden assignees, list siblings or hide an area to pad results.
+- For 0–4 eligible families, perform the three expansion tiers, then report honestly without returning to Gate A merely because the count is low. Retain zero-result sections and explain evidence gaps; return to Gate A only to change confirmed areas/scope.
+- Retain value and coverage columns even if entirely missing. Missing tools/data mean `—` with reasons; PCT-stage records are not zero-valued.
+- Label values as simple-family level only when the actual source confirms that scope. Equal values do not prove family identity.
+- Never rank/select solely by valuation. Family size may inflate market-related value without technical influence. Relevance is the entry criterion; use available citations, rights status, family coverage and text for disclosed qualitative value assessment when monetary data is absent. Do not convert these to money or invented scores.
+- Below each table disclose all five counts, marking unknowns `—` with reasons. Limit family counts to retrieved samples unless all results were fetched; disclose expansion and outcomes when fewer than ten are eligible.

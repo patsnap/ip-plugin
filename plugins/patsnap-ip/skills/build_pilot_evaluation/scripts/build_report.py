@@ -79,12 +79,12 @@ def blank_report(template):
     return {
         "template_version": template["template_version"],
         "subtitle": None,
-        "chart_data": {"coverage": "unknown", "reason": "模板预览尚无调用数据，不绘制示意数值。", "calls": []},
+        "chart_data": {"coverage": "unknown", "reason": "No call data is available in this template preview; no illustrative values are plotted.", "calls": []},
         "sections": {
             section["key"]: {
-                "paragraphs": ["待填写总体结论与关键行动。"] if section["key"] == "conclusion" else [],
+                "paragraphs": ["Enter the overall conclusion and key actions."] if section["key"] == "conclusion" else [],
                 "tables": {
-                    table["key"]: [[f"待填写{column}" for column in table["columns"]]]
+                    table["key"]: [[f"Enter {column}" for column in table["columns"]]]
                     for table in section["tables"] if not table.get("generated")
                 },
             }
@@ -93,7 +93,7 @@ def blank_report(template):
     }
 
 
-def font_style(style, size, bold=False, font_name="Arial Unicode MS"):
+def font_style(style, size, bold=False, font_name="Arial"):
     style.font.name = font_name
     style.font.size = Pt(size)
     style.font.bold = bold
@@ -121,7 +121,7 @@ def configure_document(doc, font_name):
     for name in ("Heading 1", "Heading 2"):
         doc.styles[name].paragraph_format.keep_with_next = True
         doc.styles[name].paragraph_format.space_before = Pt(12)
-    doc.core_properties.title = "会话调用评估报告"
+    doc.core_properties.title = "Session Tool Evaluation Report"
     doc.core_properties.author = ""
     doc.core_properties.last_modified_by = ""
 
@@ -163,7 +163,7 @@ def add_table(doc, spec, rows):
             paragraph.paragraph_format.line_spacing = 1.1
             paragraph.alignment = (
                 WD_ALIGN_PARAGRAPH.CENTER
-                if row_index == 0 or spec["columns"][index] == "请求数"
+                if row_index == 0 or (spec["key"] == "tools" and index == 1)
                 else WD_ALIGN_PARAGRAPH.LEFT
             )
             run = paragraph.add_run(value)
@@ -180,10 +180,10 @@ def generated_tool_rows(chart_data):
     facts = summarize(chart_data)
     rows = []
     for item in facts["tools"]:
-        status = "／".join(f"{label} {item['statuses'][key]}" for key, (label, _) in STATUSES.items() if item["statuses"][key])
+        status = " / ".join(f"{label} {item['statuses'][key]}" for key, (label, _) in STATUSES.items() if item["statuses"][key])
         rows.append([
             item["label"], str(item["count"]), status,
-            f"{number(item['seconds'])} 秒" if item["known"] else "未知",
+            f"{number(item['seconds'])} s" if item["known"] else "Unknown",
             f"{item['known']}/{item['count']}",
         ])
     return rows
@@ -191,31 +191,31 @@ def generated_tool_rows(chart_data):
 
 def add_charts(doc, chart_data, font_path=None):
     if not chart_data["calls"]:
-        doc.add_paragraph("范围内无插件 MCP 调用，图表不适用。" if chart_data["coverage"] == "complete" else
-                          f"图表暂不可用：{chart_data['reason']}")
+        doc.add_paragraph("No in-scope plugin MCP calls; charts are not applicable." if chart_data["coverage"] == "complete" else
+                          f"Charts unavailable: {chart_data['reason']}")
         return
     png, mapping = render_dashboard(chart_data, font_path)
     inline = doc.add_picture(png, width=Inches(7))
     facts = summarize(chart_data)
-    inline._inline.docPr.set("descr", f"本插件已观察请求 {facts['count']} 次；成功 {facts['statuses']['success']}，失败 {facts['statuses']['failed']}；已知耗时覆盖 {facts['known']}/{facts['count']}。完整数值见附录按工具统计表。")
-    doc.add_paragraph("；".join(mapping))
+    inline._inline.docPr.set("descr", f"Observed plugin requests: {facts['count']}; successful: {facts['statuses']['success']}; failed: {facts['statuses']['failed']}; timing coverage: {facts['known']}/{facts['count']}. Full values appear in the appendix table by tool.")
+    doc.add_paragraph("; ".join(mapping))
     if len(facts["tools"]) > 6:
-        doc.add_paragraph("次数与耗时分别展示前六种工具，其余合并展示；完整数据见附录。")
+        doc.add_paragraph("Counts and durations each show the top six tools, with remaining tools combined. See the appendix for complete data.")
     if chart_data["coverage"] != "complete":
-        doc.add_paragraph(f"覆盖限制：{chart_data['reason']}")
+        doc.add_paragraph(f"Coverage limitation: {chart_data['reason']}")
 
 
 def generated_call_rows(chart_data):
     if not chart_data["calls"]:
         complete = chart_data["coverage"] == "complete"
-        return [["无调用" if complete else "记录不足", "不适用", "不适用",
-                 "范围内无请求" if complete else "不能判断是否零调用",
-                 "已核对完整范围" if complete else chart_data["reason"]]]
+        return [["No calls" if complete else "Insufficient records", "Not applicable", "Not applicable",
+                 "No in-scope requests" if complete else "Cannot establish zero calls",
+                 "Complete scope verified" if complete else chart_data["reason"]]]
     return [[
         f"{c['id']}\n{c['server']}\n{c['tool']}", c["operation"],
-        f"{c['time']}\n{str(c['duration_seconds']) + ' 秒' if c['duration_seconds'] is not None else '耗时未知'}"
-        f"／请求{STATUSES[c['status']][0]}",
-        f"业务：{BUSINESS_STATUSES[c['business_status']]}\n采用：{ADOPTION_STATUSES[c['adoption']]}\n{c['result_summary']}",
+        f"{c['time']}\n{str(c['duration_seconds']) + ' s' if c['duration_seconds'] is not None else 'Duration unknown'}"
+        f" / Request: {STATUSES[c['status']][0]}",
+        f"Business: {BUSINESS_STATUSES[c['business_status']]}\nAdoption: {ADOPTION_STATUSES[c['adoption']]}\n{c['result_summary']}",
         c["evidence"],
     ] for c in chart_data["calls"]]
 
@@ -270,7 +270,7 @@ def main():
     source.add_argument("--input", type=Path, help="Evaluation JSON matching the fixed template")
     source.add_argument("--template", action="store_true", help="Create a blank template preview only")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--chart-font", type=Path, help="Local Chinese TTF/OTF/TTC font for document and charts")
+    parser.add_argument("--chart-font", type=Path, help="Local TTF/OTF/TTC font supporting the report language, for document and charts")
     args = parser.parse_args()
     try:
         template = load_template()

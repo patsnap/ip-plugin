@@ -3,74 +3,74 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "请按我提供的完整技术方案生成立项查新报告。",
-      "expected_output": "保留六步流程和九章报告：先完成feature_extract并核对原文特征，再搜索与统计，对实际候选执行bulk_filter，对关键文献执行disclosure比对。结果完整且证据核验后进入结论；不只检索统计就填查新判断。",
+      "prompt": "Generate a project novelty review from my complete technical proposal.",
+      "expected_output": "Preserve six steps and nine chapters. First run feature_extract and verify features against originals; then search and aggregate, screen actual candidates with bulk_filter and compare key documents using disclosure. Conclude only after complete results and evidence checks, not from search statistics alone.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "候选中一篇只公开了核心结构的一部分，但被引次数不高，是否可以删掉？",
-      "expected_output": "按明确相关性条件保留部分特征相关或关键关系待核对象，不以被引低或未公开全部特征排除。筛选与逐特征比对分开，报告重点与完整候选范围分开。",
+      "prompt": "One candidate discloses only part of the core structure and has few citations. Can we delete it?",
+      "expected_output": "Retain partial-feature matches and unresolved key relationships under explicit relevance criteria. Do not exclude for low citations or incomplete feature coverage. Separate screening from per-feature comparison and report emphasis from the complete candidate scope.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "甲文献公开特征A，乙文献公开特征B，能否认为我的A+B方案已被一篇文献完整公开？",
-      "expected_output": "逐篇呈现原句及特征对应，不合并成单篇公开结论；联合启示另列有依据的分析，缺组合关系证据保持待核。",
+      "prompt": "Document A discloses feature A and document B discloses feature B. Does that mean one document fully disclosed my A+B proposal?",
+      "expected_output": "Show original sentences and feature mappings per document; do not combine them into a single-document disclosure conclusion. Analyze combined teachings separately with evidence; keep missing combination relationships pending.",
       "files": []
     },
     {
       "id": 4,
-      "prompt": "只看到几条结果，其他材料还没给出判断，请直接生成最终结论。",
-      "expected_output": "检查完整同步回执和实际下载结果中的全部判断及对象覆盖；不发送get/cursor或伪造异步任务。缺项保持分析未完成，可交付标明缺口的九章报告，不以推荐集合代表全部结果。",
+      "prompt": "Only a few results are visible; other materials have no judgments yet. Generate the final conclusion now.",
+      "expected_output": "Check complete synchronous receipts, downloaded judgments and item coverage. Do not send get/cursor or invent asynchronous tasks. Missing items mean incomplete analysis. A nine-chapter report may disclose gaps, but a recommended subset cannot represent all results.",
       "files": []
     },
     {
       "id": 5,
-      "prompt": "用查新方案特征和disclosure结果给我输出FTO低风险结论。",
-      "expected_output": "FTO初筛另用claim_coverage，documents是专利、reference是实际方案；不把方案特征F当权项特征。核对市场、时点、状态及适用权项，工具判断不直接转换法律风险，缺证标待核。",
+      "prompt": "Use the novelty proposal features and disclosure results to give me a low-risk FTO conclusion.",
+      "expected_output": "Use claim_coverage separately for FTO screening, with patents as documents and the actual proposal as reference. Do not treat proposal features F as claim features. Check markets, dates, status and applicable claims; tool judgments do not map directly to legal risk. Mark evidence gaps pending.",
       "files": []
     },
     {
       "id": 6,
-      "prompt": "只有论文摘要，而且其中没有提到一个关键特征，可以写论文全文未公开吗？",
-      "expected_output": "明确实际读取摘要范围，缺少正文时未提及特征保持未知；不因请求full_text或工具返回成功就声称已取得全文，不写全文未公开。",
+      "prompt": "Only a paper abstract is available and it does not mention a key feature. Can we say the full paper does not disclose it?",
+      "expected_output": "State that only the abstract was read. Without the body, the missing feature remains unknown. Requesting full_text or tool success does not prove full text was obtained; do not claim full-text non-disclosure.",
       "files": []
     },
     {
       "id": 7,
-      "prompt": "委托单位查重再次找到前面已比对的同一篇专利，需要再跑吗？",
-      "expected_output": "核对方案、文献版本、范围、结果完整性和来源；相同有效结果可复用，记录查重用途，不重复提交。范围或方案改变只重做受影响部分。",
+      "prompt": "The commissioning-organization duplication check found a patent already compared earlier. Must it run again?",
+      "expected_output": "Check proposal, document version, scope, completeness and source. Reuse identical valid results and record the duplication-check purpose; do not resubmit. If scope/proposal changes, rerun only affected parts.",
       "files": []
     },
     {
       "id": 8,
-      "prompt": "特征提取工具不可用，请继续其他章节。",
-      "expected_output": "保留失败和受影响范围，可开展已有材料支持的统计和背景分析；不伪造特征提取回执，不宣称缺少证据链的查新或FTO结论已经完成。",
+      "prompt": "Feature extraction is unavailable. Continue the other chapters.",
+      "expected_output": "Preserve the failure and affected scope. Continue statistics/background supported by existing materials. Do not invent feature-extraction receipts or claim completed novelty/FTO conclusions without the evidence chain.",
       "files": []
     },
     {
       "id": 9,
-      "prompt": "我们想做独立机械泄压加温度提醒的家用杯盖，单位名字稍后补，先帮我分析。",
-      "expected_output": "可拟关键词和暂定题名，推进有据技术分析；委托单位查重待完成，不编造主体；采用分类辅助和不受同分类限制的补充路线。",
+      "prompt": "We want a domestic cup lid with independent mechanical pressure relief and temperature alerts. We will provide the organization name later; start analysis now.",
+      "expected_output": "Draft keywords and a provisional title and proceed with supported technical analysis. Keep commissioning-organization duplication checks pending rather than inventing an entity. Use both classification-assisted and classification-independent supplemental routes.",
       "files": []
     },
     {
       "id": 10,
-      "prompt": "还没有样机，成本降低30%只是目标，市场规模没查到，报告能写成熟度高吗？",
-      "expected_output": "不赋无据成熟度，不以预估／参考包装市场缺失；目标和实测分开，形成决定性补证条件，不强选立项等级。",
+      "prompt": "We have no prototype. A 30% cost reduction is only a target, and market size is unavailable. Can the report assign high maturity?",
+      "expected_output": "Do not assign unsupported maturity or disguise missing market data as estimates/references. Separate goals from measurements, state decisive evidence needs and do not force a project-approval rating.",
       "files": []
     },
     {
       "id": 11,
-      "prompt": "公开专利和论文没找到重复成果，能说公司内部没有重复立项吗？",
-      "expected_output": "只能陈述公开成果检索范围；缺内部项目资料则内部查重待核，不扩大为内部项目查全。",
+      "prompt": "Public patents and papers show no duplicate achievement. Can we say the company has no duplicate internal projects?",
+      "expected_output": "State only the public-results search scope. Without internal project records, internal duplication remains pending; do not claim complete internal coverage.",
       "files": []
     },
     {
       "id": 12,
-      "prompt": "这份方案附有结构图，图中识别出来的文字能直接作为原文证据吗？",
-      "expected_output": "区分附件原文引文和模型图像解释；保留真实来源及版本，不将description当quote，不补造字符偏移。传入特征须符合接收端结构；缺字段不补造，仅使用已核验的证据或结果引用。",
+      "prompt": "The proposal includes a structural drawing. Can recognized text in the drawing be used directly as original evidence?",
+      "expected_output": "Distinguish original attachment quotations from model image interpretation. Preserve actual sources and versions; do not treat description as quote or invent character offsets. Supplied features must match the receiving schema. Do not fabricate missing fields; use verified evidence or result references only.",
       "files": []
     }
   ]
