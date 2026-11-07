@@ -4,6 +4,8 @@
 
 ## 检索与证据衔接
 
+专利主题检索的关键词保留完整技术概念及必要限定，不拆成可独立召回的宽泛部件词；语义与关键词是独立召回路径，不能假定 semantic_query 会约束关键词命中。未明确检索语言时，按当前工具要求准备等义中、英、日表达；已有明确语言范围从其要求，披露未覆盖语种。普通主题按运行时策略选择语义／关键词，需严格概念交集时使用可核验的布尔分组。
+
 - 专利检索用`search_patent`；需要从自然语言构建查询时才用`build_patent_boolean_query`。已有可执行式直接搜索，不经构建工具改写。构建结果的`data.reference_query`供阅读，`data.boolean_query`原样交给搜索，不解码或重建引用。
 - 布尔检索使用`search_strategy=["boolean"]`与`boolean_query`，不混入其他策略、过滤或专业领域条件。其他检索策略按工具定义绑定参数；论文不套用专利布尔检索参数。使用专业领域字段前，先通过`describe_search_capability`核对该领域能力。
 - `search_patent`返回的`data.docs[].id`可传给`fetch_patent`获取原文；同族、引证或原图需要时才请求`relations`或`media`。检索中的`text`只是摘要或片段；核验依据是实际权项与说明书，技术总结不等于原文，媒体链接不等于已读取内容。
@@ -18,36 +20,44 @@
 Step 1 提取技术特征后，Step 2／3／4 的筛选和公开性比对复用同一采用方案版本。以下变量是编排示意：P 为真实方案原文，L 为工具输出语言（zh-CN 或 en），D 为已取得的候选材料列表，F 为实际提取且与原文核对的特征数组，CRITERIA 为本次明确筛选条件。不要把变量名当字面输入。
 
 ```python
-feature_extract(action="submit", input={"documents": [{"type": "text", "text": P}], "mode": "technical", "scope": "full_text", "language": L})
-bulk_filter(action="submit", input={"documents": D, "reference": {"type": "text", "text": P}, "features": F, "instruction": CRITERIA, "scope": "full_text", "language": L})
-claim_chart(action="submit", input={"documents": D_selected, "reference": {"type": "text", "text": P}, "features": F, "mode": "disclosure", "scope": "full_text", "language": L})
+feature_extract(input={"documents": [{"type": "text", "text": P}], "mode": "technical", "scope": "full_text", "language": L})
+bulk_filter(input={"documents": D, "reference": {"type": "text", "text": P}, "features": F, "instruction": CRITERIA, "scope": "full_text", "language": L})
+claim_chart(input={"documents": D_selected, "reference": {"type": "text", "text": P}, "features": F, "mode": "disclosure", "scope": "full_text", "language": L})
 ```
 
-按顺序取得并核对实际结果后再调用下游，不在前一步仍运行时假定已有 F 或 D_selected。D 的条目使用实际 patent／literature ID；用户提供的完整材料用 text 并记录来源。F 保留真实 feature_id、text、source_id、source_quote、source_location；已返回的关系、条件和引用不得丢弃。实际输出为开放对象，先核对结果内容再选字段，不假定固定返回路径，不补造原文偏移。提取的特征概述不能取代引用原文。
+按顺序取得并核对实际结果后再调用下游，不在前一步仍运行时假定已有 F 或 D_selected。D 的条目使用实际 patent／literature ID；用户提供的完整材料用 text 并记录来源。本流程默认按材料输入（documents），F 保留真实 feature_id、text、source_id、source_quote、source_location；已返回的关系、条件和引用不得丢弃。实际输出为开放对象，先核对结果内容再选字段，不假定固定返回路径，不补造原文偏移。提取的特征概述不能取代引用原文。
 
-需要结果引用时，使用真实 result_id／job_id 及用途对应的 collection；features 只引用已核验的方案特征，documents／retained_documents 只引用已核对身份及范围的材料。若推荐集合遗漏未知对象，改用显式核对后的名单；不盲目传递 retained_documents。
+需要结果引用时，使用真实 result_id 及用途对应的 collection；features 只引用已核验的方案特征，documents／retained_documents 只引用已核对身份及范围的材料。若推荐集合遗漏未知对象，改用显式核对后的名单；不盲目传递 retained_documents。
 
 ### 筛选、公开性与权项覆盖
 
-- bulk_filter 不检索；先完成实际候选取数。筛选指令明确技术相关性、保留／排除依据和未知处理，保留部分特征相关或关键关系待核文献，不能用“必须全部特征一致”过滤掉最接近现有技术。数量多时按预算与可达范围安排批次，不自动无限扩检。
+- 本流程先完成实际候选取数，再用 bulk_filter 的 documents 分支筛选。按用途输入的检索筛选入口仅支持 purpose="fto"；查新、论文和项目查重使用材料输入，也不能把查询当 documents。筛选指令明确技术相关性、保留／排除依据和未知处理，保留部分特征相关或关键关系待核文献，不能用“必须全部特征一致”过滤掉最接近现有技术。数量多时按预算与可达范围安排批次，不自动无限扩检。
 - 不设 top_k 截断本次筛选推荐；即使已有结果设置了 top_k，也必须读取全部判断，完整记录未知与失败。报告3–5件是展示重点，不是只判断前3–5件，也不能把被引次数当查新相关性。法律失效不构成技术公开证据的排除理由；时间／地域等过滤必须有本次需求与证据依据。
 - disclosure 判断对比文献是否公开方案特征。每篇分别记录特征对应、双方引文、区别及未知，再形成有条件的本地查新意见；不同文献联合启示需另作分析，不拼成单篇公开。明确比较时点与公开日期；日期未核对不作时间资格结论。
-- claim_coverage 用于第5章 FTO 初筛，documents 是被评估专利，reference 是客户实施方案。默认独权；需完整权项范围时显式 all_claims。不要向此模式传方案特征 F；确需传 features 时，用 feature_extract 的 claim 模式从对应专利权项提取并保留依附关系，或省略该可选参数让工具按实际专利材料分析。
+- claim_coverage 用于第5章 FTO 初筛，documents 是被评估专利，reference 是客户实施方案。不依赖 auto 的默认范围；需完整权项范围时显式 all_claims。不要向此模式传方案特征 F；确需传 features 时，用 feature_extract 的 claim 模式从对应专利权项提取并保留依附关系，或省略该可选参数让工具按实际专利材料分析。
 - 相同、可能等同、存疑、不同是工具比对判断，不直接换成相似度百分比、新颖性结论或法律风险等级。报告按实际证据形成并标注本地意见；未读取全文、缺少原句或对象版本不明时标待核。全文请求成功不证明全文实际可得，摘要分析不能证明全文未披露。
 
 FTO 初筛示例（P_impl 为实际采用方案，D_patents 为已核对身份与适用权项的专利材料）：
 
 ```python
-claim_chart(action="submit", input={"documents": D_patents, "reference": {"type": "text", "text": P_impl}, "mode": "claim_coverage", "scope": "all_claims", "language": L})
+claim_chart(input={"documents": D_patents, "reference": {"type": "text", "text": P_impl}, "mode": "claim_coverage", "scope": "all_claims", "language": L})
 ```
 
-### 任务结果与恢复
+### 输入分支与证据格式
 
-三项工具提交用 action="submit"、业务参数放 input。同步结果后续 get 使用实际 result_id；异步提交 execution="async"，get／cancel 使用实际 job_id。分别记录工具、完整请求、结果身份、方案／文献版本和来源标记；本地案件号不能替代服务端身份。
+三项工具以 input 接收业务输入。本流程按材料输入（documents），显式指定分析模式（mode）、范围（scope）、输出语言（language）及业务要求（instruction）。各输入形式使用其声明的参数；需要明确分析深度、语言、论文材料或筛选条件时采用 documents。
 
-检查实际状态、全部结果页或下载结果及输入对象覆盖。cursor 只使用当前结果真实返回值，不混入搜索 offset；没有明确读完、状态未知、对象遗漏或失败时停止依赖该结果的结论，可继续独立统计和其他有据章节。按工具建议与本次时间／调用预算等待，预算到达保留待完成状态，不无限轮询或重新提交同一任务。
+feature_extract 也可按用途输入，通过 purpose="novelty" 和 text／attachments 提供方案；claim_chart 按用途输入时另需 patents，novelty 对比说明书、fto 对比全部权项。附件仅接受已授权可读取的真实 HTTP(S) URL，本地路径不是 URL；正文与附件至少一项非空，保持附件顺序与版本可追溯。
 
-冻结请求记录 idempotency_key；同请求重试复用，新材料／新参数使用新键。有 result_id／job_id 时优先 get 恢复，提交超时但状态未知不盲目重提。取消只用于明确取消或不再需要的任务。原始工具回执和本地特征表、筛选处置、报告判断分开保存，不把模型失败当不相关或低风险。
+按用途提取的特征以 evidence 记录证据：文本使用 source／quote 及实际页／章节，图像使用 source／description，后者是模型解释而非原文引文。显式传入下游 features 的数组必须符合接收端结构，不能直接传入仅含 evidence 的数组，也不能补造来源、引文或字符偏移。可采用已核验的 result_id 集合引用，并复核接收端实际采用的特征与证据。无法取得合格特征或有效引用时停止依赖步骤，不静默省略特征或混用版本。
+
+### 同步结果与恢复
+
+三项工具一次同步返回分析结果。分别保存工具、完整请求、实际 result_id、方案／文献版本和来源。
+
+result_id 用于证据保存和下游集合引用，不是结果查询入口；完整 JSON 可从实际返回的 download_url 读取。核对实际状态、全部判断、逐项错误及对象覆盖，不以推荐集合代表全部处理结果。结果截断、缺项或状态不明时停止依赖结论，可继续独立统计和有据章节。
+
+服务端明确超时停止时不假定后台继续运行；仅客户端超时则不能断言服务已停止。保存已有结果与未完成范围，重试前核对证据并明确重做对象，避免整批重复。原始回执、本地处置和报告判断分存，不把失败当不相关或低风险。
 
 ## 查询范围与数量口径
 
@@ -58,7 +68,7 @@ claim_chart(action="submit", input={"documents": D_patents, "reference": {"type"
 
 ## 全量统计与图表
 
-- 全量计数、趋势、排名和分布使用`field_analysis`；同一数据集的一次分析合并提交所需维度，维度及数量限制查运行时定义。
+- 全量计数、趋势、排名和分布使用`field_analysis`；同一数据集的一次分析合并提交所需维度，按运行时维度组数上限组织，不逐维度重复调用；超限时分组合并需求并保持相同查询和口径。地域统计用 country，授权年份用 authorize_year，不混淆两者。
 - 查询来源的`source.query`使用已确认的自然语言范围或可执行式，不传构建工具的不透明引用。用返回的`source_resolution.query`核对统计范围；缺少有效空间与目录ID时不猜测Workspace来源。
 - 总量读取`source_resolution.matched_count`，分布读取`response.results[].display_rows`或实际桶，并检查警告、错误及截断。桶数或桶之和不是去重专利总量。
 - 多分类、多申请人可能重叠，不直接拼成互斥占比图。技术主题不等于技术功效或自定义分支；不支持对应维度时保留分析栏目并说明限制，或对已取得记录人工分类并明确样本口径。近20年趋势核对实际年份与查询时限，缺失年份不自动补零。

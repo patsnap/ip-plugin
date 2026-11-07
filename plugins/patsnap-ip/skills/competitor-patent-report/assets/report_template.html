@@ -3,7 +3,7 @@
   竞对技术—专利—HTML 研判报告 · 版式模板
   占位符约定：{{COMPANY}} {{COMPANY_EN}} {{INDUSTRY}} {{REPORT_DATE}}
   {{TECH_N_TITLE}} {{TECH_N_CORE}} {{TECH_N_ROWS}} {{TECH_N_MONITOR}}
-  三个技术方向分别用 t1 / t2 / t3 配色类，勿改类名。
+  技术方向按确认数量增删章节、基线行和导航；t1 / t2 / t3 配色可循环复用。
 -->
 <html lang="zh-CN">
 <head>
@@ -170,9 +170,9 @@
   <thead><tr><th>检索口径</th><th>数量</th><th>说明</th></tr></thead>
   <tbody>
     <tr><td>公司基线 <code>{{BASELINE_QUERY}}</code></td><td>{{RAW}}</td><td>{{BASELINE_SCOPE_NOTE}}</td></tr>
-    <tr><td>技术一专项</td><td>{{M1}} 命中 / {{R1}} 返回 / {{F1}} 独立同族 / {{L1}} 列出</td><td>关键词 + 申请人双限定</td></tr>
-    <tr><td>技术二专项</td><td>{{M2}} 命中 / {{R2}} 返回 / {{F2}} 独立同族 / {{L2}} 列出</td><td>关键词 + 申请人双限定</td></tr>
-    <tr><td>技术三专项</td><td>{{M3}} 命中 / {{R3}} 返回 / {{F3}} 独立同族 / {{L3}} 列出</td><td>关键词 + 申请人双限定</td></tr>
+    <tr><td>技术一专项</td><td>{{M1}} 命中 / {{R1}} 返回 / {{F1}} 原始同族 / {{E1}} 合格同族 / {{L1}} 列出</td><td>关键词 + 申请人双限定</td></tr>
+    <tr><td>技术二专项</td><td>{{M2}} 命中 / {{R2}} 返回 / {{F2}} 原始同族 / {{E2}} 合格同族 / {{L2}} 列出</td><td>关键词 + 申请人双限定</td></tr>
+    <tr><td>技术三专项</td><td>{{M3}} 命中 / {{R3}} 返回 / {{F3}} 原始同族 / {{E3}} 合格同族 / {{L3}} 列出</td><td>关键词 + 申请人双限定</td></tr>
   </tbody>
 </table>
 </div>
@@ -180,7 +180,7 @@
   上表各方向数值为当次查询范围内 matched_total，非去重后总量，方向之间存在结果重叠。
 </div>
 
-<!-- ══ 技术方向区块 × 3：把 t1 换成 t2 / t3 ══ -->
+<!-- ══ 技术方向区块按确认数量重复：t1 / t2 / t3 配色可循环 ══ -->
 <div class="section-title">技术一：{{TECH_1_TITLE}}</div>
 <div class="tech-card">
   <span class="tech-tag tag-t1">技术一 · {{战略地位}}</span>
@@ -204,15 +204,15 @@
         <span class="tech-desc">{{技术描述句：保护对象 + 技术特征 + 技术关联，12–60字}}</span>
       </td>
       <td><span class="status-ok">{{STATUS：无数据填—}}</span></td>
-      <td>{{VALUATION：族级数值；无数据填—}}</td>
+      <td>{{VALUATION：按实际来源注明单位与单件或族级口径；无数据填—}}</td>
       <td>{{MARKETS：辖区数量或国别代码；无数据填—}}</td>
     </tr>
   </tbody>
 </table>
 </div>
 <div class="note-box">
-  当次查询命中 {{MATCHED_TOTAL}} 件、返回 {{RETURNED_COUNT}} 件，简单同族去重后 {{INDEPENDENT_FAMILY_COUNT}} 个，本表实际列出 {{LISTED_COUNT}} 件。
-  列出数量按 min(独立同族数, 10) 确定，不补足到 10 件；评估价值与布局国家无返回时保留列并填“—”。
+  当次查询命中 {{MATCHED_TOTAL}} 件、返回 {{RETURNED_COUNT}} 件，原始独立同族 {{INDEPENDENT_FAMILY_COUNT}} 个，相关性审核合格 {{ELIGIBLE_FAMILY_COUNT}} 个，本表实际列出 {{LISTED_COUNT}} 件。
+  只从合格同族中最多列出 10 件，不凑数；评估价值与布局国家无返回时保留列并填“—”。
 </div>
 <div class="monitor-box">
   <strong>技术监控重点：</strong>{{TECH_1_MONITOR：须落到具体专利族名或专利号}}
@@ -221,7 +221,7 @@
 <!-- ══ 综合研判 ══ -->
 <div class="section-title">综合研判</div>
 <div class="summary-card">
-  <h2>三大优势技术与专利格局</h2>
+  <h2>关注技术方向与专利格局</h2>
   <div class="table-wrap">
   <table>
     <thead><tr><th>优势技术</th><th>战略地位</th><th>代表专利核心族</th><th>专利时间跨度</th></tr></thead>
@@ -245,9 +245,9 @@
     <li>matched_total 为当次查询范围内命中数，非去重后的分类专利数。</li>
     <li>专利号、公开日、法律状态均取自数据工具 的真实返回值；公司资料注明用户材料或MCP来源，未经独立核实的事实显式标注。</li>
     <li>未取得金额估值时，评估价值填“—”；布局国家由 fetch_patent 返回的简单同族成员统计，并说明成员完整性与辖区口径。缺失值不代表零。</li>
-    <li>每方向最多列出 10 件；不足 10 个独立同族时按真实数量全部列出，不跨方向借用、不重复同族成员、不降低相关度凑数。</li>
+    <li>每方向最多列出 10 件；不足 10 个合格同族时按合格数量列出，不跨方向借用、不重复同族成员、不降低相关度凑数。</li>
     <li>专利技术描述句基于专利标题、摘要及专利族上下文综合研判，不构成权利要求解释。</li>
-    <li>公司介绍中的认证里程碑与规格参数已经公开信息核实。</li>
+    <li>公司认证、里程碑与规格参数的来源和核验状态：{{COMPANY_FACT_VERIFICATION_NOTE}}</li>
     <li>同族口径统一表述为「简单同族去重」。</li>
   </ul>
 </div>
