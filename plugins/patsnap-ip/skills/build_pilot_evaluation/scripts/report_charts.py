@@ -15,6 +15,14 @@ STATUSES = {
     "pending": ("未完成", "#3D6FA4"),
     "unknown": ("未知", "#747D8C"),
 }
+BUSINESS_STATUSES = {
+    "queued": "排队中", "running": "运行中", "complete": "完成", "partial": "部分完成",
+    "failed": "失败", "unknown": "未知", "not_applicable": "不适用",
+}
+ADOPTION_STATUSES = {
+    "adopted": "已采用", "partial": "部分采用", "not_adopted": "未采用",
+    "pending": "待采用", "unknown": "未知", "not_applicable": "不适用",
+}
 
 
 def validate_chart_data(data, allowed_servers):
@@ -30,8 +38,10 @@ def validate_chart_data(data, allowed_servers):
         raise ValueError("chart_data.calls must be a list")
     seen = set()
     for call in data["calls"]:
-        if not isinstance(call, dict) or set(call) != {"id", "server", "tool", "status", "duration_seconds"}:
-            raise ValueError("Each chart call requires id, server, tool, status, duration_seconds")
+        fields = {"id", "server", "tool", "status", "duration_seconds", "operation", "time",
+                  "business_status", "adoption", "result_summary", "evidence"}
+        if not isinstance(call, dict) or set(call) != fields:
+            raise ValueError(f"Each call requires: {', '.join(sorted(fields))}")
         for field in ("id", "server", "tool"):
             if not isinstance(call[field], str) or not call[field].strip() or any(ord(c) < 32 for c in call[field]):
                 raise ValueError(f"Invalid chart call {field}")
@@ -42,6 +52,16 @@ def validate_chart_data(data, allowed_servers):
             raise ValueError(f"Chart source is outside this plugin: {call['server']}")
         if not isinstance(call["status"], str) or call["status"] not in STATUSES:
             raise ValueError(f"Invalid execution status: {call['status']}")
+        for key, allowed in (("business_status", BUSINESS_STATUSES), ("adoption", ADOPTION_STATUSES)):
+            if not isinstance(call[key], str) or call[key] not in allowed:
+                raise ValueError(f"Invalid {key}: {call[key]}")
+        for key in ("operation", "time", "result_summary", "evidence"):
+            value = call[key]
+            if not isinstance(value, str) or not value.strip() or any(
+                ord(c) < 32 and c not in "\n\t\r" or 0xD800 <= ord(c) <= 0xDFFF
+                or ord(c) in (0xFFFE, 0xFFFF) for c in value
+            ):
+                raise ValueError(f"Invalid call {key}")
         duration = call["duration_seconds"]
         if duration is not None and (
             isinstance(duration, bool) or not isinstance(duration, (int, float))
@@ -92,8 +112,14 @@ def load_font(size, custom_path=None):
     ]
     for candidate in candidates:
         if candidate and Path(candidate).is_file():
-            return ImageFont.truetype(str(candidate), size)
-    raise ValueError("No Chinese chart font found; supply --chart-font with a local CJK TTF/OTF/TTC font")
+            try:
+                font = ImageFont.truetype(str(candidate), size)
+                # A Latin-only font renders these as identical missing-glyph boxes.
+                if len({(font.getmask(c).size, bytes(font.getmask(c))) for c in "本报告专利"}) == 5:
+                    return font
+            except (OSError, ValueError):
+                continue
+    raise ValueError("No usable Chinese font found; supply --chart-font for both document and charts")
 
 
 def number(value):

@@ -1,5 +1,5 @@
 {
-  "template_version": "1.2",
+  "template_version": "1.3",
   "sections": {
     "session": {
       "paragraphs": [],
@@ -15,7 +15,7 @@
           ],
           [
             "覆盖与版本",
-            "范围内调用记录完整；计费未知。评估时间 10:03:00；流程版本未知，模板 1.2。"
+            "范围内调用记录完整；计费未知。评估时间 10:03:00；流程版本未知，模板 1.3。"
           ]
         ]
       }
@@ -115,66 +115,7 @@
     },
     "appendix": {
       "paragraphs": [],
-      "tables": {
-        "calls": [
-          [
-            "C001\npatsnap-ip\nsearch_patent",
-            "检索首批",
-            "09:59:46–09:59:48\n2 秒／成功",
-            "取回第 1 篇候选。",
-            "M00a\nC 为本地编号"
-          ],
-          [
-            "C002\npatsnap-ip\nsearch_patent",
-            "分页读取",
-            "09:59:49–09:59:52\n3 秒／成功",
-            "取回第 2 篇候选。",
-            "M00b"
-          ],
-          [
-            "C003\npatsnap-ip\nfetch_patent",
-            "材料取回",
-            "09:59:53–09:59:57\n4 秒／成功",
-            "两篇材料用于筛选。",
-            "M00c"
-          ],
-          [
-            "C004\npatsnap-ip\nbulk_filter",
-            "提交\n任务 T01\n2 个对象",
-            "10:00:05–10:00:07\n2 秒／成功",
-            "T01 排队。",
-            "M02 请求及响应"
-          ],
-          [
-            "C005\npatsnap-ip\nbulk_filter",
-            "状态轮询\n任务 T01",
-            "10:00:20–10:00:21\n1 秒／成功",
-            "运行中。",
-            "M03 请求及响应"
-          ],
-          [
-            "C006\npatsnap-ip\nbulk_filter",
-            "状态轮询\n任务 T01",
-            "10:00:40–10:00:41\n1 秒／成功",
-            "已完成，读取结果。",
-            "M04 请求及响应"
-          ],
-          [
-            "C007\npatsnap-ip\nbulk_filter",
-            "结果读取\n任务 T01",
-            "10:00:42–10:00:43\n1 秒／失败",
-            "超时，无结果。",
-            "M05 请求及响应"
-          ],
-          [
-            "C008\npatsnap-ip\nbulk_filter",
-            "结果读取\nT01；重试 C007",
-            "10:00:45–10:00:48\n3 秒／成功",
-            "2 条结果已采用；一项依据待补。",
-            "M06 请求及响应"
-          ]
-        ]
-      }
+      "tables": {}
     }
   },
   "chart_data": {
@@ -186,57 +127,106 @@
         "server": "patsnap-ip",
         "tool": "search_patent",
         "status": "success",
-        "duration_seconds": 2
+        "duration_seconds": 2,
+        "operation": "检索首批",
+        "time": "09:59:46–09:59:48（Asia/Shanghai）",
+        "result_summary": "取回第 1 篇候选。",
+        "evidence": "M00a\nC 为本地编号",
+        "business_status": "complete",
+        "adoption": "adopted"
       },
       {
         "id": "C002",
         "server": "patsnap-ip",
         "tool": "search_patent",
         "status": "success",
-        "duration_seconds": 3
+        "duration_seconds": 3,
+        "operation": "分页读取",
+        "time": "09:59:49–09:59:52（Asia/Shanghai）",
+        "result_summary": "取回第 2 篇候选。",
+        "evidence": "M00b",
+        "business_status": "complete",
+        "adoption": "adopted"
       },
       {
         "id": "C003",
         "server": "patsnap-ip",
         "tool": "fetch_patent",
         "status": "success",
-        "duration_seconds": 4
+        "duration_seconds": 4,
+        "operation": "材料取回",
+        "time": "09:59:53–09:59:57（Asia/Shanghai）",
+        "result_summary": "两篇材料用于筛选。",
+        "evidence": "M00c",
+        "business_status": "complete",
+        "adoption": "adopted"
       },
       {
         "id": "C004",
         "server": "patsnap-ip",
         "tool": "bulk_filter",
         "status": "success",
-        "duration_seconds": 2
+        "duration_seconds": 2,
+        "operation": "提交\n任务 T01\n2 个对象",
+        "time": "10:00:05–10:00:07（Asia/Shanghai）",
+        "result_summary": "T01 排队。",
+        "evidence": "M02 请求及响应",
+        "business_status": "queued",
+        "adoption": "pending"
       },
       {
         "id": "C005",
         "server": "patsnap-ip",
         "tool": "bulk_filter",
         "status": "success",
-        "duration_seconds": 1
+        "duration_seconds": 1,
+        "operation": "状态轮询\n任务 T01",
+        "time": "10:00:20–10:00:21（Asia/Shanghai）",
+        "result_summary": "运行中。",
+        "evidence": "M03 请求及响应",
+        "business_status": "running",
+        "adoption": "pending"
       },
       {
         "id": "C006",
         "server": "patsnap-ip",
         "tool": "bulk_filter",
         "status": "success",
-        "duration_seconds": 1
+        "duration_seconds": 1,
+        "operation": "状态轮询\n任务 T01",
+        "time": "10:00:40–10:00:41（Asia/Shanghai）",
+        "result_summary": "已完成，读取结果。",
+        "evidence": "M04 请求及响应",
+        "business_status": "complete",
+        "adoption": "pending"
       },
       {
         "id": "C007",
         "server": "patsnap-ip",
         "tool": "bulk_filter",
         "status": "failed",
-        "duration_seconds": 1
+        "duration_seconds": 1,
+        "operation": "结果读取\n任务 T01",
+        "time": "10:00:42–10:00:43（Asia/Shanghai）",
+        "result_summary": "超时，无结果。",
+        "evidence": "M05 请求及响应",
+        "business_status": "complete",
+        "adoption": "pending"
       },
       {
         "id": "C008",
         "server": "patsnap-ip",
         "tool": "bulk_filter",
         "status": "success",
-        "duration_seconds": 3
+        "duration_seconds": 3,
+        "operation": "结果读取\nT01；重试 C007",
+        "time": "10:00:45–10:00:48（Asia/Shanghai）",
+        "result_summary": "2 条结果已采用；一项依据待补。",
+        "evidence": "M06 请求及响应",
+        "business_status": "complete",
+        "adoption": "partial"
       }
     ]
-  }
+  },
+  "subtitle": "合成示例：候选文献筛选"
 }

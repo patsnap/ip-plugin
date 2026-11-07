@@ -26,10 +26,11 @@ class ReportTests(unittest.TestCase):
 
     def test_content_and_complete_ledger_survive_word_roundtrip(self):
         data = copy.deepcopy(self.data)
-        rows = data["sections"]["appendix"]["tables"]["calls"]
-        rows.extend([[f"LONG-{i}", "结果读取", "未知", "较长结果说明" * 35, f"原始消息 {i}"] for i in range(40)])
         data["chart_data"]["calls"].extend([
-            {"id": f"LONG-{i}", "server": "patsnap-ip", "tool": "bulk_filter", "status": "unknown", "duration_seconds": None}
+            {**data["chart_data"]["calls"][0], "id": f"LONG-{i}", "tool": "bulk_filter",
+             "status": "unknown", "duration_seconds": None, "business_status": "unknown",
+             "adoption": "unknown", "time": "未知", "operation": "结果读取",
+             "result_summary": "较长结果说明" * 35, "evidence": f"原始消息 {i}"}
             for i in range(40)
         ])
         with tempfile.TemporaryDirectory() as directory:
@@ -38,7 +39,7 @@ class ReportTests(unittest.TestCase):
             expected_rows = []
             for section in self.template["sections"]:
                 for table in section["tables"]:
-                    expected_rows.extend(MODULE.generated_tool_rows(data["chart_data"]) if table.get("generated") else data["sections"][section["key"]]["tables"][table["key"]])
+                    expected_rows.extend(MODULE.table_rows(table, data["sections"][section["key"]], data["chart_data"]))
             actual_rows = [[c.text for c in row.cells] for table in doc.tables for row in table.rows[1:]]
             self.assertEqual(actual_rows, expected_rows)
             self.assertEqual(sum(p.style.name == "Heading 1" for p in doc.paragraphs), 8)
@@ -56,9 +57,12 @@ class ReportTests(unittest.TestCase):
             lambda d: d["chart_data"]["calls"][0].update(duration_seconds=float("nan")),
             lambda d: d["chart_data"]["calls"][0].update(duration_seconds=-1),
             lambda d: d["chart_data"]["calls"][0].update(duration_seconds=True),
-            lambda d: d["chart_data"]["calls"][0].update(id="missing-in-ledger"),
+            lambda d: d["chart_data"]["calls"][0].update(evidence=""),
+            lambda d: d["chart_data"]["calls"][0].update(business_status="success"),
+            lambda d: d["chart_data"]["calls"][0].update(adoption="yes"),
+            lambda d: d["chart_data"]["calls"][0].update(result_summary="bad\x00value"),
+            lambda d: d["sections"]["appendix"]["tables"].update(calls=[["C001", "x", "999秒／失败", "x", "x"]]),
             lambda d: d["chart_data"]["calls"].append(copy.deepcopy(d["chart_data"]["calls"][0])),
-            lambda d: d["chart_data"].update(calls=[]),
         ]
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "invalid.docx"
@@ -99,13 +103,47 @@ class ReportTests(unittest.TestCase):
             with self.subTest(coverage=coverage), tempfile.TemporaryDirectory() as directory:
                 data = MODULE.blank_report(self.template)
                 data["chart_data"] = {"coverage": coverage, "reason": reason, "calls": []}
-                if coverage == "complete":
-                    data["sections"]["appendix"]["tables"]["calls"] = [["无调用", "不适用", "不适用", "不适用", "完整范围"]]
                 path = MODULE.build_document(data, Path(directory) / "empty.docx")
                 doc = Document(path)
                 self.assertEqual(len(doc.inline_shapes), 0)
                 text = "\n".join(p.text for p in doc.paragraphs)
                 self.assertIn("图表不适用" if coverage == "complete" else reason, text)
+
+    def test_request_business_and_adoption_are_independent_in_output(self):
+        call = self.data["chart_data"]["calls"][0]
+        call.update(status="success", duration_seconds=0.672, business_status="queued",
+                    adoption="pending", result_summary="任务已受理，等待处理。")
+        MODULE.validate_report(self.data, self.template)
+        row = MODULE.generated_call_rows(self.data["chart_data"])[0]
+        self.assertIn("0.672 秒／请求成功", row[2])
+        self.assertIn("业务：排队中", row[3])
+        self.assertIn("采用：待采用", row[3])
+        self.assertEqual(row[4], call["evidence"])
+        call.update(duration_seconds=None, status="failed")
+        row = MODULE.generated_call_rows(self.data["chart_data"])[0]
+        self.assertIn("耗时未知／请求失败", row[2])
+        self.assertNotIn("0.672", row[2])
+        # No manually supplied ledger can override these generated columns.
+        self.data["sections"]["appendix"]["tables"]["calls"] = [["C001", "x", "999秒", "失败", "x"]]
+        with self.assertRaises(ValueError):
+            MODULE.validate_report(self.data, self.template)
+
+    def test_font_preflight_happens_before_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "font.docx"
+            with self.assertRaisesRegex(ValueError, "Chinese font"):
+                MODULE.build_document(self.data, output, chart_font=Path(directory) / "missing.ttf")
+            self.assertFalse(output.exists())
+
+    def test_subtitle_and_body_font_survive_generation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = MODULE.build_document(self.data, Path(directory) / "subtitle.docx")
+            doc = Document(path)
+            self.assertIn(self.data["subtitle"], [p.text for p in doc.paragraphs])
+            font_name = MODULE.load_font(16).getname()[0]
+            self.assertEqual(doc.styles["Normal"].font.name, font_name)
+            for table in doc.tables:
+                self.assertTrue(table.rows[0]._tr.xpath("./w:trPr/w:tblHeader"))
 
 
 if __name__ == "__main__":

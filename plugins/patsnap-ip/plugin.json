@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "patsnap-ip",
-  "version": "0.6.3",
+  "version": "0.6.6",
   "description": "For R&D and intellectual property teams, combines PatSnap patent search, scientific literature, and analysis tools with workflows for project novelty searches, competitor patent analysis, R&D patent planning, patent mining, FTO search and analysis, report review, and evaluation of this plugin's MCP tool calls.",
   "author": {
     "name": "PatSnap"

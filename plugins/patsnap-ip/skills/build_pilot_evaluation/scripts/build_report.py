@@ -14,7 +14,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
-from report_charts import STATUSES, number, render_dashboard, summarize, validate_chart_data
+from report_charts import (STATUSES, BUSINESS_STATUSES, ADOPTION_STATUSES, load_font,
+                           number, render_dashboard, summarize, validate_chart_data)
 
 
 TEMPLATE_PATH = Path(__file__).resolve().parents[1] / "assets" / "report-template.json"
@@ -43,7 +44,9 @@ def check_text(value, location):
 
 
 def validate_report(data, template):
-    exact_keys(data, {"template_version", "chart_data", "sections"}, "report")
+    exact_keys(data, {"template_version", "subtitle", "chart_data", "sections"}, "report")
+    if data["subtitle"] is not None:
+        check_text(data["subtitle"], "subtitle")
     if data["template_version"] != template["template_version"]:
         raise ValueError("template_version does not match the bundled template")
     validate_chart_data(data["chart_data"], plugin_servers())
@@ -70,21 +73,12 @@ def validate_report(data, template):
                     raise ValueError(f"{key}.{table['key']} row {row_index}: wrong column count")
                 for column, cell in enumerate(row):
                     check_text(cell, f"{key}.{table['key']}[{row_index}][{column}]")
-    calls = data["chart_data"]["calls"]
-    if calls:
-        ledger = data["sections"]["appendix"]["tables"]["calls"]
-        ledger_ids = [row[0].splitlines()[0].strip() for row in ledger]
-        if len(ledger_ids) != len(calls) or set(ledger_ids) != {call["id"] for call in calls}:
-            raise ValueError("Chart request IDs must exactly match the complete call ledger")
-    elif data["chart_data"]["coverage"] == "complete":
-        ledger = data["sections"]["appendix"]["tables"]["calls"]
-        if len(ledger) != 1 or ledger[0][0].strip() != "无调用":
-            raise ValueError("Complete zero-call scope requires a single ledger row starting with 无调用")
 
 
 def blank_report(template):
     return {
         "template_version": template["template_version"],
+        "subtitle": None,
         "chart_data": {"coverage": "unknown", "reason": "模板预览尚无调用数据，不绘制示意数值。", "calls": []},
         "sections": {
             section["key"]: {
@@ -99,8 +93,8 @@ def blank_report(template):
     }
 
 
-def font_style(style, size, bold=False):
-    style.font.name = "Arial"
+def font_style(style, size, bold=False, font_name="Arial Unicode MS"):
+    style.font.name = font_name
     style.font.size = Pt(size)
     style.font.bold = bold
     style.font.color.rgb = RGBColor(0, 0, 0)
@@ -108,22 +102,22 @@ def font_style(style, size, bold=False):
     for attribute in list(fonts.attrib):
         if "theme" in attribute.lower():
             del fonts.attrib[attribute]
-    fonts.set(qn("w:eastAsia"), "Arial Unicode MS")
+    fonts.set(qn("w:eastAsia"), font_name)
     for border in style.element.xpath("./w:pPr/w:pBdr"):
         border.getparent().remove(border)
     style.paragraph_format.line_spacing = 1.15
     style.paragraph_format.space_after = Pt(6)
 
 
-def configure_document(doc):
+def configure_document(doc, font_name):
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
     section.left_margin = section.right_margin = Inches(0.75)
     section.top_margin = section.bottom_margin = Inches(0.7)
-    font_style(doc.styles["Normal"], 11)
-    font_style(doc.styles["Title"], 22, True)
-    font_style(doc.styles["Heading 1"], 15, True)
-    font_style(doc.styles["Heading 2"], 11, True)
+    font_style(doc.styles["Normal"], 11, font_name=font_name)
+    font_style(doc.styles["Title"], 22, True, font_name)
+    font_style(doc.styles["Heading 1"], 15, True, font_name)
+    font_style(doc.styles["Heading 2"], 11, True, font_name)
     for name in ("Heading 1", "Heading 2"):
         doc.styles[name].paragraph_format.keep_with_next = True
         doc.styles[name].paragraph_format.space_before = Pt(12)
@@ -211,15 +205,43 @@ def add_charts(doc, chart_data, font_path=None):
         doc.add_paragraph(f"覆盖限制：{chart_data['reason']}")
 
 
+def generated_call_rows(chart_data):
+    if not chart_data["calls"]:
+        complete = chart_data["coverage"] == "complete"
+        return [["无调用" if complete else "记录不足", "不适用", "不适用",
+                 "范围内无请求" if complete else "不能判断是否零调用",
+                 "已核对完整范围" if complete else chart_data["reason"]]]
+    return [[
+        f"{c['id']}\n{c['server']}\n{c['tool']}", c["operation"],
+        f"{c['time']}\n{str(c['duration_seconds']) + ' 秒' if c['duration_seconds'] is not None else '耗时未知'}"
+        f"／请求{STATUSES[c['status']][0]}",
+        f"业务：{BUSINESS_STATUSES[c['business_status']]}\n采用：{ADOPTION_STATUSES[c['adoption']]}\n{c['result_summary']}",
+        c["evidence"],
+    ] for c in chart_data["calls"]]
+
+
+def table_rows(table, content, chart_data):
+    if not table.get("generated"):
+        return content["tables"][table["key"]]
+    if table["key"] == "tools":
+        return generated_tool_rows(chart_data)
+    if table["key"] == "calls":
+        return generated_call_rows(chart_data)
+    raise ValueError(f"Unknown generated table: {table['key']}")
+
+
 def build_document(data, output, template=None, chart_font=None):
     template = template or load_template()
     validate_report(data, template)
     output = Path(output)
     if output.suffix.lower() != ".docx":
         raise ValueError("output must have a .docx extension")
+    font = load_font(16, chart_font)
     doc = Document()
-    configure_document(doc)
+    configure_document(doc, font.getname()[0])
     doc.add_paragraph(template["title"], style="Title")
+    if data["subtitle"]:
+        doc.add_paragraph(data["subtitle"])
     doc.add_paragraph(template["scope_notice"])
     for section in template["sections"]:
         content = data["sections"][section["key"]]
@@ -231,7 +253,7 @@ def build_document(data, output, template=None, chart_font=None):
         if section["key"] == "statistics":
             add_charts(doc, data["chart_data"], chart_font)
         for table in section["tables"]:
-            rows = generated_tool_rows(data["chart_data"]) if table.get("generated") else content["tables"][table["key"]]
+            rows = table_rows(table, content, data["chart_data"])
             if rows:
                 add_table(doc, table, rows)
     buffer = io.BytesIO()
@@ -248,7 +270,7 @@ def main():
     source.add_argument("--input", type=Path, help="Evaluation JSON matching the fixed template")
     source.add_argument("--template", action="store_true", help="Create a blank template preview only")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--chart-font", type=Path, help="Local Chinese TTF/OTF/TTC font for chart labels")
+    parser.add_argument("--chart-font", type=Path, help="Local Chinese TTF/OTF/TTC font for document and charts")
     args = parser.parse_args()
     try:
         template = load_template()

@@ -4,34 +4,33 @@
 
 最终交付真实、可编辑的 `.docx`，嵌入根据真实调用数据生成的图表图片。固定标题、八个章节、表格标题及列次序以 `assets/report-template.json` 为唯一结构定义。`assets/report-template.docx` 是同源生成的空白模板预览，无数据时不画示意值；完整图表效果用 `evals/sample-session.json` 生成合成示例查看。修改模板结构后必须同步重新生成预览并检查版式。
 
-输入 JSON 为本地中间文件，结构如下；所有字段必填，示例只展示一个章节的形状，实际必须包含模板的全部章节和表格：
+输入JSON使用契约版本 `1.3`，顶层为 `template_version`、`subtitle`（无副标题填null）、`chart_data` 和 `sections`。`sections`包含八个章节，各章含 `paragraphs` 和 `tables`，仅结论必须有正文。
+
+### 单一调用事实来源
+
+`chart_data`包含 `coverage`（complete／partial／unknown）、`reason`（覆盖不完整时必填）和 `calls`。每个纳入请求只存一条：
 
 ```json
 {
-  "template_version": "1.2",
-  "chart_data": {
-    "coverage": "complete",
-    "reason": null,
-    "calls": [
-      {"id": "C001", "server": "patsnap-ip", "tool": "search_patent", "status": "success", "duration_seconds": 2.5}
-    ]
-  },
-  "sections": {
-    "session": {
-      "paragraphs": [],
-      "tables": {"scope": [["会话标识", "实际标识或未知"]]}
-    }
-  }
+  "id": "C001", "server": "patsnap-ip", "tool": "search_patent",
+  "status": "success", "duration_seconds": 2.5,
+  "operation": "检索；任务T01", "time": "2026-11-06T10:00:00+08:00",
+  "business_status": "complete", "adoption": "adopted",
+  "result_summary": "取回候选用于后续核验。", "evidence": "原始调用ID或消息位置"
 }
 ```
 
-每个章节的 `paragraphs` 是字符串数组，仅 `conclusion` 必须有正文，其他可为 `[]`。`tables` 只包含模板中未标记 `generated` 的表格；自动生成的 `appendix.tools` 不在输入中填写。`statistics.metrics` 可为空数组，只有图中没有的任务数、重试／轮询／分页等补充信息才放入该表。其他表格至少有一行，每行列数与模板相同；没有事实时填“无”“未知”或“不适用”并说明原因。`conclusion.tables` 为 `{}`。单元格可换行，不用 Markdown 管道代替实际行列。
+- `status`仅表示本次请求执行：success／failed／cancelled／pending／unknown。
+- `business_status`表示该响应证据能确认的关联业务状态：queued／running／complete／partial／failed／unknown／not_applicable。请求成功而业务queued必须保留两层；一次读取失败不自动改写已确认的业务状态。
+- `adoption`为 adopted／partial／not_adopted／pending／unknown／not_applicable；取回结果不代表采用。以该次结果的实际采用证据填写。
+- `duration_seconds`为非负有限数或null，未知不能填零；`time`保留可取得的时间、时区或未知，不从耗时反推不存在的时间戳。操作／任务关系和结果摘要保留必要事实，不重复抄写结构化状态与耗时。
+- `server`必须有插件归属依据；ID唯一，证据位置可回查。不存在原生调用ID时保留本地编号与原消息位置的映射，不编造原生ID。
 
-`chart_data.calls` 每项对应一个纳入请求：`id` 为唯一编号，必须与调用明细第一列第一行的编号一一对应；`server` 是已映射到所属插件 MCP 配置的服务键；`tool` 是实际工具名；`status` 为 `success`、`failed`、`cancelled`、`pending` 或 `unknown`；`duration_seconds` 为非负有限数或 `null`，未知不能填零。客户端服务别名先由 Agent 根据来源证据映射，外部或未确认来源不能借用插件服务键。
+图表、工具统计和逐次明细均由 `calls` 生成；`sections.appendix.tables` 为 `{}`，不能另填 `tools` 或 `calls`。工具名、耗时、状态和证据统一取自调用记录。完整示例见 `evals/sample-session.json`。
 
-`coverage` 为 `complete`、`partial` 或 `unknown`；后两者必须用 `reason` 说明缺口，完整时可为 `null`。有部分记录则仍画已观察到的请求，并标注非全量；没有记录时 `calls=[]`，完整范围表示零调用，不完整表示暂无可确认的数据，均不画虚假分布。执行状态未知的已确认请求仍可计数，与来源归属不明不同。
+其他表格按模板列数填写字符串；`statistics.metrics`可为空，其他非生成表至少一行。无事实填未知／不适用并解释；不得用统计表重复抄整份自动数值。完整零调用用 `coverage=complete,calls=[]`，明细自动生成“无调用”；记录不完整且为空时显示记录不足，不声称零调用。
 
-生成脚本校验结构、来源、重复编号、非法数值和图表／明细的编号覆盖。总次数、状态分布、每工具次数、已知累计耗时及其覆盖由逐次记录计算；原始记录真实性、明细文字中的时间与评价仍由 Agent 核对。完整合成用例见 `evals/sample-session.json`，不得当作真实评价内容。
+生成器校验结构、来源、唯一编号、数值和枚举，统一生成事实列；不验证原记录真实性，也不自动理解摘要或评价文字中的语义矛盾。Agent仍需按原始证据复核自然语言判断，不能把文件校验当业务审核通过。
 
 ## 图表与简报写法
 
@@ -61,7 +60,7 @@
 
 ## 生成与验收
 
-脚本使用 Python 3、`python-docx` 和 Pillow，不需要网络、API key 或远程写入。图表字体使用本地可用的中文字体；自动发现失败时通过 `--chart-font /实际路径/中文字体.ttf` 指定，也支持 OTF／TTC。输出路径必须以 `.docx` 结尾，目录可创建；不覆盖已有文件，使用新的文件名。依赖不足时可用其他 Word／图表能力复现同一结构和统计口径。
+脚本使用 Python 3、`python-docx` 和 Pillow，不需要网络、API key 或远程写入。正文与图表使用同一经预检可用的中文字体；自动发现失败时通过 `--chart-font /实际路径/中文字体.ttf` 指定，也支持 OTF／TTC。输出路径必须以 `.docx` 结尾，目录可创建；不覆盖已有文件，使用新的文件名。依赖不足时可用其他 Word／图表能力复现同一结构和统计口径。
 
 生成空白预览的维护命令（先移走旧预览，避免覆盖）：
 

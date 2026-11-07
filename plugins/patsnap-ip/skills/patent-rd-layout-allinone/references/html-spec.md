@@ -32,8 +32,8 @@
 | `--blue-dark` | `#0d3b8c` | 封面背景深色 |
 | `--blue-light` | `#e8f4ff` | 信息背景色 |
 | `--green` | `#52c41a` | 成功/有效/√符号 |
-| `--orange` | `#fa8c16` | 警告/计划/▲符号 |
-| `--red` | `#f5222d` | 危险/失效/×符号 |
+| `--orange` | `#fa8c16` | 警告/部分覆盖/▲符号 |
+| `--red` | `#f5222d` | 危险/失效；矩阵×仅表示当前核验范围未检出 |
 | `--gray` | `#8c8c8c` | 次要文字 |
 | `--bg` | `#f5f7fa` | 页面背景 |
 | `--border` | `#e8ecf0` | 边框色 |
@@ -117,7 +117,7 @@
 🔍 竞争格局
   - 行业动态与文献
   - 竞对全量态势
-  - Tier-1供应商分析
+  - 关键供应商与产业链分析
 
 📊 自有专利
   - 自有专利画像
@@ -237,7 +237,7 @@ graphic: [{
 
 ```css
 .lm-check  { color: #389e0d; font-size: 20px; font-weight: 700; } /* ✓ */
-.lm-plan   { color: #d46b08; font-size: 20px; font-weight: 700; } /* ▲ */
+.lm-partial { color: #d46b08; font-size: 20px; font-weight: 700; } /* ▲ */
 .lm-no     { color: #cf1322; font-size: 20px; font-weight: 700; } /* × */
 ```
 
@@ -245,7 +245,7 @@ graphic: [{
 
 ```html
 <th>海外布局
-  <div class="th-note">✓行=已有保护地域；▲行=目标申请地域</div>
+  <div class="th-note">符号表示已有覆盖程度；已有保护地域与拟申请地域分列，待核项不填×</div>
 </th>
 ```
 
