@@ -162,7 +162,7 @@ python3 scripts/select_cc.py prepare --screening /绝对路径/step6-final.json 
 ```
 执行者还须核对本地 decision 与原始逐项判断和证据一致；脚本不验证这一语义映射。页面将 unknown 标为筛选待核，不隐藏对象。
 
-元数据可加 `--metadata`，结构为 `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}`；多份本地筛选记录重复 `--screening`，各自保留原始结果来源，不伪造工具合并回执。zh/en 页面之外的交付语言须先本地化。
+元数据可加 `--metadata`，结构为 `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}`；多份本地筛选记录重复 `--screening`，各自保留原始结果来源，不伪造工具合并回执。生成选件页时显式按交付语种传 `--language zh` 或 `--language en`。其他交付语种需完整本地化选件页，保留目录、选择逻辑和原始证据。
 
 用户实际回复或提交页面生成的 JSON 后：
 ```bash

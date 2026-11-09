@@ -89,11 +89,34 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 - Skill直接使用`SKILL.md`中的`name`，不配置单独的展示名称；`agents/openai.yaml`仅按需保留调用策略，`evals/`保存业务审核用例，不参与正常报告生成。
 - 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
 
+### 交付格式
+
+| Skill | 交付产物 |
+|---|---|
+| `competitor-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
+| `fto-search` | 六部分 Markdown／HTML 审阅稿，按需提供 Word。权项比对主表四列。 |
+| `novelty-search-for-project-approval` | Markdown 和 HTML 双格式，九章、方法说明和检索附录。 |
+| `patent-layout-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
+| `patent-mining` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
+| `patent-search-report-reviewer` | 默认三段式 Markdown，指定其他文件格式时保持三段结构。 |
+
+### 离线核对中英文交付
+
+`evaluation/` 复用已保存的用例、编审文案与工具回执。评测页保留原执行结果，并按共用字段和样式生成新副本。竞品用对应语种的正式模板，立项查新从同一份 Markdown 转换 HTML。需要 Python 3.10+ 和 `Markdown>=3.5`。以下在 `main` 工作区运行，`run_dir` 指向含 `work/` 和 `outputs/` 的原评测目录，`english_plugin` 指向 `release-en` 的插件目录。
+
+```bash
+python3 evaluation/build_reports.py --run-dir "$run_dir" --output-dir "$replay_dir/zh"
+python3 evaluation/build_en.py --run-dir "$run_dir" --output-dir "$replay_dir/en" --plugin-dir "$english_plugin"
+python3 evaluation/check_delivery.py "$replay_dir/zh" "$replay_dir/en"
+```
+
+输出目录须为新目录。校验覆盖文件清单、固定章节和必填表列、本地文件与锚点链接。各语种回放各自的证据，证据进度不同的用例可能有不同数量的对比行。
+
 ## 安装方式
 
 [WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
-- 中文版：`main`；英文版：`release-en`。两版仅描述语言不同，业务正文、模板和报告语言规则保持一致。
+- 中文版：`main`；英文版：`release-en`。两版采用相同的交付格式、章节、必填字段及模板结构。对话和交付默认分别使用中文和英文，用户明确指定语种时优先。检索语言、法域和证据原文独立保留。
 - 市场：`patsnap-plugins`；插件：`patsnap-ip`。同一客户端选择一个语言版本安装。
 - 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。GitLab 安装需要公司网络访问权限及 SSH 凭据。
 - 命令在终端执行，示例适用于 macOS / Linux / Git Bash。ZIP 由本地打包并手动传输，不使用远程下载链接。
@@ -394,14 +417,14 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 
 ## 维护
 
-客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` / `release-en` 仅承担已有的描述语言分发职责。
+客户端适配在同一个分支内共存，不为 Codex 或 Claude Code 长期拆分发布分支。`main` / `release-en` 分别提供中文与英文默认语种和本地化文案，共用交付契约。
 
 Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维护说明](SKILL_MAINTENANCE.md)。
 
 - **修改 MCP**：同步编辑 `plugins/patsnap-ip/mcp.json` 和 `.mcp.json`，保持服务名称、地址及连接参数一致。
 - **修改 Skill**：编辑 `plugins/patsnap-ip/skills/<skill-name>/SKILL.md` 及其引用资源，更新工具使用流程和结果要求。
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
-- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`，再同步到 `release-en` 并保留英文描述；两个分支的 README 保持相同。提交并推送后，再让用户刷新市场、更新插件。
+- **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`，再同步到 `release-en` 并保留英文默认语种和本地化文案。两版 README 的安装说明和交付规则同步维护。提交并推送后，再让用户刷新市场、更新插件。
 - **凭据管理**：真实 API Key、访问令牌和个人客户端配置不提交到仓库。
 
 ## 参考

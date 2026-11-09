@@ -151,14 +151,14 @@
 <div class="section-title">公司介绍</div>
 <div class="company-card">
   <h2>{{COMPANY_EN}}</h2>
-  <p>{{PARA_1_定位与起源}}</p>
-  <p>{{PARA_2_产品与里程碑}}</p>
-  <p>{{PARA_3_竞争逻辑：按战略地位三层展开；某层证据不足时写明，不虚构壁垒或护城河}}</p>
+  <p>{{PARA_1_POSITION_AND_ORIGIN}}</p>
+  <p>{{PARA_2_PRODUCTS_AND_MILESTONES}}</p>
+  <p>{{PARA_3_COMPETITIVE_LOGIC}}</p>
   <div class="profile-grid">
-    <!-- 重复 6–8 次 -->
+    <!-- 重复 6–8 次。第三段按三层战略地位展开并说明缺证，不虚构壁垒。 -->
     <div class="profile-item">
-      <div class="pi-label">{{标签}}</div>
-      <div class="pi-value">{{值}}</div>
+      <div class="pi-label">{{LABEL}}</div>
+      <div class="pi-value">{{VALUE}}</div>
     </div>
   </div>
 </div>
@@ -183,29 +183,29 @@
 <!-- ══ 技术方向区块按确认数量重复：t1 / t2 / t3 配色可循环 ══ -->
 <div class="section-title">技术一：{{TECH_1_TITLE}}</div>
 <div class="tech-card">
-  <span class="tech-tag tag-t1">技术一 · {{战略地位}}</span>
+  <span class="tech-tag tag-t1">技术一 · {{STRATEGIC_ROLE}}</span>
   <h3>{{TECH_1_TITLE}}</h3>
-  <p>{{TECH_1_CORE：技术内核段，加粗关键构件与机制，末句点明本方向在整体布局中的定位}}</p>
+  <p>{{TECH_1_CORE}}</p>
 </div>
 <div class="table-wrap">
-<table>
+<table data-contract="representatives">
   <thead>
     <tr><th>#</th><th>专利号</th><th>公开/授权日</th><th>管辖</th><th>标题 · 技术描述</th><th>状态</th><th>评估价值</th><th>布局国家</th></tr>
   </thead>
   <tbody>
-    <!-- 按真实 listed_count 生成 0–10 行；不足 10 件时不得复制同族件或弱相关件补足 -->
+    <!-- 按真实 listed_count 生成 0–10 行，不复制同族件或弱相关件。技术内核加粗关键构件与机制，末句说明布局定位。 -->
     <tr>
-      <td>1</td>
+      <td>{{ROW_INDEX}}</td>
       <td><a href="{{URL}}" target="_blank">{{PUB_NO}}</a></td>
       <td>{{DATE}}</td>
       <td>{{JURIS}}</td>
       <td>
-        {{TITLE_原文照抄}}
-        <span class="tech-desc">{{技术描述句：保护对象 + 技术特征 + 技术关联，12–60字}}</span>
+        {{TITLE_VERBATIM}}
+        <span class="tech-desc">{{TECH_DESCRIPTION}}</span>
       </td>
-      <td><span class="status-ok">{{STATUS：无数据填—}}</span></td>
-      <td>{{VALUATION：按实际来源注明单位与单件或族级口径；无数据填—}}</td>
-      <td>{{MARKETS：辖区数量或国别代码；无数据填—}}</td>
+      <td><span class="status-ok">{{STATUS_OR_DASH}}</span></td>
+      <td>{{VALUATION_WITH_UNIT_AND_PATENT_OR_FAMILY_BASIS_OR_DASH}}</td>
+      <td>{{JURISDICTION_COUNT_OR_CODES_OR_DASH}}</td>
     </tr>
   </tbody>
 </table>
@@ -215,7 +215,7 @@
   只从合格同族中最多列出 10 件，不凑数；评估价值与布局国家无返回时保留列并填“—”。
 </div>
 <div class="monitor-box">
-  <strong>技术监控重点：</strong>{{TECH_1_MONITOR：须落到具体专利族名或专利号}}
+  <strong>技术监控重点：</strong>{{TECH_1_MONITOR_WITH_SPECIFIC_FAMILY_OR_PATENT_NUMBERS}}
 </div>
 
 <!-- ══ 综合研判 ══ -->
@@ -226,15 +226,15 @@
   <table>
     <thead><tr><th>优势技术</th><th>战略地位</th><th>代表专利核心族</th><th>专利时间跨度</th></tr></thead>
     <tbody>
-      <tr><td>{{T1}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
-      <tr><td>{{T2}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
-      <tr><td>{{T3}}</td><td>{{地位}}</td><td>{{核心族}}</td><td>{{起}} → {{止}}</td></tr>
+      <tr><td>{{T1}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
+      <tr><td>{{T2}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
+      <tr><td>{{T3}}</td><td>{{ROLE}}</td><td>{{CORE_FAMILIES}}</td><td>{{START}} → {{END}}</td></tr>
     </tbody>
   </table>
   </div>
-  <div class="monitor-box"><strong>🔍 近期最活跃方向：</strong>{{结论1}}</div>
-  <div class="monitor-box"><strong>⚠️ 竞争对手对标点：</strong>{{结论2}}</div>
-  <div class="monitor-box"><strong>🏭 产品系列化信号：</strong>{{结论3}}</div>
+  <div class="monitor-box"><strong>🔍 近期最活跃方向：</strong>{{CONCLUSION_1}}</div>
+  <div class="monitor-box"><strong>⚠️ 竞争对手对标点：</strong>{{CONCLUSION_2}}</div>
+  <div class="monitor-box"><strong>🏭 产品系列化信号：</strong>{{CONCLUSION_3}}</div>
 </div>
 
 <!-- ══ 检索说明（Gate B 强制章节，不得删除）══ -->

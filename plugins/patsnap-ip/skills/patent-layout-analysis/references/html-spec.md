@@ -213,24 +213,14 @@ graphic: [{
 
 ### 表头结构
 
+使用 [布局方法](layout-report-method.md#布局矩阵格式规范) 的八个独立字段。示例：
+
 ```html
-<thead>
-  <tr class="lm-header-top">
-    <th colspan="2">项目 / [企业名称]部分</th>
-    <th>发明</th>
-    <th>实用新型</th>
-    <th>外观设计</th>
-    <th>布局策略</th>
-    <th>海外布局</th>
-  </tr>
-  <tr class="lm-header-sub">
-    <th>技术类别</th>
-    <th>技术方向</th>
-    <th colspan="3">布局状态</th>
-    <th>策略类型</th>
-    <th>目标地域</th>
-  </tr>
-</thead>
+<thead><tr>
+  <th>技术类别／方向</th><th>专利类型</th><th>已有覆盖</th>
+  <th>未来动作</th><th>证据状态</th><th>布局策略</th>
+  <th>已有权利的已核验地域</th><th>拟申请地域</th>
+</tr></thead>
 ```
 
 ### 符号CSS
@@ -243,11 +233,7 @@ graphic: [{
 
 ### 布局地域列注释（必须添加）
 
-```html
-<th>海外布局
-  <div class="th-note">符号表示已有覆盖程度；已有保护地域与拟申请地域分列，待核项不填×</div>
-</th>
-```
+符号仅表示已有覆盖。已有权利地域与拟申请地域分列，待核项使用 `?`，已核验未检出使用 `×`。
 
 ---
 

@@ -8,6 +8,8 @@ description: 科技项目立项审查报告生成工具。基于专利大数据�
 
 按业务步骤选择工具；需要衔接查询、核对统计口径或处理证据限制时，阅读[工具使用要点](references/tool-usage.md)。完整参数和返回结构以运行时工具定义为准。公司、产品、产业和标准资料可结合用户材料及环境可用的网页检索/读取能力核实。能力或证据缺失时明确受限范围，不编造数据，不把摘要、样本或来源链接当作完整证据。
 
+对话、报告、模板标签默认用中文，用户明确指定交付语种时优先。保留原始证据，必要时附标明来源的译文。检索语言与法域独立确定。Markdown 和 HTML 采用同一交付语种、章节、表格及来源标记。
+
 ## 适用场景
 
 当用户需要为拟立项研发课题生成专利导航+立项审查报告时使用本 skill。典型触发意图：
@@ -111,8 +113,10 @@ description: 科技项目立项审查报告生成工具。基于专利大数据�
 
 **调用方式：**
 ```bash
-python scripts/md_to_html.py --input <md_file> --output <html_file> --date <检索日期>
+python scripts/md_to_html.py --input <md_file> --output <html_file> --date <检索日期> --language zh-CN
 ```
+
+转换时用 `--language zh-CN` 或 `--language en` 指定交付语种。其他语种按 [HTML 样式规范](references/html_style_spec.md) 提供 `--locale-file`，同时本地化网页标签与摘要等级。
 
 HTML 样式规范详见 `references/html_style_spec.md`。转换器依赖本地Python与Markdown库，库不可用时保留MD并使用本地文件能力按同一版式生成HTML，不调用外部转换服务。
 

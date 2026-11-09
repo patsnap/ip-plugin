@@ -2,6 +2,8 @@
 
 本规范定义 `scripts/md_to_html.py` 生成的 HTML 报告的样式要求。
 
+转换器用 `--language zh-CN` 或 `--language en` 同时设置网页 `lang`、目录、来源表、页脚和摘要等级。其他交付语种用 `--language <语言标签> --locale-file <UTF-8 JSON>`。参照脚本内 `LOCALES` 的任意一项保留全部键，翻译标签和 `ratings` 各数组的维度名称及等级值，保持等级顺序。Markdown 第 9.1 节使用对应的「维度：等级」行，任一等级无依据时省略四张卡并在正文标待核。
+
 ---
 
 ## 布局结构

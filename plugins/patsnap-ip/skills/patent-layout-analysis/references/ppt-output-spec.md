@@ -15,9 +15,9 @@ Use this reference when creating or reviewing a patent layout PPT report.
 | 7 | 五类技术空间 | Enterprise existing, competitor existing, overlap, competitor extension, enterprise extension |
 | 8 | 专利布局矩阵 | Modules mapped to protection, reserve, countermeasure, design-around, no-layout |
 | 9 | 专利集群设计 | Core/peripheral/improvement/application/defensive patent clusters |
-| 10 | 行动计划 | Filing quantity, priority, patent type, timeline, owner, next-step materials |
+| 10 | 行动计划（仅在用户要求时） | Filing quantity, priority, patent type, timeline, owner, next-step materials |
 
-If the requested deck is shorter, preserve pages 1, 2, 5, 7, 8, and 10. If the deck is longer, expand pages 5-9 by technology module.
+默认保留各模块的建议去向。第 10 页仅在用户要求行动计划时提供。短版保留第 1、2、5、7、8 页，若要求行动计划则保留第 10 页。长版可按技术模块展开第 5–9 页。
 
 ## Slide-Level Rules
 
@@ -90,7 +90,7 @@ Before delivery, check:
 - No `XXX`, `XXXX`, "示例", or unfilled placeholders remain.
 - Every patent number and claim summary can be traced to a source.
 - Search scope and data date are stated.
-- Counts are labeled as raw publications, applications, or families.
+- Counts use the adopted publication/application unit. Keep family relationships and counting bases separate.
 - Applicant aliases are normalized.
 - Recommendations map to evidence, not only intuition.
 - Sensitive internal information is masked if requested.
