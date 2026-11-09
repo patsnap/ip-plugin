@@ -36,7 +36,7 @@ The marketplace is `patsnap-plugins`; its plugin is `patsnap-ip`.
 `plugins/patsnap-ip/mcp.json` and `.mcp.json` define the same `patsnap-ip` service using the `streamable-http` and `http` transport labels respectively, with the same endpoint:
 
 ```text
-https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
+https://ai-fabric.patsnap.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 ```
 
 The client network must reach this service. Skills organize patent search, literature, full-text, legal-record and aggregation tools into workflows. Actual parameters follow the runtime tool schemas.
@@ -349,7 +349,7 @@ Check skill loading, calls/parameters and evidence traceability. Competitor repo
 
 ## Maintenance
 
-Client adapters coexist within each branch. `main` and `release-en` share the delivery contract and differ in default language and localized wording. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
+Client adapters coexist within each branch. `main` and `release-en` share the delivery contract and use branch-specific default languages, localized wording and MCP endpoints. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
 
 - **MCP changes:** synchronize `mcp.json` and `.mcp.json` service names, endpoints and parameters.
 - **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.

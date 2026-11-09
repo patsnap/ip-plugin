@@ -43,7 +43,7 @@ Avoid repeatedly stating the plugin name, service endpoint, MCP compatibility or
 
 `main` defaults to Chinese and `release-en` defaults to English. An explicit output-language request takes precedence. Use the adopted output language for dialogue, prose, templates, headers, chart labels and HTML `lang`. Determine search languages and jurisdictions independently. Preserve source originals and locations, with labeled translations where needed.
 
-Keep capabilities, business rules, delivery formats, chapters, fields, template structure, styling, tool configuration and versions aligned. Branch differences concern default language, translation and localized copy. Apply shared changes to `main` and synchronize them to `release-en`. Verify both locales against the same evidence and review the complete branch diff before release. Maintain equivalent guidance in the README and maintenance notes with localized prose.
+Keep capabilities, business rules, delivery formats, chapters, fields, template structure, styling, tool configuration and versions aligned. Branch differences concern default language, translation, localized copy and the MCP endpoint. Within each branch, the standard and compatibility configurations use the same endpoint. Apply shared changes to `main` and synchronize them to `release-en`. Verify both locales against the same evidence and review the complete branch diff before release. Maintain equivalent guidance in the README and maintenance notes with localized prose.
 
 ## Tool guidance depth
 
