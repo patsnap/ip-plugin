@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Convert a project novelty review Markdown report to styled desktop HTML. Includes sticky navigation, source links, references, summary cards and a footer. Requires markdown>=3.5. Example: python md_to_html.py -i report.md -o report.html --date 2026-08-10"""
 
+import json
 import re
 import sys
 import argparse
@@ -13,6 +14,86 @@ try:
 except ImportError:
     print("ERROR: markdown library not found. Install with: pip install markdown>=3.5", file=sys.stderr)
     sys.exit(1)
+
+
+DEFAULT_LANGUAGE = 'en'
+RATING_KEYS = ('innovation', 'market', 'risk', 'feasibility')
+LOCALES = {
+    'en': {
+        'contents': 'Report contents',
+        'no_headings': 'No headings',
+        'references': 'References',
+        'references_intro': 'Sources cited as [S#] are listed below. Click a citation marker to jump to its source.',
+        'marker': 'Marker',
+        'source': 'Source',
+        'description': 'Description',
+        'original_link': 'Original link',
+        'patent_source': 'Patent search result',
+        'literature_source': 'Non-patent literature search result',
+        'duplication_source': 'Project duplication search result',
+        'generated_by': 'Report generated with Eureka (PatSnap)',
+        'search_date': 'Search date',
+        'disclaimer': 'This report supports project planning and does not constitute a formal legal opinion.',
+        'ratings': {
+            'innovation': ['Innovation', 'Strong', 'Moderately strong', 'Moderate', 'Weak'],
+            'market': ['Market outlook', 'Good', 'Fairly good', 'Moderate', 'Poor'],
+            'risk': ['Infringement risk', 'High', 'Medium', 'Low'],
+            'feasibility': ['Technical feasibility', 'High', 'Medium', 'Low'],
+        },
+    },
+    'zh-CN': {
+        'contents': '报告目录',
+        'no_headings': '无标题',
+        'references': '引用来源说明',
+        'references_intro': '本报告中标记 [S#] 的引用来源如下，点击标记可跳转至对应来源。',
+        'marker': '标记',
+        'source': '来源',
+        'description': '说明',
+        'original_link': '原始链接',
+        'patent_source': '专利检索结果',
+        'literature_source': '非专利文献检索结果',
+        'duplication_source': '项目查重检索结果',
+        'generated_by': '报告生成工具：Eureka（智慧芽）',
+        'search_date': '检索日期',
+        'disclaimer': '本报告仅供立项参考，不构成正式法律意见。',
+        'ratings': {
+            'innovation': ['创新性', '强', '较强', '一般', '弱'],
+            'market': ['市场前景', '好', '较好', '一般', '差'],
+            'risk': ['侵权风险', '高', '中', '低'],
+            'feasibility': ['技术可行性', '高', '中', '低'],
+        },
+    },
+}
+
+
+def resolve_locale(language, locale_file=None):
+    """Resolve a built-in locale or require a complete translation for another language."""
+    if not re.fullmatch(r'[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*', language):
+        raise ValueError(f'Invalid HTML language tag: {language}')
+    key = {'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'en': 'en'}.get(language.lower(), language)
+    if locale_file is None:
+        if key not in LOCALES:
+            raise ValueError(f'Language {language} needs a complete --locale-file translation.')
+        return key, LOCALES[key]
+
+    locale = json.loads(Path(locale_file).read_text(encoding='utf-8'))
+    required = LOCALES['en']
+    if not isinstance(locale, dict) or set(locale) != set(required):
+        raise ValueError('Locale file must have the same keys as a built-in locale.')
+    if any(not isinstance(locale[k], str) or not locale[k].strip() for k in required if k != 'ratings'):
+        raise ValueError('All page labels must be nonempty strings.')
+    ratings = locale['ratings']
+    if not isinstance(ratings, dict) or set(ratings) != set(RATING_KEYS):
+        raise ValueError('Locale file must define all four rating dimensions.')
+    for key_name in RATING_KEYS:
+        values = ratings[key_name]
+        if (
+            not isinstance(values, list) or len(values) != len(required['ratings'][key_name])
+            or any(not isinstance(value, str) or not value.strip() for value in values)
+            or len(set(values)) != len(values)
+        ):
+            raise ValueError(f'Locale file must define a label and distinct rating values for {key_name}.')
+    return key, locale
 
 
 # ─── CSS template ───────────────────────────────────────────────
@@ -355,14 +436,16 @@ def extract_references(md_text: str) -> list:
     return sorted(refs)
 
 
-def build_ref_url(s_id: int) -> tuple:
-    """Return a fallback source label and empty URL. S1–S99: patents; S100–S199: non-patent literature; S200+: project duplication checks. Actual URLs must come from the report, never from an inferred ID."""
-    if 1 <= s_id <= 99:
-        return ("Patent search result", "")
-    elif 100 <= s_id <= 199:
-        return ("Non-patent literature search result", "")
+def build_ref_url(s_id: int, locale=None) -> tuple:
+    """Return the source category and an empty URL. URLs come from actual entries."""
+    locale = locale or LOCALES[DEFAULT_LANGUAGE]
+    if s_id < 100:
+        key = 'patent_source'
+    elif s_id < 200:
+        key = 'literature_source'
     else:
-        return ("Project duplication search result", "")
+        key = 'duplication_source'
+    return locale[key], ''
 
 
 def extract_ref_entries_from_md(md_text: str) -> dict:
@@ -372,7 +455,7 @@ def extract_ref_entries_from_md(md_text: str) -> dict:
     for m in re.finditer(pattern, md_text, re.MULTILINE):
         s_id = int(m.group(1))
         body = m.group(2).strip().strip('|').strip()
-        link = re.search(r'\[([^\]]*)\]\((https?://[^\s)]+)\)', body)
+        link = re.search(r'\[([^\]]*)\]\(((?:https?://|\.{1,2}/)[^\s)]+)\)', body)
         if link:
             url = link.group(2)
             desc = body[:link.start()] + link.group(1) + body[link.end():]
@@ -431,24 +514,24 @@ def inject_heading_ids(html_content: str, headings: list) -> str:
 
 # ─── Conversion ─────────────────────────────────────────────────
 
-def build_toc_sidebar(headings: list) -> str:
-    """Build the left sidebar table of contents."""
-    if not headings:
-        return '<div class="sidebar"><h3>Contents</h3><ul class="toc"><li><a>No headings</a></li></ul></div>'
-
+def build_toc_sidebar(headings: list, locale=None, include_references=True) -> str:
+    """Build navigation for available headings and references."""
+    locale = locale or LOCALES[DEFAULT_LANGUAGE]
     toc_items = []
     for level, text, slug in headings:
-        css_class = f'toc-h{level}'
         toc_items.append(
-            f'<li><a class="{css_class}" data-target="{slug}" href="#{slug}">{text}</a></li>'
+            f'<li><a class="toc-h{level}" data-target="{slug}" href="#{slug}">{escape(text)}</a></li>'
         )
-    # Append the references entry to the contents.
-    toc_items.append(
-        '<li><a class="toc-h2" data-target="references-section" href="#references-section">References</a></li>'
-    )
+    if include_references:
+        toc_items.append(
+            '<li><a class="toc-h2" data-target="references-section" href="#references-section">'
+            f'{escape(locale["references"])}</a></li>'
+        )
+    if not toc_items:
+        toc_items.append(f'<li>{escape(locale["no_headings"])}</li>')
     return (
         '<div class="sidebar">\n'
-        '  <h3>Report contents</h3>\n'
+        f'  <h3>{escape(locale["contents"])}</h3>\n'
         '  <ul class="toc">\n'
         + '\n'.join(toc_items) + '\n'
         '  </ul>\n'
@@ -456,11 +539,12 @@ def build_toc_sidebar(headings: list) -> str:
     )
 
 
-def build_references_section(ref_ids: list, md_text: str = "") -> str:
+def build_references_section(ref_ids: list, md_text: str = "", locale=None) -> str:
     """Build a four-column source table with marker, source, description and original link. Prefer report entries, then fallback labels. Each ref-S# row is the citation target."""
     if not ref_ids:
         return ''
 
+    locale = locale or LOCALES[DEFAULT_LANGUAGE]
     md_refs = extract_ref_entries_from_md(md_text) if md_text else {}
 
     rows = []
@@ -468,10 +552,10 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
         s_label = f"S{s_id}"
         if s_id in md_refs:
             desc, url = md_refs[s_id]
-            source_name = desc if desc else f"Source S{s_id}"
+            source_name = desc if desc else f'{locale["source"]} S{s_id}'
             description = desc
         else:
-            source_name, url = build_ref_url(s_id)
+            source_name, url = build_ref_url(s_id, locale)
             description = ""
 
         url_cell = f'<a href="{escape(url, quote=True)}" target="_blank">{escape(url)}</a>' if url else '—'
@@ -485,12 +569,16 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
             f'</tr>'
         )
 
+    columns = ''.join(
+        f'<th>{escape(locale[key])}</th>'
+        for key in ('marker', 'source', 'description', 'original_link')
+    )
     return (
         '<div class="references-section" id="references-section">\n'
-        '  <h2 id="References">References</h2>\n'
-        '  <p>Sources cited as <code>[S#]</code> are listed below. Click a citation marker to jump to its source.</p>\n'
+        f'  <h2>{escape(locale["references"])}</h2>\n'
+        f'  <p>{escape(locale["references_intro"])}</p>\n'
         '  <table>\n'
-        '    <thead><tr><th>Marker</th><th>Source</th><th>Description</th><th>Original link</th></tr></thead>\n'
+        f'    <thead><tr>{columns}</tr></thead>\n'
         '    <tbody>\n'
         + '\n'.join(rows) + '\n'
         '    </tbody>\n'
@@ -499,46 +587,57 @@ def build_references_section(ref_ids: list, md_text: str = "") -> str:
     )
 
 
-def build_footer(date_str: str) -> str:
-    """Build the full-width footer."""
+def build_footer(date_str: str, locale=None) -> str:
+    """Build the localized full-width footer."""
+    locale = locale or LOCALES[DEFAULT_LANGUAGE]
     return (
         '<div class="footer">\n'
-        f'  <strong>Report generated with Eureka (PatSnap)</strong>'
-        f'  <span class="footer-divider">|</span>'
-        f'  <strong>Search date: {escape(date_str)}</strong>\n'
+        f'  <strong>{escape(locale["generated_by"])}</strong>'
+        '  <span class="footer-divider">|</span>'
+        f'  <strong>{escape(locale["search_date"])}: {escape(date_str)}</strong>\n'
         '  <br>\n'
-        '  This report supports project planning and does not constitute a formal legal opinion.\n'
+        f'  {escape(locale["disclaimer"])}\n'
         '</div>'
     )
 
 
-def build_summary_cards(md_text: str) -> str:
-    """Extract four explicit English ratings. Return no cards when any rating is absent or unrecognized."""
+def build_summary_cards(md_text: str, locale=None) -> str:
+    """Render cards only when the assessment provides four recognized ratings."""
+    locale = locale or LOCALES[DEFAULT_LANGUAGE]
+    summary = re.search(r'^#{2,4}[ \t]+9\.1\b[^\n]*\n(.*?)(?=^#{1,4}[ \t]+|\Z)', md_text, re.M | re.S)
+    if summary:
+        md_text = summary[1]
+    elif re.search(r'^#{2,4}[ \t]+', md_text, re.M):
+        return ''
+
     cards = []
-    # Extract explicit ratings from the assessment.
-    patterns = [
-        (r'Innovation\s*:\s*(Moderately strong|Strong|Moderate|Weak)\b', 'Innovation', 'good'),
-        (r'Market outlook\s*:\s*(Fairly good|Good|Moderate|Poor)\b', 'Market outlook', 'good'),
-        (r'Infringement risk\s*:\s*(High|Medium|Low)\b', 'Infringement risk', 'warn'),
-        (r'Technical feasibility\s*:\s*(High|Medium|Low)\b', 'Technical feasibility', 'good'),
-    ]
-    for pat, label, css in patterns:
-        m = re.search(pat, md_text, re.IGNORECASE)
-        if m:
-            val = m.group(1).capitalize()
-            cards.append(
-                f'<div class="summary-card {css}">'
-                f'<div class="label">{label}</div>'
-                f'<div class="value">{val}</div>'
-                f'</div>'
-            )
-    if len(cards) == 4:
-        return f'<div class="summary-cards">{"".join(cards)}</div>'
-    return ''
+    for key in RATING_KEYS:
+        label, *values = locale['ratings'][key]
+        match = re.search(
+            rf'^[ \t]*(?:[-*][ \t]+)?{re.escape(label)}[ \t]*[:：][ \t]*([^\n]+)$',
+            md_text, re.I | re.M,
+        )
+        if not match:
+            return ''
+        ratings = {value.casefold(): value for value in values}
+        value = ratings.get(match[1].strip().casefold())
+        if value is None:
+            return ''
+        css = 'warn' if key == 'risk' else 'good'
+        cards.append(
+            f'<div class="summary-card {css}">'
+            f'<div class="label">{escape(label)}</div>'
+            f'<div class="value">{escape(value)}</div>'
+            '</div>'
+        )
+    return f'<div class="summary-cards">{"".join(cards)}</div>'
 
 
-def convert_md_to_html(input_path: str, output_path: str, date_str: str):
+def convert_md_to_html(
+    input_path: str, output_path: str, date_str: str, language=DEFAULT_LANGUAGE, locale_file=None
+):
     """Read UTF-8 Markdown and write a complete styled HTML report. date_str is the search date, e.g. 2026-08-10."""
+    language, locale = resolve_locale(language, locale_file)
     # 1. Read Markdown
     md_path = Path(input_path)
     if not md_path.exists():
@@ -564,10 +663,10 @@ def convert_md_to_html(input_path: str, output_path: str, date_str: str):
     html_body = make_ref_links(html_body)
 
     # 6. Build page components
-    toc_sidebar = build_toc_sidebar(headings)
-    references_section = build_references_section(ref_ids, md_text)
-    footer = build_footer(date_str)
-    summary_cards = build_summary_cards(md_text)
+    toc_sidebar = build_toc_sidebar(headings, locale, include_references=bool(ref_ids))
+    references_section = build_references_section(ref_ids, md_text, locale)
+    footer = build_footer(date_str, locale)
+    summary_cards = build_summary_cards(md_text, locale)
 
     # 7. Use the first h1 or filename as report title
     title_match = re.search(r'^#\s+(.+)$', md_text, re.MULTILINE)
@@ -575,7 +674,7 @@ def convert_md_to_html(input_path: str, output_path: str, date_str: str):
 
     # 8. Assemble the HTML page
     full_html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{escape(language, quote=True)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -611,7 +710,7 @@ def convert_md_to_html(input_path: str, output_path: str, date_str: str):
     table_count = html_body.count('<table>')
     tr_count = html_body.count('<tr>')
     cell_count = html_body.count('<th>') + html_body.count('<td>')
-    toc_count = len(headings) + 1  # +1 for references section
+    toc_count = len(headings) + bool(ref_ids)
     file_size = len(full_html.encode('utf-8'))
 
     print(f"✅ HTML conversion complete")
@@ -654,8 +753,14 @@ Examples:
         help='Search date (e.g. "2026-08-10"); defaults to today'
     )
 
+    parser.add_argument('--language', default=DEFAULT_LANGUAGE, help='Output language tag (default: %(default)s)')
+    parser.add_argument('--locale-file', help='Complete UI translation JSON for another language')
+
     args = parser.parse_args()
-    convert_md_to_html(args.input, args.output, args.date)
+    try:
+        convert_md_to_html(args.input, args.output, args.date, args.language, args.locale_file)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == '__main__':

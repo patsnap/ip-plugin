@@ -10,6 +10,8 @@ metadata:
 
 Help IP reviewers decide whether a report supports its intended decision and what must change. Search review asks whether terms, queries and their technical derivation are sound; analysis review separately checks factual foundations and comparison with original text.
 
+Default dialogue and review opinions to English. An explicit output-language request takes precedence. Preserve original evidence and locations, with translations as needed. Determine search languages and jurisdictions independently.
+
 ## 1. Establish the review contract
 
 Read the report, commission and existing material to determine report type/intended decision, technical object/configuration/version, jurisdictions/key dates/languages, existing features/terms/queries/selected references/analysis scope, and whether the user wants a full review, focused review or fact check.

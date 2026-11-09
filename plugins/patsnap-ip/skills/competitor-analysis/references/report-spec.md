@@ -65,7 +65,7 @@ Never borrow patents across areas, loosen assignees to add other entities, count
 
 Fixed order: No. | Patent number (link) | Publication/grant date | Jurisdiction | Title | Legal status | **Assessed value** | **Jurisdictional coverage**.
 
-Citations are optional when data/user requirements support them. Missing required facts use `—`, never blanks, zeroes or guesses. Retain value/coverage columns even if entirely missing, explaining why in search notes. Every title requires an italic technical sentence with a fine left border; see [writing rules](description-writing.md).
+Add a citation-count column only on explicit request, using returned values or `—` if unavailable. Missing required facts use `—`, never blanks, zeroes or guesses. Retain value/coverage columns even if entirely missing, explaining why in search notes. Every title requires an italic technical sentence with a fine left border; see [writing rules](description-writing.md).
 
 | Column | Source | Missing handling |
 |---|---|---|

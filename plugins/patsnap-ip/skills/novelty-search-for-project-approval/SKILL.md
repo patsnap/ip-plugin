@@ -9,7 +9,7 @@ description: "Generate review reports for proposed science and technology R&D pr
 
 Choose tools by business step. Read [tool usage](references/tool-usage.md) for handoffs, counting and evidence limits; runtime schemas govern parameters/results. Verify company/product/industry/standards information using user material and available web sources. Disclose missing evidence/capabilities; samples, abstracts and links are not complete evidence.
 
-Default reports, dialogue, templates and labels to English; honor explicit other-language requests. Preserve evidence originals with appropriate translations. Search languages remain independent. The bundled converter defaults to English; for another requested language, localize its fixed UI copy and the report consistently rather than translating only Markdown.
+Default reports, dialogue, templates and labels to English; honor explicit other-language requests. Preserve evidence originals with appropriate translations. Search languages remain independent. Markdown and HTML use the same output language, chapters, tables and source markers.
 
 ## Applicability and input
 
@@ -84,8 +84,10 @@ All data needs [S#] provenance. Missing facts are unavailable/need verification.
 ### Step 6 — HTML
 
 ```bash
-python scripts/md_to_html.py --input <md_file> --output <html_file> --date <search_date>
+python scripts/md_to_html.py --input <md_file> --output <html_file> --date <search_date> --language en
 ```
+
+Use `--language en` or `--language zh-CN` to select the output language. For other languages supply `--locale-file` as documented in the [HTML style reference](references/html_style_spec.md) and localize both page labels and rating values.
 
 Follow [HTML style](references/html_style_spec.md). Requires local Python/Markdown. If unavailable, retain MD and create equivalent HTML with local file tools, not an external conversion service.
 

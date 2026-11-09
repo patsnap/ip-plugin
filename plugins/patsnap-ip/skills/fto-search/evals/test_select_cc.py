@@ -152,14 +152,15 @@ class SelectionTests(unittest.TestCase):
         self.assertIn('screeningUnknown', html_path.read_text(encoding="utf-8"))
         self.assertNotIn('__CATALOG_JSON__', html_path.read_text(encoding="utf-8"))
 
-    def test_english_default_and_explicit_chinese_ui(self):
-        self.assertEqual(self.catalog["output_language"], "en")
-        page = select.render_html(self.catalog)
-        self.assertIn('<html lang="en">', page)
-        self.assertIn('<title>Choose CC scope and evidence depth</title>', page)
-        chinese = select.prepare_catalog([self.normalized], "SYNTHETIC", "v1", "Test only", language="zh")
-        self.assertIn('<html lang="zh">', select.render_html(chinese))
-        self.assertEqual(chinese["candidates"], self.catalog["candidates"])
+    def test_explicit_languages_keep_the_same_candidate_data(self):
+        for language, title in (("zh", "确定 CC 范围与全文策略"), ("en", "Choose CC scope and evidence depth")):
+            with self.subTest(language=language):
+                catalog = select.prepare_catalog([self.normalized], "SYNTHETIC", "v1", "Test only", language=language)
+                self.assertEqual(catalog["output_language"], language)
+                page = select.render_html(catalog)
+                self.assertIn(f'<html lang="{language}">', page)
+                self.assertIn(title, page)
+                self.assertEqual(catalog["candidates"], self.catalog["candidates"])
 
     def test_html_escapes_source_text(self):
         self.catalog["scope"] = '</script><script>alert(1)</script>'

@@ -143,7 +143,7 @@ Local decisions: retained, excluded with evidence, unknown retained for review, 
 python3 scripts/select_cc.py prepare --screening /absolute/path/step6-final.json --case-id case-id --input-version v1 --scope 'Actual countries, authorities, window and gaps' --language en --out /absolute/path/cc-catalog.json --html /absolute/path/cc-select.html
 ```
 
-The operator verifies semantic mapping to original judgments. Unknown rows remain visible. Optional metadata: `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}` via --metadata. Repeat --screening for multiple normalized records with their own provenance, not a fabricated merged official receipt. Localize other requested UI languages beyond existing zh/en before delivery.
+The operator verifies semantic mapping to original judgments. Unknown rows remain visible. Optional metadata: `{by_patent_id:{ID:{title,assignees,jurisdiction,legal_status,text,url,source_ref}}}` via --metadata. Repeat --screening for multiple normalized records with their own provenance, not a fabricated merged official receipt. Pass `--language zh` or `--language en` explicitly to match the adopted output language. For another requested language, localize the full selector while preserving its catalogue, selection logic and source evidence.
 
 After actual user reply or submitted UI JSON:
 

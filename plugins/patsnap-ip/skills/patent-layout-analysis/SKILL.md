@@ -59,7 +59,7 @@ P1–P10 always mean execution phases; Chapters 01–13 mean report sections. Ne
 8. All five technical spaces.
 9. High-risk design-around: four strategies.
 10. Complete innovation list: three-dimensional assessment, TRIZ and dispositions.
-11. Portfolio matrix: existing coverage, future actions, evidence, strategy and geography separately.
+11. Portfolio matrix: eight columns for category/direction, patent type, existing coverage, future action, evidence status, strategy, verified existing-rights regions and proposed filing regions.
 12. Existing/proposed clusters with original abstract drawings or labeled SVG illustrations.
 13. Appendix: complete executable queries.
 

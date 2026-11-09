@@ -1,6 +1,6 @@
 # Writing patent technical descriptions
 
-Use one italic sentence per patent, normally 20–50 English words. For another explicitly requested language, use a comparable concise sentence rather than mechanically applying an English word count. Explain why the patent belongs in the area and what its specific technical subject is.
+Use one italic sentence per patent, normally 20–50 English words. For Chinese, use about 12–60 characters. For other requested languages, use comparable information density. Explain why the patent belongs in the area and what its specific technical subject is.
 
 ## Three required elements
 

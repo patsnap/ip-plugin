@@ -104,7 +104,7 @@ Use these English labels for the converter's summary cards when a rating is supp
 - Infringement risk: High / Medium / Low
 - Technical feasibility: High / Medium / Low
 
-Unsupported dimensions remain Pending verification; do not force ratings merely to create cards.
+Unsupported dimensions remain Pending verification. Summary cards appear only when all four ratings are supported and use the corresponding output-language labels and values.
 
 ### 9.2 Initiation recommendation
 

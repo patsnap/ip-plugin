@@ -87,7 +87,7 @@ Run an independent search for each confirmed area:
 
 Use actual claims/descriptions from `fetch_patent` when original-text verification is needed; abstracts and summaries are not claim-scope interpretation.
 
-Below every title, add one italic technical sentence, normally 20–50 English words (adapt naturally to another requested language). Never omit it or use generic filler. It must include:
+Below every title, add one italic technical sentence, normally 20–50 English words or 12–60 Chinese characters (use comparable information density for other requested languages). Never omit it or use generic filler. It must include:
 
 1. Protected object: specific structure, mechanism or system level.
 2. Technical feature: concrete operating principle/construction, e.g. gravity, density difference, membrane separation or grid topology.
@@ -104,7 +104,7 @@ Read `references/description-writing.md` before drafting for templates, layer-sp
 ## Step 6 — Generate HTML
 
 1. Read/reuse `assets/report_template.html`. Materialize it into the task's `reports/` folder if supported, otherwise copy/edit it with available tools.
-2. Fill its structure using native patch or incremental writing tools. Do not create a temporary Python/JavaScript program embedding the entire HTML merely to generate the report. Verify all placeholders are replaced and each patent row matches its header cell count.
+2. Fill its structure using native patch or incremental writing tools. Localize fixed labels for the requested output language while preserving sections, columns and styles. Do not create a temporary Python/JavaScript program embedding the entire HTML merely to generate the report. Verify all placeholders are replaced and each patent row matches its header cell count.
 3. Save `reports/{company_slug}_patent_report.html`, unless the task specifies another output directory.
 4. Fixed order: header → company introduction → search baseline → confirmed number of technology sections → comparative assessment → search notes → footer.
 5. Deliver a host-supported clickable file link or actual returned artifact handle plus a section-structure table; never invent a handle.

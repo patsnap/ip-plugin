@@ -39,15 +39,11 @@ Skill `description` explains what it does and when to use it. Put detailed metho
 
 Avoid repeatedly stating the plugin name, service endpoint, MCP compatibility or “only use this MCP.” Describe the tools actually available; explain dependencies or limitations at the affected step.
 
-### Language branches
+### Language branches and delivery contract
 
-`main` is the Chinese edition; `release-en` is the English edition. The English edition localizes the entire delivered package: manifest and marketplace descriptions, skill bodies, references, agent prompts, README, maintenance guidance, templates, script messages, generated document labels and evaluation materials. Default reports and interactions are English, unless the user explicitly requests another language.
+`main` defaults to Chinese and `release-en` defaults to English. An explicit output-language request takes precedence. Use the adopted output language for dialogue, prose, templates, headers, chart labels and HTML `lang`. Determine search languages and jurisdictions independently. Preserve source originals and locations, with labeled translations where needed.
 
-Keep identifiers, paths, tool names, schema keys, API enum values, versions and business capabilities aligned. Preserve source evidence verbatim, original bibliographic titles, executable multilingual search terms, explicit Chinese UI dictionaries and Unicode test data where they serve a real purpose. Translate the surrounding guidance and label original-language evidence. Output language never determines jurisdictions or search language automatically.
-
-Shared functional changes enter `main` first, then are synchronized to `release-en` with the corresponding localization. Review semantic parity and the complete branch diff; language differences are expected throughout the package, not only in description fields. Do not overwrite English templates or output defaults during synchronization. Users select a branch when installing; this is not automatic client language switching.
-
-English is the bundled generator default. For an explicitly requested language that a generator does not implement, localize its visible labels consistently or use available document-generation capabilities under the same output contract. Translating input alone is insufficient if fixed labels remain English.
+Keep capabilities, business rules, delivery formats, chapters, fields, template structure, styling, tool configuration and versions aligned. Branch differences concern default language, translation and localized copy. Apply shared changes to `main` and synchronize them to `release-en`. Verify both locales against the same evidence and review the complete branch diff before release. Maintain equivalent guidance in the README and maintenance notes with localized prose.
 
 ## Tool guidance depth
 

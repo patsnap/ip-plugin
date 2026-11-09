@@ -46,7 +46,7 @@ Example: if hinge concept (A or B) must coexist with positioning C, `A OR (B AND
 
 ## Writing
 
-Use complete formal English by default, or the explicitly requested language, identifying actual documents/features/disputed conclusions. Preserve labeled evidence originals with translations as needed; do not switch narrative language because a source differs.
+Use complete formal English by default, or the explicitly requested language, identifying actual documents/features/disputed conclusions. Use the output language for headings, table labels and prose. Keep search languages independent. Preserve labeled evidence originals with translations as needed.
 
 One issue per paragraph: judgment, basis and impact; concrete remedies go in section 3. Distinguish contradicted by source, insufficient support, not yet confirmable and reasonable interpretive disagreement. Formal tone must not soften confirmed errors into vague suggestions. Avoid colloquial verdicts and empty business jargon.
 

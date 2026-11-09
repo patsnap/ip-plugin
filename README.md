@@ -61,11 +61,34 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 - `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
 - Skills use the `name` in `SKILL.md` without a separate display name; `agents/openai.yaml` retains invocation policies only where needed. `evals/` contains review cases and is not used for routine report generation.
 
+### Delivery formats
+
+| Skill | Deliverables |
+|---|---|
+| `competitor-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
+| `fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
+| `novelty-search-for-project-approval` | Markdown and HTML with nine chapters, analytical methods and a search appendix. |
+| `patent-layout-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
+| `patent-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
+| `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
+
+### Offline delivery parity check
+
+The `evaluation/` builders replay saved inputs, editorial text and tool receipts into a fresh folder. They share report fields and styling, use the packaged competitor template for the corresponding locale, and convert the project-review Markdown to HTML. Install Python 3.10+ and `Markdown>=3.5`. Run these commands from the Chinese checkout. Set `run_dir` to the original evaluation directory containing `work/` and `outputs/`, and `english_plugin` to the English checkout's plugin directory.
+
+```bash
+python3 evaluation/build_reports.py --run-dir "$run_dir" --output-dir "$replay_dir/zh"
+python3 evaluation/build_en.py --run-dir "$run_dir" --output-dir "$replay_dir/en" --plugin-dir "$english_plugin"
+python3 evaluation/check_delivery.py "$replay_dir/zh" "$replay_dir/en"
+```
+
+Use new output directories. The checker validates the file set, fixed sections, required table fields and local file and anchor links. Each locale replays its own evidence, so comparison row counts can differ when execution progress differs.
+
 ## Installation
 
 [WorkBuddy](#workbuddy-domestic-edition) · [WorkBuddy AI](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
-- Chinese edition: `main`; English edition: `release-en`. The English edition includes English skill instructions, references, templates, script labels and default reports. An explicit user language request overrides the default. Preserve original evidence and useful multilingual search terms.
+- Chinese edition: `main`; English edition: `release-en`. Both editions share delivery formats, required sections and fields, template structure and styling. Dialogue and deliverables default to Chinese in `main` and English in `release-en`. An explicit output-language request takes precedence. Preserve original evidence and determine search languages and jurisdictions separately.
 - Install one language edition per client; marketplace/plugin identifiers are shared.
 - Replace `/absolute/path/...` with actual paths. GitLab access requires the company network and SSH credentials.
 - Run commands in a terminal; examples target macOS, Linux or Git Bash. Package ZIPs locally and transfer them manually.
@@ -326,7 +349,7 @@ Check skill loading, calls/parameters and evidence traceability. Competitor repo
 
 ## Maintenance
 
-Client adapters coexist within each branch. `main` and `release-en` distribute Chinese and English editions, including localized documentation/templates and default output languages. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
+Client adapters coexist within each branch. `main` and `release-en` share the delivery contract and differ in default language and localized wording. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
 
 - **MCP changes:** synchronize `mcp.json` and `.mcp.json` service names, endpoints and parameters.
 - **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.

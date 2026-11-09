@@ -188,20 +188,20 @@
   <p>{{TECH_1_CORE}}</p>
 </div>
 <div class="table-wrap">
-<table>
+<table data-contract="representatives">
   <thead>
     <tr><th>#</th><th>Patent number</th><th>Publication/grant date</th><th>Jurisdiction</th><th>Title and technical description</th><th>Status</th><th>Estimated value</th><th>Countries covered</th></tr>
   </thead>
   <tbody>
     <!-- Generate 0–10 rows from the actual listed_count; never pad with duplicate family members or weak matches. In the core paragraph, bold key components/mechanisms and end with the area’s portfolio role. -->
     <tr>
-      <td>1</td>
+      <td>{{ROW_INDEX}}</td>
       <td><a href="{{URL}}" target="_blank">{{PUB_NO}}</a></td>
       <td>{{DATE}}</td>
       <td>{{JURIS}}</td>
       <td>
         {{TITLE_VERBATIM}}
-        <span class="tech-desc">{{TECH_DESCRIPTION_20_TO_50_WORDS}}</span>
+        <span class="tech-desc">{{TECH_DESCRIPTION}}</span>
       </td>
       <td><span class="status-ok">{{STATUS_OR_DASH}}</span></td>
       <td>{{VALUATION_WITH_UNIT_AND_PATENT_OR_FAMILY_BASIS_OR_DASH}}</td>
