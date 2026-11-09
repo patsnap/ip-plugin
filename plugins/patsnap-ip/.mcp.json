@@ -2,7 +2,7 @@
   "mcpServers": {
     "patsnap-ip": {
       "type": "http",
-      "url": "https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap"
+      "url": "https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap"
     }
   }
 }

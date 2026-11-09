@@ -36,7 +36,7 @@ s-search-agent-plugins/
 `plugins/patsnap-ip/mcp.json` 与兼容配置 `.mcp.json` 定义同一个 `patsnap-ip` 服务，分别使用 `streamable-http` 和 `http` 传输标识，连接地址保持一致：
 
 ```text
-https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
+https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 ```
 
 客户端所在网络需要能够访问该服务。Skills围绕专利检索、文献、全文、法律记录和聚合分析工具定义工作流程；工具参数以实际暴露的schema为准。
