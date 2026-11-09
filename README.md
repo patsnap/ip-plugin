@@ -100,18 +100,6 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 | `patent-mining` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
 | `patent-search-report-reviewer` | 默认三段式 Markdown，指定其他文件格式时保持三段结构。 |
 
-### 离线核对中英文交付
-
-`evaluation/` 复用已保存的用例、编审文案与工具回执。评测页保留原执行结果，并按共用字段和样式生成新副本。竞品用对应语种的正式模板，立项查新从同一份 Markdown 转换 HTML。需要 Python 3.10+ 和 `Markdown>=3.5`。以下在 `main` 工作区运行，`run_dir` 指向含 `work/` 和 `outputs/` 的原评测目录，`english_plugin` 指向 `release-en` 的插件目录。
-
-```bash
-python3 evaluation/build_reports.py --run-dir "$run_dir" --output-dir "$replay_dir/zh"
-python3 evaluation/build_en.py --run-dir "$run_dir" --output-dir "$replay_dir/en" --plugin-dir "$english_plugin"
-python3 evaluation/check_delivery.py "$replay_dir/zh" "$replay_dir/en"
-```
-
-输出目录须为新目录。校验覆盖文件清单、固定章节和必填表列、本地文件与锚点链接。各语种回放各自的证据，证据进度不同的用例可能有不同数量的对比行。
-
 ## 安装方式
 
 [WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
