@@ -13,8 +13,6 @@
 
 Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKILL.md` 中的 `name` 保持一致，使用小写字母、数字和连字符。
 
-`build_pilot_evaluation` 按产品指定名称保留下划线；通用命名校验会报告该项例外，其他结构与内容检查仍需通过。此例外不改变其他 Skill 的命名约定。
-
 名称优先描述业务能力，正文以业务职责和执行步骤说明其行为。
 
 | 文件或目录 | 职责 | 保留条件 |
