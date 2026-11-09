@@ -1,5 +1,5 @@
 ---
-name: patent-report-review
+name: patent-search-report-reviewer
 description: 面向IPR审核专利检索、查新、新创性、FTO、EoU及无效检索报告；通过检索与原文核验，审查词义覆盖、检索式及技术逻辑，核查入选结果、事实与原文比对，交付结构化书面意见。Use when 用户要求报告复核、质检、验收，或审核已有检索词表、检索式及推导。暂不审核筛选过程，不从零执行完整检索或代替律师出具法律意见。
 metadata:
   version: "1.0.0"

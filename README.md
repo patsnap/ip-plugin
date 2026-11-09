@@ -18,13 +18,13 @@ s-search-agent-plugins/
 │       ├── .codex-plugin/plugin.json     # Codex 插件清单
 │       ├── .mcp.json                 # 兼容客户端的 MCP 配置
 │       └── skills/
-│           ├── competitor-patent-report/  # 竞对技术与专利 HTML 报告
-│           ├── patent-report-review/      # 既有专利报告审核
-│           ├── project-novelty-search/             # 立项查新，Markdown + HTML
-│           ├── patent-rd-layout-allinone/  # 研发布局，十阶段与13章报告
-│           ├── patent-mining/       # 专利挖掘，九类场景与四块十步
-│           ├── fto-search/          # FTO检索、筛选、权项比对与报告
-│           └── build_pilot_evaluation/ # 会话调用评估与固定模板 Word 报告
+│           ├── competitor-analysis/                    # 竞对技术与专利 HTML 报告
+│           ├── patent-search-report-reviewer/          # 既有专利报告审核
+│           ├── novelty-search-for-project-approval/    # 立项查新，Markdown + HTML
+│           ├── patent-layout-analysis/                 # 研发布局，十阶段与13章报告
+│           ├── patent-mining/                          # 专利挖掘，九类场景与四块十步
+│           ├── fto-search/                             # FTO检索、筛选、权项比对与报告
+│           └── build_pilot_evaluation/                 # 会话调用评估与固定模板 Word 报告
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
@@ -46,27 +46,27 @@ https://stage-ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-### competitor-patent-report：竞对技术与专利报告
+### competitor-analysis：竞对技术与专利报告
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md)
 
 围绕单一公司的优势技术，检索代表专利、核对简单同族、撰写技术解读并输出单文件 HTML。公司调研结合主体解析、用户材料和可用网页来源；未取得估值时，报告保留“评估价值”列并填 `—`。工具调用和缺失处理规则见上述Skill的对应步骤。
 
-### patent-report-review：专利报告审核
+### patent-search-report-reviewer：专利报告审核
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-report-review/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md)
 
 审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
 
-### project-novelty-search：项目立项查新
+### novelty-search-for-project-approval：项目立项查新
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/project-novelty-search/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/novelty-search-for-project-approval/SKILL.md)
 
 包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
 
-### patent-rd-layout-allinone：研发专利布局
+### patent-layout-analysis：研发专利布局
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-layout-analysis/SKILL.md)
 
 包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`field_analysis`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
 
@@ -95,7 +95,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 - 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单分别声明 `./skills/` 及 `./.mcp.json`，共享相同的技能和服务配置；清单放在各自隐藏目录中。
 - 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
 - `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
-- Skill中的`agents/openai.yaml`提供可选展示信息，`evals/`保存业务审核用例，不参与正常报告生成。
+- Skill直接使用`SKILL.md`中的`name`，不配置单独的展示名称；`agents/openai.yaml`仅按需保留调用策略，`evals/`保存业务审核用例，不参与正常报告生成。
 - 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
 
 ## 安装方式
@@ -381,13 +381,13 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 
 分别验证七个流程：
 
-> 使用 patsnap-ip 插件中的 competitor-patent-report 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
+> 使用 patsnap-ip 插件中的 competitor-analysis 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
 
-> 使用 patsnap-ip 插件中的 patent-report-review 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
+> 使用 patsnap-ip 插件中的 patent-search-report-reviewer 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
 
-> 使用 project-novelty-search，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
+> 使用 novelty-search-for-project-approval，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
 
-> 使用 patent-rd-layout-allinone，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
+> 使用 patent-layout-analysis，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
 
 > 使用 patent-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
 

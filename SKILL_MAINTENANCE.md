@@ -23,7 +23,7 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 | `references/` | 较长的方法、输出规范或工具使用要点 | 按需；从相关步骤引用并说明阅读时机 |
 | `assets/` | 报告模板、样式等交付资源 | 实际用于生成输出时保留 |
 | `scripts/` | 本地转换或稳定重复的处理程序 | 有明确用途，并注明依赖和调用方法 |
-| `agents/openai.yaml` | 客户端展示信息等可选元数据 | 按目标客户端需要保留，不代替业务流程 |
+| `agents/openai.yaml` | 可选客户端调用策略 | 按需保留策略；Skill使用自身名称，不配置展示名称或`interface` |
 | `evals/` | 业务审核或行为验证用例 | 有维护价值时保留，不作为日常业务输入 |
 
 插件配置统一维护：
@@ -70,7 +70,7 @@ Skill 中保留三类内容：
 - 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
 - 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
 
-例如，[竞对报告](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md)将规则放在主体确认、分方向检索等步骤；[报告审核的工具使用要点](plugins/patsnap-ip/skills/patent-report-review/references/tool-usage.md)独立保存查询复核与证据处理规则。
+例如，[竞对报告](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md)将规则放在主体确认、分方向检索等步骤；[报告审核的工具使用要点](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md)独立保存查询复核与证据处理规则。
 
 ## 新增、删除与整理
 

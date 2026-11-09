@@ -1,6 +1,0 @@
-interface:
-  display_name: "Patent Report Review"
-  short_description: "复核同义词、检索式及分析依据，交付IPR结构化审核意见"
-  default_prompt: "使用 $patent-report-review 审核我提供的专利报告。在本次范围内，根据审核争点选择检索与全文工具，按实际能力复核用词、检索式及逻辑推导；只审入选结果，不审筛选过程；核对事实与原文，按质量概览、主要问题、修订建议简洁交付。"
-policy:
-  allow_implicit_invocation: true
