@@ -72,18 +72,6 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 | `patent-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
 | `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
 
-### Offline delivery parity check
-
-The `evaluation/` builders replay saved inputs, editorial text and tool receipts into a fresh folder. They share report fields and styling, use the packaged competitor template for the corresponding locale, and convert the project-review Markdown to HTML. Install Python 3.10+ and `Markdown>=3.5`. Run these commands from the Chinese checkout. Set `run_dir` to the original evaluation directory containing `work/` and `outputs/`, and `english_plugin` to the English checkout's plugin directory.
-
-```bash
-python3 evaluation/build_reports.py --run-dir "$run_dir" --output-dir "$replay_dir/zh"
-python3 evaluation/build_en.py --run-dir "$run_dir" --output-dir "$replay_dir/en" --plugin-dir "$english_plugin"
-python3 evaluation/check_delivery.py "$replay_dir/zh" "$replay_dir/en"
-```
-
-Use new output directories. The checker validates the file set, fixed sections, required table fields and local file and anchor links. Each locale replays its own evidence, so comparison row counts can differ when execution progress differs.
-
 ## Installation
 
 [WorkBuddy](#workbuddy-domestic-edition) · [WorkBuddy AI](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
