@@ -23,8 +23,7 @@ s-search-agent-plugins/
 │           ├── novelty-search-for-project-approval/    # Project novelty review, Markdown and HTML
 │           ├── patent-layout-analysis/                 # R&D portfolio, ten phases and 13 chapters
 │           ├── patent-mining/                          # Nine scenarios, four blocks and ten steps
-│           ├── fto-search/                             # FTO search, screening, claim charts and reports
-│           └── build_pilot_evaluation/                 # Session tool evaluation and fixed Word template
+│           └── fto-search/                             # FTO search, screening, claim charts and reports
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
 └── README.md
@@ -54,9 +53,6 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 | [patent-layout-analysis](plugins/patsnap-ip/skills/patent-layout-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
 | [patent-mining](plugins/patsnap-ip/skills/patent-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
 | [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart`; retrieve candidates first and read complete analysis results before handoff. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
-| [build_pilot_evaluation](plugins/patsnap-ip/skills/build_pilot_evaluation/SKILL.md) | Evaluate only this plugin’s MCP calls from the current session. Deliver an eight-section Word brief with status, count and known-duration charts, concise conclusions and a complete ledger. Distinguish requests from business tasks, polling from wasteful repetition, and execution success from business completion. Exclude evaluation activity, other MCPs, built-in/local tools and unverified attribution; disclose missing coverage. No extra MCP or logging service is required. |
-
-The evaluation skill includes a [Word template preview](plugins/patsnap-ip/skills/build_pilot_evaluation/assets/report-template.docx). Its generator requires Python, `python-docx`, Pillow and a local font supporting the output language. Charts and tool totals use the same per-request data. If dependencies are unavailable, use the client’s Word/chart capabilities under the same template and counting rules. The underscore in the skill name is intentional.
 
 ### File responsibilities
 
@@ -303,10 +299,10 @@ The Claude commands match this guide’s user scope; use the actual scope for ot
 ## Verification
 
 1. Confirm `patsnap-ip` is installed/enabled and its version matches `plugin.json`. Marketplace installations should show `patsnap-plugins` as the source.
-2. Start a new chat and verify discovery of all seven skills and loading of this plugin’s MCP tools.
+2. Start a new chat and verify discovery of all six skills and loading of this plugin’s MCP tools.
 3. If the same MCP was configured separately, check actual tool attribution; an existing connection’s success does not prove the plugin connection loaded.
 
-Try the seven workflows individually:
+Try the six workflows individually:
 
 > Use competitor-analysis from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
 
@@ -320,11 +316,7 @@ Try the seven workflows individually:
 
 > Use fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
 
-> Use build_pilot_evaluation to evaluate only this plugin’s MCP calls before this request in the current session: counts, durations, process and results. Generate the fixed-template Word report without inventing unknown costs.
-
 Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
-
-For session evaluation, reconcile charts and statistics with the complete ledger, identify the cutoff, preserve all eight sections and open Word to inspect English labels and multipage tables. The evaluation itself does not require new business MCP calls.
 
 ### Troubleshooting
 

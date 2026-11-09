@@ -11,7 +11,7 @@ This guide is for maintainers of the repository’s plugin skills. See [README](
 
 ## Directory and file responsibilities
 
-Skills live in `plugins/<plugin-name>/skills/<skill-name>/`. The directory and `SKILL.md` name must match, using lowercase letters, digits and hyphens. `build_pilot_evaluation` retains its product-specified underscore name; generic naming validation may flag this exception, but all other checks still apply.
+Skills live in `plugins/<plugin-name>/skills/<skill-name>/`. The directory and `SKILL.md` name must match, using lowercase letters, digits and hyphens.
 
 Prefer names describing business capabilities and explain responsibilities through concrete execution steps.
 
