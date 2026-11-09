@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "patsnap-ip",
-  "version": "0.6.9",
+  "version": "0.6.10",
   "description": "面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供立项查新、竞对专利分析、研发专利布局、专利挖掘、FTO检索与分析和报告审核工作流。",
   "author": {
     "name": "PatSnap"

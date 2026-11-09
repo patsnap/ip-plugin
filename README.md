@@ -21,8 +21,8 @@ s-search-agent-plugins/
 │           ├── competitor-analysis/                    # 竞对技术与专利 HTML 报告
 │           ├── patent-search-report-reviewer/          # 既有专利报告审核
 │           ├── novelty-search-for-project-approval/    # 立项查新，Markdown + HTML
-│           ├── patent-layout-analysis/                 # 研发布局，十阶段与13章报告
-│           ├── patent-mining/                          # 专利挖掘，九类场景与四块十步
+│           ├── patent-portfolio-analysis/              # 研发布局，十阶段与13章报告
+│           ├── innovation-mining/                      # 专利挖掘，九类场景与四块十步
 │           └── fto-search/                             # FTO检索、筛选、权项比对与报告
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
@@ -63,15 +63,15 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
 
-### patent-layout-analysis：研发专利布局
+### patent-portfolio-analysis：研发专利布局
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-layout-analysis/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/patent-portfolio-analysis/SKILL.md)
 
 包含P1—P10十阶段、13章HTML报告、四套内置方法论、创新点挖掘、规避设计、布局矩阵与集群设计。全量统计通过`field_analysis`取得；记录分页覆盖与统计口径，缺失能力须说明证据和覆盖限制。图表使用已有本地库或原生SVG，离线交付时内联资源。
 
-### patent-mining：专利挖掘
+### innovation-mining：专利挖掘
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/patent-mining/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/innovation-mining/SKILL.md)
 
 支持九类场景、快速/深度模式、CP-0确认快照、四块十步、条件触发的风险与规避分析，以及路线图和Markdown/HTML交付。专利链接采用工具真实返回值，不自行拼接详情地址。
 
@@ -96,8 +96,8 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 | `competitor-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
 | `fto-search` | 六部分 Markdown／HTML 审阅稿，按需提供 Word。权项比对主表四列。 |
 | `novelty-search-for-project-approval` | Markdown 和 HTML 双格式，九章、方法说明和检索附录。 |
-| `patent-layout-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
-| `patent-mining` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
+| `patent-portfolio-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
+| `innovation-mining` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
 | `patent-search-report-reviewer` | 默认三段式 Markdown，指定其他文件格式时保持三段结构。 |
 
 ## 安装方式
@@ -389,9 +389,9 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 
 > 使用 novelty-search-for-project-approval，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
 
-> 使用 patent-layout-analysis，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
+> 使用 patent-portfolio-analysis，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
 
-> 使用 patent-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
+> 使用 innovation-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
 
 > 使用 fto-search，对我提供的技术方案进行FTO检索与分析，落实实际国家与检索语言，筛选后确认CC范围和全文策略，再分批比对并生成报告。
 
