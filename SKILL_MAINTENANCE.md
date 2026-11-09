@@ -21,7 +21,7 @@ Prefer names describing business capabilities and explain responsibilities throu
 | `references/` | Longer methods, output specifications or tool guidance | Link from relevant steps and explain when to read |
 | `assets/` | Report templates, styles and delivery resources | Keep when actually used |
 | `scripts/` | Local conversion or repeatable processing | State purpose, dependencies and invocation |
-| `agents/openai.yaml` | Optional client presentation metadata | Keep for target clients; does not replace workflow |
+| `agents/openai.yaml` | Optional client invocation policies | Retain policies where needed; use skill names without display names or an `interface` block |
 | `evals/` | Business review and behavior cases | Keep useful cases; not routine business inputs |
 
 Maintain plugin configuration centrally:
@@ -72,7 +72,7 @@ A separate reference file is optional:
 - Maintain a rule once where practical; keep the call purpose in the workflow and link to details.
 - Do not create identical files solely for uniformity or require every reference to be read at startup.
 
-For example, the [competitor report](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md) embeds tool rules in company confirmation and area searches; [report review tool guidance](plugins/patsnap-ip/skills/patent-report-review/references/tool-usage.md) separately covers query verification and evidence handling.
+For example, the [competitor report](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) embeds tool rules in company confirmation and area searches; [report review tool guidance](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md) separately covers query verification and evidence handling.
 
 ## Adding, deleting and organizing
 

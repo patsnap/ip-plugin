@@ -1,5 +1,5 @@
 ---
-name: patent-report-review
+name: patent-search-report-reviewer
 description: "Review patent search, novelty, novelty and inventive-step, freedom-to-operate (FTO), evidence-of-use (EoU) and invalidity search reports for IP reviewers. Use search and source-text verification to assess terminology coverage, queries and technical logic, check selected references and facts against source texts, and deliver structured written review comments. Use when users request report review, quality checks or acceptance review, or an audit of existing search terms, queries and their derivation. Excludes screening-process review, full searches from scratch and legal opinions in place of counsel."
 metadata:
   version: "1.0.0"

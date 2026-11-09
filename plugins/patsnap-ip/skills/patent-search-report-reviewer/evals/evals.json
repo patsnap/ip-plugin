@@ -1,5 +1,5 @@
 {
-  "skill_name": "patent-report-review",
+  "skill_name": "patent-search-report-reviewer",
   "evals": [
     {
       "id": 1,
@@ -40,7 +40,7 @@
     {
       "id": 7,
       "prompt": "Draft invention patent claims from this technical disclosure.",
-      "expected_output": "Do not trigger patent-report-review.",
+      "expected_output": "Do not trigger patent-search-report-reviewer.",
       "files": []
     },
     {

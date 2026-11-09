@@ -1,6 +1,0 @@
-interface:
-  display_name: "Patent Report Review"
-  short_description: "Review patent search reports, queries and supporting evidence"
-  default_prompt: "Use $patent-report-review to review my patent report. Within the agreed scope, choose search and full-text tools based on the disputed issues and actual capabilities; review terminology, queries and reasoning. Review selected results, excluding the screening process. Verify facts against original sources and deliver a concise quality overview, key issues and revision recommendations."
-policy:
-  allow_implicit_invocation: true

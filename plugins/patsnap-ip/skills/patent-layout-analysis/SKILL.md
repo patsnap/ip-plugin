@@ -1,5 +1,5 @@
 ---
-name: patent-rd-layout-allinone
+name: patent-layout-analysis
 description: "Analyze R&D patent portfolios and generate HTML reports with built-in methods and no external Skill dependencies. Given a technology topic and target company, run a ten-stage SOP covering technical boundaries, search strategy, comprehensive search, competitor analysis, the company patent profile, industry developments, invention mining, design-around, portfolio matrices, patent cluster design and HTML reporting. Includes four complete methods for search strategy, four-block ten-step patent mining, four-strategy design-around and portfolio reporting. Applicable across R&D projects and organizations; deliver clean HTML reports ready for technical review."
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: project-novelty-search
+name: novelty-search-for-project-approval
 description: "Generate review reports for proposed science and technology R&D projects using patent data, scientific literature and industry information. Follow the R&D-oriented patent navigation framework of GB/T 39551-2020, incorporating the technology readiness assessment of GB/T 22900-2022 and the scientific and technological achievement evaluation of GB/T 44731-2024. Produce structured project initiation review reference reports in Markdown and HTML for researchers to incorporate into project proposals."
 ---
 

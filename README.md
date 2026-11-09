@@ -18,13 +18,13 @@ s-search-agent-plugins/
 │       ├── .codex-plugin/plugin.json
 │       ├── .mcp.json                    # Compatibility MCP configuration
 │       └── skills/
-│           ├── competitor-patent-report/ # Competitor technology and patent HTML report
-│           ├── patent-report-review/     # Existing patent report review
-│           ├── project-novelty-search/   # Project novelty review, Markdown and HTML
-│           ├── patent-rd-layout-allinone/ # R&D portfolio, ten phases and 13 chapters
-│           ├── patent-mining/            # Nine scenarios, four blocks and ten steps
-│           ├── fto-search/               # FTO search, screening, claim charts and reports
-│           └── build_pilot_evaluation/   # Session tool evaluation and fixed Word template
+│           ├── competitor-analysis/                    # Competitor technology and patent HTML report
+│           ├── patent-search-report-reviewer/          # Existing patent report review
+│           ├── novelty-search-for-project-approval/    # Project novelty review, Markdown and HTML
+│           ├── patent-layout-analysis/                 # R&D portfolio, ten phases and 13 chapters
+│           ├── patent-mining/                          # Nine scenarios, four blocks and ten steps
+│           ├── fto-search/                             # FTO search, screening, claim charts and reports
+│           └── build_pilot_evaluation/                 # Session tool evaluation and fixed Word template
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
 └── README.md
@@ -48,10 +48,10 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 
 | Skill | Workflow |
 | --- | --- |
-| [competitor-patent-report](plugins/patsnap-ip/skills/competitor-patent-report/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
-| [patent-report-review](plugins/patsnap-ip/skills/patent-report-review/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
-| [project-novelty-search](plugins/patsnap-ip/skills/project-novelty-search/SKILL.md) | Six steps: input confirmation, patent search, non-patent analysis, project duplication checks, Markdown report and HTML conversion; nine report chapters. Use user/web materials for industry, market and standards evidence, marking gaps pending verification. The local converter requires Python and `Markdown>=3.5`; otherwise retain Markdown and generate HTML locally as instructed. |
-| [patent-rd-layout-allinone](plugins/patsnap-ip/skills/patent-rd-layout-allinone/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
+| [competitor-analysis](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
+| [patent-search-report-reviewer](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
+| [novelty-search-for-project-approval](plugins/patsnap-ip/skills/novelty-search-for-project-approval/SKILL.md) | Six steps: input confirmation, patent search, non-patent analysis, project duplication checks, Markdown report and HTML conversion; nine report chapters. Use user/web materials for industry, market and standards evidence, marking gaps pending verification. The local converter requires Python and `Markdown>=3.5`; otherwise retain Markdown and generate HTML locally as instructed. |
+| [patent-layout-analysis](plugins/patsnap-ip/skills/patent-layout-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
 | [patent-mining](plugins/patsnap-ip/skills/patent-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
 | [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart`; retrieve candidates first and read complete analysis results before handoff. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
 | [build_pilot_evaluation](plugins/patsnap-ip/skills/build_pilot_evaluation/SKILL.md) | Evaluate only this plugin’s MCP calls from the current session. Deliver an eight-section Word brief with status, count and known-duration charts, concise conclusions and a complete ledger. Distinguish requests from business tasks, polling from wasteful repetition, and execution success from business completion. Exclude evaluation activity, other MCPs, built-in/local tools and unverified attribution; disclose missing coverage. No extra MCP or logging service is required. |
@@ -63,7 +63,7 @@ The evaluation skill includes a [Word template preview](plugins/patsnap-ip/skill
 - The plugin’s root `plugin.json` uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Three hidden compatibility manifests declare `./skills/` and `./.mcp.json`, sharing the same skills and service.
 - `SKILL.md` defines scenarios, inputs, workflow, tool choice and deliverables. Short rules stay in the relevant step; longer rules may live in `references/tool-usage.md`. Runtime declarations govern full interfaces.
 - `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
-- `agents/openai.yaml` supplies optional display metadata; `evals/` contains review cases and is not used for routine report generation.
+- Skills use the `name` in `SKILL.md` without a separate display name; `agents/openai.yaml` retains invocation policies only where needed. `evals/` contains review cases and is not used for routine report generation.
 
 ## Installation
 
@@ -308,13 +308,13 @@ The Claude commands match this guide’s user scope; use the actual scope for ot
 
 Try the seven workflows individually:
 
-> Use competitor-patent-report from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
+> Use competitor-analysis from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
 
-> Use patent-report-review from patsnap-ip to review my patent report, focusing on queries and original cited patent text.
+> Use patent-search-report-reviewer from patsnap-ip to review my patent report, focusing on queries and original cited patent text.
 
-> Use project-novelty-search to generate a project novelty review and HTML report for my R&D topic. Explicitly mark missing market or standards materials.
+> Use novelty-search-for-project-approval to generate a project novelty review and HTML report for my R&D topic. Explicitly mark missing market or standards materials.
 
-> Use patent-rd-layout-allinone to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
+> Use patent-layout-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
 
 > Use patent-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
 

@@ -1,5 +1,5 @@
 ---
-name: competitor-patent-report
+name: competitor-analysis
 description: "Analyze a single competitor from core technical strengths through representative patent search and individual patent interpretation to a standalone HTML report. Use when a user provides a company name, optionally with product or technology clues, and requests its most distinctive technical strengths, related patents and a written assessment. Deliver an offline, shareable HTML report with a company introduction, representative patent tables for each technology area, individual technical descriptions, legal status, valuation, jurisdictional coverage, a comparative assessment and a statement of search scope and counting conventions. Triggers include competitor technology and patent reports, company technology strengths, patent research and HTML patent analysis reports."
 ---
 

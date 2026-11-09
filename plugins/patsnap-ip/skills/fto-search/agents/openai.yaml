@@ -1,4 +1,0 @@
-interface:
-  display_name: "FTO Search"
-  short_description: "Traceable FTO search, screening, claim charts, and report review"
-  default_prompt: "Use $fto-search to complete search, screening, CC strategy, evidence-backed comparison and reporting according to my objectives, facts, countries and language scope."
