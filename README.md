@@ -21,8 +21,8 @@ s-search-agent-plugins/
 │           ├── competitor-analysis/                    # Competitor technology and patent HTML report
 │           ├── patent-search-report-reviewer/          # Existing patent report review
 │           ├── novelty-search-for-project-approval/    # Project novelty review, Markdown and HTML
-│           ├── patent-layout-analysis/                 # R&D portfolio, ten phases and 13 chapters
-│           ├── patent-mining/                          # Nine scenarios, four blocks and ten steps
+│           ├── patent-portfolio-analysis/              # R&D portfolio, ten phases and 13 chapters
+│           ├── innovation-mining/                      # Nine scenarios, four blocks and ten steps
 │           └── fto-search/                             # FTO search, screening, claim charts and reports
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
@@ -50,8 +50,8 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 | [competitor-analysis](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
 | [patent-search-report-reviewer](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
 | [novelty-search-for-project-approval](plugins/patsnap-ip/skills/novelty-search-for-project-approval/SKILL.md) | Six steps: input confirmation, patent search, non-patent analysis, project duplication checks, Markdown report and HTML conversion; nine report chapters. Use user/web materials for industry, market and standards evidence, marking gaps pending verification. The local converter requires Python and `Markdown>=3.5`; otherwise retain Markdown and generate HTML locally as instructed. |
-| [patent-layout-analysis](plugins/patsnap-ip/skills/patent-layout-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
-| [patent-mining](plugins/patsnap-ip/skills/patent-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
+| [patent-portfolio-analysis](plugins/patsnap-ip/skills/patent-portfolio-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
+| [innovation-mining](plugins/patsnap-ip/skills/innovation-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
 | [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart`; retrieve candidates first and read complete analysis results before handoff. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
 
 ### File responsibilities
@@ -68,8 +68,8 @@ MCP supplies tools; skills define workflows. The manifest distributes both toget
 | `competitor-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
 | `fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
 | `novelty-search-for-project-approval` | Markdown and HTML with nine chapters, analytical methods and a search appendix. |
-| `patent-layout-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
-| `patent-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
+| `patent-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
+| `innovation-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
 | `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
 
 ## Installation
@@ -321,9 +321,9 @@ Try the six workflows individually:
 
 > Use novelty-search-for-project-approval to generate a project novelty review and HTML report for my R&D topic. Explicitly mark missing market or standards materials.
 
-> Use patent-layout-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
+> Use patent-portfolio-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
 
-> Use patent-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
+> Use innovation-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
 
 > Use fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
 
