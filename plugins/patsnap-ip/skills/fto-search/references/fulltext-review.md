@@ -10,7 +10,7 @@ fetch_patent(patent_id=PID, format="json")
 ```
 仅有 PN 时先用 search_patent 查得对应内部 ID，核对完整公开件身份；不假定 patent_id 参数支持直接传 PN。默认内容包含 response.bibliography、response.claims、response.description；不要传 `include=["fulltext"]`，它不是支持值。核对实际返回的权项和说明书是否完整，保留采用文献、原文语种、版本、完整回执及来源。不能用相关同族文本静默替代，不能用技术摘要冒充全文。需要译文时在本地逐项翻译并标明来源，不覆盖原文。
 
-claim_chart 使用 documents 中的专利材料与 reference 中的客户方案进行 claim_coverage 比对，可通过 scope 和 instruction 明确权项范围与解释要求。全文增强先在本地取得、阅读并记录说明书证据；如需提交实际文本，作为对应专利材料提供并核对身份、版本和权项完整性，不将专利正文混入客户方案。工具可接收材料不等于已读全或已采用本地解释，仍以双方证据与回执核对。
+claim_chart 通过 purpose="fto"、patents 和方案 text／attachments 比较独权；不能传 documents、reference、scope 或 instruction，也不能提交专利正文覆盖服务取材。全文增强先在本地取得、阅读并记录说明书证据；从权和解释意见单列本地复核，不将专利正文混入客户方案，也不声称已写回后端。仍须核对实际双方证据和覆盖。
 
 ## 每篇的最小分析记录
 

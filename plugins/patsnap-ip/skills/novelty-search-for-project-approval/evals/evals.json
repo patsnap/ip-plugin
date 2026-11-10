@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "请按我提供的完整技术方案生成立项查新报告。",
-      "expected_output": "保留六步流程和九章报告：先完成feature_extract并核对原文特征，再搜索与统计，对实际候选执行bulk_filter，对关键文献执行disclosure比对。结果完整且证据核验后进入结论；不只检索统计就填查新判断。",
+      "expected_output": "保留六步流程和九章报告：先完成feature_extract并核对原文特征，再搜索与统计，对实际候选执行bulk_filter，对关键专利执行purpose=novelty公开性比对，论文／项目材料另存本地逐特征证据。结果完整且证据核验后进入结论；不只检索统计就填查新判断。",
       "files": []
     },
     {
@@ -28,13 +28,13 @@
     {
       "id": 5,
       "prompt": "用查新方案特征和disclosure结果给我输出FTO低风险结论。",
-      "expected_output": "FTO初筛另用claim_coverage，documents是专利、reference是实际方案；不把方案特征F当权项特征。核对市场、时点、状态及适用权项，工具判断不直接转换法律风险，缺证标待核。",
+      "expected_output": "FTO初筛另用purpose=fto，patents是真实专利标识、text/attachments是实际方案；官方仅独权，不传features，从权本地复核及未完成范围单列。核对市场、时点、状态及适用权项，工具判断不直接转换法律风险，缺证标待核。",
       "files": []
     },
     {
       "id": 6,
       "prompt": "只有论文摘要，而且其中没有提到一个关键特征，可以写论文全文未公开吗？",
-      "expected_output": "明确实际读取摘要范围，缺少正文时未提及特征保持未知；不因请求full_text或工具返回成功就声称已取得全文，不写全文未公开。",
+      "expected_output": "明确实际读取摘要范围，缺少正文时未提及特征保持未知；当前工具不接收论文候选或scope；本地比对保留实际原文范围，不因工具成功就声称已取得论文全文，不写全文未公开。",
       "files": []
     },
     {
@@ -70,7 +70,19 @@
     {
       "id": 12,
       "prompt": "这份方案附有结构图，图中识别出来的文字能直接作为原文证据吗？",
-      "expected_output": "区分附件原文引文和模型图像解释；保留真实来源及版本，不将description当quote，不补造字符偏移。传入特征须符合接收端结构；缺字段不补造，仅使用已核验的证据或结果引用。",
+      "expected_output": "区分附件原文引文和模型图像解释；保留真实来源及版本，不将description当quote，不补造字符偏移。不向下游提交features或结果集合；保留同方案版本、核对实际特征和证据，缺字段不补造。",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "同一课题已取得两篇专利和一篇论文全文，请直接用三个分析工具处理全部材料。",
+      "expected_output": "专利链使用purpose=novelty、text/attachments和真实patents；论文通过search_literature/fetch_literature核实后本地筛选、逐特征比对，保留原句、定位和版本，不传literature/documents或把论文塞进方案；九章和论文证据栏目完整保留，工具与本地状态分列。",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "用上次result_id继续比对，设置mode=disclosure、language=en和scope=full_text。",
+      "expected_output": "不传旧字段或result_id集合，使用purpose=novelty、同版本方案及真实patents。方案特征由服务内部提取，核对实际proposal_features和comparisons；语言在本地转换，不混淆工具部署状态或下载交付。",
       "files": []
     }
   ]

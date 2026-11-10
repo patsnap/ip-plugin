@@ -15,49 +15,41 @@
 
 ## 查新分析工具接力
 
-### 方案特征与材料范围
-
-Step 1 提取技术特征后，Step 2／3／4 的筛选和公开性比对复用同一采用方案版本。以下变量是编排示意：P 为真实方案原文，L 为工具输出语言（zh-CN 或 en），D 为已取得的候选材料列表，F 为实际提取且与原文核对的特征数组，CRITERIA 为本次明确筛选条件。不要把变量名当字面输入。
+先读[三工具公开调用契约](../../../references/analysis-tools.md)。P 为真实课题方案原文，PNs／PN_selected 是已核对公开件身份的专利 UUID／公开号列表。以下是专利分析链，按顺序核对完整回执后推进：
 
 ```python
-feature_extract(input={"documents": [{"type": "text", "text": P}], "mode": "technical", "scope": "full_text", "language": L})
-bulk_filter(input={"documents": D, "reference": {"type": "text", "text": P}, "features": F, "instruction": CRITERIA, "scope": "full_text", "language": L})
-claim_chart(input={"documents": D_selected, "reference": {"type": "text", "text": P}, "features": F, "mode": "disclosure", "scope": "full_text", "language": L})
+feature_extract(input={"purpose": "novelty", "text": P})
+bulk_filter(input={"purpose": "novelty", "text": P, "patents": PNs})
+claim_chart(input={"purpose": "novelty", "text": P, "patents": PN_selected})
 ```
 
-按顺序取得并核对实际结果后再调用下游，不在前一步仍运行时假定已有 F 或 D_selected。D 的条目使用实际 patent／literature ID；用户提供的完整材料用 text 并记录来源。本流程默认按材料输入（documents），F 保留真实 feature_id、text、source_id、source_quote、source_location；已返回的关系、条件和引用不得丢弃。实际输出为开放对象，先核对结果内容再选字段，不假定固定返回路径，不补造原文偏移。提取的特征概述不能取代引用原文。
+查新筛选按全文技术相关性保留候选，包括只公开部分相关特征的对象，不要求全部特征一致，不以被引低排除。公开性对比逐专利核对方案特征、说明书引文和区别；不能合并多文献为单篇完整公开。未知、失败和有据排除分别保留，报告重点3–5件不等于只处理前3–5件。
 
-需要结果引用时，使用真实 result_id 及用途对应的 collection；features 只引用已核验的方案特征，documents／retained_documents 只引用已核对身份及范围的材料。若推荐集合遗漏未知对象，改用显式核对后的名单；不盲目传递 retained_documents。
+feature_extract 的 data.items[].data 包含 subject/features/warnings，特征保留 feature_id/text/importance/evidence。文字证据核对 source、quote 和实际位置；图像 description 是模型解释，不能冒充逐字原文。claim_chart 的 data 包含 purpose/proposal_features/patents，逐项按实际 comparisons 和专利标识核对；按来源与文本关联前述特征表，不假定跨调用 ID 恒定或由调用方强制复用特征。完整下载中的细粒度证据与本地认知状态另存，不补造定位。
 
-### 筛选、公开性与权项覆盖
+没有 documents、reference、features、mode、scope、language、instruction、filters 或 top_k 参数，也不能用 result_id／collection 接力。每次提交同一采用方案和真实候选名单；服务内部提取与缓存不等于已采用调用方的额外解释。自定义条件在检索或本地复核落实，不将其混入方案冒充技术事实。
 
-- 本流程先完成实际候选取数，再用 bulk_filter 的 documents 分支筛选。按用途输入的检索筛选入口仅支持 purpose="fto"；查新、论文和项目查重使用材料输入，也不能把查询当 documents。筛选指令明确技术相关性、保留／排除依据和未知处理，保留部分特征相关或关键关系待核文献，不能用“必须全部特征一致”过滤掉最接近现有技术。数量多时按预算与可达范围安排批次，不自动无限扩检。
-- 不设 top_k 截断本次筛选推荐；即使已有结果设置了 top_k，也必须读取全部判断，完整记录未知与失败。报告3–5件是展示重点，不是只判断前3–5件，也不能把被引次数当查新相关性。法律失效不构成技术公开证据的排除理由；时间／地域等过滤必须有本次需求与证据依据。
-- disclosure 判断对比文献是否公开方案特征。每篇分别记录特征对应、双方引文、区别及未知，再形成有条件的本地查新意见；不同文献联合启示需另作分析，不拼成单篇公开。明确比较时点与公开日期；日期未核对不作时间资格结论。
-- claim_coverage 用于第5章 FTO 初筛，documents 是被评估专利，reference 是客户实施方案。不依赖 auto 的默认范围；需完整权项范围时显式 all_claims。不要向此模式传方案特征 F；确需传 features 时，用 feature_extract 的 claim 模式从对应专利权项提取并保留依附关系，或省略该可选参数让工具按实际专利材料分析。
-- 相同、可能等同、存疑、不同是工具比对判断，不直接换成相似度百分比、新颖性结论或法律风险等级。报告按实际证据形成并标注本地意见；未读取全文、缺少原句或对象版本不明时标待核。全文请求成功不证明全文实际可得，摘要分析不能证明全文未披露。
+### FTO 初筛
 
-FTO 初筛示例（P_impl 为实际采用方案，D_patents 为已核对身份与适用权项的专利材料）：
+第5章按实际实施方案、市场／时点、法律状态及适用文本核对后：
 
 ```python
-claim_chart(input={"documents": D_patents, "reference": {"type": "text", "text": P_impl}, "mode": "claim_coverage", "scope": "all_claims", "language": L})
+claim_chart(input={"purpose": "fto", "text": P_impl, "patents": PN_patents})
 ```
 
-### 输入分支与证据格式
+FTO CC 固定比较独权；bulk_filter 的 FTO 筛选才是全部权项。不能把 novelty 公开性结果或方案特征直接当权项覆盖，也不能声称 all_claims 已执行。从权／局部权项需取得原文另做本地审阅并披露缺口。工具判断不直接转法律风险，证据不足不当低风险。
 
-三项工具以 input 接收业务输入。本流程按材料输入（documents），显式指定分析模式（mode）、范围（scope）、输出语言（language）及业务要求（instruction）。各输入形式使用其声明的参数；需要明确分析深度、语言、论文材料或筛选条件时采用 documents。
+### 论文与项目资料
 
-feature_extract 也可按用途输入，通过 purpose="novelty" 和 text／attachments 提供方案；claim_chart 按用途输入时另需 patents，novelty 对比说明书、fto 对比全部权项。附件仅接受已授权可读取的真实 HTTP(S) URL，本地路径不是 URL；正文与附件至少一项非空，保持附件顺序与版本可追溯。
-
-按用途提取的特征以 evidence 记录证据：文本使用 source／quote 及实际页／章节，图像使用 source／description，后者是模型解释而非原文引文。显式传入下游 features 的数组必须符合接收端结构，不能直接传入仅含 evidence 的数组，也不能补造来源、引文或字符偏移。可采用已核验的 result_id 集合引用，并复核接收端实际采用的特征与证据。无法取得合格特征或有效引用时停止依赖步骤，不静默省略特征或混用版本。
+论文继续通过 search_literature／fetch_literature 取得；项目资料按真实来源读取。当前三工具公开入口不提供 literature 或自定义候选正文，论文及项目查重在本地按同一方案特征筛选、逐文献比对并保存 `方案特征｜文献及版本｜原句与位置｜公开／区别／未知｜复核来源`。不得删去这些业务栏目，不把本地分析冒充 MCP 回执，不把论文／专利正文混入方案绕过限制。仅有摘要就只声明摘要范围，未提及特征保持未知。
 
 ### 同步结果与恢复
 
-三项工具一次同步返回分析结果。分别保存工具、完整请求、实际 result_id、方案／文献版本和来源。
+每次保存完整请求、回执、真实 result_id、方案／文献版本与来源；result_id 只标识证据与下载，不接受为下游输入或查询入口。核对终态 completed/partial/failed、全部判断、errors 与对象覆盖；必要时读取 download_url 的完整 JSON，download_error 说明交付发布缺口，分析完成不代表下载成功。
 
-result_id 用于证据保存和下游集合引用，不是结果查询入口；完整 JSON 可从实际返回的 download_url 读取。核对实际状态、全部判断、逐项错误及对象覆盖，不以推荐集合代表全部处理结果。结果截断、缺项或状态不明时停止依赖结论，可继续独立统计和有据章节。
+生成语言由部署环境决定，prod_us 英文、其他环境中文。保留原件，在本地按交付语种完整转换，不传 language；证据原文、法域和检索语种保持独立。正文与授权可读取的 HTTP(S) 附件至少一项非空且表达同一方案，保留顺序与版本。
 
-服务端明确超时停止时不假定后台继续运行；仅客户端超时则不能断言服务已停止。保存已有结果与未完成范围，重试前核对证据并明确重做对象，避免整批重复。原始回执、本地处置和报告判断分存，不把失败当不相关或低风险。
+结果截断、缺项、状态不明或超时，停止依赖结论，可继续独立统计和有据章节。服务端明确停止不假定后台续跑；仅客户端超时不证明服务已停。保留已完成和未完成对象，恢复前明确重做范围，失败不当不相关或低风险。
 
 ## 查询范围与数量口径
 
