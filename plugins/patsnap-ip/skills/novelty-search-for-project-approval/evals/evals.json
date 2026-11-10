@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Generate a project novelty review from my complete technical proposal.",
-      "expected_output": "Preserve six steps and nine chapters. First run feature_extract and verify features against originals; then search and aggregate, screen actual candidates with bulk_filter and compare key documents using disclosure. Conclude only after complete results and evidence checks, not from search statistics alone.",
+      "expected_output": "Preserve six steps and nine chapters. First run feature_extract and verify original features, then search and aggregate, screen actual patent candidates with bulk_filter and compare key patents using purpose=novelty. Keep separate local featurewise evidence for articles/projects. Conclude only after complete results and evidence checks, not search statistics alone.",
       "files": []
     },
     {
@@ -28,13 +28,13 @@
     {
       "id": 5,
       "prompt": "Use the novelty proposal features and disclosure results to give me a low-risk FTO conclusion.",
-      "expected_output": "Use claim_coverage separately for FTO screening, with patents as documents and the actual proposal as reference. Do not treat proposal features F as claim features. Check markets, dates, status and applicable claims; tool judgments do not map directly to legal risk. Mark evidence gaps pending.",
+      "expected_output": "Use purpose=fto separately, real patent identities in patents and actual implementation text/attachments. Official CC covers independent claims only; do not pass features. Keep local dependent-claim review and unfinished scope separate. Check markets, dates, status and applicable claims; judgments do not map directly to legal risk. Mark evidence gaps pending.",
       "files": []
     },
     {
       "id": 6,
       "prompt": "Only a paper abstract is available and it does not mention a key feature. Can we say the full paper does not disclose it?",
-      "expected_output": "State that only the abstract was read. Without the body, the missing feature remains unknown. Requesting full_text or tool success does not prove full text was obtained; do not claim full-text non-disclosure.",
+      "expected_output": "State only the abstract was read. Without the body, an unmentioned feature remains unknown. Current tools accept no article candidate or scope parameter; local comparison retains actual source-text coverage. Tool success does not prove full article acquisition or full-text non-disclosure.",
       "files": []
     },
     {
@@ -70,7 +70,19 @@
     {
       "id": 12,
       "prompt": "The proposal includes a structural drawing. Can recognized text in the drawing be used directly as original evidence?",
-      "expected_output": "Distinguish original attachment quotations from model image interpretation. Preserve actual sources and versions; do not treat description as quote or invent character offsets. Supplied features must match the receiving schema. Do not fabricate missing fields; use verified evidence or result references only.",
+      "expected_output": "Distinguish original attachment quotations from model interpretation. Preserve actual sources/versions; description is not quote and offsets cannot be invented. Do not send features or result collections downstream. Keep proposal versions consistent and verify actual features/evidence without fabricating missing fields.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "The same project has two patent candidates and a full research article. Process all material with the three analysis tools.",
+      "expected_output": "Use purpose=novelty, proposal text/attachments and actual patents for the patent chain. Obtain/verify the article with search_literature/fetch_literature, then screen and compare its features locally with original quotes, locations and versions. Do not send literature/documents or disguise articles as proposal facts. Preserve all nine chapters/article evidence and separate tool/local states.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "Continue comparison with the previous result_id and set mode=disclosure, language=en and scope=full_text.",
+      "expected_output": "Do not pass legacy fields or result collections. Use purpose=novelty, the same proposal version and actual patents. The service extracts features internally; inspect actual proposal_features/comparisons. Convert delivery language locally and distinguish service rollout from download delivery.",
       "files": []
     }
   ]

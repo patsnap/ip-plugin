@@ -38,7 +38,7 @@ Novelty chain: proposal features → candidates → relevance screening → feat
 
 1. Extract required/derivable/duplication metadata and ask only material gaps.
 2. Freeze proposal original/version, separating established design, targets, alternatives and unknowns. Do not invent missing core structures/methods/relationships.
-3. Run feature_extract with original text in input.documents, mode="technical", scope="full_text" and explicit language. Verify quotes/locations, IDs, core combination, quantities/conditions and gaps; keywords do not replace features.
+3. Run feature_extract with original proposal text in input.text, optional real attachment URLs, and purpose="novelty". Verify quotes/locations, IDs, core combination, quantities/conditions and gaps; keywords do not replace features.
 4. Build local `feature ID | content/relationships | proposal quote/location | fact/target/alternative/pending | search expression`, without editing original feature receipts. Record/compare alternatives separately.
 5. Prepare queries from verified features/terms/classes. Proceed only on verified extraction or explicitly bounded independent work with extraction failures disclosed.
 
@@ -47,10 +47,10 @@ Novelty chain: proposal features → candidates → relevance screening → feat
 1. Discover search_patent/field_analysis and inspect actual schemas.
 2. Combine terms with evidence-supported IPC, plus an independent topic/mechanism route not restricted by the same class. If classes are unknown, search candidates then verify. Compare new relevant evidence from both routes; never make an unverified class the sole gateway.
 3. Obtain population totals, annual trends, assignee ranks and distributions through field_analysis, never sample extrapolation. Retrieve Top 20 assignees, class/branch distributions and trends under supported dimensions.
-4. Paginate real candidates with query/identity/coverage records. Run bulk_filter using candidate patents as documents, proposal as reference, explicit relevance criteria on core object/problem/structure-method/relationships, scope="full_text". Queries are not material; partial-feature relevant documents must not be excluded merely for lacking every feature.
+4. Paginate real candidates with query/identity/coverage records. Run bulk_filter using actual patent UUIDs/publication numbers in input.patents, the proposal in text/attachments and purpose="novelty" for full-text technical relevance. Record extra relevance requirements as local evidence review, not instruction/scope inputs. Queries are not material; partial-feature relevant documents must not be excluded merely for lacking every feature.
 5. Read every synchronous judgment/evidence; record retained/evidenced excluded/unknown/failed. Failure is not irrelevance. Citations supplement importance, not relevance. Present 3–5 closest key patents while retaining other relevant/pending objects and unexpanded scope; do not pad conclusions.
-6. For selected key patents use claim_chart input mode="disclosure", scope="full_text", patents as documents, proposal as reference and verified proposal features. Check both sides' quotes, feature mapping, differences and unknowns independently per document for chapter 3. Never combine features from different references as one complete disclosure.
-7. For chapter 5 preliminary FTO, separately establish markets/date/status/applicable claims and run claim_chart input mode="claim_coverage", patents as documents and adopted implementation as reference. Use all_claims for complete review or disclose limited scope. Do not reuse disclosure conclusions/proposal feature arrays as claim-coverage evidence. Missing implementation/applicable claims stays pending.
+6. For selected key patents use claim_chart with purpose="novelty", actual patent identifiers in patents and the same proposal version in text/attachments. Features are extracted internally; do not pass features or result_id collections. Reconcile actual proposal_features with the earlier feature table without assuming stable IDs across calls. Check both sides' quotes, feature mapping, differences and unknowns independently per document for chapter 3. Never combine features from different references as one complete disclosure.
+7. For chapter 5 preliminary FTO, separately establish markets/date/status/applicable claims and run claim_chart with purpose="fto", actual patents and adopted implementation in text/attachments. Official CC compares independent claims only. Obtain originals for separate local dependent/particular-claim review and disclose unassessed scope; never claim tool-based all-claim comparison. Do not reuse disclosure conclusions/proposal feature arrays as claim-coverage evidence. Missing implementation/applicable claims stays pending.
 
 Required data:
 - field_analysis population: patent total, 20-year filing trend, Top 20 assignees, China/overseas geography, IPC/CPC or level-2/3 theme classes, labeled overlapping classification distributions.
@@ -65,13 +65,13 @@ Search articles through search_literature for hotspots/breakthroughs, with actua
 
 Read key webpage bodies, not snippets/URLs alone; if reading is unavailable request necessary content. Record original URL/date/read coverage and distinguish user assertions from independent checks.
 
-Novelty/duplication articles follow the same relevance bulk_filter and selected featurewise disclosure chain, using literature IDs or acquired text. Abstract-only analysis states its scope and leaves undisclosed features unknown; it does not prove absence from fulltext. Market/policy background does not enter this technical comparison chain.
+For novelty/duplication articles, screen locally against the same relevance criteria and compare each feature against actual originals. Save feature, article identity/version, quote/location, disclosed/different/unknown state and review provenance. Current bulk_filter/claim_chart accept patent candidates only: do not submit literature/complete candidate text through legacy documents or disguise articles as proposal facts. Abstract-only work states its scope; an unmentioned feature remains unknown, not absent from fulltext. Separate local review from MCP patent receipts. Market/policy background stays outside this technical comparison chain.
 
 ### Step 4 — Project duplication
 
 Search the identified organization's published patents by assignee and articles by affiliation. Separate public patents/articles, public project records and supplied internal project lists. No internal list means no exhaustive internal check.
 
-Screen actual material against the same proposal features, then compare selected objects with disclosure mode to identify 3–5 highly similar results where available. Reuse earlier results only for identical document/version/proposal/scope. Assess duplicate-project risk from featurewise evidence/core combinations/differences; distinguish topic similarity, disclosure and infringement. Tool labels do not make the final project decision.
+Use purpose="novelty" bulk_filter/claim_chart for actual patents against the same proposal. For articles, public projects and internal lists, locally compare source text featurewise and retain evidence records; identify 3–5 highly similar results where available, labeling tool and local provenance separately. Reuse earlier results only for identical document/version/proposal/scope. Assess duplicate-project risk from featurewise evidence/core combinations/differences; distinguish topic similarity, disclosure and infringement. Tool labels do not make the final project decision.
 
 ### Step 5 — Markdown report
 
@@ -109,7 +109,7 @@ Keep the original China/international analytical scope; English localization doe
 
 ## Quality checks
 
-Check located facts, disclosed gaps, estimates with sourced assumptions/methods; concrete technical comparisons; supported risk ratings; accurate IDs/assignees/numbers; proportionate inference; appropriate limitations; restrained professional language; correct standard identifiers/names; verified extraction/screening/comparison or valid reuse with all failures/unknowns; and separate disclosure/coverage, document/feature citations and actual material scope. HTML checks are in its style reference.
+Check located facts, disclosed gaps, estimates with sourced assumptions/methods; concrete technical comparisons; supported risk ratings; accurate IDs/assignees/numbers; proportionate inference; appropriate limitations; restrained professional language; correct standard identifiers/names; verified extraction, patent Screening/comparison receipts, article/project local evidence records or valid reuse with all failures/unknowns; and separate disclosure/coverage, document/feature citations and actual material scope. HTML checks are in its style reference.
 
 ## Standards
 

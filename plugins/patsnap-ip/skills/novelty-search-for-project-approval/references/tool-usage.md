@@ -35,42 +35,38 @@ Prefer local HTML resources for offline sharing. If original figures are unavail
 
 ## Novelty analysis handoffs
 
-Reuse the same adopted proposal version in Steps 2/3/4 after Step 1 extraction. Local variables: P=actual original proposal, L=supported output language zh-CN/en, D=acquired candidates, F=actual source-verified features, CRITERIA=real screening rules. Do not pass placeholders literally.
+Read the [public three-tool contract](../../../references/analysis-tools.md). P is the real proposal original; PNs/PN_selected are publication-verified patent UUIDs/publication numbers. This is the patent chain; check each complete response before its dependent call:
 
 ```python
-feature_extract(input={"documents": [{"type": "text", "text": P}], "mode": "technical", "scope": "full_text", "language": L})
-bulk_filter(input={"documents": D, "reference": {"type": "text", "text": P}, "features": F, "instruction": CRITERIA, "scope": "full_text", "language": L})
-claim_chart(input={"documents": D_selected, "reference": {"type": "text", "text": P}, "features": F, "mode": "disclosure", "scope": "full_text", "language": L})
+feature_extract(input={"purpose": "novelty", "text": P})
+bulk_filter(input={"purpose": "novelty", "text": P, "patents": PNs})
+claim_chart(input={"purpose": "novelty", "text": P, "patents": PN_selected})
 ```
 
-Verify each actual result before its dependent call; do not assume F/selected objects while upstream work is running. D uses actual patent/literature IDs or sourced complete text. Default documents-based F preserves feature_id/text/source_id/source_quote/source_location and returned relationships/conditions/references. Open outputs require inspection, not assumed paths or invented offsets; summaries cannot replace original quotes.
+Novelty Screening retains full-text technical relevance, including partial-feature matches; it does not require every feature or use low citations as exclusion. Compare each patent's disclosure against proposal features, description quotes and differences. Do not combine multiple documents into one complete disclosure. Preserve unknowns, failures and evidenced exclusions separately. Three-to-five report highlights do not limit assessed objects to three-to-five.
 
-Result references use real result_id and appropriate collection. features references only verified proposal features; documents/retained_documents require checked identity/scope. If recommendations omit unknowns, use an explicitly verified list rather than blindly forwarding retained_documents.
+feature_extract data.items[].data contains subject/features/warnings with feature_id/text/importance/evidence. Text requires source/quote and actual locations; image description is model interpretation, not verbatim evidence. claim_chart data contains purpose/proposal_features/patents; verify actual comparisons by patent identity. Reconcile upstream feature tables by source/text, without assuming IDs are stable across calls or supplied features are forcibly reused. Keep finer download evidence and local knowledge states separate; never invent locations.
 
-### Screening, disclosure and claim coverage
+There are no documents, reference, features, mode, scope, language, instruction, filters or top_k parameters, and no result_id/collection handoff. Submit the adopted proposal version and verified candidates each time. Internal extraction/cache does not establish adoption of extra local interpretation. Apply custom conditions in search or local review, not as instructions disguised as proposal facts.
 
-Retrieve real materials before documents-based bulk_filter. The purpose-based search/screening route only supports purpose="fto"; novelty/literature/duplication use documents, never queries as material. Criteria address relevance, retention/exclusion evidence and unknowns. Retain partial matches/uncertain key relationships; requiring all features would discard closest prior art. Batch within actual budget/reachable scope, not unlimited expansion.
+### Preliminary FTO
 
-Do not set top_k to truncate recommendations. Even reused top_k results require all judgments, unknowns/failures. Three-to-five report highlights are not the only objects assessed; citations do not define novelty relevance. Expiry does not disqualify technical disclosure; date/geography restrictions need task/evidence support.
-
-Disclosure asks whether each document discloses proposal features. Record mappings, both quotes, differences/unknowns per document before conditional local novelty opinions. Multi-document teachings require separate analysis, not single-document disclosure. Verify comparison/publication dates before time-eligibility conclusions.
-
-Claim_coverage is chapter 5 preliminary FTO: assessed patents in documents, implementation in reference, explicit all_claims for full coverage. Do not pass proposal F. If explicit features are needed, extract corresponding patent claims in claim mode with dependencies; otherwise omit that optional parameter and verify actual analysis.
+For chapter 5, verify actual implementation, markets/date, status and applicable texts, then:
 
 ```python
-claim_chart(input={"documents": D_patents, "reference": {"type": "text", "text": P_impl}, "mode": "claim_coverage", "scope": "all_claims", "language": L})
+claim_chart(input={"purpose": "fto", "text": P_impl, "patents": PN_patents})
 ```
 
-Tool labels identical/possibly equivalent/uncertain/different are not similarity percentages, novelty verdicts or risk grades. Local report opinions need evidence/provenance. Unread originals/missing quotes/unclear versions remain pending. Successful fulltext requests do not prove availability; abstract analysis does not prove no disclosure in fulltext.
+FTO CC compares independent claims only; FTO bulk_filter Screening checks all claims. Novelty disclosure or proposal features are not claim-coverage analysis, and all_claims cannot be requested publicly. Obtain originals for separate local dependent/particular-claim review with explicit gaps. Tool labels do not directly establish legal risk; insufficient evidence is not low risk.
 
-### Input branches and evidence
+### Articles and project material
 
-All three tools take input. This workflow uses documents with explicit applicable mode/scope/language/instruction, especially for depth, literature or screening criteria. feature_extract may alternatively use purpose="novelty" with text/attachments; purpose-based claim_chart also needs patents, novelty compares descriptions and fto all claims. Attachments must be authorized readable HTTP(S) URLs, not local paths; text or attachments must be nonempty and ordered/versioned.
-
-Purpose-based evidence uses source/quote with actual page/section for text and source/description for images. Image description is model interpretation, not a verbatim quote. Explicit downstream features must satisfy the receiver schema; evidence-only arrays cannot be passed unchanged or supplemented with invented provenance/offsets. Verified result references may be used with actual adopted feature/evidence checks. Without qualified features/references, stop dependencies rather than silently omit features or mix versions.
+Continue obtaining articles with search_literature/fetch_literature and reading genuine project sources. The public interfaces provide no literature or custom candidate-text input. Screen and compare articles/projects locally against the same proposal features, preserving `proposal feature | document/version | quote/location | disclosed/different/unknown | review provenance`. Retain these report sections; do not label local analysis as MCP receipts or mix article/patent originals into proposal facts to bypass limits. Abstract-only work states that scope; missing mentions remain unknown.
 
 ### Synchronous results and recovery
 
-Save tool/full request/actual result_id/proposal-document versions/provenance separately. result_id is not a polling endpoint; read actual download_url for complete JSON when needed. Check state/all judgments/per-object errors/coverage; recommendations are not complete processing. Truncation/missing/unclear status stops dependent conclusions while independent statistics/evidenced chapters may continue.
+Save full requests/receipts, actual result_id, proposal/document versions and provenance. result_id identifies evidence/downloads only, not downstream input or a polling endpoint. Check completed/partial/failed, all judgments, errors and object coverage; read actual download_url for complete JSON when needed. download_error records a separate publishing gap: analysis completion does not establish successful download delivery.
 
-Explicit server timeout does not imply background continuation; client timeout alone does not prove server stop. Preserve completed/uncompleted scope and check evidence/redo targets before retry to avoid full-batch duplication. Keep original receipts/local dispositions/report judgments separate. Failures are not irrelevant or low risk.
+Deployment selects generated language: English in prod_us, Simplified Chinese elsewhere. Preserve originals and fully convert local delivery into the requested language without language input. Source quotations, jurisdictions and search languages remain independent. At least one of text or authorized readable HTTP(S) attachments must be nonempty and express the same proposal, with attachment order/version preserved.
+
+Truncation, missing items, unclear status or timeouts stop dependent conclusions; independent statistics/evidenced chapters may continue. Explicit server stop does not imply background execution; client timeout alone does not prove stop. Preserve completed/uncompleted objects and define redo scope before recovery. Failures are neither irrelevant nor low risk.

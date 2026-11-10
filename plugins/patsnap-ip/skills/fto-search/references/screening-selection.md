@@ -51,8 +51,8 @@ Ask only unresolved scope-changing priority/exclusive, identity or logical quest
 
 ### Two routes
 
-1. **Executable query → documents:** save original Q/N, preserve technical/language expressions, add lawful field clauses, check all OR branches and execute under 4. Save new Q/N, paginate actual documents for 6. Record old/new scope baselines and user basis; never reuse old N.
-2. **Structured/mixed search/existing list → documents:** follow [tool usage](tool-usage.md), resolve actual IDs/PNs/scope/paging/gaps. Pass verified materials to bulk_filter.documents, not a query. Alternative search-entry rules are in tool usage. Use input.filters only for supported fields/values within adopted scope, never copying search filters unchanged. Existing lists stay within their original set unless expansion is requested.
+1. **Executable query → patents list:** save original Q/N, preserve technical/language expressions, add lawful field clauses, check all OR branches and execute under 4. Save new Q/N, paginate actual documents for 6. Record old/new scope baselines and user basis; never reuse old N.
+2. **Structured/mixed search/existing list → patents list:** follow [tool usage](tool-usage.md), resolve actual IDs/PNs/scope/paging/gaps. Pass verified patent UUIDs/publication numbers to bulk_filter.patents, not a query. Alternative search-entry rules are in tool usage. There is no input.filters; apply other conditions in queries or local verification. Existing lists stay within their original set unless expansion is requested.
 
 If conditions cannot be expressed or semantics/logic are unverified, preserve original input and resolve the specific gap; do not guess parameters or switch to freeform summary screening. Push negative conditions only with verified Boolean/missing-value semantics, or filter a fully retrieved set locally from evidence.
 
@@ -92,7 +92,7 @@ All hits from one query still do not prove 100% true recall; this addresses know
 
 New search paths require actual bulk_filter or valid old receipts for the same proposal/scope/query/mode. Save tool, full credential-free request, input version, response, success state, query/window and returned list. Narrative completion or search/semantic ranking cannot replace receipts.
 
-Use explicit instruction/reference and all_claims. Check material retrieval/evidence scope individually; do not assume undeclared IPC/similarity subprocesses. Rescreen saved actual materials with explicit revised criteria and new request versions. User-directed company/module/experience rules may guide rescreening with old/new pools and rationale; field prefilters never replace Screening. Retain remainder for priorities and exclusions for hard scope. IPC, semantic scores, context and unknowns alone do not justify exclusion.
+Use purpose="fto", proposal text/attachments and patents for all-claim Screening. There are no instruction/reference/scope inputs; separately record additional local criteria without claiming backend adoption. Check material retrieval/evidence scope individually; do not assume undeclared IPC/similarity subprocesses. Rescreen saved actual materials with explicit revised criteria and new request versions. User-directed company/module/experience rules may guide rescreening with old/new pools and rationale; field prefilters never replace Screening. Retain remainder for priorities and exclusions for hard scope. IPC, semantic scores, context and unknowns alone do not justify exclusion.
 
 Explicit direct comparison of named patents may enter 7 with “Screening not executed: specified-object comparison.” Generic lists/search results/supplier reports do not automatically qualify. Pure review of existing CC may reuse old results.
 
@@ -156,7 +156,7 @@ Choice schema `fto-cc-choice-3`: catalogue hash, strategy=all/subset, selected_p
 
 The script validates format, all submitted identities, source/result hashes, pointers and selection sets. It cannot authenticate humans, full server-result reading, exclusions, market coverage or legal opinions. Never fabricate actual replies. Reuse real choices and ask only missing fulltext decisions; automated picks are not user choices.
 
-Catalogue/proposal/scope changes create versions and require affected strategy review. Criteria may be reused, but new candidates do not inherit itemwise authorization. Evidence-depth-only changes do not rerun search/Screening. Reuse completed official CC; new description evidence changing interpretation requires row review and opinion history. If backend adoption is needed, submit explicit new documents/instruction and check actual receipts; rerunning alone does not prove adoption.
+Catalogue/proposal/scope changes create versions and require affected strategy review. Criteria may be reused, but new candidates do not inherit itemwise authorization. Evidence-depth-only changes do not rerun search/Screening. Reuse completed official CC; new description evidence changing interpretation requires row review and opinion history. New proposal facts require a verified new text/attachments version. Interpretive opinions and dependent-claim review remain local; documents/instruction cannot write them back, and rerunning alone does not prove adoption.
 
 ## 6. Handoff and delivery
 

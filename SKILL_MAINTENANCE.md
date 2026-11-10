@@ -47,7 +47,7 @@ Keep capabilities, business rules, delivery formats, chapters, fields, template 
 
 ## Tool guidance depth
 
-Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
+Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Maintain current three-tool boundaries in the [public contract](plugins/patsnap-ip/references/analysis-tools.md); use purpose input even when an environment still advertises legacy compatibility, without reverting to old fields. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
 
 Keep three types of guidance:
 

@@ -62,7 +62,7 @@ Required objects: {{SOURCE_AND_WHETHER_IN_ADOPTED_LIST; not official rank and no
 
 Document / adopted text / claims and dependencies: {{GROUP_IDENTITY}}<br>
 Version baseline: {{PUBLISHED_APPLICATION_ORIGINAL_FILING_OR_AMENDMENT_DATE_OR_PENDING}}<br>
-Coverage: {{COMPARED_AND_UNFINISHED_CLAIMS_UNITS; label excerpts as partial verification}}
+Coverage: {{OFFICIAL_CC_INDEPENDENT_CLAIMS_ONLY; separately list local dependent-claim review and unfinished claims/units; label excerpts as partial verification}}
 
 Configuration and interpretation: {{REUSE_CASE_VERSION_ACTUAL_OR_HYPOTHETICAL_FACTS; list disputed adopted/pending interpretations only when relevant}}
 

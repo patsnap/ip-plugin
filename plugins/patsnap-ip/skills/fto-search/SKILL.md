@@ -29,7 +29,7 @@ Default dialogue, reports, labels and templates to English; honor explicit outpu
 Read the input card, extract existing facts, then ask only path-changing questions. Incomplete input may need 3–5 short exchanges; do not force a quota. Company/supply-chain context informs questions, not automatic product facts/exclusive filters. Check runtime parameters/results before calling tools. Handle connection issues under stage 9; do not request credentials inside technical proposals.
 
 1. Lock one product/configuration, activity, jurisdiction and date. Separate independent proposals and mutually exclusive implementations. Unknowns may inform exploration but are neither implementation facts nor absent elements.
-2. Separately establish input/output/search languages and jurisdictions under the [language rules](references/input.md#language-and-jurisdiction-are-independent). `input.language` controls analysis output, not search languages or CN-only scope. Preserve/translate foreign evidence. Include manufacturing and sales/use countries. “Made in China, sold worldwide” cannot become CN only. Before Step 4, resolve actual markets or an explicitly accepted limited stage if global coverage cannot be executed under available capabilities; do not choose a few countries to represent the world. Technical preparation can continue, but do not first finish CN CC while overseas scope is unresolved. Legal-status filters need current interface/evidence support; retain unknowns.
+2. Separately establish input/output/search languages and jurisdictions under the [language rules](references/input.md#language-and-jurisdiction-are-independent). Analysis output language is determined by the deployment environment, not an input.language parameter or search/CN-only scope. Preserve/translate foreign evidence. Include manufacturing and sales/use countries. “Made in China, sold worldwide” cannot become CN only. Before Step 4, resolve actual markets or an explicitly accepted limited stage if global coverage cannot be executed under available capabilities; do not choose a few countries to represent the world. Technical preparation can continue, but do not first finish CN CC while overseas scope is unresolved. Legal-status filters need current interface/evidence support; retain unknowns.
 3. If EP appears, clarify actual countries before Step 4 unless already explicit: which manufacturing/sales/use countries, or EP documents only? Add country search routes under [scope rules](references/screening-selection.md#1-confirm-jurisdictions-while-preparing-technical-input). EP is not all European countries; reuse existing choices.
 4. Choose and record entry, endpoint and optional steps. Distinguish not executed/reused/completed/blocked; partial paths are not all eight steps.
 5. Check required search, screening, CC and text capabilities. Proposal preparation, iteration metrics and report generation are local. Do not start a chain with missing dependencies or claim unexecuted work is verified.
@@ -58,9 +58,9 @@ Every search route may use 5.5 before 6. Reuse field constraints already applied
 
 Save input card, route, step states, adopted files, changes and next action in `case.md`, honoring project directory rules. Local orchestration variables are **not new MCP parameters**:
 
-`T` case ID; `L` tool language (`zh-CN`/`en`); `P` adopted proposal string; `C` confirmed search authorities, recorded separately from countries; `LS` evidence-supported legal-status filter; `CC_selected` frozen internal IDs; `B=10` local batch size; `E=claims/fulltext` optional pre-CC description analysis. Save complete requests, actual result IDs and T associations without passing T as an API parameter.
+`T` case ID; `L` actual environment-selected tool language (not an input parameter); `P` adopted proposal string; `C` confirmed search authorities, recorded separately from countries; `LS` evidence-supported legal-status filter; `CC_selected` frozen internal IDs; `B=10` local batch size; `E=claims/fulltext` optional pre-CC description analysis. Save complete requests, actual result IDs and T associations without passing T as an API parameter.
 
-R2/R6/R7 denote actual results; K is the local keyword table, Q/N adopted query/actual hits. Analysis tools receive `input` and return synchronously. Verify state, coverage and evidence identity before handoff. `documents` are source materials; `reference` is the customer proposal. Show case ID, objective/mode, entry, countries/authorities, gaps, date, languages, image count and known/pending CC/full-text choices at startup.
+R2/R6/R7 denote actual results; K is the local keyword table, Q/N adopted query/actual hits. Analysis tools receive `input` and return synchronously. Verify state, coverage and evidence identity before handoff. `patents` contains actual UUIDs/publication numbers; `text`/`attachments` contain the adopted customer proposal. Do not pass result references or extracted features as downstream inputs. Show case ID, objective/mode, entry, countries/authorities, gaps, date, languages, image count and known/pending CC/full-text choices at startup.
 
 ## Step 1 — Prepare the proposal
 
@@ -71,10 +71,10 @@ Enter for full mode, difficult material or text/image preparation; clear text in
 For a new search with adopted P, prefer actual originals; preserve mappings for prepared text.
 
 ```python
-feature_extract(input={"documents": [{"type": "text", "text": P}], "mode": "search", "scope": "full_text", "language": L})
+feature_extract(input={"purpose": "fto", "text": P})
 ```
 
-Read actual completion state/traceable features; check IDs, quotes and locations without assuming a container path. Follow tool evidence/handoff rules. Check all structures, algorithms, materials, processes and applications actually described. Record missing dimensions without editing the tool array. If coverage is affected, supplement input and redo affected steps or obtain explicit acceptance of the gap. Do not proceed on incomplete/unread results. Preserve original features and gaps → 3. `technical` is for technical decomposition and `claim` for claim limitations; search features are not claim limitations.
+Read actual completion state/traceable features; check IDs, quotes and locations without assuming a container path. Follow tool evidence/handoff rules. Check all structures, algorithms, materials, processes and applications actually described. Record missing dimensions without editing the tool array. If coverage is affected, supplement input and redo affected steps or obtain explicit acceptance of the gap. Do not proceed on incomplete/unread results. Preserve original features and gaps → 3. purpose="fto" extracts actual implementation features from the proposal. The public interface accepts no mode or patent-claim extraction request; search features are not claim limitations.
 
 ## Step 3 — Expand keywords
 
@@ -102,7 +102,7 @@ Enable only by route/request; otherwise record “Not executed; Step 4 reused”
 
 For executable queries/candidate lists with assignee/standard assignee, IPC, authority, legal-status or date conditions, reuse the input card and distinguish “only” from “prioritize.” With no new conditions, proceed to 6 without forced confirmation. Read [field prefilter](references/screening-selection.md#field-prefilter).
 
-Append legal conditions locally to query input, recheck scope under 4, execute and save new Q/N. Structured/semantic/keyword routes use the current schema to retrieve verifiable PNs for the list route. Bind parameters to selected strategies. Boolean is exclusive: no filters/domain/other strategies. For non-`general` domains, call `describe_search_capability` first and use declared domains/fields only. This workflow defaults to `bulk_filter`'s explicit-document branch; alternative search/screening entry conditions are in tool usage. Use material-branch `input.filters` only after checking fields/values and adopted scope; do not confuse search/material filter schemas. Priority grouping retains the remainder and official order; a first grouped window is not complete coverage.
+Append legal conditions locally to query input, recheck scope under 4, execute and save new Q/N. Structured/semantic/keyword routes use the current schema to retrieve verifiable PNs for the list route. Bind parameters to selected strategies. Boolean is exclusive: no filters/domain/other strategies. For non-`general` domains, call `describe_search_capability` first and use declared domains/fields only. This workflow passes verified UUID/publication-number lists in bulk_filter.patents; alternative search-entry conditions are in tool usage. There is no input.filters parameter; apply other conditions in a verified search query or local review and retain unknowns. Priority grouping retains the remainder and official order; a first grouped window is not complete coverage.
 
 Save rule version, original query/pool, field conditions/provenance, hard-limit/priority distinction, adopted Q or PNs, unknowns, window and receipts. Q/N must share a query; old sample metrics do not transfer to new pools. Disclose excluded scope. Rule changes restart affected retrieval/screening, not proposal preparation. Proceed to 6, never directly to CC.
 
@@ -111,12 +111,12 @@ Save rule version, original query/pool, field conditions/provenance, hard-limit/
 Resolve search results or supplied PNs to identity-verified patent materials D, preserving original scope/hits/pagination/unretrieved objects. Read [screening rules](references/screening-selection.md). Local planning window W=1000: if N>W or unknown, adopt an explicit limited review scope or verifiable coverage plan first. A search window is not exhaustive; do not silently launch unlimited shards.
 
 ```python
-bulk_filter(input={"documents": D, "reference": {"type": "text", "text": P}, "instruction": SCREENING_CRITERIA, "scope": "all_claims", "language": L})
+bulk_filter(input={"purpose": "fto", "text": P, "patents": PNs})
 ```
 
-D entries use `{"type":"patent","id":actual_id_or_pn}`. Replace SCREENING_CRITERIA with actual relevance/exclusion/pending rules. Explicit `all_claims` preserves claim-level depth; `abstract` is only for explicitly requested quick exploration with disclosed limits, regardless of the tool's default. Do not set top_k to truncate judgments or create a CC list.
+PNs contains identity-verified UUIDs/publication numbers from D. Put the proposal in text/attachments. purpose="fto" fixes screening to all claims; do not send documents, reference, instruction, scope, filters, features or top_k. Apply additional conditions in search or local evidence review, retaining unknowns. Recommendations do not automatically authorize CC.
 
-Read the complete synchronous response and downloadable results if needed. Verify each submitted identity, judgment and evidence. Material/model failures are not low relevance; separate unprocessed, unknown and evidenced exclusions. The documents branch does not retrieve outside-window objects and has no result polling/pagination endpoint. A response does not mean all objects succeeded.
+Read the complete synchronous response and downloadable results if needed. Verify each submitted identity, judgment and evidence. Material/model failures are not low relevance; separate unprocessed, unknown and evidenced exclusions. The patents list does not retrieve outside-window objects and has no result polling/pagination endpoint. A response does not mean all objects succeeded.
 
 Save all originals and sourced local normalized screening records. Retain relevant/recommended and unknown/pending candidates, explicitly identify evidenced exclusions, and resolve unparsed/failed objects first. After all adopted jurisdictions/groups are covered, form the complete catalogue → 6.5. An empty catalogue ends locally without padding or a no-risk conclusion.
 
@@ -133,12 +133,12 @@ Save `cc-selection.json`, unselected objects/reasons and E. For fulltext, retrie
 Use only strategy-confirmed CC_selected or a list explicitly designated for direct comparison; a generic candidate list does not authorize skipping Screening. Read CC rules, verify scope/window/E/readiness. Preserve frozen order and run serial batches ≤10. An adopted set of 150 means 15 batches, not ten selected patents.
 
 ```python
-claim_chart(input={"documents": D_batch, "reference": {"type": "text", "text": P}, "mode": "claim_coverage", "scope": "all_claims", "language": L})
+claim_chart(input={"purpose": "fto", "text": P, "patents": PN_batch})
 ```
 
-D_batch comes from the validated current batch; patents are documents and the customer proposal is reference, never reversed. Run `validate --batch N` first; fulltext also needs complete batch acquisition/analysis records. Iterate only frozen IDs, reuse completed objects and do not substitute objects/skip failed batches. B=10 is local; respect actual runtime limits. Save each request, actual result identity and objects; do not assume idempotent retries.
+PN_batch contains actual patent UUIDs/publication numbers from the validated current batch; text/attachments contain the customer proposal. Never mix patent originals into proposal facts. Run `validate --batch N` first; fulltext also needs complete batch acquisition/analysis records. Iterate only frozen IDs, reuse completed objects and do not substitute objects/skip failed batches. B=10 is local; respect actual runtime limits. Save each request, actual result identity and objects; do not assume idempotent retries.
 
-Verify completion, object/feature identity, both sides' evidence and scope. Use explicit all_claims rather than auto; limited-claim tasks record narrower scope. Identical/possibly equivalent/uncertain/different are not similarity scores or automatic high/medium/low legal risks. Risk opinions are separately labeled local evidence-based judgments; insufficient material stays pending. Missing/failed objects stop later batches/dependent reports.
+Verify completion, object/feature identity, both sides' evidence and scope. The tool compares independent claims only; scope cannot select all or particular claims. All-claim screening is not all-claim CC. For dependent or particular claims, obtain originals through fetch_patent and separately record local analysis and remaining gaps; do not claim server-side comparison. When all claims or particular dependent claims were requested, independent-claim CC is partial fulfillment: complete sourced local supplemental review or retain partial/pending status. Interface adaptation does not authorize reduced scope. Identical/possibly equivalent/uncertain/different are not similarity scores or automatic high/medium/low legal risks. Risk opinions are separately labeled local evidence-based judgments; insufficient material stays pending. Missing/failed objects stop later batches/dependent reports.
 
 Preserve official originals separately from local review. Obtain complete adopted claims via `fetch_patent`, decompose originals first, then translate every item into output language. No abbreviations, paraphrases or ellipses in place of originals/translations; preserve dependency and moderate FWR granularity. Four columns: claim limitation (original/translation) | interpretive evidence | customer implementation | comparison opinion. Mark application-to-grant differences; post-grant changes need procedural evidence. Expandable notes/full-text provenance are permitted; gaps remain pending.
 
@@ -156,7 +156,7 @@ Reference available feature originals, local terms, actual builder/search receip
 
 Read actual files and verify full list/counts/scope/risk summaries/originals/translations/references; inspect Word pages/tables. Unread files are unverified. If generation fails, retain usable formats and explain gaps, without fake links/report IDs/receipts. Deliver accessible actual files.
 
-Disclose search/prefilter scope and exclusions, screening coverage, all/partial CC strategy and description acquisition/analysis coverage. CC on all Screening candidates does not mean the whole search pool or worldwide risk was assessed. Explain every unfinished object; gaps are never automatically low risk.
+Disclose search/prefilter scope and exclusions, screening coverage, all/partial CC strategy and description acquisition/analysis coverage. Independent-claim CC on all Screening candidates does not mean dependent claims, the whole search pool or worldwide risk were assessed. Explain every unfinished object; gaps are never automatically low risk.
 
 ## Stage 9 — Errors, recovery and reuse
 

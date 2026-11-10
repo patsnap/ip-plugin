@@ -32,7 +32,7 @@ State intended standards and actual verification. Claim reliance on a clause onl
 
 Table: Patent number | Assignee | Filing date | Legal status | Core solution | Difference from project | Infringement risk (chapter 5).
 
-List 3–5 closest key patents where available. Differences concern disclosure; risk comes separately from claim_coverage, status and geography in chapter 5. Each difference cites actual disclosure results/local verification. Include `proposal feature ID/quote | reference/publication date | source quote/location | disclosed/different/pending | basis/limits`. Keep documents independent and separate single-reference from multi-reference reasoning. Risk requires corresponding claims/status; patents not compared in chapter 5 remain pending.
+List 3–5 closest key patents where available. Differences concern disclosure; risk comes separately from purpose="fto" independent-claim coverage, separately recorded local review, status and geography in chapter 5. Each difference cites actual purpose="novelty" disclosure results/local verification. Include `proposal feature ID/quote | reference/publication date | source quote/location | disclosed/different/pending | basis/limits`. Keep documents independent and separate single-reference from multi-reference reasoning. Risk requires corresponding claims/status; patents not compared in chapter 5 remain pending.
 
 ### 3.2 Analogical evidence
 
@@ -58,7 +58,7 @@ Trace to proposal features, actual Screening and individual comparisons. Disclos
 
 ## 5. IP risk identification — preliminary FTO
 
-Use claim_coverage and local review, specifying implementation, markets/date, status, claim version and analyzed scope. Separate tool labels from local risk. Chapter 3 disclosure cannot substitute. Missing actual design/applicable claims/evidence means pending, not forced low risk.
+Use purpose="fto" independent-claim coverage and separately recorded local review, specifying implementation, markets/date, status, claim version and analyzed scope. Distinguish official independent-claim CC, local dependent-claim review and unassessed scope. Separate tool labels from local risk. Chapter 3 disclosure cannot substitute. Missing actual design/applicable claims/evidence means pending, not forced low risk.
 
 5.1 China: high-risk list (number/owner/status/risk/design-around points), medium-risk list and supported overall High/Medium/Low assessment.
 

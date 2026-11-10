@@ -6,14 +6,14 @@
 <table><thead><tr><th scope="col">Step</th><th scope="col">Stage</th><th scope="col">Execution and handoff</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td>Input and scope</td><td>Identify the product, activities, actual countries, search authorities, date and languages; choose the entry path.</td></tr>
 <tr><th scope="row">1 · As needed</th><td>Proposal preparation</td><td>Read local text and images; preserve facts, unknowns and source locations.</td></tr>
-<tr><th scope="row">2</th><td>Technical features</td><td>feature_extract (search mode) → traceable features.</td></tr>
+<tr><th scope="row">2</th><td>Technical features</td><td>feature_extract (purpose=fto) → traceable features.</td></tr>
 <tr><th scope="row">3</th><td>Keyword expansion</td><td>Develop keywords and synonyms locally; preserve feature and terminology sources.</td></tr>
 <tr><th scope="row">4</th><td>Query construction and execution checks</td><td>Build queries using the field guide or build_patent_boolean_query; execute search_patent to retrieve candidates.</td></tr>
 <tr><th scope="row">5 · As needed</th><td>Fixed-sample iteration</td><td>Use search_patent and fetch_patent for evidence; calculate sample coverage and diagnose locally. At most five main query revisions and one supplementary recall pass.</td></tr>
 <tr><th scope="row">5.5 · As needed</th><td>Field prefilter</td><td>Separate hard constraints from priorities; preserve unknowns, the remainder and window boundaries.</td></tr>
 <tr><th scope="row">6</th><td>Patent screening</td><td>bulk_filter processes retrieved candidate material. Read all results and preserve judgments, evidence and unknowns.</td></tr>
 <tr><th scope="row">6.5</th><td>User chooses two strategies</td><td>Resolve all/subset CC scope independently from prior description full-text analysis; reuse existing explicit choices.</td></tr>
-<tr><th scope="row">7</th><td>Batched claim charts</td><td>Retrieve full text with fetch_patent as needed; use claim_chart (claim_coverage, all_claims). Verify locally in batches of 10 and store complete originals, translations and local review separately.</td></tr>
+<tr><th scope="row">7</th><td>Batched claim charts</td><td>Retrieve full text with fetch_patent as needed; use claim_chart (purpose=fto, independent claims only). Verify locally in batches of 10 and store complete originals, translations and local review separately; identify dependent-claim local-review scope.</td></tr>
 <tr><th scope="row">8</th><td>Report delivery</td><td>Generate files locally using the six-part template, reopen and verify them; include the complete adopted list, evidence and gaps.</td></tr>
 <tr><th scope="row">9</th><td>Errors and recovery</td><td>Stop dependent steps on failure, reuse valid results and rerun only nodes affected by changes.</td></tr>
 </tbody></table><aside><strong>Scope and evidence</strong><p>“All” means the complete candidate set returned by this screening run. Ten patents is the local verification batch size. Sample coverage is not true recall; excluded items or missing evidence do not imply low risk. Store local interpretation and generated files separately from original tool results.</p><a href="../SKILL.md">Read the complete execution rules</a></aside></main></body></html>

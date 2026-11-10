@@ -12,7 +12,7 @@ fetch_patent(patent_id=PID, format="json")
 
 Resolve PNs through search to verified internal IDs; do not assume patent_id accepts PN. Defaults include response.bibliography/claims/description. `include=["fulltext"]` is unsupported. Check actual completeness and retain document, language, version, full receipt and provenance. No silent family-text substitution or summary-as-fulltext. Translate locally with provenance while preserving originals.
 
-claim_chart compares patent documents against customer reference in claim_coverage mode with explicit scope/instruction. Fulltext enhancement first acquires/reads/records descriptions locally. If submitting actual text, supply it as the corresponding patent material with verified identity/version/complete claims, never as customer facts in reference. Input capability does not prove full reading or adoption of local interpretation; check evidence/receipts.
+claim_chart uses purpose="fto", patents and proposal text/attachments for independent claims. It accepts no documents, reference, scope or instruction and cannot receive patent originals to override service retrieval. Acquire, read and record description evidence locally first. Dependent-claim and interpretive reviews remain separate local records, never patent text disguised as proposal facts or claimed backend writeback. Verify actual evidence and coverage.
 
 ## Minimum per-patent analysis
 

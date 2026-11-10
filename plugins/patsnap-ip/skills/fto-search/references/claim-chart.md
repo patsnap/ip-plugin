@@ -8,7 +8,7 @@ Bind product configuration, assessed activity, jurisdiction/date, document/claim
 
 State whether the comparison baseline is original filing, published application or an amendment. Align by actual text/dependencies, allowing renumbering, splits/merges and dependent limitations incorporated into independent claims. Do not pair by identical numbers alone. Missing baseline permits bounded CC with differences pending.
 
-Reuse confirmed case facts without per-patent questioning. scope/instruction express claim coverage/comparison requirements; local interpretation/jurisdiction conditions are not automatically adopted server-side. Verify actual evidence/coverage. Hypothetical configurations remain conditional; plans/AI inference are not implementation evidence.
+Reuse confirmed case facts without per-patent questioning. claim_chart uses purpose="fto" for independent claims only, with no scope/instruction inputs. Separately record sourced local review and remaining gaps for dependent/particular claims; local interpretation/jurisdiction conditions are not automatically adopted server-side. Verify actual evidence/coverage. Hypothetical configurations remain conditional; plans/AI inference are not implementation evidence.
 
 ## 2. Decompose originals before translating
 

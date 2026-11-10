@@ -32,7 +32,7 @@ Combine Q's required aggregate dimensions in one field_analysis call within runt
 
 Start research-depth search with limit=20 and supported sort/offset. Continue within runtime limits where relevant evidence remains; change search angles to cover gaps rather than infinite paging. Local matched_total maps actual data.total_hits, page count maps data.returned_count, aggregate total maps source_resolution.matched_count. Missing is not zero and local names are not API parameters.
 
-After retrieval, run bulk_filter then selected claim_chart disclosure under [analysis handoffs](tool-usage.md#novelty-analysis-handoffs). Citation sorting supplements, not replaces, relevance. Save `candidate/version | query/scope | judgment/evidence | retained/evidenced exclusion/unknown/failed | detailed-comparison inclusion and reason`. Abstract-insufficient relationships remain pending; partial-feature relevance may qualify. Read all judgments before choosing 3–5 highlights and keep other relevant indexes/gaps; top_k is not all results.
+After retrieval, run bulk_filter then selected claim_chart purpose="novelty" comparison under [analysis handoffs](tool-usage.md#novelty-analysis-handoffs). Citation sorting supplements, not replaces, relevance. Save `candidate/version | query/scope | judgment/evidence | retained/evidenced exclusion/unknown/failed | detailed-comparison inclusion and reason`. Abstract-insufficient relationships remain pending; partial-feature relevance may qualify. Read all judgments before choosing 3–5 highlights and keep other relevant indexes/gaps; recommendations are not all results; the public request accepts no top_k.
 
 For each document/feature bind quotes/locations/disclosure/differences/unknowns and dates. No cross-document single-disclosure mosaic. FTO status/claims are separately verified.
 
@@ -50,7 +50,7 @@ Standards: verify original/version/effective information from official or suppli
 
 ## 3. Duplication
 
-Search identified client_org patents by assignee plus project terms and articles by organization. Screen against the same proposal features and use disclosure on selected objects, reusing valid same-version earlier results. Article evidence must distinguish fulltext/abstracts; missing text limits conclusions.
+Search identified client_org patents by assignee plus project terms and articles by organization. Use purpose="novelty" bulk_filter/claim_chart for patents, and locally screen/compare articles and project records against the same proposal features with source-text evidence. Reuse valid same-version earlier results. Article evidence must distinguish fulltext/abstracts; missing text limits conclusions.
 
 Technical similarity: High=same core route, Medium=some technical overlap, Low=same field only. Assess duplicate-project risk with specific differences and clearly flag highly similar outputs. Public patents/articles/projects and internal supplied lists have separate coverage; public search is not exhaustive internal review.
 

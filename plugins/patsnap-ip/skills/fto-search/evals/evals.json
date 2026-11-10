@@ -92,7 +92,7 @@
     {
       "id": 9,
       "prompt": "Screening returned 23 patents. Run CC on all of them without prior full-text analysis.",
-      "expected_output": "Reuse both explicit choices. Create serial batches of 10, 10 and 3 from the complete catalog, retaining each item’s status. Do not ask patent by patent or truncate to the first 10. Still require complete claims and necessary interpretive evidence; report all 23. Use claim_chart claim_coverage with batch patents as documents, the client proposal as reference and explicit all_claims. Ten is a local orchestration size, not an API limit.",
+      "expected_output": "Reuse both explicit choices. Create serial batches of 10, 10 and 3 from the complete catalog, retaining every status. Do not ask patent by patent or truncate to ten. Preserve complete originals of adopted claims and necessary interpretive evidence; report all 23. Use claim_chart purpose=fto, actual batch identifiers in patents and client text/attachments. Official CC covers independent claims only. For an all-claims requirement, separately complete sourced dependent-claim local review or retain partial/pending scope; no automatic scope reduction. Ten is a local orchestration size, not an API limit.",
       "files": [],
       "checks": [
         "reuse_explicit_choice",
@@ -103,18 +103,18 @@
     {
       "id": 10,
       "prompt": "I selected a subset and enabled full-text enhancement, but one patent has only an abstract.",
-      "expected_output": "Keep the selected list and full-text strategy. Verify full text with fetch_patent. The abstract-only item remains pending evidence and its batch fails the full-text gate. Independent preparation may continue; do not switch automatically to basic mode. claim_chart may receive materials and instruction, but patent text must not become product facts in reference. Submission alone does not complete evidence analysis.",
+      "expected_output": "Keep the selected list and full-text strategy. Verify full text with fetch_patent. The abstract-only item remains pending evidence and its batch fails the full-text gate. Independent preparation may continue; do not switch automatically to basic mode. claim_chart only accepts purpose=fto, patents and proposal text/attachments, not patent originals or instruction. Record local description interpretation separately, never as product facts. Submission alone does not complete evidence analysis.",
       "files": [],
       "checks": [
         "fulltext_gate",
         "no_silent_downgrade",
-        "separate_reference_and_documents"
+        "separate_proposal_and_patents"
       ]
     },
     {
       "id": 11,
       "prompt": "Search found 1,200 patents. Screen them all and give me CC for the first 10.",
-      "expected_output": "Resolve candidate acquisition coverage first. The explicit-material route cannot use a query/handle as documents. A search-screening entry requires verified scope, limits and complete processed sets; do not silently narrow an oversized scope. Record unavailable items and the actual screened set, read complete judgments and do not substitute top_k for all results. Identify which first 10 and the full-text option; unselected is not low risk.",
+      "expected_output": "Resolve candidate acquisition coverage first. A patents list cannot be replaced by a query/handle. Search-screening entry needs verified scope, limits and complete processed sets; do not silently narrow oversized scope. Record unavailable objects and actual screened candidates. Read every judgment; do not pass top_k or substitute recommendations for all results. Identify which first ten and the full-text option; unselected is not low risk.",
       "checks": [
         "search_before_filter",
         "window_scope",
@@ -141,7 +141,7 @@
     {
       "id": 14,
       "prompt": "To save time, use the client-proposal features from feature extraction directly for claim coverage comparison.",
-      "expected_output": "Search/proposal features are not the patent claims being compared. claim_coverage features must correspond to claims in documents. If needed, use feature_extract claim mode and preserve original text, locations and dependencies; do not invent fields.",
+      "expected_output": "Search/proposal features are not the assessed patent claims. Use purpose=fto so the service internally extracts independent-claim limitations; do not submit features or claim mode. Record extra claim decomposition locally from actual originals with source locations/dependencies, never fabricated fields.",
       "checks": [
         "claim_feature_direction",
         "traceable_features"
@@ -177,7 +177,19 @@
     {
       "id": 18,
       "prompt": "The proposal includes a structural drawing. Can recognized text in the drawing be used directly as original evidence?",
-      "expected_output": "Distinguish original attachment quotations from model image interpretation. Preserve actual sources and versions; do not treat description as quote or invent character offsets. Supplied features must match the receiving schema. Do not fabricate missing fields; use verified evidence or result references only.",
+      "expected_output": "Distinguish attachment originals from model image interpretation. Preserve sources/versions; description is not quote, and character offsets cannot be invented. Do not pass features or result_id collections downstream. Keep the same proposal version and actual patent identities, verify actual downstream features and disclose missing evidence.",
+      "files": []
+    },
+    {
+      "id": 19,
+      "prompt": "The runtime still advertises documents compatibility. Use legacy fields, language=en and instruction to force all claims.",
+      "expected_output": "Use purpose=fto, text/attachments and patents only. Do not mix legacy fields. Official CC covers independent claims, delivery language is converted locally and dependent-claim local review/gaps remain separate. All-claim requests stay partial/pending until required supplemental review is complete.",
+      "files": []
+    },
+    {
+      "id": 20,
+      "prompt": "Feature extraction completed. Pass its result_id or feature array directly to CC; can a failed download count as completed delivery?",
+      "expected_output": "result_id identifies evidence/downloads, never downstream input. Submit the same proposal and real patents, read actual proposal_features and every comparison, and verify identity/evidence. Disclose download_error separately; analysis completion is not downloadable delivery.",
       "files": []
     }
   ]
