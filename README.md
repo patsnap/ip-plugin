@@ -20,7 +20,7 @@ s-search-agent-plugins/
 │       └── skills/
 │           ├── competitor-analysis/                    # 竞对技术与专利 HTML 报告
 │           ├── patent-search-report-reviewer/          # 既有专利报告审核
-│           ├── novelty-search-for-project-approval/    # 立项查新，Markdown + HTML
+│           ├── novelty-search/                    # 技术方案查新，七步流程与 HTML
 │           ├── patent-portfolio-analysis/              # 研发布局，十阶段与13章报告
 │           ├── innovation-mining/                      # 专利挖掘，九类场景与四块十步
 │           └── fto-search/                             # FTO检索、筛选、权项比对与报告
@@ -45,7 +45,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.6.11**。三工具统一使用 purpose/text/attachments，筛选和 CC 传专利来源字段；不再指导旧 documents/reference/mode/scope 等请求。详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO CC 只比较独权；论文、项目资料和额外从权复核保留本地证据路径。发布前分别核对部署、Hub 定义、实际业务和完整下载，插件适配不代表服务已上线或业务已验收。
+当前插件版本 **0.7.0**。技术方案查新包含七步流程和单文件 HTML 报告。特征提取、筛选和权项比对统一使用 purpose/text/attachments，筛选和 CC 传专利来源字段。详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO CC 只比较独权；论文、项目资料和额外从权复核保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
 
 ### competitor-analysis：竞对技术与专利报告
 
@@ -57,13 +57,13 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md)
 
-审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
+审核已有报告的检索策略、入选文献、事实与原文推导，输出质量概览、主要问题和修订建议。复合任务中仅审核实际已形成的报告；不从零执行完整检索，不审核筛选过程。按审核争点调用检索与全文工具，无需单独填写Skill连接配置。
 
-### novelty-search-for-project-approval：项目立项查新
+### novelty-search：技术方案查新
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/novelty-search-for-project-approval/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/novelty-search/SKILL.md)
 
-包含信息确认、专利检索、非专利材料分析、项目查重、Markdown报告和HTML转换六步流程，以及九章报告结构。产业、市场和标准资料结合用户材料和可用网页来源，缺失内容标为待核实。内置本地HTML转换脚本，需要Python与`Markdown>=3.5`；依赖不可用时按技能说明保留MD并本地生成HTML。
+七步技术方案查新：方案总结、特征提取、检索要素、多路召回、候选融合、特征对比、新创性初评与报告导出。使用 `feature_extract`、`search_patent`、`build_patent_boolean_query`、`search_literature` 与 `claim_chart`；本地整理摘要、关键词与有来源的评述，保留三轮渐进布尔检索、默认 Top5 对比、原始响应与证据。当前 MCP 不提供网页检索，保留栏目并标明未执行。交付对话结果和可离线打开的单文件 HTML；脚本仅依赖 Python 3 标准库。
 
 ### patent-portfolio-analysis：研发专利布局
 
@@ -81,7 +81,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/fto-search/SKILL.md)
 
-支持新方案、已有查询、候选名单和既有报告接入，保留范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选专利筛选使用`bulk_filter`，独权覆盖比对使用`claim_chart`；统一提交 purpose/text/attachments 和实际 patents 名单，先搜索取回候选，读取完整分析结果后推进。官方独权比较、从权本地复核与未分析范围分别披露。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
+支持新方案、已有查询、候选名单和既有报告接入，按已有资料和目标执行相应步骤。流程包含范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选专利筛选使用`bulk_filter`，独权覆盖比对使用`claim_chart`；统一提交 purpose/text/attachments 和实际 patents 名单，先搜索取回候选，读取完整分析结果后推进。官方独权比较、从权本地复核与未分析范围分别披露。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
 
 ### 文件职责
 
@@ -89,7 +89,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 - 每个`SKILL.md`说明业务场景、输入、流程、工具选择和交付要求。简短的工具规则直接放入对应步骤；较详细的规则按需放在`references/tool-usage.md`，不要求每个Skill提供独立工具参考文件。完整接口定义以运行时工具声明为准。
 - `references/`保存业务方法和输出规范，`assets/`保存模板，`scripts/`保存本地转换程序。
 - Skill直接使用`SKILL.md`中的`name`，不配置单独的展示名称；`agents/openai.yaml`仅按需保留调用策略，`evals/`保存业务审核用例，不参与正常报告生成。
-- 立项报告转换脚本需要本地Python及`Markdown>=3.5`；依赖不可用时按技能中的文件生成方式处理。
+- 技术方案查新的状态、结果适配、候选融合与 HTML 渲染脚本仅依赖 Python 3 标准库；原始响应与本地报告字段分存。
 
 ### 交付格式
 
@@ -97,7 +97,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 |---|---|
 | `competitor-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
 | `fto-search` | 六部分 Markdown／HTML 审阅稿，按需提供 Word。权项比对主表四列。 |
-| `novelty-search-for-project-approval` | Markdown 和 HTML 双格式，九章、方法说明和检索附录。 |
+| `novelty-search` | 七步对话结果与单文件 HTML，含三轮查询、候选、逐特征证据、初评、建议与能力缺口。 |
 | `patent-portfolio-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
 | `innovation-mining` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
 | `patent-search-report-reviewer` | 默认三段式 Markdown，指定其他文件格式时保持三段结构。 |
@@ -389,7 +389,7 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 
 > 使用 patsnap-ip 插件中的 patent-search-report-reviewer 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
 
-> 使用 novelty-search-for-project-approval，为我提供的研发课题生成立项查新报告及HTML；缺失的市场或标准材料请明确标注。
+> 使用 novelty-search，对我提供的技术方案开展查新，完成三轮布尔检索、候选融合和逐特征对比，并生成 HTML；未执行的检索支路和证据缺口请明确标注。
 
 > 使用 patent-portfolio-analysis，对指定技术主题和企业进行研发专利布局分析，保留十阶段流程和13章报告。
 

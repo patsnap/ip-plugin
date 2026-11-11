@@ -11,7 +11,7 @@
 
 ## 同步分析与可追溯特征
 
-先读[三工具公开调用契约](../../../references/analysis-tools.md)。本流程统一使用 purpose="fto"，方案正文放 text，附件放 attachments；筛选与 CC 的既有候选名单放 patents。方案版本和名单身份逐步冻结，不传结果 ID、特征数组或旧材料对象接力；下游会在服务内部提取特征，同一有效方案可命中共享缓存，但不能据此假定采用了前一步全部特征，仍须核对回执。
+先读[三工具公开调用契约](analysis-tools.md)。本流程统一使用 purpose="fto"，方案正文放 text，附件放 attachments；筛选与 CC 的既有候选名单放 patents。方案版本和名单身份逐步冻结，不传结果 ID、特征数组或旧材料对象接力；下游会在服务内部提取特征，同一有效方案可命中共享缓存，但不能据此假定采用了前一步全部特征，仍须核对回执。
 
 feature_extract 的业务数据在 data.items[].data，包含 subject/features/warnings；每个 feature 保存 feature_id/text/importance/evidence。文本核对 evidence 的 source、quote 和实际定位；图像 description 是模型解释，不是逐字原文。完整下载可含更细证据，按实际字段读取，不补造偏移。特征表、检索术语和本地审阅记录另存。
 

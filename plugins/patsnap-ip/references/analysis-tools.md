@@ -1,6 +1,6 @@
 # 三工具公开调用契约
 
-供 FTO 与立项查新在首次相关调用前读取。运行时 Schema 是调用事实源；本规范只描述当前公开入口。若客户端仍显示旧兼容分支，也统一使用以下 purpose 输入；新结构缺失或实际拒绝时记录环境、定义与回执，停止受影响步骤，不回退旧参数或改用其他身份绕过。服务端是否部署、Hub 定义是否更新、业务及下载是否通过分别验证。
+运行时 Schema 是调用事实源；本规范描述 purpose 输入的公开入口。当前定义不支持所需结构或实际拒绝时，记录环境、定义与回执，停止受影响步骤。工具可用性、业务结果与文件下载分别验证。
 
 ## 输入与用途
 
@@ -10,7 +10,7 @@
 - bulk_filter 额外接受 search 或 patents，恰好二选一。search 是实际 query 及可选 jurisdictions/legal_statuses；patents 是真实 UUID／公开号，或仅含 patent_id／publication_number 之一的对象。
 - claim_chart 额外必填 patents，由服务内部读取专利及提取特征，不要求提前调用 feature_extract。流程需要特征表时仍按业务步骤提取，并核对下游实际采用内容。
 
-禁止提交 documents/reference/mode/scope/language/instruction/extraction_instruction/features/filters/top_k、result_id 或 collection；新旧字段混传也会被新服务拒绝。自定义筛选条件、法域解释和补充意见在检索或本地复核落实，不把控制指令或候选原文塞进方案事实。
+禁止提交 documents/reference/mode/scope/language/instruction/extraction_instruction/features/filters/top_k、result_id 或 collection；仅提交当前入口声明支持的字段。自定义筛选条件、法域解释和补充意见在检索或本地复核落实，不把控制指令或候选原文塞进方案事实。
 
 novelty：筛选按全文技术相关性，对比在专利说明书查找方案特征的公开依据。fto：筛选检查全部权项是否可能覆盖实际方案，CC 仅比较独立权利要求。全部对象、全部筛选权项与全部 CC 权项是不同范围。从权／局部权项、论文和项目材料保留本地有来源的分析与未完成缺口，不能宣称工具已完成不支持的范围。
 
