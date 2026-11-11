@@ -1,15 +1,21 @@
 ---
 name: competitor-analysis
-description: "Analyze a single competitor from core technical strengths through representative patent search and individual patent interpretation to a standalone HTML report. Use when a user provides a company name, optionally with product or technology clues, and requests its most distinctive technical strengths, related patents and a written assessment. Deliver an offline, shareable HTML report with a company introduction, representative patent tables for each technology area, individual technical descriptions, legal status, valuation, jurisdictional coverage, a comparative assessment and a statement of search scope and counting conventions. Triggers include competitor technology and patent reports, company technology strengths, patent research and HTML patent analysis reports."
+description: "Analyze the existing technical strengths, technology routes and patent-portfolio evolution of one company or group, retrieve and interpret representative patents, and deliver an HTML assessment even when HTML is not explicitly requested. Excludes tasks primarily planning our future filing portfolio or designing new technical proposals, novelty/patentability judgments, FTO, office-action responses and multi-company patent-metric comparisons."
 ---
 
 # Competitor technology and patent assessment — HTML report
 
-Turn one company name into a shareable technology/patent assessment. Complete the six-step workflow by default, requesting confirmation only at the specified decision points.
+Turn company and technology clues into a shareable technology/patent assessment. Follow the six-step workflow and its gates for technical-area confirmation and counting checks.
 
 ## Applicability
 
-Use for one company/group's technical strengths, patents organized by technology area, individual explanations of technology relevance, and HTML delivery. Excludes novelty/patentability judgments, FTO infringement analysis, office-action responses and multi-company patent-metric benchmarking.
+**Objective:** Research one company or group’s existing technical strengths, technology routes and portfolio evolution, explaining links between platforms, product improvements and representative patents. Input may be a company name with optional product/technology clues; display and confirm the specific areas at Gate A.
+
+**Deliverables:** Representative patents organized by area, individual interpretations and an integrated HTML assessment. The user need not explicitly request HTML.
+
+**Exclusions:** Tasks primarily planning our future filing portfolio or designing new technical proposals, novelty/patentability judgments, FTO infringement analysis, office-action responses and multi-company patent-metric comparisons.
+
+Decide by the actual research objective when users mention “our R&D” or “portfolio”; researching one company’s existing technologies remains in scope. Separately address additional purchase-value, training or product-benchmarking requests using evidence, without changing the main deliverable or its confirmation requirements.
 
 ## Tools and language
 

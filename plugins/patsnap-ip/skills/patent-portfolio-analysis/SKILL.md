@@ -1,15 +1,21 @@
 ---
 name: patent-portfolio-analysis
-description: "Analyze R&D patent portfolios and generate HTML reports with built-in methods and no external Skill dependencies. Given a technology topic and target company, run a ten-stage SOP covering technical boundaries, search strategy, comprehensive search, competitor analysis, the company patent profile, industry developments, invention mining, design-around, portfolio matrices, patent cluster design and HTML reporting. Includes four complete methods for search strategy, four-block ten-step patent mining, four-strategy design-around and portfolio reporting. Applicable across R&D projects and organizations; deliver clean HTML reports ready for technical review."
+description: "Plan future patent portfolios for a target enterprise or R&D project, combining own coverage and competitive evidence to determine technical directions, patent combinations, filing priorities and target countries, with an HTML report. Use for R&D or annual portfolio planning, coverage diagnosis serving portfolio decisions and technical reviews. The main deliverable is neither interpretation of one competitor’s existing technology nor an independent technical proposal."
 ---
 
 # R&D patent portfolio report — built-in workflow
 
 ## Overview, tools and language
 
-A complete SOP, quality gates, error prevention and output contract for HTML portfolio reports suitable for technical review. No external skill dependency: four methods are bundled. Use available patent/literature tools and disclose missing capabilities. Read [tool usage](references/tool-usage.md) for handoffs/counting/evidence; runtime schemas govern parameters/results. Verify company/product/industry/standards facts from user/available web material, not invented data, abstracts-as-fulltext, samples-as-populations or unread links.
+A complete SOP, quality gates, error prevention and output contract for HTML portfolio reports suitable for technical review. Four methods are provided by references within this directory. Use available patent/literature tools and disclose missing capabilities. Read [tool usage](references/tool-usage.md) for handoffs/counting/evidence; runtime schemas govern parameters/results. Verify company/product/industry/standards facts from user/available web material, not invented data, abstracts-as-fulltext, samples-as-populations or unread links.
 
-Use for pre-R&D portfolio planning, competitive landscape/threat assessment, own-portfolio health, invention/cluster design and technical-review material.
+## Applicability
+
+**Objective:** Plan future portfolios for a target company or R&D project, using own coverage, competitive and industry evidence to determine technical gaps to strengthen, patent combinations, filing priorities and target countries, and deliver portfolio analysis with HTML.
+
+**Scenarios:** New R&D or annual portfolio planning; competitive landscape, threat and own-portfolio health analysis for portfolio decisions; invention mining, design-around, matrices and cluster design within that planning; and technical-review material based on these analyses.
+
+**Exclusions:** Only interpreting one competitor’s existing technology or producing standalone new technical proposals. Competitive research, mining and design-around serve portfolio decisions within this workflow and do not change its main deliverable.
 
 | Input | Requirement/default |
 |---|---|
@@ -19,6 +25,10 @@ Use for pre-R&D portfolio planning, competitive landscape/threat assessment, own
 | Objective | Portfolio advice + technical-review report. |
 | Time | All available data, emphasis on the last ten years. |
 | Geography | Global totals + detailed China analysis. |
+
+Once the technical topic and target company are known, organize requirements and technical boundaries. Do not require users to supply their own patent inventory, technical tree or portfolio matrix. Confirm scope and strategy at P2 before search; record extra monitoring or validation plans separately.
+
+**Confirmation rules:** Confirm P2 boundaries, decomposition, elements, noise, strategy and queries stage by stage under the built-in search method and report template. Apply the built-in mining method to P7 CP-0 and deep-mode key choices. A generic analysis/report request does not confirm these specific contents. Reuse explicit confirmations and applicable continuous authorization with their scope recorded; self-checks do not replace user confirmation, and pending contents are not approved execution inputs.
 
 Default all authored dialogue, reports, templates, headings and chart labels to English; honor explicit output-language requests. Preserve source originals and verbatim user requirements with labeled translations where needed. Search languages, country scope and source identifiers remain independent; English localization does not change China/global scope. Set HTML lang accordingly.
 

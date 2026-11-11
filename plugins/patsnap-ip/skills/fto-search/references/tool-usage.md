@@ -11,7 +11,7 @@ Read before first/relevant calls. Runtime definitions govern complete parameters
 
 ## Synchronous analysis and traceable features
 
-Read the [public three-tool contract](../../../references/analysis-tools.md) first. Use purpose="fto", proposal text/attachments and verified patents lists for screening and CC. Freeze proposal versions and candidate identities. Do not pass result IDs, feature arrays or legacy material objects downstream. The service extracts features internally and may reuse a shared cache for equivalent input; this does not establish that every upstream feature was adopted. Verify the actual response.
+Read the [public three-tool contract](analysis-tools.md) first. Use purpose="fto", proposal text/attachments and verified patents lists for screening and CC. Freeze proposal versions and candidate identities. Do not pass result IDs, feature arrays or legacy material objects downstream. The service extracts features internally and may reuse a shared cache for equivalent input; this does not establish that every upstream feature was adopted. Verify the actual response.
 
 feature_extract business data is data.items[].data={subject,features,warnings}. Preserve feature_id/text/importance/evidence. For text, verify evidence source/quote and actual location; image description is model interpretation, not a verbatim quote. Complete downloads may contain finer evidence: inspect actual fields without inventing offsets. Keep local feature tables, search terms and review records separate.
 

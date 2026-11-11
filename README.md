@@ -20,7 +20,7 @@ s-search-agent-plugins/
 │       └── skills/
 │           ├── competitor-analysis/                    # Competitor technology and patent HTML report
 │           ├── patent-search-report-reviewer/          # Existing patent report review
-│           ├── novelty-search-for-project-approval/    # Project novelty review, Markdown and HTML
+│           ├── novelty-search/    # Technical-proposal novelty search, seven steps and HTML
 │           ├── patent-portfolio-analysis/              # R&D portfolio, ten phases and 13 chapters
 │           ├── innovation-mining/                      # Nine scenarios, four blocks and ten steps
 │           └── fto-search/                             # FTO search, screening, claim charts and reports
@@ -45,16 +45,16 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.6.11**. The three analysis tools use purpose/text/attachments and patent-source fields for Screening and CC; legacy documents/reference/mode/scope requests are no longer instructed. See the [public three-tool contract](plugins/patsnap-ip/references/analysis-tools.md). FTO CC compares independent claims only; article/project evidence and additional dependent-claim review retain local evidence paths. Verify deployment, Hub definitions, actual business behavior and complete downloads separately: plugin adaptation does not establish service rollout or business acceptance.
+Current plugin version: **0.7.0**. Technical-proposal novelty search provides seven steps and a single-file HTML report. Feature extraction, Screening and claim comparison use purpose/text/attachments and patent-source fields where required. See the [public three-tool contract](plugins/patsnap-ip/references/analysis-tools.md). FTO CC compares independent claims only; article/project evidence and additional dependent-claim review retain local evidence paths. Verify tool availability, business results and complete downloads separately.
 
 | Skill | Workflow |
 | --- | --- |
 | [competitor-analysis](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
-| [patent-search-report-reviewer](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
-| [novelty-search-for-project-approval](plugins/patsnap-ip/skills/novelty-search-for-project-approval/SKILL.md) | Six steps: input confirmation, patent search, non-patent analysis, project duplication checks, Markdown report and HTML conversion; nine report chapters. Use user/web materials for industry, market and standards evidence, marking gaps pending verification. The local converter requires Python and `Markdown>=3.5`; otherwise retain Markdown and generate HTML locally as instructed. |
+| [patent-search-report-reviewer](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. For compound requests, review only reports that actually exist. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
+| [novelty-search](plugins/patsnap-ip/skills/novelty-search/SKILL.md) | Seven steps: proposal summary, feature extraction, search elements, multi-route retrieval, candidate fusion, feature comparison, preliminary novelty/inventive-step analysis and HTML export. Use `feature_extract`, `search_patent`, `build_patent_boolean_query`, `search_literature` and `claim_chart`; retain three progressive Boolean rounds, default Top5 comparison, raw responses and evidence. Web search is unavailable in the configured MCP; keep the section and disclose nonexecution. Deliver dialogue results and offline HTML; scripts use only the Python 3 standard library. |
 | [patent-portfolio-analysis](plugins/patsnap-ip/skills/patent-portfolio-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
 | [innovation-mining](plugins/patsnap-ip/skills/innovation-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
-| [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart` with purpose/text/attachments and actual patents lists; retrieve candidates first and read complete analysis results before handoff. Distinguish official independent-claim CC, local dependent-claim review and unassessed scope. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
+| [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports and execute steps appropriate to existing material and the objective. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart` with purpose/text/attachments and actual patents lists; retrieve candidates first and read complete analysis results before handoff. Distinguish official independent-claim CC, local dependent-claim review and unassessed scope. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
 
 ### File responsibilities
 
@@ -63,13 +63,15 @@ Current plugin version: **0.6.11**. The three analysis tools use purpose/text/at
 - `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
 - Skills use the `name` in `SKILL.md` without a separate display name; `agents/openai.yaml` retains invocation policies only where needed. `evals/` contains review cases and is not used for routine report generation.
 
+The novelty workflow’s state, adaptation, fusion and HTML scripts use only the Python 3 standard library; keep raw responses separate from local report fields.
+
 ### Delivery formats
 
 | Skill | Deliverables |
 |---|---|
 | `competitor-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
 | `fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
-| `novelty-search-for-project-approval` | Markdown and HTML with nine chapters, analytical methods and a search appendix. |
+| `novelty-search` | Seven-step dialogue results and single-file HTML, including three rounds of queries, candidates, per-feature evidence, preliminary assessment, suggestions and capability gaps. |
 | `patent-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
 | `innovation-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
 | `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
@@ -321,7 +323,7 @@ Try the six workflows individually:
 
 > Use patent-search-report-reviewer from patsnap-ip to review my patent report, focusing on queries and original cited patent text.
 
-> Use novelty-search-for-project-approval to generate a project novelty review and HTML report for my R&D topic. Explicitly mark missing market or standards materials.
+> Use novelty-search on my technical proposal, complete three Boolean rounds, candidate fusion and per-feature comparison, then generate HTML. Disclose unexecuted routes and evidence gaps.
 
 > Use patent-portfolio-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
 

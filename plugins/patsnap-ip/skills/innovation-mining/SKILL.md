@@ -1,11 +1,17 @@
 ---
 name: innovation-mining
-description: "A patent mining workflow for enterprise R&D engineers. Given a technical field and mining objective, use confirmation cards and staged progression through a four-block, ten-step patent mining workflow to generate structured reports. Support quick and deep modes, combine patent, literature and analysis tools with user-provided materials, and cover nine patent mining scenarios."
+description: "Identify and refine patentable ideas from R&D problems, technical fields, existing proposals or invention disclosures, using patent and literature evidence to produce technical proposals, difference comparisons and validation suggestions. Use for patent mining and proposal-oriented design reviews, surrounding strategies and design-around. Excludes disclosure-only judgments, competitor-technology interpretation alone and tasks primarily planning enterprise filing portfolios. Supports quick and deep modes."
 ---
 
 # Patent mining
 
-For enterprise R&D engineers: turn a technical domain and mining objective into a structured report through confirmation cards and a staged four-block, ten-step workflow.
+## Applicability
+
+**Objective:** Identify, select and refine patentable ideas from R&D problems, technical fields, existing proposals, invention disclosures or R&D notes. Deliver technical proposals, difference comparisons and validation suggestions. Includes reviewing existing proposals to decide which improvements to retain, refine or validate.
+
+**Scenarios:** R&D projects, idea expansion, technical standards, technical improvement, portfolio supplementation, surrounding competitor patents, design-around, cross-domain transfer and capturing technical gaps. Apply the scenario-classification rules. Support quick/deep modes with confirmation cards for scope and key choices, following four blocks and ten steps.
+
+**Exclusions:** Only deciding whether a proposal has been disclosed, only interpreting existing competitor technology, or primarily delivering enterprise filing portfolios and country plans. Benchmarking, portfolio supplementation and design-around may motivate mining, but the main deliverable remains discussable technical proposals, without guaranteeing grant or replacing professional drafting.
 
 ## Tools
 

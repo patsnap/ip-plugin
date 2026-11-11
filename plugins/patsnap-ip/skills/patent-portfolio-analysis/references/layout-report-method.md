@@ -1,6 +1,6 @@
 # Built-in portfolio analysis/report method — P1, P9, P10
 
-No external skill is required. Ask users for boundaries and voluntarily supplied internal context, not the clusters, competitive maps, hotspots or matrices that this workflow must produce. A brief is a search boundary, not conclusion evidence; generate evidence through retrieval, processing, clustering, comparison and strategy.
+Ask users for boundaries and voluntarily supplied internal context, not the clusters, competitive maps, hotspots or matrices that this workflow must produce. A brief is a search boundary, not conclusion evidence; generate evidence through retrieval, processing, clustering, comparison and strategy.
 
 ## Inputs and one canonical scope record
 

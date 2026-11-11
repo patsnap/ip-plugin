@@ -1,6 +1,6 @@
 # Built-in high-risk design-around and surrounding strategy — P8
 
-No external skill is required. Use the specialized three-block/ten-step underlying approach alongside mining-method.md's four-block/ten-step process. Match scenarios, prefer TRIZ/patent maps, consider novelty/inventive step/industrial applicability, and deliver structured actionable work for engineers/IP staff.
+Use the specialized three-block/ten-step underlying approach alongside mining-method.md's four-block/ten-step process. Match scenarios, prefer TRIZ/patent maps, consider novelty/inventive step/industrial applicability, and deliver structured actionable work for engineers/IP staff.
 
 ## Risk matrix
 

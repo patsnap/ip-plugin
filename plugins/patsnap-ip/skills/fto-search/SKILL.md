@@ -1,11 +1,21 @@
 ---
 name: fto-search
-description: Conduct traceable FTO searches, Screening, Claim Chart analysis, report generation, or reviews of existing reports. Use when users ask about FTO, patent infringement risk, freedom to operate, searches before design-around, or supply-chain FTO reviews, or provide technical proposals, queries, candidate patents, claim charts, or existing reports for continued analysis. Confirm actual countries and search languages. Not for patent statistics alone, single-patent summaries, or final legal opinions.
+description: "Conduct FTO searches, preliminary patent-risk filtering, Screening, claim comparisons and reports for products or technical proposals, including reviews of existing FTO reports. Use for freedom to operate, infringement risk, searches before design-around and supply-chain FTO reviews; continue from queries, candidate patents or existing claim charts. Excludes single-patent summaries, statistics alone and final legal opinions."
 metadata:
   version: "3.0.0"
 ---
 
 # FTO search and analysis
+
+## Applicability
+
+**Objective:** Search, preliminarily filter patent risks, screen, compare claims, report or review existing reports for product/proposal freedom to operate, infringement risk, pre-design-around searches and supply-chain FTO reviews.
+
+**Entry material:** Technical proposals, executable queries, candidate lists, specified patents, existing claim charts or reports. Choose steps using the Stage 0 entry table. Exploration and single-step outputs do not establish completion of a full FTO.
+
+**Report-review boundary:** Reviewing existing facts, logic and citations does not automatically authorize a new search. For independent FTO analysis, additional candidates or product reanalysis, enter the relevant analytical steps.
+
+**Exclusions:** Single-patent summaries, statistics alone and final legal opinions. The selected task still requires the relevant inputs, jurisdictions, evidence and human choices.
 
 **Delivery chain:** confirm countries/search languages → search → optional Step 5.5 field prefilter → Screening → Step 6.5 user choice of all/some candidates and full-description analysis → optional full-description review → batched CC → report. Step 5.5 is optional orchestration; 6.5 is a separate interaction. The user determines total CC scope. Ten per batch is a local verification convention, not a declared tool limit. “All” means the complete returned Screening catalogue, not all search hits. Unselected objects remain unanalyzed, not low-risk or excluded.
 
@@ -26,7 +36,7 @@ Default dialogue, reports, labels and templates to English; honor explicit outpu
 
 ## Stage 0 — Input and entry path
 
-Read the input card, extract existing facts, then ask only path-changing questions. Incomplete input may need 3–5 short exchanges; do not force a quota. Company/supply-chain context informs questions, not automatic product facts/exclusive filters. Check runtime parameters/results before calling tools. Handle connection issues under stage 9; do not request credentials inside technical proposals.
+Read the input card and actually accessible proposals/attachments, extract existing facts, then ask only path-changing questions. Incomplete input may need 3–5 short exchanges; do not force a quota. Company/supply-chain context informs questions, not automatic product facts/exclusive filters. Check runtime parameters/results before calling tools. Handle connection issues under stage 9; do not request credentials inside technical proposals.
 
 1. Lock one product/configuration, activity, jurisdiction and date. Separate independent proposals and mutually exclusive implementations. Unknowns may inform exploration but are neither implementation facts nor absent elements.
 2. Separately establish input/output/search languages and jurisdictions under the [language rules](references/input.md#language-and-jurisdiction-are-independent). Analysis output language is determined by the deployment environment, not an input.language parameter or search/CN-only scope. Preserve/translate foreign evidence. Include manufacturing and sales/use countries. “Made in China, sold worldwide” cannot become CN only. Before Step 4, resolve actual markets or an explicitly accepted limited stage if global coverage cannot be executed under available capabilities; do not choose a few countries to represent the world. Technical preparation can continue, but do not first finish CN CC while overseas scope is unresolved. Legal-status filters need current interface/evidence support; retain unknowns.

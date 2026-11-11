@@ -1,6 +1,6 @@
 ---
 name: patent-search-report-reviewer
-description: "Review patent search, novelty, novelty and inventive-step, freedom-to-operate (FTO), evidence-of-use (EoU) and invalidity search reports for IP reviewers. Use search and source-text verification to assess terminology coverage, queries and technical logic, check selected references and facts against source texts, and deliver structured written review comments. Use when users request report review, quality checks or acceptance review, or an audit of existing search terms, queries and their derivation. Excludes screening-process review, full searches from scratch and legal opinions in place of counsel."
+description: "Review existing patent search, novelty/inventive-step, FTO, EoU and invalidity reports, or existing term lists, queries and derivations. Check strategy, selected documents, facts and source support, delivering written comments. Use for review, quality checks, acceptance and focused fact checks. Excludes screening-process review, searches/report generation from scratch and final legal opinions."
 metadata:
   version: "1.0.0"
   edition: "fusion-mcp"
@@ -12,7 +12,17 @@ Help IP reviewers decide whether a report supports its intended decision and wha
 
 Default dialogue and review opinions to English. An explicit output-language request takes precedence. Preserve original evidence and locations, with translations as needed. Determine search languages and jurisdictions independently.
 
+## Applicability
+
+**Objective:** Review, quality-check or accept existing patent search, novelty/inventive-step, FTO, EoU or invalidity reports. Also review existing term lists, queries and their derivations, or specific analytical material separately.
+
+**Review and deliverables:** Check search strategy, selected documents, basic facts and source support within the agreed scope, delivering structured written comments. Support full reviews, focused reviews and fact checks using criteria for the report purpose.
+
+**Exclusions:** Full search or report generation from scratch, screening-process assessment and final legal opinions. For “generate then review” requests, review only material that actually exists; apply the contract below for required input and bounded reviews.
+
 ## 1. Establish the review contract
+
+The review object must be an actually readable report, term list, query or analytical material. Report generation in a “search, generate, then review” request is outside this workflow. Read and verify an existing draft directly; without reviewable material, identify required input and keep review pending, rather than generating a draft or running generic searches. Opinions must follow actual claims and sources; entering the workflow does not mean the review is complete.
 
 Read the report, commission and existing material to determine report type/intended decision, technical object/configuration/version, jurisdictions/key dates/languages, existing features/terms/queries/selected references/analysis scope, and whether the user wants a full review, focused review or fact check.
 

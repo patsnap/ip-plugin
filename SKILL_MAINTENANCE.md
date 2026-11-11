@@ -13,7 +13,7 @@ This guide is for maintainers of the repository’s plugin skills. See [README](
 
 Skills live in `plugins/<plugin-name>/skills/<skill-name>/`. The directory and `SKILL.md` name must match, using lowercase letters, digits and hyphens.
 
-Prefer names describing business capabilities and explain responsibilities through concrete execution steps.
+Prefer names describing business capabilities and explain responsibilities through concrete execution steps. Each skill is self-contained: its business steps, runtime references, templates and scripts live in its own directory. Its instructions and cases neither name another skill nor require delegation to or loading another skill. Describe compound-task steps and boundaries within the same workflow.
 
 | File/directory | Responsibility | Retention rule |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Keep capabilities, business rules, delivery formats, chapters, fields, template 
 
 ## Tool guidance depth
 
-Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Maintain current three-tool boundaries in the [public contract](plugins/patsnap-ip/references/analysis-tools.md); use purpose input even when an environment still advertises legacy compatibility, without reverting to old fields. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
+Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Maintain current three-tool boundaries in the [public contract](plugins/patsnap-ip/references/analysis-tools.md). Keep runtime rules in each skill’s own references and synchronize embedded copies when the contract changes; execution must not depend on shared files outside that skill directory. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
 
 Keep three types of guidance:
 
@@ -79,6 +79,12 @@ Before deleting files, check Markdown links, prose paths, script dependencies, t
 When renaming/deleting a skill, update README structure, descriptions, verification examples and other references. Directory-based discovery does not require a separate per-skill registry.
 
 Document current capabilities, usage and maintenance rules. Keep change histories, test execution logs and temporary troubleshooting notes in version control or task records.
+
+## Confirmation points and evaluation
+
+User confirmation, human selection and professional review are business steps. Do not remove, move or replace them with agent self-checks to improve automated test pass rates, increase tool calls or finish in one turn. Changing these points requires an explicit business requirement.
+
+Evaluate routing, awaiting confirmation, awaiting material, tool execution and final delivery separately. Waiting at a required user checkpoint after selecting the correct workflow is a valid stage result; lack of tool calls at that point is not itself failure. Tests of later tool calls must provide actual applicable prior confirmation or multiple turns. Do not fabricate approval, treat a general request as approval of every checkpoint, or treat silence/timeouts as consent. Record quotas, tool faults and business waiting separately.
 
 ## Checks after changes
 

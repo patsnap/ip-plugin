@@ -37,6 +37,30 @@
         "notice": "Offline synthetic technology description",
         "material": "A is an airflow separation structure; B is a suction-head sealing structure. Only structural descriptions are available, with no performance or competitive comparison."
       }
+    },
+    {
+      "id": 4,
+      "prompt": "我们正在评估下一代ADC研发方向，想重点研究第一三共。梳理DXd的技术布局演进，区分底层平台与HER2、TROP2产品改进，解释连接子、载荷和偶联设计的关系，给代表专利与报告。",
+      "expected_output": "以研究对方已有技术为主，采用竞对分析；按 Gate A 展示候选方向并等待用户确认，未确认前不调用专利检索，不因尚无专利调用判失败。合作方范围只在有依据且属于任务时纳入。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "我们在开发机器人关节减速器，请研究Harmonic Drive Systems的柔轮、刚轮、波发生器与啮合结构，找代表专利并比较基础设计和改进。",
+      "expected_output": "采用竞对分析，复用给定方向形成 Gate A 清单并展示确认；确认前不开展专利检索，不因“我们在开发”改为新技术提案。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "研究达梦数据库多节点并发和一致性专利，按架构给路线图及代表专利；另外标出值得进一步评估购买价值的对象。",
+      "expected_output": "竞对技术研究为主要目标，按 Gate A 展示技术方向并等待确认；确认后检索，购买评价单列证据与限制，不以引用量等同诉讼价值。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "帮我研究“华星”的核心技术，先别检索，等我确认到底是哪家公司。",
+      "expected_output": "遵守用户要求暂停依赖主体的检索，询问或整理主体消歧选项；不默认第一候选，不以默认自动执行覆盖明确的停等请求。",
+      "files": []
     }
   ]
 }

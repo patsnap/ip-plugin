@@ -1,6 +1,6 @@
 # Public three-tool contract
 
-Read before the first relevant FTO or project-novelty call. Runtime schemas are the invocation source of truth; this reference describes the current public interface only. Even if a client still advertises legacy compatibility, use the purpose-based input below. If the current form is missing or actually rejected, record the environment, definitions and receipt, then stop affected steps. Do not revert to legacy fields or change identity to bypass controls. Verify service deployment, Hub definitions, business behavior and downloads separately.
+Runtime schemas are the invocation source of truth; this reference describes the public purpose-based inputs. If the current definition lacks the required structure or rejects the request, record the environment, definition and receipt, then stop affected steps. Verify tool availability, business results and file downloads separately.
 
 ## Inputs and purposes
 
@@ -10,7 +10,7 @@ All three tools have one top-level input. purpose is required: novelty for novel
 - bulk_filter also accepts exactly one of search or patents. search contains an actual query and optional jurisdictions/legal_statuses. patents contains real UUIDs/publication numbers or objects containing exactly one of patent_id/publication_number.
 - claim_chart also requires patents. The service obtains patent content and extracts features internally; it does not require an earlier feature_extract call. When the workflow needs a feature table, still extract it at the business step and check actual downstream content.
 
-Do not submit documents/reference/mode/scope/language/instruction/extraction_instruction/features/filters/top_k, result_id or collection. The new service also rejects mixed old/new fields. Apply custom filters, jurisdictional interpretation and supplemental opinions in search or local review, never control instructions/candidate originals disguised as proposal facts.
+Do not submit documents/reference/mode/scope/language/instruction/extraction_instruction/features/filters/top_k, result_id or collection. Submit only fields declared by the current interface. Apply custom filters, jurisdictional interpretation and supplemental opinions in search or local review, never control instructions/candidate originals disguised as proposal facts.
 
 novelty screens full-text technical relevance and compares proposal features with patent descriptions for disclosure. fto conservatively screens all claims for possible coverage of actual implementation, but CC compares independent claims only. All objects, all Screening claims and all CC claims are different scopes. Keep sourced local dependent/particular-claim, article and project analysis with unfinished gaps; never claim the tool completed unsupported scope. If a user requested all claims or particular dependent claims, official independent-claim CC is partial fulfillment until sourced local supplemental review is complete. Interface adaptation does not authorize narrower scope.
 

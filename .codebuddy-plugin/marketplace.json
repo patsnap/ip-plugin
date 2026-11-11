@@ -7,7 +7,7 @@
     {
       "name": "patsnap-ip",
       "source": "./plugins/patsnap-ip",
-      "description": "For R&D and intellectual property teams, combines PatSnap patent search, scientific literature, and analysis tools with workflows for project novelty searches, competitor patent analysis, R&D patent planning, patent mining, FTO search and analysis, and report review."
+      "description": "For R&D and intellectual property teams, combines PatSnap patent search, scientific literature, and analysis tools with workflows for technical-proposal novelty searches, competitor patent analysis, R&D patent planning, patent mining, FTO search and analysis, and report review."
     }
   ]
 }

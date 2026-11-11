@@ -1,6 +1,6 @@
 # Built-in invention mining — P7
 
-No external skill is required. Combine technical understanding and patent reasoning for R&D/technical/IP staff. Address recognition, articulation, protection, direction, portfolio and competition bottlenecks. Do not replace technical innovation, professional claim drafting or guarantee grant.
+Combine technical understanding and patent reasoning for R&D/technical/IP staff. Address recognition, articulation, protection, direction, portfolio and competition bottlenecks. Do not replace technical innovation, professional claim drafting or guarantee grant.
 
 ## Principles and prohibitions
 
