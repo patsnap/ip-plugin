@@ -23,7 +23,8 @@ s-search-agent-plugins/
 │           ├── novelty-search/    # Technical-proposal novelty search, seven steps and HTML
 │           ├── patent-portfolio-analysis/              # R&D portfolio, ten phases and 13 chapters
 │           ├── innovation-mining/                      # Nine scenarios, four blocks and ten steps
-│           └── fto-search/                             # FTO search, screening, claim charts and reports
+│           ├── fto-search/                             # FTO search, screening, claim charts and reports
+│           └── eou-investigation/                     # Evidence-of-use investigation and evidence matrix
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
 └── README.md
@@ -45,7 +46,7 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.7.0**. Technical-proposal novelty search provides seven steps and a single-file HTML report. Feature extraction, Screening and claim comparison use purpose/text/attachments and patent-source fields where required. See the [public three-tool contract](plugins/patsnap-ip/references/analysis-tools.md). FTO CC compares independent claims only; article/project evidence and additional dependent-claim review retain local evidence paths. Verify tool availability, business results and complete downloads separately.
+Current plugin version: **0.8.0**. Technical-proposal novelty search provides seven steps and a single-file HTML report. Feature extraction, Screening and claim comparison use purpose/text/attachments and patent-source fields where required. See the [public three-tool contract](plugins/patsnap-ip/references/analysis-tools.md). FTO CC compares independent claims only; article/project evidence and additional dependent-claim review retain local evidence paths. Verify tool availability, business results and complete downloads separately.
 
 | Skill | Workflow |
 | --- | --- |
@@ -55,6 +56,7 @@ Current plugin version: **0.7.0**. Technical-proposal novelty search provides se
 | [patent-portfolio-analysis](plugins/patsnap-ip/skills/patent-portfolio-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
 | [innovation-mining](plugins/patsnap-ip/skills/innovation-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
 | [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports and execute steps appropriate to existing material and the objective. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart` with purpose/text/attachments and actual patents lists; retrieve candidates first and read complete analysis results before handoff. Distinguish official independent-claim CC, local dependent-claim review and unassessed scope. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
+| [eou-investigation](plugins/patsnap-ip/skills/eou-investigation/SKILL.md) | Investigate potential evidence of use in specific third-party products starting from your own patents. Use the MCP for company and assignee identification, patent search, portfolio analysis, and claim review. After confirming the company scope, patent portfolio, and claim points, use the host’s web search and reading capabilities to gather model-specific evidence. Confirm which leads to retain and produce an HTML evidence matrix with sources and open questions. |
 
 ### File responsibilities
 
@@ -71,6 +73,7 @@ The novelty workflow’s state, adaptation, fusion and HTML scripts use only the
 |---|---|
 | `competitor-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
 | `fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
+| `eou-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
 | `novelty-search` | Seven-step dialogue results and single-file HTML, including three rounds of queries, candidates, per-feature evidence, preliminary assessment, suggestions and capability gaps. |
 | `patent-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
 | `innovation-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
@@ -314,10 +317,10 @@ The Claude commands match this guide’s user scope; use the actual scope for ot
 ## Verification
 
 1. Confirm `patsnap-ip` is installed/enabled and its version matches `plugin.json`. Marketplace installations should show `patsnap-plugins` as the source.
-2. Start a new chat and verify discovery of all six skills and loading of this plugin’s MCP tools.
+2. Start a new chat and verify discovery of all seven skills and loading of this plugin’s MCP tools.
 3. If the same MCP was configured separately, check actual tool attribution; an existing connection’s success does not prove the plugin connection loaded.
 
-Try the six workflows individually:
+Try the seven workflows individually:
 
 > Use competitor-analysis from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
 
@@ -330,6 +333,8 @@ Try the six workflows individually:
 > Use innovation-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
 
 > Use fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
+
+> Use eou-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
 
 Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
 
