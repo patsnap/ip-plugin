@@ -23,7 +23,8 @@ s-search-agent-plugins/
 │           ├── novelty-search/                    # 技术方案查新，七步流程与 HTML
 │           ├── patent-portfolio-analysis/              # 研发布局，十阶段与13章报告
 │           ├── innovation-mining/                      # 专利挖掘，九类场景与四块十步
-│           └── fto-search/                             # FTO检索、筛选、权项比对与报告
+│           ├── fto-search/                             # FTO检索、筛选、权项比对与报告
+│           └── eou-investigation/                     # EoU 侵权线索调查与证据矩阵
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
@@ -45,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.7.0**。技术方案查新包含七步流程和单文件 HTML 报告。特征提取、筛选和权项比对统一使用 purpose/text/attachments，筛选和 CC 传专利来源字段。详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO CC 只比较独权；论文、项目资料和额外从权复核保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
+当前插件版本 **0.8.0**。技术方案查新包含七步流程和单文件 HTML 报告。特征提取、筛选和权项比对统一使用 purpose/text/attachments，筛选和 CC 传专利来源字段。详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO CC 只比较独权；论文、项目资料和额外从权复核保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
 
 ### competitor-analysis：竞对技术与专利报告
 
@@ -83,6 +84,12 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 支持新方案、已有查询、候选名单和既有报告接入，按已有资料和目标执行相应步骤。流程包含范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选专利筛选使用`bulk_filter`，独权覆盖比对使用`claim_chart`；统一提交 purpose/text/attachments 和实际 patents 名单，先搜索取回候选，读取完整分析结果后推进。官方独权比较、从权本地复核与未分析范围分别披露。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
 
+### eou-investigation：EoU 侵权线索调查
+
+文件：[SKILL.md](plugins/patsnap-ip/skills/eou-investigation/SKILL.md)
+
+以自家专利为起点，调查第三方具体产品的潜在侵权线索。通过 MCP 核验公司与申请人身份、检索专利、分析布局和阅读权利要求，按需核查法律状态、权属及相关文献。确认公司范围、专利组合和核心保护点后，使用宿主的网页搜索与读取能力查找产品官网、手册等型号级证据。确认保留线索后，生成可独立打开的 HTML 报告，逐项呈现证据依据、实际读取范围和待核条件。
+
 ### 文件职责
 
 - 根目录 `plugin.json` 使用 Agent Plugins 1.0 格式，自动发现 `skills/` 和 `mcp.json`。三份客户端兼容清单分别声明 `./skills/` 及 `./.mcp.json`，共享相同的技能和服务配置；清单放在各自隐藏目录中。
@@ -96,6 +103,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 | Skill | 交付产物 |
 |---|---|
 | `competitor-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
+| `eou-investigation` | 可独立打开的 HTML，含产品型号与核心保护点的证据矩阵、逐格依据和待核条件。 |
 | `fto-search` | 六部分 Markdown／HTML 审阅稿，按需提供 Word。权项比对主表四列。 |
 | `novelty-search` | 七步对话结果与单文件 HTML，含三轮查询、候选、逐特征证据、初评、建议与能力缺口。 |
 | `patent-portfolio-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
@@ -378,12 +386,12 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 ### 安装与能力加载
 
 1. 在插件管理中确认 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-plugins`。
-2. 新建对话，确认上述六个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
+2. 新建对话，确认上述七个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
 3. 如果此前已单独配置过同一 MCP，检查实际调用的工具来源，避免把原有连接的成功误认为插件中的 MCP 已加载。
 
 ### MCP 与 Skill 联动
 
-分别验证六个流程：
+分别验证七个流程：
 
 > 使用 patsnap-ip 插件中的 competitor-analysis 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
 
@@ -396,6 +404,8 @@ Claude Code 命令对应本文的用户安装范围；其他范围应使用实�
 > 使用 innovation-mining，按快速模式挖掘我提供的技术方案，先输出CP-0确认卡，确认后推进四块十步。
 
 > 使用 fto-search，对我提供的技术方案进行FTO检索与分析，落实实际国家与检索语言，筛选后确认CC范围和全文策略，再分批比对并生成报告。
+
+> 使用 eou-investigation，从我方公司及自有专利出发调查指定第三方产品。依次确认公司范围、专利组合、核心保护点和保留线索，交付含型号、逐格证据及待核条件的 HTML。
 
 检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
 
