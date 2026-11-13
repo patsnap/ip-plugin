@@ -22,17 +22,19 @@ class SelectionTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="fto-selection-test-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        # This arbitrary fixture shape is NOT a claimed bulk_filter schema.
+        # This arbitrary fixture shape is NOT a claimed service output schema.
         self.source = self.root / "synthetic-result.json"
         self.write(self.source, {"fixture_rows": [{"identity": f"p{i}", "evidence": "synthetic"} for i in range(25)]})
         self.receipt = {
-            "schema_version": "fto-screening-evidence-1", "results_complete": True,
+            "schema_version": "fto-screening-evidence-2", "results_complete": True,
             "sources": [select.file_record(self.source)[0]],
-            "submitted_patent_ids": [f"p{i}" for i in range(25)],
+            "submitted_pns": [f"CN{i:08}B" for i in range(25)],
+            "identity_remaps": [],
+            "unresolved_pns": [],
+            "nonreturned_pns": [f"CN{i:08}B" for i in range(2)],
             "records": [{"patent_id": f"p{i}", "pn": f"CN{i:08}B",
-                         "decision": "excluded" if i < 2 else "unknown" if i == 2 else "retained",
                          "evidence_refs": [{"source_index": 1, "pointer": f"/fixture_rows/{i}"}]}
-                        for i in range(25)]}
+                        for i in range(2, 25)]}
         self.normalized = self.root / "screening.json"
         self.write(self.normalized, self.receipt)
         self.catalog = select.prepare_catalog([self.normalized], "SYNTHETIC", "v1", "Test only")
@@ -50,11 +52,11 @@ class SelectionTests(unittest.TestCase):
         self.write(self.choice_path, self.choice)
         return select.confirm_selection(self.catalog, self.choice_path, self.action)
 
-    def test_retained_unknown_and_original_positions(self):
+    def test_returned_candidates_and_original_positions(self):
         self.assertEqual(self.catalog["candidate_count"], 23)
         row = self.catalog["candidates"][0]
-        self.assertEqual(row["screening_decision"], "unknown")
-        self.assertEqual(row["origins"][0]["screening_position"], 3)
+        self.assertEqual(row["screening_decision"], "returned_candidate")
+        self.assertEqual(row["origins"][0]["screening_position"], 1)
 
     def test_all_batches_and_validate(self):
         selection = self.selection()
@@ -70,7 +72,7 @@ class SelectionTests(unittest.TestCase):
 
     def test_failure_and_incomplete_results_block(self):
         for mutate in [lambda r: r.update(results_complete=False),
-                       lambda r: r["records"][2].update(decision="failed"),
+                       lambda r: r["nonreturned_pns"].pop(),
                        lambda r: r["records"].pop(),
                        lambda r: r["records"].append(copy.deepcopy(r["records"][0])),
                        lambda r: r["records"][0].update(evidence_refs=[])]:
@@ -90,6 +92,19 @@ class SelectionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     select.screening_items(receipt)
         self.assertEqual(select.evidence_value({"a/b": {"~": "quote"}}, "/a~1b/~0"), "quote")
+
+    def test_verified_publication_to_grant_remap(self):
+        receipt = copy.deepcopy(self.receipt)
+        row = receipt["records"][0]
+        original = row["pn"]
+        granted = original[:-1] + "U"
+        row["pn"] = granted
+        receipt["identity_remaps"] = [{"input_pn": original, "returned_pn": granted,
+                                       "reason": "synthetic verified application identity"}]
+        self.assertEqual(select.screening_items(receipt)[0]["pn"], granted)
+        receipt["identity_remaps"] = []
+        with self.assertRaises(ValueError):
+            select.screening_items(receipt)
 
     def test_raw_service_shape_not_guessed(self):
         for value in [[], {"result": [{"patent_id": "p2", "pn": "CN2B"}]}, {"results": [], "unresolved_pns": []}]:

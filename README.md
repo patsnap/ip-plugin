@@ -46,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.8.0**。技术方案查新包含七步流程和单文件 HTML 报告。特征提取、筛选和权项比对统一使用 purpose/text/attachments，筛选和 CC 传专利来源字段。详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO CC 只比较独权；论文、项目资料和额外从权复核保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
+当前插件版本 **0.8.0**。技术方案查新包含七步流程和单文件 HTML 报告。特征提取、筛选和权项比对遵循运行时 MCP 协议；详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO 以 Tool 实际分析范围为准，未覆盖权项另做有来源的本地复核并披露缺口；论文、项目资料和其他补充证据保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
 
 ### competitor-analysis：竞对技术与专利报告
 
@@ -82,7 +82,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 文件：[SKILL.md](plugins/patsnap-ip/skills/fto-search/SKILL.md)
 
-支持新方案、已有查询、候选名单和既有报告接入，按已有资料和目标执行相应步骤。流程包含范围确认、字段初筛、Screening、全部／部分CC选择、可选全文分析与六部分报告。特征提取使用`feature_extract`，候选专利筛选使用`bulk_filter`，独权覆盖比对使用`claim_chart`；统一提交 purpose/text/attachments 和实际 patents 名单，先搜索取回候选，读取完整分析结果后推进。官方独权比较、从权本地复核与未分析范围分别披露。关键词整理、固定样本诊断和报告在本地完成，构式使用字段指南或`build_patent_boolean_query`。候选选择脚本仅需Python标准库，完整接口定义以运行时为准。
+支持新方案、已有查询、候选名单、指定专利、既有 CC 和 FTO 报告接入。流程包含范围确认、`extract_technical_features` 特征提取、`keyword_expansion` 关键词扩展、Boolean 与语义独立召回、`fto_patent_screening` Screening、全部／部分 CC 选择、可选全文分析、`claim_chart` 比对与六部分报告；专利原文和生命周期证据分别由对应 Tool 核对。候选选择脚本仅需 Python 标准库。Skill 不复制 Tool 参数、返回结构或接口上限，完整调用协议以运行时 MCP 定义为准。
 
 ### eou-investigation：EoU 侵权线索调查
 

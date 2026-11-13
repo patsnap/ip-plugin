@@ -47,10 +47,10 @@ def evidence_value(document, pointer):
 
 
 def screening_items(receipt):
-    """Read a local, source-linked record; never guess bulk_filter output fields."""
+    """Read a local, source-linked FTO Screening record without guessing service fields."""
     check_failure(receipt)
-    if not isinstance(receipt, dict) or receipt.get("schema_version") != "fto-screening-evidence-1":
-        raise ValueError("须先核对完整 bulk_filter 结果并建立本地筛选记录。")
+    if not isinstance(receipt, dict) or receipt.get("schema_version") != "fto-screening-evidence-2":
+        raise ValueError("须先核对完整 fto_patent_screening 回执并建立本地筛选记录。")
     if receipt.get("results_complete") is not True:
         raise ValueError("任务或结果分页未完成，不能冻结候选目录。")
     sources = receipt.get("sources")
@@ -67,9 +67,30 @@ def screening_items(receipt):
         value = json.loads(raw)
         check_failure(value)
         documents.append(value)
-    submitted = receipt.get("submitted_patent_ids")
-    if not isinstance(submitted, list) or not all(isinstance(x, str) and x.strip() for x in submitted) or len(set(submitted)) != len(submitted):
-        raise ValueError("提交身份须为不重复的实际 ID 列表。")
+    submitted = receipt.get("submitted_pns")
+    remaps = receipt.get("identity_remaps")
+    unresolved = receipt.get("unresolved_pns")
+    nonreturned = receipt.get("nonreturned_pns")
+    for label, values in [("提交PN", submitted), ("未解析PN", unresolved), ("未返回PN", nonreturned)]:
+        if not isinstance(values, list) or not all(isinstance(x, str) and x.strip() for x in values) or len(set(values)) != len(values):
+            raise ValueError(f"{label}须为不重复的实际公开号列表。")
+    if set(unresolved).intersection(nonreturned):
+        raise ValueError("同一PN不能同时标记未解析和未返回。")
+    if not isinstance(remaps, list):
+        raise ValueError("identity_remaps须为数组，可为空。")
+    remap_inputs, remap_outputs = set(), set()
+    for item in remaps:
+        if not isinstance(item, dict):
+            raise ValueError("identity_remaps条目须为对象。")
+        input_pn, returned_pn, reason = item.get("input_pn"), item.get("returned_pn"), item.get("reason")
+        if not all(isinstance(x, str) and x.strip() for x in [input_pn, returned_pn, reason]):
+            raise ValueError("身份映射须包含非空input_pn、returned_pn和核验理由。")
+        if input_pn in remap_inputs or input_pn not in submitted:
+            raise ValueError("身份映射输入PN重复或不属于提交集合。")
+        remap_inputs.add(input_pn)
+        remap_outputs.add(returned_pn)
+    if remap_inputs.intersection(unresolved) or remap_inputs.intersection(nonreturned):
+        raise ValueError("已映射输入PN不能同时标记未解析或未返回。")
     records = receipt.get("records")
     if not isinstance(records, list):
         raise ValueError("缺少逐项筛选记录。")
@@ -83,11 +104,6 @@ def screening_items(receipt):
         seen.add(pid)
         if not isinstance(item.get("pn"), str):
             raise ValueError("PN 须为核对后的字符串，可为空。")
-        decision = item.get("decision")
-        if not isinstance(decision, str) or decision not in {"retained", "excluded", "unknown", "failed"}:
-            raise ValueError("本地筛选处置无效。")
-        if decision == "failed":
-            raise ValueError("筛选仍有失败对象；处理后再冻结名单。")
         refs = item.get("evidence_refs")
         if not isinstance(refs, list) or not refs:
             raise ValueError("每项判断必须有实际结果定位。")
@@ -95,10 +111,16 @@ def screening_items(receipt):
             if not isinstance(ref, dict) or type(ref.get("source_index")) is not int or not 1 <= ref["source_index"] <= len(documents):
                 raise ValueError("证据来源序号无效。")
             evidence_value(documents[ref["source_index"] - 1], ref.get("pointer"))
-        if decision != "excluded":
-            selected.append({"patent_id": pid, "pn": item["pn"], "screening_decision": decision, "source_position": position})
-    if seen != set(submitted):
-        raise ValueError("结果未覆盖完整提交集合，或混入其他对象。")
+        selected.append({"patent_id": pid, "pn": item["pn"], "screening_decision": "returned_candidate", "source_position": position})
+    returned_pns = {x["pn"] for x in selected}
+    if "" in returned_pns or returned_pns.intersection(unresolved) or returned_pns.intersection(nonreturned):
+        raise ValueError("返回候选PN与未解析／未返回集合冲突。")
+    unexpected = returned_pns - set(submitted)
+    if unexpected - remap_outputs:
+        raise ValueError("存在未核验的输入外返回PN。")
+    represented_inputs = (returned_pns & set(submitted)) | remap_inputs
+    if represented_inputs | set(unresolved) | set(nonreturned) != set(submitted):
+        raise ValueError("提交PN没有完整映射到返回、未解析或未返回集合。")
     return selected
 
 
@@ -132,8 +154,6 @@ def collect_candidates(paths):
                 if row["pn"] != pn:
                     raise ValueError("跨回执同 ID 的 PN 不一致，先核对身份。")
                 row["origins"].append(origin)
-                if item["screening_decision"] == "unknown":
-                    row["screening_decision"] = "unknown"
             else:
                 row = {"row_id": f"S{len(candidates) + 1:03d}", "patent_id": pid,
                        "pn": pn, "screening_decision": item["screening_decision"], "origins": [origin]}
