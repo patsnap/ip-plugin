@@ -1,0 +1,7 @@
+{
+  "schema": "novelty.skill.release.v1",
+  "name": "novelty-search",
+  "version": "1.5.14",
+  "minimum_version": "1.0.0",
+  "tool_minimum_versions": {}
+}
