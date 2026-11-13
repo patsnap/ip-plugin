@@ -103,7 +103,7 @@ class ComparisonPresentation:
                 text = review_summaries.get((doc['number'], n), review['reason'])
                 fact = doc['effective'].get(feature, {})
                 outcome = self.badge(fact.get('judgment'), fact.get('disclosure_type'))
-                reviews.append(f'<article class="report-comparison-item"><h4>{esc(document_titles.get(doc["number"]) or doc["title"])}<span class="report-comparison-result">{self.t(review["status"])} · {outcome}</span></h4>'
+                reviews.append(f'<article class="report-comparison-item"><h4>{esc(document_titles.get(doc["number"]) or doc["title"])}<span class="report-comparison-result">{self.review_source(review)} · {self.t(review["status"])} · {outcome}</span></h4>'
                                f'<p class="report-comparison-review-point">{esc(self.feature_title(n))}</p>'
                                f'<p>{esc(text)}</p><div class="report-comparison-links"><a href="#patent-{doc["anchor"]}">{esc(doc["number"])}</a>'
                                f'<a href="#{doc["anchor"]}-f{n}">{self.comparison_word("cell")}</a></div></article>')

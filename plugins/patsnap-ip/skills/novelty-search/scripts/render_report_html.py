@@ -177,11 +177,11 @@ COPY = {
         "기술적 특징",
     ),
     "reviews": (
-        "条独立复核",
-        "Independent reviews",
-        "條獨立複核",
-        "独立再確認",
-        "독립 재검토",
+        "条事实核查",
+        "Fact-checks",
+        "條事實核查",
+        "事実確認",
+        "사실 확인",
     ),
     "date": (
         "在先公开边界",
@@ -273,11 +273,11 @@ COPY = {
         "인용할 근거가 없습니다. 이것만으로 해당 특징이 없다고 추정할 수 없습니다.",
     ),
     "review": (
-        "独立复核",
-        "Independent review",
-        "獨立複核",
-        "独立再確認",
-        "독립 재검토",
+        "事实核查",
+        "Fact-check",
+        "事實核查",
+        "事実確認",
+        "사실 확인",
     ),
     "upheld": (
         "已复核 · 维持原判断",
@@ -301,11 +301,11 @@ COPY = {
         "재검토 자료 부족",
     ),
     "unreviewed": (
-        "本条未独立复核",
-        "Not independently reviewed",
-        "本條未獨立複核",
-        "独立再確認なし",
-        "독립 재검토 없음",
+        "本条未记录事实核查",
+        "No recorded fact-check",
+        "本條未記錄事實核查",
+        "事実確認の記録なし",
+        "사실 확인 기록 없음",
     ),
     "stale": (
         "旧复核与当前材料或判断不一致，未采用",
@@ -475,9 +475,16 @@ _appendices_spec = importlib.util.spec_from_file_location("novelty_report_append
 _appendices_module = importlib.util.module_from_spec(_appendices_spec)
 _appendices_spec.loader.exec_module(_appendices_module)
 
+_receipts_spec = importlib.util.spec_from_file_location("novelty_report_receipts", Path(__file__).with_name("report_receipts.py"))
+_receipts_module = importlib.util.module_from_spec(_receipts_spec)
+_receipts_spec.loader.exec_module(_receipts_module)
+
 
 class Report(_appendices_module.AppendicesPresentation, _comparison_module.ComparisonPresentation, _recommendations_module.RecommendationPresentation, _analysis_module.AnalysisPresentation, _patent_module.PatentReader, _overview_module.TechnicalOverview, _parts_module.Parts):
     comparison_source_context = staticmethod(_patent_module.source_context)
+    search_result = staticmethod(_receipts_module.search_result)
+    search_query = staticmethod(_receipts_module.search_query)
+    search_routes = staticmethod(_receipts_module.search_routes)
     LANGUAGES = LANGUAGES
     ASSETS = ASSETS
 
@@ -494,6 +501,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         self.assets, self.library, self.comparisons = {}, {}, []
         self.image_files, self.image_data = {}, {}
         self.feature_names, self.review_count = set(), 0
+        self.failed_comparisons = []
         self.md = MarkdownIt("commonmark", {"html": False, "breaks": True}).enable(
             "table"
         )
@@ -530,7 +538,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             != hashlib.sha256(canonical(json.loads(raw)).encode()).hexdigest()
         ):
             raise ValueError("Report input SHA256 mismatch")
-        return json.loads(raw)
+        return _receipts_module.payload(json.loads(raw))
 
     def image_bytes(self, value, ref=None):
         path = self.path(value)
@@ -547,6 +555,30 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             image.verify()
             mime = "image/png" if image.format == "PNG" else "image/jpeg"
         return data, mime
+
+    def saved_images(self, images, assets=()):
+        """Materialize wire images locally while retaining their original identity."""
+        blobs = {asset["ref"]: asset for asset in assets}
+        saved = []
+        for image in images or []:
+            image = {**blobs.get(image.get("ref"), {}), **image}
+            if not image.get("host_file"):
+                data = base64.b64decode(image.get("data_base64", ""), validate=True)
+                checksum = hashlib.sha256(data).hexdigest()
+                if not data or image.get("ref") != "image:" + checksum:
+                    raise ValueError("Wire image requires matching bytes and SHA256")
+                extension = {"image/png": ".png", "image/jpeg": ".jpg"}.get(image.get("mime_type"))
+                if not extension:
+                    raise ValueError("Unsupported wire image type")
+                relative = "evidence/" + checksum + extension
+                target = self.path(relative)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if not target.exists():
+                    target.write_bytes(data)
+                image["host_file"] = relative
+            self.image_bytes(image["host_file"], image.get("ref"))
+            saved.append(image)
+        return saved
 
     def image(self, value, ref=None):
         path = self.path(value)
@@ -649,11 +681,11 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 "문헌 근거가 특징을 뒷받침합니다. 명시적 공개는 본문이나 도면에서 직접 확인할 수 있습니다.",
             )),
             ("disclosed", "implicit", (
-                "该特征可从文献直接、毫无疑义地推得。若可能决定单篇完整公开，须独立复核。",
-                "The feature follows directly and unambiguously from the document. Review it independently if it may determine whole-solution disclosure.",
-                "該特徵可從文獻直接、毫無疑義地推得。若可能決定單篇完整公開，須獨立複核。",
-                "文献から直接かつ一義的に導けます。単一文献による全体開示を左右し得る場合は独立に再確認します。",
-                "문헌으로부터 직접적이고 명확하게 도출됩니다. 단일 문헌의 전체 공개 여부를 좌우할 수 있다면 독립적으로 재검토합니다.",
+                "该特征可从文献直接、毫无疑义地推得。若可能决定单篇完整公开，须核查决定性事实。",
+                "The feature follows directly and unambiguously from the document. Record a fact-check if it may determine whole-solution disclosure.",
+                "該特徵可從文獻直接、毫無疑義地推得。若可能決定單篇完整公開，須核查決定性事實。",
+                "文献から直接かつ一義的に導けます。単一文献による全体開示を左右し得る場合は事実を再確認して記録します。",
+                "문헌으로부터 직접적이고 명확하게 도출됩니다. 단일 문헌의 전체 공개 여부를 좌우할 수 있다면 사실을 재검토하고 기록합니다.",
             )),
             ("disclosed", "mixed", (
                 "部分关系明确记载，其余必要关系可直接推得。",
@@ -670,11 +702,11 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 "문헌이 다른 구현을 사용했다는 근거가 있습니다. 해당 문헌과의 차이점이 되며 진보성은 별도로 평가합니다.",
             )),
             ("not_mentioned", None, (
-                "在已核查的材料中未找到该特征。若新颖性判断依赖这一点，须独立复核。",
-                "The feature was not found in the material examined. Review it independently if the novelty finding depends on it.",
-                "在已核查的材料中未找到該特徵。若新穎性判斷依賴這一點，須獨立複核。",
-                "確認した資料では見つかりませんでした。新規性判断がこれに依存する場合は独立に再確認します。",
-                "검토한 자료에서 해당 특징을 찾지 못했습니다. 신규성 판단이 이에 의존한다면 독립적으로 재검토합니다.",
+                "在已核查的材料中未找到该特征。若新颖性判断依赖这一点，须核查决定性事实。",
+                "The feature was not found in the material examined. Record a fact-check if the novelty finding depends on it.",
+                "在已核查的材料中未找到該特徵。若新穎性判斷依賴這一點，須核查決定性事實。",
+                "確認した資料では見つかりませんでした。新規性判断がこれに依存する場合は事実を再確認して記録します。",
+                "검토한 자료에서 해당 특징을 찾지 못했습니다. 신규성 판단이 이에 의존한다면 사실을 재검토하고 기록합니다.",
             )),
             ("material_gap", None, (
                 "缺少作出判断所需的材料，该格保留待核实。",
@@ -746,9 +778,9 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                         x.get("ref"),
                         x.get("label"),
                         x.get("pdf_page"),
-                        x.get("text_locations"),
+                        x.get("text_locations") or [],
                     )
-                    for x in material.get("patent_images", [])
+                    for x in (material.get("patent_images") or [])
                 ],
             ]
         )
@@ -776,6 +808,17 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             )
             original = request.get("comparison", {})
             feature = original.get("feature")
+            method = result.get("method", "tool")
+            if method not in {"agent", "tool"}:
+                raise ValueError("Unknown fact-check method")
+            if method == "agent" and (
+                request.get("publication_number") != document["number"]
+                or not isinstance(result.get("checked_scope"), str)
+                or not result["checked_scope"].strip()
+                or not isinstance(result.get("reason"), str)
+                or not result["reason"].strip()
+            ):
+                raise ValueError("Agent checks require the exact publication, checked scope and reason")
             material = {
                 "patent_text": document["text"],
                 "patent_images": list(document["images"].values()),
@@ -788,8 +831,8 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 and request.get("features") == document["request"].get("features")
                 and request.get("disclosure_text")
                 == document["request"].get("disclosure_text")
-                and canonical(request.get("disclosure_images", []))
-                == canonical(document["request"].get("disclosure_images", []))
+                and self.material_key({"patent_images": request.get("disclosure_images")})
+                == self.material_key({"patent_images": document["request"].get("disclosure_images")})
                 and self.material_key(request) == self.material_key(material)
             )
             if not compatible:
@@ -797,6 +840,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                     document["reviews"][feature] = {
                         "status": "stale",
                         "reason": self.t("stale"),
+                        "method": method,
                     }
                 continue
             if result["status"] not in {
@@ -810,15 +854,29 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 if (
                     not reviewed
                     or reviewed["feature"] != feature
-                    or reviewed.get("judgment") is None
+                    or reviewed.get("judgment") not in {"disclosed", "not_disclosed", "not_mentioned"}
                 ):
                     raise ValueError("Review must identify the original feature")
+                if method == "agent" and (
+                    (result["status"] == "upheld")
+                    != (self.comparison_key(reviewed) == self.comparison_key(original))
+                ):
+                    raise ValueError("Agent check outcome must agree with its original and reviewed facts")
+                if reviewed.get("judgment") in {"disclosed", "not_disclosed"} and not reviewed.get("evidence"):
+                    raise ValueError("Reviewed disclosure or difference requires actual evidence")
+                for entry in reviewed.get("evidence", []):
+                    self.validate_evidence(document, entry)
                 routine = current[feature].get("routine")
                 if routine and result["status"] == "upheld" and self.comparison_key(reviewed) == self.comparison_key(current[feature]):
                     reviewed = {**reviewed, "routine": routine}
                 current[feature] = reviewed
                 self.review_count += 1
-            document["reviews"][feature] = {**result, "original": original}
+            elif feature in current:
+                current[feature] = {
+                    **current[feature], "judgment": None, "disclosure_type": None,
+                    "reason": result["reason"], "evidence": [], "routine": None,
+                }
+            document["reviews"][feature] = {**result, "method": method, "original": original}
         document["effective"] = current
         document["arrangement_changes"] = {
             feature for feature, fact in current.items()
@@ -830,14 +888,23 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         if not review:
             return f'<small class="report-atomic-review unreviewed">{self.t("unreviewed")}</small>'
         status = review["status"]
-        label = f'<span class="report-atomic-review" data-review="{status}">{self.t(status)}</span>'
+        source = self.review_source(review)
+        label = f'<span class="report-atomic-review" data-review="{status}" data-review-method="{esc(review.get("method", "tool"))}">{source} · {self.t(status)}</span>'
         if not full:
             return label
         original = review.get("original")
         body = f"<p>{esc(review['reason'])}</p>"
+        if review.get("checked_scope"):
+            body += f'<p>{esc(review["checked_scope"])}</p>'
         if original:
             body += f"<p><b>{self.t('original')}：</b>{self.badge(original['judgment'])} {esc(original['reason'])}</p>"
         return f'<details class="report-atomic-review-detail"><summary>{label}</summary>{body}</details>'
+
+    def review_source(self, review):
+        labels = (("Agent 核查", "Agent fact-check", "Agent 核查", "Agent による確認", "Agent 사실 확인")
+                  if review.get("method") == "agent" else
+                  ("工具复核", "Tool review", "工具複核", "ツールによる再確認", "도구 재검토"))
+        return labels[LANGUAGES.index(self.language)]
 
     def cell_design(self, doc, number, value, *, details=False):
         if value["judgment"] not in {"not_disclosed", "not_mentioned"}:
@@ -899,6 +966,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             else {}
         )
         docs, labels, numbers = [], set(), set()
+        failures, succeeded = {}, set()
         for i, item in enumerate(spec["documents"], 1):
             request, result = (
                 self.load(item["request_file"]),
@@ -907,6 +975,14 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             if request.get("patents") is not None:
                 index = item.get("document_index")
                 records = _parts_module.comparison_records(request, result)
+                for failed_index, source, outcome in records:
+                    if outcome.get("isError"):
+                        identity = source.get("publication_number") or source.get("patent_id") or f'index {failed_index}'
+                        failures[(item["request_file"], failed_index)] = {
+                            "identity": identity, "index": failed_index,
+                            "request_file": item["request_file"],
+                            "error": json.dumps(outcome.get("content", []), ensure_ascii=False),
+                        }
                 if type(index) is not int or not 0 <= index < len(records):
                     raise ValueError("Batch report document requires its original document_index")
                 _, request, result = records[index]
@@ -926,7 +1002,8 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             if item.get("metadata_file"):
                 receipt = self.load(item["metadata_file"])
                 number = patent.get("publication_number") or request.get("publication_number")
-                candidates = [receipt["patent"]] if "patent" in receipt else [
+                source = _receipts_module.bibliography(receipt)
+                candidates = [source] if source else [
                     entry["source"] for entry in receipt.get("materials", [])
                 ]
                 matches = [source for source in candidates if source.get("publication_number") == number]
@@ -936,6 +1013,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             number = patent.get("publication_number") or request.get(
                 "publication_number", ""
             )
+            succeeded.update(x for x in (number, request.get("patent_id"), patent.get("patent_id")) if x)
             label = item.get("label", f"D{i}")
             if not number or number in numbers or label in labels:
                 raise ValueError(
@@ -943,7 +1021,9 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 )
             numbers.add(number)
             labels.add(label)
-            images = material.get("patent_images", [])
+            images = self.saved_images(material.get("patent_images", []), material.get("assets") or [])
+            if request.get("disclosure_images"):
+                request = {**request, "disclosure_images": self.saved_images(request["disclosure_images"])}
             if len({x["label"] for x in images}) != len(images):
                 raise ValueError("Ambiguous material image label")
             if patent.get("publication_date"):
@@ -965,6 +1045,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             self.comparisons.append(document)
         if not docs:
             raise ValueError("Comparison matrix needs at least one actual document")
+        self.failed_comparisons = [failure for failure in failures.values() if failure["identity"] not in succeeded]
         self.feature_names.update(features)
         for document in docs:
             for image in [*document["images"].values(), *document["request"].get("disclosure_images", [])]:
@@ -1148,85 +1229,6 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                  "response": self.load(item["response_file"])} for item in spec
             ]
         return self._search_cache[key]
-
-    def search_appendices(self, spec):
-        routes = {
-            "search_patent": "route_boolean",
-            "search_patents_semantic": "route_semantic",
-            "find_patent_citations": "route_citations",
-        }
-        events = []
-        candidates = set()
-        returned = 0
-        for i, item in enumerate(self.search_data(spec), 1):
-            request, result = item["request"], item["response"]
-            query = request.get("query") or request.get("text") or ", ".join(request.get("publication_numbers", []))
-            patents = result.get("patents", [])
-            returned += len(patents)
-            candidates.update(p["publication_number"] for p in patents if p.get("publication_number"))
-            route = routes.get(item["tool"])
-            if result.get("isError") or result.get("error") or result.get("status") in {"failed", "error"}:
-                status = self.t("search_failed")
-            elif result.get("status") == "partial":
-                status = self.t("search_partial")
-            else:
-                status = self.t("search_complete")
-            actual = result.get("query")
-            executed = f'<p>{self.t("search_actual")}</p><pre>{esc(actual)}</pre>' if actual and actual != query else ""
-            filters = request.get("filter")
-            filter_html = f"<pre>{esc(json.dumps(filters, ensure_ascii=False))}</pre>" if filters else ""
-            hit_count = result.get("total", result.get("count", "—"))
-            purpose = item.get("purpose") or request.get("purpose")
-            purpose_html = f'<p><b>{self.part_word("search_purpose")}</b> · {esc(purpose)}</p>' if purpose else ""
-            events.append(
-                f'<details class="report-query"><summary><span class="report-query-code">S{i}</span>'
-                f'<strong>{self.t(route) if route else esc(item["tool"])}</strong><span>{status} · {self.t("returned")} {len(patents)}</span></summary>'
-                f'<div class="report-query-body">{purpose_html}<p>{self.t("query")}</p><pre>{esc(query)}</pre>{executed}'
-                f'<p>{self.t("hits")} {esc(hit_count)}</p>{filter_html}</div></details>'
-            )
-        documents = {d["number"]: d for d in self.comparisons}
-        compared = [d for d in documents.values() if d["result"].get("comparisons")]
-        incomplete = [d for d in documents.values() if not d["result"].get("comparisons")]
-
-        def document_table(values):
-            rows = []
-            for doc in values:
-                state = (
-                    "cc_incomplete" if not doc["result"].get("comparisons")
-                    else "complete" if doc["result"].get("status") == "complete" else "partial"
-                )
-                reason = doc["spec"].get("reason")
-                coverage = (doc["result"].get("coverage") or {}).get("text_scope")
-                scope = "".join(f"<p>{esc(value)}</p>" for value in (reason, coverage) if value)
-                rows.append(
-                    f'<tr><td><a href="#{doc["anchor"]}">{esc(doc["label"])}</a></td><td>{esc(doc["number"])}'
-                    f'<br><small>{esc(doc["date"] or "—")}</small></td><td>{esc(doc["title"])}</td>'
-                    f'<td>{self.t(state)}{scope}</td></tr>'
-                )
-            return (
-                f'<div class="report-table-wrap report-atomic-search"><table><thead><tr><th></th>'
-                f'<th>{self.t("publication")}</th><th>{self.t("title")}</th><th>{self.t("cc_scope")}</th>'
-                f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-            ) if rows else ""
-
-        counts = (
-            f'{len(events)} {self.t("search_calls")} · {self.t("returned")} {returned} · '
-            f'{len(candidates)} {self.t("search_unique")} · {len(compared)} {self.t("documents")}'
-        )
-        pending = f'<h4>{self.t("cc_incomplete")}</h4>{document_table(incomplete)}' if incomplete else ""
-        return (
-            "".join(events) or f'<p class="report-muted">{self.t("search_missing")}</p>',
-            document_table(compared) + pending
-            + f'<details class="report-search-accounting"><summary>{self.t("search_accounting")}</summary>'
-            f'<p>{counts}</p><p class="report-muted">{self.t("search_note")}</p></details>'
-        )
-
-    def searches(self, spec):
-        strategy, results = self.search_appendices(spec)
-        return (
-            f'<div id="search-strategy"><h3>{self.t("search_appendix")}</h3>{strategy}</div>'
-            f'<div id="search-results"><h3>{self.t("documents_appendix")}</h3>{results}</div>'
-        )
 
     def verdict_label(self, field, status):
         if self.modular and field == "inventiveness" and status == "not_assessed":
@@ -1449,8 +1451,6 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                     + self.markdown(detail["content"])
                     + "</details>"
                 )
-            if section.get("searches"):
-                body += self.searches(section["searches"])
             section_html = self.template(
                 "section",
                 anchor=identifier,
@@ -1545,7 +1545,7 @@ def main():
     draft = json.loads(source.read_text())
     if "report" not in draft:
         p.error(
-            "Report data requires the report object and feature plan; see engineering/report-template.md"
+            "Report data requires the report object and feature plan; see references/report-data.md"
         )
     report = Report(draft, source.parent, presentation=not args.validate_only)
     if args.validate_only:

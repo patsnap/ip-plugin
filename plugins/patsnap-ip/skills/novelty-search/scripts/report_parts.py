@@ -750,6 +750,8 @@ class Parts:
         self.validate_analysis_presentation()
         self.scoped_arrangements = {}
         eligible = self.eligible_documents()
+        if self.draft["report"].get("status") == "complete" and self.failed_comparisons:
+            raise ValueError("A complete report cannot contain unresolved batch failures")
         if self.draft["report"].get("status") == "complete" and any(
             d["result"].get("status") != "complete" for d in self.comparisons
         ):
@@ -806,7 +808,7 @@ class Parts:
                         f, {}
                     ).get("status") not in {"upheld", "overturned"}:
                         raise ValueError(
-                            "Decisive implicit disclosure needs independent review"
+                            "Decisive implicit disclosure needs a recorded fact-check"
                         )
             elif novelty["status"] not in {"pending", "not_assessed"}:
                 raise ValueError("Unknown novelty finding")

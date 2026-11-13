@@ -11,6 +11,8 @@ def esc(value):
 
 # 与默认报告相同的五种语言；业务摘要由宿主按报告语言提供。
 WORDS = {
+    'keyword': ('关键词检索', 'Keyword search', '關鍵詞檢索', 'キーワード検索', '키워드 검색'),
+    'filter': ('字段过滤', 'Metadata filters', '欄位篩選', 'フィールド絞り込み', '메타데이터 필터'),
     'boolean': ('布尔检索', 'Boolean search', '布林檢索', '論理式検索', '불리언 검색'),
     'semantic': ('语义检索', 'Semantic search', '語義檢索', '意味検索', '의미 검색'),
     'citations': ('引证追踪', 'Citation tracking', '引證追蹤', '引用追跡', '인용 추적'),
@@ -54,13 +56,6 @@ WORDS = {
     'citations_note': ('从已知文献追踪引证关系。', 'Follow citation relationships from known publications.', '從已知文獻追蹤引證關係。', '既知の文献から引用関係を追跡', '알려진 문헌의 인용 관계 추적'),
 }
 
-ROUTES = {
-    'search_patent': ('route_boolean', 'boolean_note'),
-    'search_patents_semantic': ('route_semantic', 'semantic_note'),
-    'find_patent_citations': ('route_citations', 'citations_note'),
-}
-
-
 class AppendicesPresentation:
     def appendix_word(self, key):
         """附录固定文案跟随报告语言。"""
@@ -101,23 +96,21 @@ class AppendicesPresentation:
         rows, depot, candidates, returned = [], [], set(), 0
         for index, item in enumerate(records, 1):
             request, result = item['request'], item['response']
-            patents = result.get('patents') or []
+            normalized = self.search_result(result)
+            patents = normalized['patents']
             returned += len(patents)
             candidates.update(p['publication_number'] for p in patents if p.get('publication_number'))
-            query = request.get('query') or request.get('text') or ', '.join(request.get('publication_numbers', []))
-            route = self.t(ROUTES[item['tool']][0]) if item['tool'] in ROUTES else item['tool']
-            failed = result.get('isError') or result.get('error') or result.get('status') in {'failed', 'error'}
-            state = 'failed' if failed else 'partial' if result.get('status') == 'partial' else 'complete'
+            query = self.search_query(request)
+            route_keys = self.search_routes(request)
+            route = ' + '.join(self.appendix_word(key) for key in route_keys)
+            failed = normalized['failed']
+            state = 'failed' if failed else 'partial' if normalized['partial'] else 'complete'
             status = self.t('search_' + state)
             view = item.get('appendix', {})
             title = view.get('title') or item.get('purpose') or request.get('purpose') or route
             anchor = f'appendix-query-{index}'
-            actual, hit_count = result.get('query'), result.get('total', result.get('count'))
-            semantic = item['tool'] == 'search_patents_semantic'
-            route_key = {'search_patent': 'boolean', 'search_patents_semantic': 'semantic', 'find_patent_citations': 'citations'}.get(item['tool'])
-            if route_key == 'boolean' and query.strip().startswith('PN_STR:'):
-                route_key = 'publication'
-            short_route = self.appendix_word(route_key) if route_key else route
+            actual, hit_count = result.get('query'), normalized['total']
+            short_route = route
             meta = f'{route} · {status} · {self.t("returned")} {len(patents)}'
             body = f'<p class="appendix-record-meta">{esc(meta)}</p>'
             if item.get('purpose') or request.get('purpose'):
@@ -125,21 +118,18 @@ class AppendicesPresentation:
             body += f'<h4>{self.t("query")}</h4><pre>{esc(query)}</pre>'
             if actual and actual != query:
                 body += f'<h4>{self.t("search_actual")}</h4><pre>{esc(actual)}</pre>'
-            # 输入已在上方完整展示；其余参数单列，避免把整篇交底再复制一次。
-            input_key = 'query' if request.get('query') else 'text' if request.get('text') else 'publication_numbers'
-            conditions = {key: value for key, value in request.items() if key != input_key}
+            # 完整条件与服务回执保留在记录弹窗中，列表只展示摘要。
+            conditions = request
             body += f'<h4>{self.appendix_word("conditions")}</h4><pre>{esc(json.dumps(conditions, ensure_ascii=False, indent=2))}</pre>'
             if hit_count is not None:
-                body += f'<p>{self.appendix_word("service_total") if semantic else self.t("hits")} {esc(hit_count)}</p>'
-            if failed:
-                body += f'<pre>{esc(json.dumps(result, ensure_ascii=False, indent=2))}</pre>'
+                body += f'<p>{self.appendix_word("service_total")} {esc(hit_count)}</p>'
+            body += f'<pre>{esc(json.dumps(result, ensure_ascii=False, indent=2))}</pre>'
             depot.append(self.appendix_record(anchor, f'S{index:02d} · {title}', body))
             if view.get('summary'):
                 preview = f'<p class="appendix-query-summary">{esc(view["summary"])}</p>'
             else:
                 preview = f'<pre class="appendix-query-input">{esc(query[:300] + "…" if len(query) > 300 else query)}</pre>'
-            secondary = (f'{self.appendix_word("limit")} {esc(request["rows"])}' if semantic and request.get('rows') is not None
-                         else f'{self.t("hits")} {esc(hit_count)}' if not semantic and hit_count is not None else '')
+            secondary = (f'{self.t("hits")} {esc(hit_count)}' if hit_count is not None else '')
             rows.append(f'<article class="appendix-search-row" data-search-state="{state}"><div class="appendix-search-index">'
                         f'<span>S{index:02d}</span><p>{esc(short_route)}</p></div><div class="appendix-search-content"><h3>{esc(title)}</h3>{preview}'
                         f'<a href="#{anchor}" class="appendix-record-link">{self.appendix_word("record_link")}</a></div>'
@@ -201,8 +191,8 @@ class AppendicesPresentation:
         note = f'<p>{esc(view["search_note"])}</p>' if view.get('search_note') else ''
         strategy += (f'<div class="appendix-boundary"><p><span>{self.appendix_word("boundary")}</span>'
                      f'{esc(boundary or self.t("no_date"))} {self.appendix_word("inclusive") if boundary else ""}</p>{note}</div>')
-        tools = {item['tool'] for item in records}
-        routes = ''.join(f'<div><h3>{self.t(labels[0])}</h3><p>{self.appendix_word(labels[1])}</p></div>' for tool, labels in ROUTES.items() if tool in tools)
+        route_keys = list(dict.fromkeys(key for item in records for key in self.search_routes(item['request'])))
+        routes = ''.join(f'<div><h3>{self.appendix_word(key)}</h3></div>' for key in route_keys)
         if routes:
             strategy += f'<div class="appendix-route">{routes}</div>'
         strategy += f'<div class="appendix-ledger-heading"><h3>{self.appendix_word("ledger")}</h3><span>{self.appendix_word("order")}</span></div>'
@@ -220,6 +210,10 @@ class AppendicesPresentation:
             content, details = self.appendix_documents(group)
             listing += content
             depot.extend(details)
+        for failure in self.failed_comparisons:
+            listing += (f'<article class="appendix-document-row" data-comparison-state="failed"><h3>{esc(failure["identity"])}</h3>'
+                        f'<span class="appendix-status" data-status="failed">{self.t("cc_incomplete")}</span>'
+                        f'<p>{esc(failure["error"])}</p></article>')
         tail = ''
         supplements = view.get('supplementary', [])
         if supplements:
