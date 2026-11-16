@@ -13,7 +13,7 @@
 | `fetch_patent` | 取得专利原文和必要关系证据 |
 | `fetch_patent_lifecycle` | 核对当前权项、程序、法律事件和权属线索 |
 | `fto_patent_screening` | 按权利要求可能覆盖性筛选 FTO 候选 |
-| `compare_patent_to_disclosure` | 对权利要求限定与目标方案事实做逐项比对 |
+| `compare_technical_disclosure_to_solution` | 对权利要求限定与目标方案事实做逐项比对 |
 
 ## 调用原则
 
