@@ -13,7 +13,7 @@
 <tr><th scope="row">5.5 · 按需</th><td>字段初筛</td><td>区分硬限定与优先关注；保留未知、余集及窗口边界。</td></tr>
 <tr><th scope="row">6</th><td>专利筛选</td><td>fto_patent_screening 处理实际 PN 或真实查询；保留返回候选、未解析和未返回范围。</td></tr>
 <tr><th scope="row">6.5</th><td>用户确定两项策略</td><td>全部／部分进入CC，与是否预先说明书全文分析分别落实；复用已有明确选择。</td></tr>
-<tr><th scope="row">7</th><td>分批权项比对</td><td>compare_technical_disclosure_to_solution 以 purpose=fto、冻结方案和采用专利执行；fetch_patent／fetch_patent_lifecycle 补全文与状态证据，工具结果和本地复核分存。</td></tr>
+<tr><th scope="row">7</th><td>分批权项比对</td><td>compare_patent_to_disclosure 以 purpose=fto、冻结方案和采用专利执行；fetch_patent／fetch_patent_lifecycle 补全文与状态证据，工具结果和本地复核分存。</td></tr>
 <tr><th scope="row">8</th><td>报告交付</td><td>本地按六部分模板生成和读取核对文件；完整呈现采用名单、证据及缺口。</td></tr>
 <tr><th scope="row">9</th><td>异常与恢复</td><td>失败停止依赖链，复用有效结果，只重做受变更影响的节点。</td></tr>
 </tbody></table><aside><strong>范围与证据</strong><p>“全部”指本次筛选返回的完整候选；每批10件是本地核验大小。样本覆盖不等于真实查全率，未纳入或缺证对象不等于低风险。本地解释和文件生成与工具原始结果分开保存。</p><a href="../SKILL.md">查看完整执行规则</a></aside></main></body></html>
