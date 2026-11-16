@@ -84,6 +84,8 @@
 
 示例文件名表示任务中真实保存的文件；没有核查时省略 `reviews`。按编号对比结果已带身份时可省略 `metadata_file`；按已有材料对比时，用精确匹配公开号的 `fetch_patent` 原始回执补标题、公开日，读取 `response.bibliography`。正文和图片以本次对比实际使用的材料为准；不要把补取全文冒充已经比较。
 
+`searches[].tool` 记录实际调用的工具：语义检索填写 `search_patent_by_semantic`，布尔检索填写 `search_patent`；请求与回执保留各自工具的真实结构，不为套用示例改写工具名或参数。
+
 批量调用共用整批请求和回执，每篇增加 `document_index`，使用原始 `index`（0 基）；正式表只纳入成功项。失败项由同批原始记录识别并在附录展示，仍有失败时报告为 `partial`；成功恢复同一文献后引用新结果，不重编号原批次。
 
 检索附录直接读取 `search_strategy` 和实际参数、`data.docs`、`total_hits`、`returned_count`。累计条目用实际文献数，按精确公开号去重，保留页大小、偏移和同族折叠口径；未知总数不写零。引用/被引策略根据实际 `B_CITES`、`F_CITES` 表达式识别。

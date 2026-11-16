@@ -10,14 +10,17 @@ description: 根据技术交底检索现有专利、逐特征比较并核查决�
 
 ## 工具与材料
 
-使用以下四个工具，参数以当前工具定义为准。
+使用以下五个工具，参数以当前工具定义为准。
 
 | 工具短名 | 用途 |
 | --- | --- |
 | `extract_technical_features` | 从原始交底提取特征及出处 |
-| `search_patent` | 语义、关键词、过滤、布尔及引证检索 |
+| `search_patent_by_semantic` | 根据技术描述进行语义检索 |
+| `search_patent` | 布尔、关键词、过滤及引证检索 |
 | `fetch_patent` | 读取已知专利的书目信息、正文及按需媒体 |
 | `compare_technical_disclosure_to_solution` | 用同一交底和特征逐篇或批量对比 |
+
+**专利查新检索的工具选择：语义检索必须使用 `search_patent_by_semantic`，不要使用 `search_patent`；布尔检索使用 `search_patent`。** 即使 `search_patent` 的工具定义仍提供语义策略，本 Skill 也不使用该路径。
 
 专利检索、正文、附图和 PDF 均使用上述工具返回的材料；本地脚本仅整理记录和生成报告。
 缺少所需工具时说明阻塞步骤，不猜造旧工具名、不切换其他专利服务。
@@ -55,7 +58,7 @@ description: 根据技术交底检索现有专利、逐特征比较并核查决�
 
 检索前读取 [检索方法](references/search.md)。围绕决定性关系和可能改变判断的疑点组织查询，不固定轮数、工具比例或候选篇数。
 
-- 用 `search_patent` 发现候选；语义表达完整技术意图，关键词保留完整概念。
+- 语义检索用 `search_patent_by_semantic` 发现候选，表达完整技术意图；布尔检索用 `search_patent`，关键词保留完整概念。
 - 用户明确的范围与日期在实际请求中生效；参考领域或 IPC 不自动变成硬过滤。
 - 对强候选用 `fetch_patent` 核实正文、精确公开号及公开日期；需要图证时才请求 `media`。
 - 引证扩展仍用 `search_patent`：`B_CITES:(公开号)` 查引用，`F_CITES:(公开号)` 查被引。

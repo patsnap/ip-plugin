@@ -8,24 +8,32 @@
 
 检索和阅读不局限前五篇。强候选按决定性关系覆盖、证据充分性、互补区别和独立方法价值排序，顺序不等于服务原始排名。识别出来源同族后仍查其他强候选。剩余疑点不再有望改变主要判断时收敛，不凑篇数。
 
-## `search_patent` 的关键绑定
+## 工具选择与参数绑定
+
+**做专利查新时，语义检索必须调用 `search_patent_by_semantic`，不能用 `search_patent` 代替；布尔检索调用 `search_patent`。** 不向 `search_patent` 传入 `semantic` 策略或 `semantic_query`，即使其工具定义仍支持这些参数。
+
+### 语义检索：`search_patent_by_semantic`
+
+用完整技术描述表达决定性结构、连接、位置、动作条件和配合关系，参数以该工具当前定义为准，不照搬 `search_patent` 的参数。需要关键词或布尔式补充召回时，另行调用 `search_patent`，分别保存请求与回执。
+
+### 布尔、关键词与过滤检索：`search_patent`
 
 | `search_strategy` 中的值 | 必须提供的参数 |
 | --- | --- |
-| `semantic` | `semantic_query` |
 | `keyword` | `keywords` |
 | `filter` | 至少有一个实际字段的 `filters` 或受支持的 `domain_filters` |
 | `boolean` | `boolean_query`，且策略只能为 `["boolean"]` |
 
 未选策略不传对应参数。布尔模式不混入语义、关键词、过滤或专业域参数。
-普通技术主题优先结合语义与关键词：语义保留完整意图，关键词每项保留完整概念和必要限定，不拆成能各自独立召回的宽泛部件词。未限制语言时，按工具要求提供核心概念的中、英、日等价表达。
+普通技术主题可结合两种工具的结果：语义检索保留完整意图，关键词每项保留完整概念和必要限定，不拆成能各自独立召回的宽泛部件词。未限制语言时，按工具要求提供核心概念的中、英、日等价表达。
 
-语义与关键词可能分别召回，不能把其中一路当另一路的硬约束。元数据限定放进实际 `filters`；把申请人、日期或 IPC 写进语义文本不构成过滤。
+语义与关键词分别召回，不能把其中一路当另一路的硬约束。元数据限定使用所调用工具实际支持的过滤参数；把申请人、日期或 IPC 写进语义文本不构成过滤。语义工具不支持所需限定时，逐篇核实候选资格，或另用 `search_patent` 执行带限定的布尔检索，不改用 `search_patent` 做语义检索。
+
+以下是 `search_patent` 的关键词与过滤示例，不是语义检索请求：
 
 ```json
 {
-  "search_strategy": ["semantic", "keyword", "filter"],
-  "semantic_query": "托盘左右两侧的托架共同承托开启的盖板，防止盖板下垂",
+  "search_strategy": ["keyword", "filter"],
   "keywords": ["托架承托开启盖板", "brackets supporting an open lid", "開いた蓋を支持するブラケット"],
   "filters": {"date_type": "publication", "date_to": 20201231},
   "limit": 20,
