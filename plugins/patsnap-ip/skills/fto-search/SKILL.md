@@ -24,7 +24,7 @@ MCP Tool 的运行时协议是输入、输出、枚举、上限和返回结构�
 | 专利全文 | `fetch_patent` | 取得专利原文、书目和关系证据 |
 | 生命周期 | `fetch_patent_lifecycle` | 核对当前权项版本、法律事件及权属相关记录 |
 | Screening | `fto_patent_screening` | 按权利要求是否可能覆盖方案批量筛选 FTO 候选 |
-| Claim Chart | `compare_patent_to_disclosure` | 对权利要求限定与目标方案事实做逐项覆盖比对 |
+| Claim Chart | `compare_technical_disclosure_to_solution` | 对权利要求限定与目标方案事实做逐项覆盖比对 |
 
 缺少某个必要 Tool 或其当前协议无法支持本步业务目标时，记录具体缺口并停止受影响的依赖链，不用其他 Tool 猜测或伪造结果。工具调用与数据接力原则见[工具使用要点](references/tool-usage.md)。
 
@@ -122,7 +122,7 @@ Screening 成功且完整候选目录已固定后，让客户明确两项独立�
 
 ## Step 7：Claim Chart
 
-按冻结名单顺序调用 `compare_patent_to_disclosure`，具体输入与回执结构以当前 MCP 协议为准。每批保存完整原始回执，核对本批全部采用对象都有完成结果或明确错误；部分返回、超时或身份错位时停止依赖批次，不把回执标识或下载链接当作分析完成。
+按冻结名单顺序调用 `compare_technical_disclosure_to_solution`，具体输入与回执结构以当前 MCP 协议为准。每批保存完整原始回执，核对本批全部采用对象都有完成结果或明确错误；部分返回、超时或身份错位时停止依赖批次，不把回执标识或下载链接当作分析完成。
 
 同时使用 `fetch_patent` 取得采用版本的完整权项和必要说明书，使用 `fetch_patent_lifecycle` 核对当前法律和程序状态。客户选择全文增强时先读[全文分析](references/fulltext-review.md)。按[强证据 CC](references/claim-chart.md)保留权项原文、从属关系、完整翻译、产品证据、解释条件、未知和本地复核意见。Tool 结果与本地法律／技术意见分列。
 
