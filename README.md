@@ -46,7 +46,8 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.8.0**。技术方案查新包含交底理解、检索、逐特征对比、Agent 核查及单文件 HTML 报告。特征提取、筛选和权项比对遵循运行时 MCP 协议；详细边界见[三工具公开调用契约](plugins/patsnap-ip/references/analysis-tools.md)。FTO 以 Tool 实际分析范围为准，未覆盖权项另做有来源的本地复核并披露缺口；论文、项目资料和其他补充证据保留本地证据路径。工具可用性、业务结果与完整文件下载分别验证。
+当前插件版本 **0.9.0**，中文版发布标签为 `v0.9.0-cn`。
+中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitor-analysis：竞对技术与专利报告
 
@@ -426,6 +427,20 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 - **新增插件**：在 `plugins/` 下创建独立插件目录，并在 `.codebuddy-plugin/marketplace.json`、`.claude-plugin/marketplace.json` 和 `.agents/plugins/marketplace.json` 中同步登记。
 - **发布更新**：同步更新标准清单和三份兼容清单的版本号。共同改动先进入 `main`，再同步到 `release-en` 并保留英文默认语种和本地化文案。两版 README 的安装说明和交付规则同步维护。提交并推送后，再让用户刷新市场、更新插件。
 - **凭据管理**：真实 API Key、访问令牌和个人客户端配置不提交到仓库。
+
+## 按发布标签打包
+
+正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
+
+```bash
+release_tag=v0.9.0-cn
+mkdir -p outputs/releases
+git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
+(cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
+unzip -t "outputs/releases/patsnap-ip-$release_tag.zip"
+```
+
+ZIP 根目录包含标准清单、三份隐藏客户端清单、两份 MCP 配置及七个 Skill；不包含仓库市场清单、发布文档或工作区临时文件。将 ZIP 和 `.sha256` 校验文件一起分发。上文按分支打包的方式适合本地开发，正式发布使用此处的标签包。
 
 ## 参考
 
