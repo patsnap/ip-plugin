@@ -189,16 +189,16 @@ OR
 
 | 状态 | 判定依据 |
 |------|---------|
-| 授权有效 | PatSnap 法律状态 = Active/Granted，且在保护期内 |
-| 审中 | PatSnap 法律状态 = Pending/Examination |
-| 已失效 | PatSnap 法律状态 = Inactive/Expired/Abandoned |
+| 授权有效 | Patsnap 法律状态 = Active/Granted，且在保护期内 |
+| 审中 | Patsnap 法律状态 = Pending/Examination |
+| 已失效 | Patsnap 法律状态 = Inactive/Expired/Abandoned |
 
 > 状态有矛盾时核对事件与时点；申请年份和审查时长本身不能证明撤回或失效。
 
 ### 质量门控自检
 
 - [ ] 件数符合项目口径；申请号级仅合并同一申请公开文本，不将同族跨国申请合并
-- [ ] 每件专利法律状态已在 PatSnap 逐件确认
+- [ ] 每件专利法律状态已在 Patsnap 逐件确认
 - [ ] 模块分布图无0值切片（饼图）
 - [ ] 有效率数字与有效件/总件相符
 - [ ] 失效专利注明失效原因（非仅标注"已失效"）

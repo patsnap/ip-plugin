@@ -1,7 +1,7 @@
 {
   "name": "patsnap-plugins",
   "interface": {
-    "displayName": "PatSnap Plugins"
+    "displayName": "Patsnap Plugins"
   },
   "plugins": [
     {

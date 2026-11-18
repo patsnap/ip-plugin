@@ -192,7 +192,7 @@ Applicant field guidance:
 - Expand company names across languages and corporate structure.
 - Use design-patent or LOC classification attention when the target industry values design patents.
 
-## PatSnap/Zhihuiya Operation Lessons
+## Patsnap/Zhihuiya Operation Lessons
 
 Choose retrieval operations according to the available tools (see [工具使用要点](tool-usage.md)):
 

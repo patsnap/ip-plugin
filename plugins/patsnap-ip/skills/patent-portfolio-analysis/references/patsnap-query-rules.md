@@ -1,20 +1,20 @@
-# PatSnap Query Rules
+# Patsnap Query Rules
 
 > 字段和语法用于构建检索式；实际调用以工具schema为准，未执行的语法需标明待验证。参见[工具使用要点](tool-usage.md)。
 
-Use this reference when converting a technical theme into a PatSnap/Zhihuiya search formula. If the user provides PatSnap's exact field names or examples, follow those over this generic guidance.
+Use this reference when converting a technical theme into a Patsnap/Zhihuiya search formula. If the user provides Patsnap's exact field names or examples, follow those over this generic guidance.
 
-These rules are based on PatSnap/Zhihuiya Search Helper, the user's Search Helper screenshots, and PatSnap Help Center behavior. These syntax references do not prove that a formula has been executed. Check current tool schemas and record the outcome of any validation.
+These rules are based on Patsnap/Zhihuiya Search Helper, the user's Search Helper screenshots, and Patsnap Help Center behavior. These syntax references do not prove that a formula has been executed. Check current tool schemas and record the outcome of any validation.
 
 ## Core Syntax
 
 ### Boolean and Grouping
 
 - Use `AND`, `OR`, and `NOT` in uppercase for readability.
-- Default PatSnap field-search logic is `NOT > AND > OR` unless the user changes search settings to interpret by input order.
+- Default Patsnap field-search logic is `NOT > AND > OR` unless the user changes search settings to interpret by input order.
 - Always use parentheses to preserve intent, especially around synonym groups and exclusions.
-- Use quotation marks for exact phrases. Without quotation marks, PatSnap treats words in a phrase like separate terms joined by `AND`.
-- When no logical operator is written between two keywords, PatSnap performs `AND`.
+- Use quotation marks for exact phrases. Without quotation marks, Patsnap treats words in a phrase like separate terms joined by `AND`.
+- When no logical operator is written between two keywords, Patsnap performs `AND`.
 - Position operators have higher priority than logical operators.
 
 ```text
@@ -56,13 +56,13 @@ Common high-value fields and examples:
 | `CPC` | CPC classification | `CPC:(H01M)` |
 | `PBD_Y` | Publication year | `PBD_Y:[2010 to *]` |
 
-PatSnap contains many additional fields in Search Helper. If a field is not confirmed by the current MCP declaration or supplied reference, mark it unverified; do not invent unsupported field names.
+Patsnap contains many additional fields in Search Helper. If a field is not confirmed by the current MCP declaration or supplied reference, mark it unverified; do not invent unsupported field names.
 
 For the full field abbreviation list parsed from the user's document, read `searchable-fields.md` before producing an executable formula.
 
 ### Classification Field Scope
 
-Be explicit about classification field scope. In PatSnap/Zhihuiya, `IPC:C22B3/00` is not equivalent to `IPC_LOW:C22B3/00`.
+Be explicit about classification field scope. In Patsnap/Zhihuiya, `IPC:C22B3/00` is not equivalent to `IPC_LOW:C22B3/00`.
 
 | Need | Use | Meaning |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ Rules:
 - Supported fields include title, abstract, claims, description, and their combined fields.
 - Machine-translated fields are not supported.
 - `n` has a maximum value of 50.
-- If stemming is on, PatSnap counts expanded stemming variants together.
+- If stemming is on, Patsnap counts expanded stemming variants together.
 - Frequency works only for a single keyword or phrase.
 - Frequency search is available only in the publication database.
 
@@ -275,14 +275,14 @@ This can match `T shirt`, `T-shirt`, and `Tshirt`.
 
 Stemming behavior:
 
-- When stemming is on, PatSnap searches the original word and expanded singular/plural/tense variants. For example, `come` may expand to `come`, `comes`, `came`, `coming`.
+- When stemming is on, Patsnap searches the original word and expanded singular/plural/tense variants. For example, `come` may expand to `come`, `comes`, `came`, `coming`.
 - When stemming is off, only the original keyword is searched.
 - Stemming only affects English keywords.
 - Stemming does not work in applicant, inventor, and other name fields.
 
 ### Corporate Tree Search
 
-Use `TREE@` to search a name and all lower-level companies in the PatSnap corporate tree. The company name after `TREE@` must be the full name of a company node in the PatSnap corporate tree.
+Use `TREE@` to search a name and all lower-level companies in the Patsnap corporate tree. The company name after `TREE@` must be the full name of a company node in the Patsnap corporate tree.
 
 ```text
 ANCS:(TREE@"拜耳股份公司")
@@ -292,7 +292,7 @@ ANCS:(TREE@"拜耳股份公司")
 
 ### Special Characters
 
-PatSnap supports special-character searching for characters including:
+Patsnap supports special-character searching for characters including:
 
 ```text
 -, /, °C, °F, %, ±, °, ™, ©, mg/L, @
@@ -308,7 +308,7 @@ ABST:(85°C)
 
 Build queries by information reliability:
 
-| Layer | Use | Typical fields to map in PatSnap |
+| Layer | Use | Typical fields to map in Patsnap |
 | --- | --- | --- |
 | Core text | Main technology concept | title, abstract, claims, title/abstract/claims combined |
 | Bibliographic | Scope and filtering | publication/application date, publication country, patent type, legal status |
@@ -318,7 +318,7 @@ Build queries by information reliability:
 
 Prefer `TAC` for balanced technology-topic searching because title, abstract, and claims are high-signal fields. Use `TACD` only when recall is insufficient or when technical terms are likely to appear in description but not claims. Use `CLMS` or independent-claims fields when the user needs high precision around protected technical features.
 
-Do not invent exact PatSnap field codes when they are unknown. Use readable placeholders such as:
+Do not invent exact Patsnap field codes when they are unknown. Use readable placeholders such as:
 
 ```text
 TAC=(...technology terms...)
@@ -326,7 +326,7 @@ AND IPC=(...classification codes...)
 NOT TAC=(...noise terms...)
 ```
 
-Then add a note: "Replace field placeholders with the user's PatSnap field syntax before execution."
+Then add a note: "Replace field placeholders with the user's Patsnap field syntax before execution."
 
 ## Concept Blocks
 
@@ -379,7 +379,7 @@ Rules:
 Use these sources to expand terms:
 
 - seed patent titles, abstracts, first claims, and independent claims;
-- PatSnap keyword analytics, similar patents, citation network, and family members;
+- Patsnap keyword analytics, similar patents, citation network, and family members;
 - IPC/CPC definitions and neighboring subgroups;
 - papers, standards, product manuals, regulatory terms, and industry names;
 - Chinese-English terminology, spelling variants, hyphenation variants, and plural/singular forms;
@@ -409,7 +409,7 @@ Produce separate variants when needed:
 - **Monitoring**: more precise and stable; suitable for periodic updates.
 - **Evidence mining**: narrow formulas targeted at claims, examples, or specific mechanisms.
 
-## PatSnap Execution Notes
+## Patsnap Execution Notes
 
 When executing through the specified MCP, record:
 
@@ -423,7 +423,7 @@ When executing through the specified MCP, record:
 
 ## Source Notes
 
-Key PatSnap behaviors to preserve in the skill:
+Key Patsnap behaviors to preserve in the skill:
 
 - Search Helper exposes searchable fields, search syntax, and number-format guidance.
 - Field Search lets users combine fields, operators, and keywords and indicates syntax errors visually.

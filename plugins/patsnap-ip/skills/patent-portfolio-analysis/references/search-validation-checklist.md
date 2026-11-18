@@ -82,4 +82,4 @@ State quality honestly:
 - "已通过样本覆盖校验" only when seed patents are checked.
 - "已通过抽样查准校验" only when sample review is documented.
 - "检索式可用于初步分析" when validation is partial.
-- "需用户在智慧芽中复核语法/字段" when exact PatSnap syntax was not executed.
+- "需用户在智慧芽中复核语法/字段" when exact Patsnap syntax was not executed.
