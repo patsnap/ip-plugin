@@ -1,12 +1,12 @@
 ---
 name: patent-search-report-reviewer
-description: "Review existing patent search, novelty/inventive-step, FTO, EoU and invalidity reports, or existing term lists, queries and derivations. Check strategy, selected documents, facts and source support, delivering written comments. Use for review, quality checks, acceptance and focused fact checks. Excludes screening-process review, searches/report generation from scratch and final legal opinions."
+description: "Use to independently review an existing report, citations and process records. Check document identity, quoted source text, evidence support and scope/count consistency. Return located issues, coverage and missing evidence. Unavailable sources do not prove fabrication. Additional retrieval or independent FTO searching requires a separately defined scope. Proposed workflow; apply the local MC/Skill/patent-search-report-reviewer execution contract. Runtime binding and channel availability remain unverified."
 metadata:
   version: "1.0.0"
   edition: "fusion-mcp"
 ---
 
-# Patent Report Review
+# Patent Search Report Reviewer
 
 Help IP reviewers decide whether a report supports its intended decision and what must change. Search review asks whether terms, queries and their technical derivation are sound; analysis review separately checks factual foundations and comparison with original text.
 

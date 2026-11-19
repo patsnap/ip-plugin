@@ -21,14 +21,14 @@ Prefer names describing business capabilities and explain responsibilities throu
 | `references/` | Longer methods, output specifications or tool guidance | Link from relevant steps and explain when to read |
 | `assets/` | Report templates, styles and delivery resources | Keep when actually used |
 | `scripts/` | Local conversion or repeatable processing | State purpose, dependencies and invocation |
-| `agents/openai.yaml` | Optional client invocation policies | Retain policies where needed; use skill names without display names or an `interface` block |
+| `agents/openai.yaml` | Client display name and optional invocation policy | Use the branch-language business name in `interface.display_name`; preserve policies and the invocation identifier in `SKILL.md` |
 | `evals/` | Business review and behavior cases | Keep useful cases; not routine business inputs |
 
 Maintain plugin configuration centrally:
 
 - [Standard manifest](plugins/patsnap-ip/plugin.json) uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Keep identity, version, description and display metadata aligned with compatibility manifests. The Codex compatibility format also remains supported; this repository packages both formats.
 - [WorkBuddy/CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json), [Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json) and [Codex](plugins/patsnap-ip/.codex-plugin/plugin.json) manifests declare the same plugin name, version, skills and MCP paths. Client adapters coexist without duplicating business content.
-- [Standard MCP configuration](plugins/patsnap-ip/mcp.json) and [compatibility configuration](plugins/patsnap-ip/.mcp.json) use `streamable-http` and `http` respectively. Synchronize service names, endpoints and connection parameters. Do not duplicate endpoints or credentials in individual skills.
+- [Standard MCP configuration](plugins/patsnap-ip/mcp.json) and [compatibility configuration](plugins/patsnap-ip/.mcp.json) use `streamable-http` and `http` respectively. Synchronize service names, endpoints and authentication policy. Default to host-managed OAuth; do not distribute API-key forms, static authentication headers or real credentials. For client-specific configurations, verify manifest precedence and same-name service merging. OAuth metadata must have a real source; do not guess endpoints or client IDs.
 - [WorkBuddy/CodeBuddy](.codebuddy-plugin/marketplace.json), [Claude Code](.claude-plugin/marketplace.json) and [Codex](.agents/plugins/marketplace.json) marketplace files register the same plugin directory and description in each client’s format.
 
 ## Writing descriptions
@@ -36,6 +36,8 @@ Maintain plugin configuration centrally:
 Plugin `description` states the audience, main capabilities and workflows. Keep manifests, marketplace entries and README consistent in scope; a low-level tool capability is not automatically a complete skill workflow.
 
 Skill `description` explains what it does and when to use it. Put detailed methods and tool rules in the body or references. Tool adaptation should not incidentally change business positioning.
+
+Configure display names through each Skill’s `agents/openai.yaml`: Chinese names in the Chinese branch and English names in the English branch. README shows business names/descriptions only in its branch language, with invocation identifiers where useful. Display names do not replace directories or `name`.
 
 Avoid repeatedly stating the plugin name, service endpoint, MCP compatibility or “only use this MCP.” Describe the tools actually available; explain dependencies or limitations at the affected step.
 
@@ -47,7 +49,7 @@ Keep capabilities, business rules, delivery formats, chapters, fields, template 
 
 ## Tool guidance depth
 
-Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Maintain current three-tool boundaries in the [public contract](plugins/patsnap-ip/references/analysis-tools.md). Keep runtime rules in each skill’s own references and synchronize embedded copies when the contract changes; execution must not depend on shared files outside that skill directory. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
+Before changing tool calls, inspect the target MCP’s current tool list and relevant definitions, including inputs, outputs and limits. Keep execution rules in each skill’s own references and synchronize affected embedded guidance when routing changes; execution must not depend on shared files outside that skill directory. Do not infer current capabilities from old tool names, historical receipts or another service. Execute a scoped search only when needed to validate specific behavior.
 
 Keep three types of guidance:
 
@@ -68,7 +70,7 @@ A separate reference file is optional:
 - Maintain a rule once where practical; keep the call purpose in the workflow and link to details.
 - Do not create identical files solely for uniformity or require every reference to be read at startup.
 
-For example, the [competitor report](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) embeds tool rules in company confirmation and area searches; [report review tool guidance](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md) separately covers query verification and evidence handling.
+For example, the [competitor report](plugins/patsnap-ip/skills/competitive-patent-analysis/SKILL.md) embeds tool rules in company confirmation and area searches; [report review tool guidance](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md) separately covers query verification and evidence handling.
 
 ## Adding, deleting and organizing
 

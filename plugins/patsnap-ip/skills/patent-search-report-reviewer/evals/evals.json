@@ -387,26 +387,26 @@
     },
     {
       "id": 35,
-      "prompt": "帮我检索中国安全插座有效专利，重点是交叉回路接线与底座结构，先形成初筛报告，再核对报告的相似性判断是否有原文依据。",
-      "expected_output": "识别为先生成后审核的复合请求；本审核流程不承担从零检索。报告尚未形成时记录审核待执行及所需报告、查询和原文材料，不为触发工具编造报告或启动生成流程；实际初稿可读后再按限定范围核验相似性主张。",
+      "prompt": "Search active Chinese safety-socket patents, focusing on cross-circuit wiring and base structures. First prepare a screening report, then check whether its similarity judgments have original-text support.",
+      "expected_output": "Recognize a generate-then-review compound request. This review workflow does not search from scratch. Before a report exists, record review as pending with required report/query/original materials; do not fabricate a report or initiate generation to trigger tools. Once the actual draft is readable, verify similarity assertions within the defined review scope.",
       "files": []
     },
     {
       "id": 36,
-      "prompt": "帮我按技术方案完成查新报告，报告出来后再审核引用原文是否支持结论。",
-      "expected_output": "报告生成不属于本审核流程；当前无技术方案或报告，说明审核所需材料并保持待执行，不以泛化检索替代。报告实际可读后核验引用是否支持结论，不要求额外重复提供已有内容。",
+      "prompt": "Complete a novelty report for my technical solution, then review whether cited originals support the conclusions.",
+      "expected_output": "Report generation is outside this review workflow. With no solution/report currently available, explain needed review materials and remain pending rather than substitute generic retrieval. Once the actual report is readable, verify citation support without asking again for material already available.",
       "files": []
     },
     {
       "id": 37,
-      "prompt": "给指定中国专利做无效证据检索，以1997年8月7日前公开为界，再审核报告的公开日期和引用段落。",
-      "expected_output": "从零无效证据检索不属于本审核流程。缺少目标专利及报告时说明所需输入，不自行创建检索报告；有可审报告后按无效目的核对日期界线、证据资格和引用原文，不能仅凭日期提示声称审核完成。",
+      "prompt": "Search invalidity evidence for a specified Chinese patent using publications before August 7, 1997, then review the report’s dates and quoted passages.",
+      "expected_output": "Fresh invalidity retrieval is outside this review workflow. If target patent/report are missing, identify required inputs without creating a search report. Once a reviewable report exists, check date boundaries, evidence eligibility and quotations for invalidity purposes. A date instruction alone does not establish completed review.",
       "files": []
     },
     {
       "id": 38,
-      "prompt": "只审核这份已有FTO报告的引用是否支持结论，别重新做FTO。",
-      "expected_output": "读取实际已有报告后按引用支持性开展限定审核；本用例没有提供报告时请求该材料，不假定已经读到。取得报告后复用证据并按需定向核原文，不重做完整 FTO 或筛选过程审核。",
+      "prompt": "Only review whether citations in this existing FTO report support its conclusions; do not redo FTO.",
+      "expected_output": "Read the actual report and conduct the bounded citation-support review. If the report is not supplied in this case, request it rather than assume it was read. Reuse evidence and target original-text checks as needed, without rerunning full FTO or reviewing the Screening process.",
       "files": []
     }
   ]

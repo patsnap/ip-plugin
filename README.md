@@ -18,13 +18,13 @@ s-search-agent-plugins/
 │       ├── .codex-plugin/plugin.json
 │       ├── .mcp.json                    # Compatibility MCP configuration
 │       └── skills/
-│           ├── competitor-analysis/                    # Competitor technology and patent HTML report
-│           ├── patent-search-report-reviewer/          # Existing patent report review
-│           ├── novelty-search/    # Technical-proposal novelty search, seven steps and HTML
-│           ├── patent-portfolio-analysis/              # R&D portfolio, ten phases and 13 chapters
-│           ├── innovation-mining/                      # Nine scenarios, four blocks and ten steps
-│           ├── fto-search/                             # FTO search, screening, claim charts and reports
-│           └── eou-investigation/                     # Evidence-of-use investigation and evidence matrix
+│           ├── competitive-patent-analysis/  # Competitive Patent Analysis
+│           ├── patent-search-report-reviewer/  # Patent Search Report Reviewer
+│           ├── ip-novelty-search/  # Novelty Search
+│           ├── ip-portfolio-analysis/  # Patent Portfolio Analysis
+│           ├── ip-innovation-harvesting/  # Innovation Harvesting
+│           ├── ip-fto-search/  # FTO Search
+│           └── ip-EOU-investigation/  # EOU Investigation
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
 └── README.md
@@ -46,37 +46,69 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.8.0**. Technical-proposal novelty search provides seven steps and a single-file HTML report. Feature extraction, Screening and claim comparison use purpose/text/attachments and patent-source fields where required. See the [public three-tool contract](plugins/patsnap-ip/references/analysis-tools.md). FTO CC compares independent claims only; article/project evidence and additional dependent-claim review retain local evidence paths. Verify tool availability, business results and complete downloads separately.
+Current plugin version: **0.9.2**. Chinese edition: `main`; English edition: `release-en`.
 
-| Skill | Workflow |
-| --- | --- |
-| [competitor-analysis](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md) | Research one company’s technology strengths, search representative patents, verify simple families and deliver a single HTML report. Company research combines entity resolution, user materials and available web sources. Preserve the value column with `—` when valuation is unavailable. |
-| [patent-search-report-reviewer](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md) | Review search strategy, selected documents, facts and source-based reasoning. Deliver a quality overview, key issues and revisions. For compound requests, review only reports that actually exist. Excludes a new complete search and review of the screening process. Choose search/full-text tools by the disputed issue; no separate connection configuration is required. |
-| [novelty-search](plugins/patsnap-ip/skills/novelty-search/SKILL.md) | Seven steps: proposal summary, feature extraction, search elements, multi-route retrieval, candidate fusion, feature comparison, preliminary novelty/inventive-step analysis and HTML export. Use `feature_extract`, `search_patent`, `build_patent_boolean_query`, `search_literature` and `claim_chart`; retain three progressive Boolean rounds, default Top5 comparison, raw responses and evidence. Web search is unavailable in the configured MCP; keep the section and disclose nonexecution. Deliver dialogue results and offline HTML; scripts use only the Python 3 standard library. |
-| [patent-portfolio-analysis](plugins/patsnap-ip/skills/patent-portfolio-analysis/SKILL.md) | Ten phases, a 13-chapter HTML report, four embedded methods, invention mining, design-around, portfolio matrix and clusters. Use `field_analysis` for full-scope statistics and disclose pagination/counting limits. Use local chart libraries or native SVG, inlining resources for offline delivery. |
-| [innovation-mining](plugins/patsnap-ip/skills/innovation-mining/SKILL.md) | Nine scenarios, quick/deep modes, CP-0 snapshot, four blocks and ten steps, conditional risk/design-around analysis, roadmap and Markdown/HTML delivery. Use actual returned patent URLs; never invent detail links. |
-| [fto-search](plugins/patsnap-ip/skills/fto-search/SKILL.md) | Enter from proposals, queries, candidates or reports and execute steps appropriate to existing material and the objective. Confirm scope, prefilter fields, screen, choose all/subset CC scope and optional full-text analysis, and deliver six report parts. Use `feature_extract`, `bulk_filter` and `claim_chart` with purpose/text/attachments and actual patents lists; retrieve candidates first and read complete analysis results before handoff. Distinguish official independent-claim CC, local dependent-claim review and unassessed scope. Keywords, fixed-sample diagnosis and reports are local; construct queries with the field guide or `build_patent_boolean_query`. The selection script uses the Python standard library. |
-| [eou-investigation](plugins/patsnap-ip/skills/eou-investigation/SKILL.md) | Investigate potential evidence of use in specific third-party products starting from your own patents. Use the MCP for company and assignee identification, patent search, portfolio analysis, and claim review. After confirming the company scope, patent portfolio, and claim points, use the host’s web search and reading capabilities to gather model-specific evidence. Confirm which leads to retain and produce an HTML evidence matrix with sources and open questions. |
+### ip-novelty-search: Novelty Search
+
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-novelty-search/SKILL.md)
+
+Assess a complete technical disclosure against prior patents, compare its features, verify decisive evidence, and report novelty and inventive step separately in a traceable HTML report. Supports continuation of an existing search.
+
+### ip-portfolio-analysis: Patent Portfolio Analysis
+
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-portfolio-analysis/SKILL.md)
+
+Use when planning patent protection for a defined project. Analyze portfolios, competitors and technical spaces using explicit dates and jurisdictions; produce a layout matrix and evidence-backed recommendations. Proposed workflow; apply the local MC/Skill/ip-portfolio-analysis execution contract. Runtime binding and channel availability remain unverified.
+
+### competitive-patent-analysis: Competitive Patent Analysis
+
+File: [SKILL.md](plugins/patsnap-ip/skills/competitive-patent-analysis/SKILL.md)
+
+Use when analyzing one company’s strongest technology directions and representative patents. Confirm directions and assignee scope, verify family identities where data permits, explain selected patents and disclose missing valuation or legal data. This does not replace FTO research. Proposed workflow; apply the local MC/Skill/competitive-patent-analysis execution contract. Runtime binding and channel availability remain unverified.
+
+### ip-innovation-harvesting: Innovation Harvesting
+
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-innovation-harvesting/SKILL.md)
+
+Use when organizing real R&D results into potential invention ideas. Preserve supplied facts, support quick or deep exploration, compare prior art and identify differences, experiments and next actions. Do not invent technical achievements or guarantee patent grant. Proposed workflow; apply the local MC/Skill/ip-innovation-harvesting execution contract. Runtime binding and channel availability remain unverified.
+
+### ip-fto-search: FTO Search
+
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-fto-search/SKILL.md)
+
+Use for FTO research on a single confirmed product configuration and specified manufacturing, sales or use countries. Bind the separate fto-search service, run official screening, preserve client-selected claim-analysis scope and produce the actual official report plus evidence review. Disclose coverage and product gaps; do not guarantee non-infringement or exhaustive retrieval. Proposed workflow; apply the local MC/Skill/ip-fto-search execution contract. Runtime binding and channel availability remain unverified.
+
+### ip-EOU-investigation: EOU Investigation
+
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-EOU-investigation/SKILL.md)
+
+EoU Investigation helps companies identify potential patent infringement leads by matching their own patents with evidence from third-party products. It discovers relevant patents, explains key claim features, researches competing products, and maps supporting evidence into a clear comparison matrix. Findings are delivered in a standalone HTML report with traceable sources, evidence gaps, and recommended next steps to support further review.
+
+### patent-search-report-reviewer: Patent Search Report Reviewer
+
+File: [SKILL.md](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md)
+
+Use to independently review an existing report, citations and process records. Check document identity, quoted source text, evidence support and scope/count consistency. Return located issues, coverage and missing evidence. Unavailable sources do not prove fabrication. Additional retrieval or independent FTO searching requires a separately defined scope. Proposed workflow; apply the local MC/Skill/patent-search-report-reviewer execution contract. Runtime binding and channel availability remain unverified.
 
 ### File responsibilities
 
 - The plugin’s root `plugin.json` uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Three hidden compatibility manifests declare `./skills/` and `./.mcp.json`, sharing the same skills and service.
 - `SKILL.md` defines scenarios, inputs, workflow, tool choice and deliverables. Short rules stay in the relevant step; longer rules may live in `references/tool-usage.md`. Runtime declarations govern full interfaces.
 - `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
-- Skills use the `name` in `SKILL.md` without a separate display name; `agents/openai.yaml` retains invocation policies only where needed. `evals/` contains review cases and is not used for routine report generation.
+- Skill directory names match `SKILL.md` names and remain invocation identifiers. `interface.display_name` in `agents/openai.yaml` supplies the business name in this branch’s language, preserving invocation policies where present. `evals/` contains review cases and is not used for routine report generation.
 
-The novelty workflow’s state, adaptation, fusion and HTML scripts use only the Python 3 standard library; keep raw responses separate from local report fields.
+Novelty scripts organize report data and receipts; HTML rendering requires Python 3, `markdown-it-py` and `Pillow`. Keep raw responses separate from local analysis fields.
 
 ### Delivery formats
 
 | Skill | Deliverables |
 |---|---|
-| `competitor-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
-| `fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
-| `eou-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
-| `novelty-search` | Seven-step dialogue results and single-file HTML, including three rounds of queries, candidates, per-feature evidence, preliminary assessment, suggestions and capability gaps. |
-| `patent-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
-| `innovation-mining` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
+| `competitive-patent-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
+| `ip-fto-search` | Six-part Markdown/HTML review draft, with Word as needed. The main claim comparison table has four columns. |
+| `ip-EOU-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
+| `ip-novelty-search` | Novelty conclusions and single-file HTML with actual retrieval, per-feature evidence, Agent verification, separate novelty/inventive-step assessments and unresolved issues. |
+| `ip-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
+| `ip-innovation-harvesting` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
 | `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
 
 ## Installation
@@ -86,7 +118,7 @@ The novelty workflow’s state, adaptation, fusion and HTML scripts use only the
 - Chinese edition: `main`; English edition: `release-en`. Both editions share delivery formats, required sections and fields, template structure and styling. Dialogue and deliverables default to Chinese in `main` and English in `release-en`. An explicit output-language request takes precedence. Preserve original evidence and determine search languages and jurisdictions separately.
 - Install one language edition per client; marketplace/plugin identifiers are shared.
 - Replace `/absolute/path/...` with actual paths. GitLab access requires the company network and SSH credentials.
-- Run commands in a terminal; examples target macOS, Linux or Git Bash. Package ZIPs locally and transfer them manually.
+- Run commands in a terminal; examples target macOS, Linux or Git Bash. Obtain release packages from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb); local development packaging is described below.
 
 # WorkBuddy domestic edition
 
@@ -287,7 +319,7 @@ git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/p
 2. Select the English or Chinese ZIP, upload and enable it.
 3. Start a new Code session under the same Claude account, confirm synchronization and availability, then connect the service.
 
-This saves the plugin to the Claude account. Claude Code synchronization requires v2.1.273 or newer, Claude-account sign-in and organizational permission for plugin synchronization. API-key/cloud-provider sign-in does not support this account synchronization path. A successful upload does not prove loading in Code; verify in the target session.
+This saves the plugin to the Claude account. Claude Code synchronization requires v2.1.273 or newer, Claude-account sign-in and organizational permission for plugin synchronization. A successful upload does not prove loading in Code; verify in the target session.
 
 ### Load a ZIP for the current CLI session
 
@@ -302,18 +334,6 @@ This affects only the current terminal session and does not persistently install
 
 # Verification and maintenance
 
-## Switching language or installation source
-
-Marketplace installations share the same identifiers across languages and sources. Uninstall the current plugin and remove its old marketplace before following the complete target installation procedure. Manage UI-uploaded Codex/Claude plugins in their respective plugin managers; removing a local marketplace is unnecessary for those uploads.
-
-| Client | Uninstall plugin | Remove marketplace |
-| --- | --- | --- |
-| WorkBuddy / WorkBuddy AI | Uninstall `patsnap-ip` in plugin management | Remove `patsnap-plugins` in marketplace management |
-| Codex | `codex plugin remove patsnap-ip@patsnap-plugins` | `codex plugin marketplace remove patsnap-plugins` |
-| Claude Code | `claude plugin uninstall patsnap-ip@patsnap-plugins --scope user` | `claude plugin marketplace remove patsnap-plugins` |
-
-The Claude commands match this guide’s user scope; use the actual scope for other installations. Start a new session and verify the language and source branch.
-
 ## Verification
 
 1. Confirm `patsnap-ip` is installed/enabled and its version matches `plugin.json`. Marketplace installations should show `patsnap-plugins` as the source.
@@ -322,19 +342,19 @@ The Claude commands match this guide’s user scope; use the actual scope for ot
 
 Try the seven workflows individually:
 
-> Use competitor-analysis from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
+> Use competitive-patent-analysis from patsnap-ip to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
 
 > Use patent-search-report-reviewer from patsnap-ip to review my patent report, focusing on queries and original cited patent text.
 
-> Use novelty-search on my technical proposal, complete three Boolean rounds, candidate fusion and per-feature comparison, then generate HTML. Disclose unexecuted routes and evidence gaps.
+> Use ip-novelty-search on my technical disclosure. Search and compare complete technical relationships, verify decisive evidence, assess novelty and inventive step separately, and generate traceable HTML with unresolved issues.
 
-> Use patent-portfolio-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
+> Use ip-portfolio-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
 
-> Use innovation-mining in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
+> Use ip-innovation-harvesting in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
 
-> Use fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
+> Use ip-fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
 
-> Use eou-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
+> Use ip-EOU-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
 
 Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
 
@@ -342,7 +362,7 @@ Check skill loading, calls/parameters and evidence traceability. Competitor repo
 
 - **Marketplace addition fails:** check the local repository-root path or reachable Git URL, SSH permissions and pushed files.
 - **Skill missing:** check plugin enablement and the `skills` path; refresh the marketplace, update the plugin and open a new chat, then restart the client if needed.
-- **MCP connection/call fails:** inspect the `.mcp.json` endpoint, network and required authentication; diagnose the actual error.
+- **MCP connection/call fails:** check the MCP endpoint and network connectivity; diagnose the actual error.
 
 ## Maintenance
 
@@ -352,7 +372,20 @@ Client adapters coexist within each branch. `main` and `release-en` share the de
 - **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.
 - **New plugins:** create a directory under `plugins/` and register it in all three marketplace files.
 - **Releases:** synchronize versions in the standard and three compatibility manifests. Merge shared changes into `main`, then synchronize/localize `release-en`. Preserve English content and output defaults. Commit and push before asking users to refresh/update.
-- **Credentials:** never commit real API keys, access tokens or personal client configuration.
+
+## Package from release tags
+
+Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
+
+```bash
+release_tag=v0.9.2-en
+mkdir -p outputs/releases
+git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
+(cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
+unzip -t "outputs/releases/patsnap-ip-$release_tag.zip"
+```
+
+The ZIP root contains the standard manifest, three hidden client manifests, both MCP configurations and seven Skills. Exclude repository marketplace files, release documents and temporary work. Distribute the ZIP with its `.sha256` file. Branch-based packaging above is for local development; use tag packages for formal distribution.
 
 ## References
 

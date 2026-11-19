@@ -1,2 +1,5 @@
+interface:
+  display_name: "Patent Search Report Reviewer"
+
 policy:
   allow_implicit_invocation: true
