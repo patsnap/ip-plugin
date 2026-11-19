@@ -1,10 +1,10 @@
 ---
-name: patent-portfolio-analysis
-description: 为目标企业或研发项目规划未来专利布局，结合自有覆盖与竞对态势确定技术方向、专利组合、申请优先级和目标国家，交付 HTML 报告。适用于研发或年度布局规划、服务于布局决策的自有覆盖诊断与技术评审；不以单一竞对已有技术解读或独立技术提案为主要交付。
+name: ip-portfolio-analysis
+description: "结合企业自身专利覆盖和竞争态势，规划技术方向、专利组合、申请优先级及目标国家/地区，并生成 HTML 报告。"
 ---
 
 
-# Patent R&D Layout Report Skill（全内置版）
+# 专利布局分析
 
 ## 工具使用
 

@@ -21,14 +21,14 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 | `references/` | 较长的方法、输出规范或工具使用要点 | 按需；从相关步骤引用并说明阅读时机 |
 | `assets/` | 报告模板、样式等交付资源 | 实际用于生成输出时保留 |
 | `scripts/` | 本地转换或稳定重复的处理程序 | 有明确用途，并注明依赖和调用方法 |
-| `agents/openai.yaml` | 可选客户端调用策略 | 按需保留策略；Skill使用自身名称，不配置展示名称或`interface` |
+| `agents/openai.yaml` | 客户端展示名称与可选调用策略 | `interface.display_name` 使用本分支语言的业务名称；保留已有调用策略，调用标识仍使用 `SKILL.md` 的 `name` |
 | `evals/` | 业务审核或行为验证用例 | 有维护价值时保留，不作为日常业务输入 |
 
 插件配置统一维护：
 
 - 标准清单：[plugin.json](plugins/patsnap-ip/plugin.json)使用 Agent Plugins 1.0 schema，自动发现 `skills/` 和 `mcp.json`；与三份兼容清单保持名称、版本、描述及展示信息一致。Codex 兼容格式仍受支持，并非所有 ZIP 都必须具有标准根清单；本仓库同时维护两种格式，打包时完整保留。
-- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-ip/.codex-plugin/plugin.json)分别声明相同的插件名称、版本、Skill 目录和 MCP 配置路径。客户端适配共存，不复制业务内容。
-- [标准 MCP 配置](plugins/patsnap-ip/mcp.json)与[兼容 MCP 配置](plugins/patsnap-ip/.mcp.json)分别使用 `streamable-http` 和 `http` 传输标识，服务名称、地址及连接参数须同步；不在每个 Skill 中重复配置服务地址或凭据。
+- 三份兼容插件清单：[WorkBuddy / CodeBuddy](plugins/patsnap-ip/.codebuddy-plugin/plugin.json)、[Claude Code](plugins/patsnap-ip/.claude-plugin/plugin.json)、[Codex](plugins/patsnap-ip/.codex-plugin/plugin.json)保持插件名称、版本、Skill 目录和 MCP 配置路径一致，共享 `./skills/` 与 `./.mcp.json`。客户端适配共存，不复制业务内容。
+- [标准 MCP 配置](plugins/patsnap-ip/mcp.json)与[兼容 MCP 配置](plugins/patsnap-ip/.mcp.json)分别使用 `streamable-http` 和 `http`，保持服务名称、地址和鉴权策略一致。默认通过宿主完成 OAuth，不分发 API Key 表单、静态鉴权请求头或真实凭据。新增客户端专用配置时须核对清单优先级和同名服务合并规则；服务要求的 OAuth 元数据须有真实依据，不能猜测端点或客户端 ID。
 - 三份市场清单：[WorkBuddy / CodeBuddy](.codebuddy-plugin/marketplace.json)、[Claude Code](.claude-plugin/marketplace.json)、[Codex](.agents/plugins/marketplace.json)登记同一插件目录与展示描述，按各自客户端格式维护。
 
 ## 描述怎么写
@@ -36,6 +36,8 @@ Skill 存放在 `plugins/<plugin-name>/skills/<skill-name>/`。目录名与 `SKI
 插件的 `description` 说明面向谁、提供哪些主要能力和工作流。插件清单、市场清单及 README 的介绍在能力范围上保持一致，避免将某个底层工具的能力表述为已提供完整 Skill 流程。
 
 Skill 的 `description` 说明该 Skill 做什么、何时使用；详细方法和调用规则放在正文或参考文件。工具适配不应顺带改写其业务定位。
+
+展示名称通过各 Skill 的 `agents/openai.yaml` 配置：中文分支使用中文名，英文分支使用英文名。README 仅展示本分支语言的业务名称和简介，可保留调用标识；展示名称不替代目录名及 `name`。
 
 Skill 通常无需反复提及插件名称、服务地址、MCP 兼容性或“只能使用指定 MCP”。围绕实际可用工具编写执行规则即可；确有依赖或限制影响业务执行时，在相关步骤说明。
 
@@ -68,7 +70,7 @@ Skill 中保留三类内容：
 - 同一规则在一个 Skill 中尽量只维护一处；主流程保留调用目的，细节通过链接引用。
 - 不为统一目录而给所有 Skill 建立相同文件，也不要求执行时先读全部参考资料。
 
-例如，[竞对报告](plugins/patsnap-ip/skills/competitor-analysis/SKILL.md)将规则放在主体确认、分方向检索等步骤；[报告审核的工具使用要点](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md)独立保存查询复核与证据处理规则。
+例如，[竞对报告](plugins/patsnap-ip/skills/competitive-patent-analysis/SKILL.md)将规则放在主体确认、分方向检索等步骤；[报告审核的工具使用要点](plugins/patsnap-ip/skills/patent-search-report-reviewer/references/tool-usage.md)独立保存查询复核与证据处理规则。
 
 ## 新增、删除与整理
 
