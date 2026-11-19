@@ -36,7 +36,7 @@ Screening processes are always out of scope: do not assess selection criteria, i
 
 Select search/fulltext/legal-record/identity tools by the disputed issue. Read [tool usage](references/tool-usage.md); runtime definitions govern full schemas. Read report/attachments first and reuse evidence. Verify company/product facts with available web sources as needed, recording source/date. A URL is not read content. If tools fail/are absent, continue independent internal checks and mark only dependent assertions unverifiable. Local review fields are not MCP inputs.
 
-Preserve original responses and actual field paths. Distinguish report text, raw PatSnap facts, model/composite MCP judgments, this skill's review inference and the human reviewer's final disposition.
+Preserve original responses and actual field paths. Distinguish report text, raw Patsnap facts, model/composite MCP judgments, this skill's review inference and the human reviewer's final disposition.
 
 ## 3. Scenario rules
 

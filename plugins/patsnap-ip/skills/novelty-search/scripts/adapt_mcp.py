@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adapt complete PatSnap IP responses to the local report schema.
+"""Adapt complete Patsnap IP responses to the local report schema.
 
 This local converter makes no network calls. Original responses must be kept
 separately; these report fields never replace the tool's evidence archive.

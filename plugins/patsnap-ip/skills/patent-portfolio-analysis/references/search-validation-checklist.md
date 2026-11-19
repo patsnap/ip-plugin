@@ -82,4 +82,4 @@ State quality honestly:
 - "Seed coverage validated" only when seed patents are checked.
 - "Sample precision validated" only when sample review is documented.
 - "Query suitable for preliminary analysis" when validation is partial.
-- "User must verify syntax/fields in PatSnap" when exact PatSnap syntax was not executed.
+- "User must verify syntax/fields in Patsnap" when exact Patsnap syntax was not executed.

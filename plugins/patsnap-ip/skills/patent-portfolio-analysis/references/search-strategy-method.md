@@ -1,6 +1,6 @@
 # Built-in technical-topic search strategy — P2
 
-Build an auditable, defensible PatSnap strategy: why terms enter, which fields are searched, how recall/precision can be checked and remaining limits. User-supplied syntax/screenshots/examples/history govern the supplied context; verify actual execution against current capabilities. If exact syntax is unknown, use clearly labeled draft field placeholders and state validation is required before production; do not call that draft executable.
+Build an auditable, defensible Patsnap strategy: why terms enter, which fields are searched, how recall/precision can be checked and remaining limits. User-supplied syntax/screenshots/examples/history govern the supplied context; verify actual execution against current capabilities. If exact syntax is unknown, use clearly labeled draft field placeholders and state validation is required before production; do not call that draft executable.
 
 ## Seven steps
 

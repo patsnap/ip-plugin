@@ -2136,7 +2136,7 @@ td {
   }
 }
 
-/* PatSnap IP disclosure states: partial and unknown remain distinct. */
+/* Patsnap IP disclosure states: partial and unknown remain distinct. */
 .coverage-partial { background: #e6ad45; }
 .coverage-unknown { background: #b6bfca; }
 .status-partial, .chip-partial { color: #95620d; background: #fff4d6; }

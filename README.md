@@ -1,4 +1,4 @@
-# PatSnap Plugins
+# Patsnap Plugins
 
 A plugin marketplace for R&D and intellectual property teams, providing patent search, analysis and reporting workflows.
 
@@ -157,7 +157,7 @@ pwd
 2. Enter the absolute repository root in **Source**. It must contain `.agents/plugins/marketplace.json`.
 3. Set **Git ref** to `release-en` for English or `main` for Chinese, matching the local branch.
 4. Click **Add marketplace** and wait for loading.
-5. Select **PatSnap Plugins → PatSnap IP → ＋ / Install**.
+5. Select **Patsnap Plugins → Patsnap IP → ＋ / Install**.
 6. Complete connection prompts, confirm it is installed and enabled, and start a new chat.
 
 ### Marketplace CLI
@@ -176,7 +176,7 @@ Restart the desktop app and start a new chat.
 
 ### Marketplace UI
 
-The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **PatSnap Plugins → PatSnap IP → ＋ / Install**, complete connection prompts and start a new chat.
+The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **Patsnap Plugins → Patsnap IP → ＋ / Install**, complete connection prompts and start a new chat.
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git

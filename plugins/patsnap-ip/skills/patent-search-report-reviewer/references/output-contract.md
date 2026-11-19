@@ -39,7 +39,7 @@ For material terminology issues use **Concept | Report term | Action | Professio
 For query issues show:
 1. Original query/fragment verbatim with location.
 2. Intended vs actual complete-concept logic; reviewer-reconstructed derivation labeled.
-3. Necessary changes labeled conceptual illustration or proposed PatSnap query, with syntax-check and execution states separate. No unexecuted “verified” claims.
+3. Necessary changes labeled conceptual illustration or proposed Patsnap query, with syntax-check and execution states separate. No unexecuted “verified” claims.
 4. Potential noise/omission/scope effect without unmeasured missed counts or accuracy claims.
 
 Example: if hinge concept (A or B) must coexist with positioning C, `A OR (B AND C)` allows A without C; `(A OR B) AND C` matches the stated relationship. This illustrates logic, not actual missing/excludable patents or unverified precedence rules.
@@ -86,7 +86,7 @@ limitations: []
 human_disposition: pending
 ```
 
-This is an unfilled structure, not a completed finding. Actual records need report location/assertion/evidence/judgment/recommendation. MCP citations retain real tool/container-prefixed path/identity/quote/location; missing fields stay missing. Report/attachment contradictions use file locations directly without fake MCP provenance. These materials establish their own statements; patent-fact verification follows official PatSnap tool boundaries.
+This is an unfilled structure, not a completed finding. Actual records need report location/assertion/evidence/judgment/recommendation. MCP citations retain real tool/container-prefixed path/identity/quote/location; missing fields stay missing. Report/attachment contradictions use file locations directly without fake MCP provenance. These materials establish their own statements; patent-fact verification follows official Patsnap tool boundaries.
 
 Evidence states: verified / contradicted / partially_supported / not_verifiable / not_checked. In prose explain the specific object as verified, inconsistent with source, partly supported, insufficient evidence to confirm, or not checked. human_disposition stays pending until the user adopts a view.
 

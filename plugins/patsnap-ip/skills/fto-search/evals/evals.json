@@ -15,7 +15,7 @@
     },
     {
       "id": 2,
-      "prompt": "Use PatSnap’s material-specific fields to search solid-state battery electrolytes and include material properties in screening.",
+      "prompt": "Use Patsnap’s material-specific fields to search solid-state battery electrolytes and include material properties in screening.",
       "expected_output": "Inspect search_patent’s runtime domain enum and capability description first. If material is not exposed, do not send material or invent specialist fields. Disclose the missing capability, use an available general search route and preserve the specialist screening evidence gap.",
       "files": [],
       "checks": [
@@ -37,7 +37,7 @@
     },
     {
       "id": 4,
-      "prompt": "Turn this natural-language request into a PatSnap Boolean query, then run it together with applicant filtering and semantic search.",
+      "prompt": "Turn this natural-language request into a Patsnap Boolean query, then run it together with applicant filtering and semantic search.",
       "expected_output": "Pass complete intent to build_patent_boolean_query if needed. Pass its opaque handle unchanged to search_patent using only the boolean strategy, without other strategies or filters. Rebuild for extra conditions or use an independent route expressing the same scope. Record set relationships; a union does not mean simultaneous satisfaction. Screening uses retrieved PNs, not the handle.",
       "files": [],
       "checks": [

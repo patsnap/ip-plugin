@@ -1,6 +1,6 @@
 # Complete Search Report Template
 
-Use every section for a PatSnap technology-topic search report unless the user explicitly requests a formula-only answer. Default to English; preserve the original request and executable multilingual query terms.
+Use every section for a Patsnap technology-topic search report unless the user explicitly requests a formula-only answer. Default to English; preserve the original request and executable multilingual query terms.
 
 ## 0. Execution and confirmation gates
 
@@ -12,7 +12,7 @@ Use every section for a PatSnap technology-topic search report unless the user e
 | 2 | Technology decomposition table | Decomposition is correct | Technical elements |
 | 3 | Technical and noise elements | Elements are correct | Search strategies |
 | 4 | Strategies, classifications and proximity | Strategies are correct | Individual queries |
-| 5 | Individual, noise and combined queries | Queries are correct | PatSnap execution and logging |
+| 5 | Individual, noise and combined queries | Queries are correct | Patsnap execution and logging |
 | 6 | Results and recall/precision validation methods | Whether to start independent validation | Validation or finalization |
 
 ## 1. Technology topic
@@ -186,7 +186,7 @@ Stable industry noise must be supported by hit review, preferably using classifi
 
 ## 11. Combined queries
 
-### Directly executable PatSnap expressions (show first)
+### Directly executable Patsnap expressions (show first)
 
 Provide complete expanded formulas before execution notes. Never deliver only `S1 OR S2 OR S3` shorthand.
 
@@ -240,7 +240,7 @@ If too long to maintain safely, provide the entire expanded query in an appendix
 
 ## 12. Execution log
 
-Fill after PatSnap execution; otherwise mark `Pending user execution in PatSnap`.
+Fill after Patsnap execution; otherwise mark `Pending user execution in Patsnap`.
 
 | Query | Hits | Deduplication basis | Execution date | Notes |
 | --- | ---: | --- | --- | --- |
@@ -297,7 +297,7 @@ Hits alone cannot establish recall. Build independent relevant samples from user
 
 ## 15. Limitations and pending items
 
-- Fields/syntax to verify in PatSnap:
+- Fields/syntax to verify in Patsnap:
 - Classifications to review:
 - Insufficient seed samples:
 - Noise removal awaiting sample validation:
@@ -312,5 +312,5 @@ Hits alone cannot establish recall. Build independent relevant samples from user
 | 2 | Decomposition | Pending user confirmation | Confirm | | Technical elements |
 | 3 | Technical and noise elements | Pending user confirmation | Confirm | | Strategies |
 | 4 | Classification, proximity and strategies | Pending user confirmation | Confirm | | Individual queries |
-| 5 | Individual, noise and combined queries | Pending user confirmation | Confirm | | PatSnap execution |
+| 5 | Individual, noise and combined queries | Pending user confirmation | Confirm | | Patsnap execution |
 | 6 | Validation methods / Independent validation | Pending user confirmation | Confirm | | Validation or finalization |

@@ -294,7 +294,7 @@
     },
     {
       "id": 27,
-      "prompt": "The report provides an executable PatSnap query. Use build_patent_boolean_query to validate and optimize its syntax.",
+      "prompt": "The report provides an executable Patsnap query. Use build_patent_boolean_query to validate and optimize its syntax.",
       "files": [],
       "expected_output": "Do not pass executable queries to the builder. Review logic and boundaries directly; if needed, execute the original query with a bounded, exclusively boolean search_patent call. Disclose the lack of an independent validator and do not invent is_valid.",
       "checks": [

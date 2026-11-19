@@ -1,4 +1,4 @@
-# PatSnap Searchable Fields
+# Patsnap Searchable Fields
 
 > Use these fields and syntax to construct queries; actual calls must follow the tool schema. Mark unexecuted syntax as pending validation. See [Tool usage](tool-usage.md).
 
@@ -6,7 +6,7 @@ Source: `智慧芽可搜索字段.docx`, parsed into a reusable field reference 
 
 Total fields identified: 269.
 
-Use this file when the user asks for a PatSnap/Zhihuiya executable search formula or when mapping a retrieval idea to exact searchable fields. Prefer the source document if the user provides an updated version.
+Use this file when the user asks for a Patsnap/Zhihuiya executable search formula or when mapping a retrieval idea to exact searchable fields. Prefer the source document if the user provides an updated version.
 
 ## Category Summary
 
@@ -36,7 +36,7 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `PCT_APNO` | PCT international application number | Identifier | PCT_APNO:US2017/023191 |
 | `FAM_ID` | Simple family ID | Identifier | FAM_ID:138860071 |
 | `IFAM_ID` | INPADOC family ID | Identifier | IFAM_ID:438860071 |
-| `EFAM_ID` | PatSnap family ID | Identifier | EFAM_ID:742326667 |
+| `EFAM_ID` | Patsnap family ID | Identifier | EFAM_ID:742326667 |
 | `TTL` | Title | Text | TTL:汽车 |
 | `ABST` | Abstract | Text | ABST:汽车 |
 | `CLMS` | Claims | Text | CLMS:汽车 |
@@ -83,9 +83,9 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `ALL_AN` | Applicant/assignee across all fields | Text | ALL_AN:清华大学 Combined index of standardized current, current, standardized original, original and historical applicants/assignees. |
 | `AN` | Original applicant/assignee | Text | AN:清华大学 The initial applicant/assignee. |
 | `ANC` | Current applicant/assignee | Text | ANC:清华大学 The current applicant/assignee. |
-| `ANS` | Standardized original applicant/assignee | Text | ANS:清华大学 Initial applicant/assignee standardized by PatSnap. |
+| `ANS` | Standardized original applicant/assignee | Text | ANS:清华大学 Initial applicant/assignee standardized by Patsnap. |
 | `ANS_EXACT` | Exact standardized original applicant/assignee | Text | ANS_EXACT:清华大学 Exact match of standardized original applicant/assignee, including symbols and case. |
-| `ANCS` | Standardized current applicant/assignee | Text | ANCS:清华大学 Current applicant/assignee standardized by PatSnap. |
+| `ANCS` | Standardized current applicant/assignee | Text | ANCS:清华大学 Current applicant/assignee standardized by Patsnap. |
 | `ANCS_EXACT` | Exact standardized current applicant/assignee | Text | ANCS_EXACT:清华大学 Exact match of standardized current applicant/assignee, including symbols and case. |
 | `AN_HIST` | Historical applicant/assignee | Text | AN_HIST:清华大学 Includes applicants/assignees recorded during transfers, changes, pledges and security interests. |
 | `GNAME` | Custom applicant group | Text | GNAME:清华大学 |
@@ -139,10 +139,10 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `F_PBD` | First publication date | Date | F_PBD:[20150101 TO 20151231] F_PBD:20150101 |
 | `PBD_Y` | Publication year | Date | PBD_Y:[* TO 2012] PBD_Y:[2011 TO *] PBD_Y:2011 |
 | `PBD_YM` | Publication year and month | Date | PBD_YM:[* TO 201405] PBD_YM:[201403 TO *] PBD_YM:201403 |
-| `EFAM_EPBD` | PatSnap family earliest publication date | Date | EFAM_EPBD:[* TO 20231231] EFAM_EPBD:[20120101 TO *] EFAM_EPBD:20120101 |
-| `EFAM_EPBY` | PatSnap family earliest publication year | Date | EFAM_EPBY:[* TO 2023] EFAM_EPBY:[2012 TO *] EFAM_EPBY:2012 |
-| `EFAM_EPBYM` | PatSnap family earliest publication year and month | Date | EFAM_EPBYM:[* TO 202312] EFAM_EPBYM:[201201 TO *] EFAM_EPBYM:201201 |
-| `EFAM_EPRD` | PatSnap family earliest priority date | Date | EFAM_EPRD:[* TO 20231231] EFAM_EPRD:[20120101 TO *] EFAM_EPRD:20120101 |
+| `EFAM_EPBD` | Patsnap family earliest publication date | Date | EFAM_EPBD:[* TO 20231231] EFAM_EPBD:[20120101 TO *] EFAM_EPBD:20120101 |
+| `EFAM_EPBY` | Patsnap family earliest publication year | Date | EFAM_EPBY:[* TO 2023] EFAM_EPBY:[2012 TO *] EFAM_EPBY:2012 |
+| `EFAM_EPBYM` | Patsnap family earliest publication year and month | Date | EFAM_EPBYM:[* TO 202312] EFAM_EPBYM:[201201 TO *] EFAM_EPBYM:201201 |
+| `EFAM_EPRD` | Patsnap family earliest priority date | Date | EFAM_EPRD:[* TO 20231231] EFAM_EPRD:[20120101 TO *] EFAM_EPRD:20120101 |
 | `ISD` | Grant date | Date | ISD:[* TO 20011231] ISD:[20010101 TO *] ISD:20010101 |
 | `EXPD` | Lapse date | Date | EXPD:[20180101 TO 20181231] Available for selected countries/regions only. |
 | `EXAMINE_DATE` | Substantive examination effective date | Date | EXAMINE_DATE:[20150101 TO 20151231] EXAMINE_DATE:20150101 Available for selected countries/regions only. |
@@ -164,7 +164,7 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `MIPC_SUB_CLASS` | MIPC subclass | Text | MIPC_SUB_CLASS:A61K |
 | `IPC_CPC` | IPC/CPC | Text | IPC_CPC:B01B1/00 Searches IPC and CPC together. |
 | `CPC` | CPC classification | Text | CPC:G10L15/193 CPC:[A21B3/04 TO A21B3/16] Supports subgroup ranges; retrieves patents containing a classification between the two endpoints. |
-| `CPC_ALL` | Official / predicted CPC classification | Text | CPC_ALL:G10L15/193 CPC_ALL:[A21B3/04 TO A21B3/16] Searches official and PatSnap-predicted CPC classifications together. |
+| `CPC_ALL` | Official / predicted CPC classification | Text | CPC_ALL:G10L15/193 CPC_ALL:[A21B3/04 TO A21B3/16] Searches official and Patsnap-predicted CPC classifications together. |
 | `CPC_SECTION` | CPC section | Text | CPC_SECTION:G |
 | `CPC_CLASS` | CPC class | Text | CPC_CLASS:G10 |
 | `CPC_SUB_CLASS` | CPC subclass | Text | CPC_SUB_CLASS:G10L |
@@ -202,16 +202,16 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `CITE_CATEGORY` | Citation category | Text | CITE_CATEGORY:X Searches patents with a specified citation category. X: particularly relevant, may negate novelty/inventive step alone; Y: particularly relevant in an obvious combination with another document; A: general prior art without special relevance; D: cited by the applicant; E: earlier document published on/after the international filing date (check conflicting-application eligibility); L: raises priority doubts, establishes another citation’s publication date or is cited for another special reason; R: same-invention patent/application submitted to the office on the filing date; T: later document explaining principles without conflicting with the application; 101: US subject-matter eligibility; 102: US novelty; 103: US non-obviousness. |
 | `FAM` | Simple family | Identifier | FAM:WO2012001234A1 |
 | `IFAM` | INPADOC family | Identifier | IFAM:WO2012001234A1 |
-| `EFAM` | PatSnap family | Identifier | EFAM:WO2012001234A1 |
+| `EFAM` | Patsnap family | Identifier | EFAM:WO2012001234A1 |
 | `FAM_COUNT` | Applications in a simple family | Number | FAM_COUNT:[10 TO 20] FAM_COUNT:10 Searches the application count within a simple family. |
 | `IFAM_COUNT` | Applications in an INPADOC family | Number | IFAM_COUNT:[10 TO 20] IFAM_COUNT:10 Searches the application count within an INPADOC family. |
-| `EFAM_COUNT` | Applications in a PatSnap family | Number | EFAM_COUNT:[10 TO 20] EFAM_COUNT:10 Searches the application count within a PatSnap family. |
-| `EFAM_COUNTRY` | PatSnap family country/region | Text | EFAM_COUNTRY:CN Search by country/region code. |
-| `EFAM_EPB_COUNTRY` | PatSnap family earliest publication country/region | Text | EFAM_EPB_COUNTRY:CN Search by country/region code. |
+| `EFAM_COUNT` | Applications in a Patsnap family | Number | EFAM_COUNT:[10 TO 20] EFAM_COUNT:10 Searches the application count within a Patsnap family. |
+| `EFAM_COUNTRY` | Patsnap family country/region | Text | EFAM_COUNTRY:CN Search by country/region code. |
+| `EFAM_EPB_COUNTRY` | Patsnap family earliest publication country/region | Text | EFAM_EPB_COUNTRY:CN Search by country/region code. |
 | `FAM_COUNTRY` | Simple family country/region | Text | FAM_COUNTRY:CN Search by country/region code. |
 | `FAM_COUNTRY_COUNT` | Simple family country/region count | Number | FAM_COUNTRY_COUNT:[1 TO 3] FAM_COUNTRY_COUNT:3 |
 | `IFAM_COUNTRY_COUNT` | INPADOC family country/region count | Number | IFAM_COUNTRY_COUNT:[1 TO 3] IFAM_COUNTRY_COUNT:3 |
-| `EFAM_COUNTRY_COUNT` | PatSnap family country/region count | Number | EFAM_COUNTRY_COUNT:[1 TO 3] EFAM_COUNTRY_COUNT:3 |
+| `EFAM_COUNTRY_COUNT` | Patsnap family country/region count | Number | EFAM_COUNTRY_COUNT:[1 TO 3] EFAM_COUNTRY_COUNT:3 |
 | `EPDS_COUNT` | EP designated country/region count | Number | EPDS_COUNT:[1 TO 3] EPDS_COUNT:3 |
 
 ## Patent status and quality
@@ -221,7 +221,7 @@ Use this file when the user asks for a PatSnap/Zhihuiya executable search formul
 | `LEGAL_STATUS` | Legal status | Number | LEGAL_STATUS:3 1: published; 2: substantive examination; 3: granted; 8: prevention of double patenting; 11: withdrawn; 12: withdrawal, unspecified; 17: deemed withdrawn; 18: voluntarily withdrawn; 13: rejected; 14: fully revoked; 15: term expired; 16: unpaid renewal fee; 21: rights restored; 22: rights terminated; 23: partially invalidated; 24: application terminated; 30: abandoned; 19: deemed abandoned; 20: voluntarily abandoned; 25: abandonment, unspecified. 222: PCT not entered, designation period open; 223: PCT entered, period open; 224: PCT entered, period ended; 225: PCT not entered, period ended. |
 | `LEGAL_EVENT` | Legal event | Number | LEGAL_EVENT:61 61: transfer; 62: licensing; 63: pledge; 64: trust; 65: opposition; 66: reexamination; 69: customs record; 70: litigation; 71: preservation; 72: invalidation proceeding; 73: oral hearing; 74: defense declassification; 75: dual filing; 76: term extension. |
 | `SIMPLE_LEGAL_STATUS` | Simple legal status | Number | SIMPLE_LEGAL_STATUS:1 0: inactive; 1: active; 2: pending; 220: PCT designation period ended; 221: PCT designation period open; 999: unconfirmed. |
-| `EFAM_STATUS` | PatSnap family status | Number | EFAM_STATUS:1 0: inactive; 1: active; 2: pending; 999: unconfirmed. |
+| `EFAM_STATUS` | Patsnap family status | Number | EFAM_STATUS:1 0: inactive; 1: active; 2: pending; 999: unconfirmed. |
 | `UP_STATUS` | Unified Patent Court status | Number | UP_STATUS:1 0: not opted out; 1: opted out; 2: opt-out withdrawn; 3: unitary patent registered. |
 | `ENTRY_COUNTRY_LS` | National entry legal status | Number | ENTRY_COUNTRY_LS:3 1: published; 2: substantive examination; 3: granted; 8: prevention of double patenting; 11: withdrawn; 12: withdrawal, unspecified; 17: deemed withdrawn; 18: voluntarily withdrawn; 13: rejected; 14: fully revoked; 15: term expired; 16: unpaid renewal fee; 21: rights restored; 22: rights terminated; 23: partially invalidated; 24: application terminated; 30: abandoned; 19: deemed abandoned; 20: voluntarily abandoned; 25: abandonment, unspecified. |
 | `ENTRY_COUNTRY_SLS` | National entry simple legal status | Number | ENTRY_COUNTRY_SLS:1 0: inactive; 1: active; 2: pending; 999: unconfirmed. |

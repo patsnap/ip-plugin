@@ -41,7 +41,7 @@ User-facing technical prose and dialogue must use understandable engineering nam
 
 ## Prohibitions
 
-1. Never fabricate patent data. Label patent numbers, assignees, classes and citations by provenance: [PatSnap search], [User supplied], [General industry knowledge], [Missing information]. Do not invent results to fill a report.
+1. Never fabricate patent data. Label patent numbers, assignees, classes and citations by provenance: [Patsnap search], [User supplied], [General industry knowledge], [Missing information]. Do not invent results to fill a report.
 2. No grant-prospect verdict without prior-art comparison. Use evidence-based technical differentiation, not “optimistic/pessimistic grant prospects.”
 3. Do not draft claim frameworks before the concept is structured and reproducible.
 4. Missing parameters, experiments or competitor data require specific “User input needed” gaps, not generic filler.
@@ -127,7 +127,7 @@ R&D project
 └── Whole product → shape / structure / assembly tools / assembly methods
 ```
 
-CP-1 checks: actual search terms/classes documented; main competitors with PatSnap/user provenance; supported dense/sparse areas; a text/Mermaid technical tree with engineering names and no IPC; concrete constraint-related problems without padding. Pass under mode/authorization rules. Missing evidence leaves affected landscape/gap judgments and CP pending; independent ideation can continue.
+CP-1 checks: actual search terms/classes documented; main competitors with Patsnap/user provenance; supported dense/sparse areas; a text/Mermaid technical tree with engineering names and no IPC; concrete constraint-related problems without padding. Pass under mode/authorization rules. Missing evidence leaves affected landscape/gap judgments and CP pending; independent ideation can continue.
 
 ### Block 2 — Invention concepts
 
@@ -188,7 +188,7 @@ Optional: own_advantages (natural language, no patent number required), core_inn
 Use search_patent/search_literature for landscape/prior art, fetch_patent/fetch_literature for originals, field_analysis for full-population metrics rather than page samples, get_standard_assignee_name/get_corptree_hierarchy for identity/relationships without ID interchange or automatic group expansion, and fetch_patent_lifecycle for material legal events. Specific claims/product evidence still govern risk/design-around, not aggregates or extra tools.
 
 Provenance labels:
-- [PatSnap search]: actual tool, query and time.
+- [Patsnap search]: actual tool, query and time.
 - [Web source]: actually read URL/date/read coverage.
 - [User supplied]: direct material.
 - [General industry knowledge]: general principles, not current company facts.
