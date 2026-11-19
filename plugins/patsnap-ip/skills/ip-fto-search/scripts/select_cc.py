@@ -174,7 +174,7 @@ def prepare_catalog(paths, case_id, input_version, scope, language="zh", metadat
         display = metadata.get("by_patent_id") if isinstance(metadata, dict) else None
         if not isinstance(display, dict):
             raise ValueError("metadata 必须包含 by_patent_id 对象。")
-        allowed = {"title", "assignees", "jurisdiction", "legal_status", "text", "url", "source_ref"}
+        allowed = {"title", "assignees", "jurisdiction", "legal_status", "screening_reason", "completeness", "url", "source_ref"}
         for row in candidates:
             data = display.get(row["patent_id"], {})
             if not isinstance(data, dict):
@@ -307,12 +307,57 @@ def validate_selection(catalog, selection):
     return selection["patent_ids"]
 
 
-def ready_batch(selection, batch_number, evidence=None):
+def lifecycle_ready(selection, lifecycle, ids):
+    if not isinstance(lifecycle, dict) or lifecycle.get("schema_version") != "fto-lifecycle-gate-1":
+        raise ValueError("CC 前缺少生命周期与采用文本门记录。")
+    if lifecycle.get("selection_sha256") != sha(canonical(selection)):
+        raise ValueError("生命周期门记录与当前客户选择版本不一致。")
+    if not isinstance(lifecycle.get("assessment_date"), str) or not lifecycle["assessment_date"].strip():
+        raise ValueError("生命周期门缺少评估时点。")
+    reviews = lifecycle.get("reviews")
+    if not isinstance(reviews, list) or not all(isinstance(r, dict) and isinstance(r.get("patent_id"), str) for r in reviews):
+        raise ValueError("生命周期门逐件记录结构不符。")
+    indexed = {r["patent_id"]: r for r in reviews}
+    if len(indexed) != len(reviews) or not set(indexed) <= set(selection["patent_ids"]):
+        raise ValueError("生命周期门存在重复或名单外对象。")
+    allowed_text = {
+        "active_grant": {"current_grant_claims", "current_post_grant_claims"},
+        "pending_application": {"current_pending_claims", "published_pending_claims"},
+    }
+    ready = []
+    for pid in ids:
+        review = indexed.get(pid)
+        if not review:
+            raise ValueError(f"本批缺少生命周期与采用文本核验：{pid}")
+        eligibility = review.get("eligibility")
+        if eligibility not in allowed_text:
+            label = review.get("status_label") or eligibility or "unknown"
+            raise ValueError(f"本批对象不得进入 CC，须先排除或补核：{pid} ({label})")
+        if review.get("text_basis") not in allowed_text[eligibility]:
+            raise ValueError(f"采用文本与当前权利状态不匹配：{pid}")
+        if not isinstance(review.get("adopted_pn"), str) or not review["adopted_pn"].strip():
+            raise ValueError(f"缺少 CC 采用文献号：{pid}")
+        if not isinstance(review.get("status_label"), str) or not review["status_label"].strip():
+            raise ValueError(f"缺少有来源的状态说明：{pid}")
+        for field in ["lifecycle_record", "text_record"]:
+            record = review.get(field)
+            if not isinstance(record, dict) or not record.get("path"):
+                raise ValueError(f"缺少 {field}：{pid}")
+            actual, raw = file_record(record["path"])
+            if not raw.strip() or actual != record:
+                raise ValueError(f"生命周期或采用文本来源为空／已变更：{pid}")
+        ready.append({"patent_id": pid, "adopted_pn": review["adopted_pn"],
+                      "eligibility": eligibility, "text_basis": review["text_basis"]})
+    return ready
+
+
+def ready_batch(selection, batch_number, lifecycle=None, evidence=None):
     if type(batch_number) is not int or not 1 <= batch_number <= len(selection["batches"]):
         raise ValueError("批次不存在。")
     ids = selection["batches"][batch_number - 1]["patent_ids"]
     if not 0 < len(ids) <= 10:
         raise ValueError("本流程每个核验批次须为 1–10 篇。")
+    ready = lifecycle_ready(selection, lifecycle, ids)
     if selection["evidence_mode"] == "fulltext":
         if not isinstance(evidence, dict) or evidence.get("schema_version") != "fto-fulltext-review-1" or evidence.get("selection_sha256") != sha(canonical(selection)):
             raise ValueError("全文模式需要与本次选择版本一致的取证／分析记录。")
@@ -333,7 +378,7 @@ def ready_batch(selection, batch_number, evidence=None):
                 actual, raw = file_record(record["path"])
                 if not raw.strip() or actual != record:
                     raise ValueError(f"全文来源或分析文件为空／已变更：{pid}")
-    return ids
+    return ready
 
 
 def save_new(path, content):
@@ -354,7 +399,7 @@ def render_html(catalog):
     template = (Path(__file__).resolve().parents[1] / "assets" / "cc-selector.html").read_text(encoding="utf-8")
     # Prevent raw document text from closing the JSON script or injecting markup.
     data = json_text(catalog).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
-    title = "确定 CC 范围与全文策略" if catalog["output_language"] == "zh" else "Choose CC scope and evidence depth"
+    title = "选择要进一步逐项检查的候选专利" if catalog["output_language"] == "zh" else "Choose the patents for detailed review"
     return template.replace("__LANG__", catalog["output_language"]).replace("__TITLE__", html.escape(title)).replace("__CATALOG_JSON__", data)
 
 
@@ -378,6 +423,7 @@ def main():
     valid = subs.add_parser("validate", help="Validate frozen selection immediately before CC")
     valid.add_argument("--catalog", type=Path, required=True)
     valid.add_argument("--selection", type=Path, required=True)
+    valid.add_argument("--lifecycle", type=Path, required=True)
     valid.add_argument("--batch", type=int, required=True)
     valid.add_argument("--evidence", type=Path)
     args = parser.parse_args()
@@ -398,9 +444,11 @@ def main():
             catalog = json.loads(args.catalog.read_bytes())
             selection = json.loads(args.selection.read_bytes())
             validate_selection(catalog, selection)
+            lifecycle = json.loads(args.lifecycle.read_bytes())
             evidence = json.loads(args.evidence.read_bytes()) if args.evidence else None
-            ids = ready_batch(selection, args.batch, evidence)
-            result = {"status": "validated_batch_record", "batch": args.batch, "patent_ids": ids,
+            patents = ready_batch(selection, args.batch, lifecycle, evidence)
+            result = {"status": "validated_batch_record", "batch": args.batch,
+                      "patent_ids": [x["patent_id"] for x in patents], "patents": patents,
                       "scope_language_window_and_human_origin": "verify_separately"}
     except (ValueError, OSError, TypeError, KeyError) as exc:
         print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)
