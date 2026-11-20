@@ -36,7 +36,7 @@ WORDS = {
     'service_total': ('服务返回总数', 'Service-reported total', '服務返回總數', 'サービス返却総数', '서비스 반환 총수'),
     'accounting': ('累计返回包含重复公开号；去重候选不等于已完成全文对比的文献。', 'Returned entries include duplicate publications; unique candidates are not the same as fully compared documents.', '累計返回包含重複公開號；去重候選不等於已完成全文對比的文獻。', '取得件数には重複を含みます。重複除外した候補数と全文比較済み文献数は異なります。', '누적 반환에는 중복 공개번호가 포함됩니다. 중복 제거 후보 수와 전문 비교 문헌 수는 다릅니다.'),
     'patent_hint': ('点击公开号，查看专利原文与附图', 'Select a publication number to read the patent and figures', '點擊公開號，查看專利原文與附圖', '公開番号から原文と図面を表示', '공개번호를 선택하여 원문과 도면 보기'),
-    'identity': ('文献 / 公开日', 'Document / publication date', '文獻 / 公開日', '文献 / 公開日', '문헌 / 공개일'),
+    'identity': ('文献 / 申请日 / 公开日', 'Document / filing / publication dates', '文獻 / 申請日 / 公開日', '文献 / 出願日 / 公開日', '문헌 / 출원일 / 공개일'),
     'related': ('相关技术内容', 'Relevant technical content', '相關技術內容', '関連する技術内容', '관련 기술 내용'),
     'materials': ('已核对材料', 'Materials checked', '已核對材料', '確認した資料', '확인한 자료'),
     'compared_status': ('已完成对比', 'Comparison completed', '已完成對比', '比較完了', '비교 완료'),
@@ -150,7 +150,9 @@ class AppendicesPresentation:
                      'complete' if doc['result'].get('status') == 'complete' else 'partial')
             status = self.appendix_word('compared_status') if state == 'complete' else self.t('cc_incomplete') if state == 'incomplete' else self.part_word('partial')
             anchor = 'appendix-material-' + doc['anchor']
-            body = f'<p class="appendix-record-meta">{esc(doc["title"])} · {esc(doc["date"] or self.t("no_date"))}</p>'
+            date_text = (f'{self.part_word("application_date")}：{doc["application_date"] or self.t("no_date")} · '
+                         f'{self.part_word("publication_date_label")}：{doc["date"] or self.t("no_date")}')
+            body = f'<p class="appendix-record-meta">{esc(doc["title"])} · {esc(date_text)}</p>'
             if doc['spec'].get('reason'):
                 body += f'<h4>{self.t("cc_scope")}</h4><p>{esc(doc["spec"]["reason"])}</p>'
             body += f'<h4>{self.t("coverage")}</h4><p>{esc(coverage.get("text_scope") or self.appendix_word("unknown_scope"))}</p>'
@@ -164,7 +166,7 @@ class AppendicesPresentation:
             original = f'<p class="appendix-original-title">{esc(doc["title"])}</p>' if title != doc['title'] else ''
             rows.append(f'<article class="appendix-document-row" data-comparison-state="{state}"><span class="appendix-document-index">{esc(doc["label"])}</span>'
                         f'<div class="appendix-document-identity"><h3>{esc(title)}</h3><a class="appendix-publication" href="#patent-{doc["anchor"]}">{esc(doc["number"])}</a>'
-                        f'{original}<p class="appendix-date">{esc(doc["date"] or self.t("no_date"))}</p></div>'
+                        f'{original}<p class="appendix-date">{esc(date_text)}</p></div>'
                         f'<div class="appendix-document-relevance"><p>{esc(summary)}</p></div><div class="appendix-document-coverage">'
                         f'<span class="appendix-status" data-status="{state}">{status}</span><p>{"<br>".join(esc(x) for x in materials)}</p>'
                         f'<a href="#{anchor}">{self.appendix_word("record_view")}</a></div></article>')

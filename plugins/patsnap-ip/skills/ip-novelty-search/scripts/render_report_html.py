@@ -1028,6 +1028,8 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 raise ValueError("Ambiguous material image label")
             if patent.get("publication_date"):
                 date.fromisoformat(patent["publication_date"])
+            if patent.get("application_date"):
+                date.fromisoformat(patent["application_date"])
             document = {
                 "spec": item,
                 "request": request,
@@ -1035,6 +1037,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 "number": number,
                 "label": label,
                 "title": patent.get("title") or number,
+                "application_date": patent.get("application_date") or "",
                 "date": patent.get("publication_date") or "",
                 "text": material.get("patent_text", ""),
                 "images": {x["label"]: x for x in images},
@@ -1136,7 +1139,9 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                     <= date.fromisoformat(boundary)
                     else "outside_date"
                 )
-            text = f'<p class="report-atomic-date">{esc(document["date"])} · {date_label}</p>'
+            text = (f'<p class="report-atomic-date">{self.part_word("application_date")}：'
+                    f'{esc(document["application_date"] or self.t("no_date"))} · '
+                    f'{self.part_word("publication_date_label")}：{esc(document["date"] or self.t("no_date"))} · {date_label}</p>')
             if result.get("arrangement") and document["arrangement_changes"]:
                 text += (
                     f'<div class="report-arrangement-callout"><strong>{self.part_word("arrangement")}</strong>'
@@ -1171,7 +1176,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             text += f'<details class="report-atomic-fulltext"><summary>{self.t("fulltext")}</summary><pre>{esc(document["text"])}</pre></details>'
             details.append(
                 f'<details class="report-doc-comparison" id="{document["anchor"]}"><summary><span class="report-document-code">{esc(document["label"])}</span>'
-                f'<span class="report-document-summary"><strong>{esc(document["title"])}</strong><small>{esc(document["number"])} · {esc(document["date"])}</small></span>'
+                f'<span class="report-document-summary"><strong>{esc(document["title"])}</strong><small>{esc(document["number"])} · {self.part_word("application_date")} {esc(document["application_date"] or self.t("no_date"))} · {self.part_word("publication_date_label")} {esc(document["date"] or self.t("no_date"))}</small></span>'
                 f'<span class="report-document-open">{self.t("detail")}</span></summary><div class="report-doc-comparison-body">{text}</div></details>'
             )
         disclosure = docs[0]["request"].get("disclosure_text", "")
@@ -1190,14 +1195,14 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         else:
             feature_catalog = disclosure_detail + feature_catalog
         headings = "".join(
-            f'<th scope="col"><strong>{esc(d["label"])}</strong><small>{esc(d["number"])}</small><small>{esc(d["title"])}</small><small>{esc(d["date"])}</small></th>'
+            f'<th scope="col"><strong>{esc(d["label"])}</strong><small>{esc(d["number"])}</small><small>{esc(d["title"])}</small><small>{self.part_word("application_date")} {esc(d["application_date"] or self.t("no_date"))}</small><small>{self.part_word("publication_date_label")} {esc(d["date"] or self.t("no_date"))}</small></th>'
             for d in docs
         )
         # 每组最多两篇，重复技术特征和完整文献身份；不复制可交互详情或 ID。
         print_groups = []
         for start in range(0, len(docs) if len(docs) > 2 else 0, 2):
             group = docs[start:start + 2]
-            headers = ''.join(f'<th scope="col">{esc(d["label"])} · {esc(d["number"])}<small>{esc(d["title"])}</small><small>{esc(d["date"])}</small></th>' for d in group)
+            headers = ''.join(f'<th scope="col">{esc(d["label"])} · {esc(d["number"])}<small>{esc(d["title"])}</small><small>{self.part_word("application_date")} {esc(d["application_date"] or self.t("no_date"))}</small><small>{self.part_word("publication_date_label")} {esc(d["date"] or self.t("no_date"))}</small></th>' for d in group)
             grouped_rows = ''.join('<tr>' + label + ''.join(cells[start:start + 2]).replace('loading="lazy"', 'loading="eager"').replace('data-cell-state=', 'data-print-cell-state=') + '</tr>' for label, cells in print_rows)
             print_groups.append(f'<div class="report-print-group"><h3>{self.t("matrix")} · {esc(" / ".join(d["label"] for d in group))}</h3><table><thead><tr><th scope="col">{self.t("feature")}</th>{headers}</tr></thead><tbody>{grouped_rows}</tbody></table></div>')
         return self.template(
@@ -1272,7 +1277,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             "data:image/png;base64,"
             + base64.b64encode((ASSETS / "eureka-logo.png").read_bytes()).decode()
         )
-        brand = f'<div class="report-brand"><div><p>{self.t("caption")}</p><h1>{title}</h1></div><img src="{logo}" alt="Eureka by Patsnap" style="filter:brightness(0) invert(1)"></div>'
+        brand = f'<div class="report-brand"><div><p>{self.t("caption")}</p><h1>{title}</h1></div><img src="{logo}" alt="Eureka by PatSnap" style="filter:brightness(0) invert(1)"></div>'
         cover = self.draft.get("cover")
         if not cover:
             return f'<header class="report-cover">{brand}</header>'
@@ -1542,7 +1547,14 @@ def main():
     if not args.output and not args.validate_only:
         p.error("--output is required unless --validate-only is used")
     source = Path(args.input).resolve()
-    draft = json.loads(source.read_text())
+    if not source.is_file():
+        p.error(f"--input must be an existing JSON file: {source}")
+    try:
+        draft = json.loads(source.read_text(encoding="utf-8"))
+    except OSError as exc:
+        p.error(f"cannot read --input {source}: {exc}")
+    except json.JSONDecodeError as exc:
+        p.error(f"--input is not valid JSON: {source}: {exc}")
     if "report" not in draft:
         p.error(
             "Report data requires the report object and feature plan; see references/report-data.md"
