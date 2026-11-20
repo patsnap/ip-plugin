@@ -1277,7 +1277,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             "data:image/png;base64,"
             + base64.b64encode((ASSETS / "eureka-logo.png").read_bytes()).decode()
         )
-        brand = f'<div class="report-brand"><div><p>{self.t("caption")}</p><h1>{title}</h1></div><img src="{logo}" alt="Eureka by PatSnap" style="filter:brightness(0) invert(1)"></div>'
+        brand = f'<div class="report-brand"><div><p>{self.t("caption")}</p><h1>{title}</h1></div><img src="{logo}" alt="Eureka by Patsnap" style="filter:brightness(0) invert(1)"></div>'
         cover = self.draft.get("cover")
         if not cover:
             return f'<header class="report-cover">{brand}</header>'

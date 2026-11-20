@@ -37,7 +37,7 @@
 
 ## Screening 握手状态
 
-- Screening 调用 `patsnap-ip:screen_patents_for_FTO`，运行时须确认它来自 `@PatSnap IP`，不在其他同名 Tool 之间选择或回退。该 Tool 当前协议不支持本案要求时停止受影响链路。
+- Screening 调用 `patsnap-ip:screen_patents_for_FTO`，运行时须确认它来自 `@Patsnap IP`，不在其他同名 Tool 之间选择或回退。该 Tool 当前协议不支持本案要求时停止受影响链路。
 - 依次记录 `protocol_checked → request_accepted → mode_acknowledged → processing_reconciled`。传出 `mode=pro`、MCP `isError=false` 或返回候选都不等于 `mode_acknowledged`。
 - 模式状态只使用 `pro_confirmed / pro_requested_unverified / mode_mismatch`。没有服务端实际模式凭据时不得使用 `pro_confirmed`；当前回执无模式确认时使用 `pro_requested_unverified`，候选可继续用于后续强证据核验，但须披露模式未确认；模式不符时不静默回退。
 - 模式握手与处理完整性是两道独立门。即使 `pro_confirmed`，仍须核对提交、解析、明确处理、返回、未解析、评分失败和状态未取得对象。

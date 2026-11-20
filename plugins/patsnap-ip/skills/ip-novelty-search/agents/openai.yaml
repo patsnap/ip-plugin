@@ -1,6 +1,6 @@
 interface:
-  display_name: "PatSnap 专利查新"
-  short_description: "查找最接近现有专利，逐特征比较并标明证据缺口"
+  display_name: "查新检索"
+  short_description: "检索已有技术，梳理差异、趋势与证据，形成可复核的立项审查参考。"
   icon_small: "./assets/eureka-logo.png"
   icon_large: "./assets/eureka-logo.png"
   brand_color: "#0066CC"

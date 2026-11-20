@@ -3,7 +3,7 @@ name: ip-novelty-search
 description: 使用智慧芽专利工具，根据完整技术交底检索最接近的现有专利，逐特征比较并核查决定性证据，分别初步评价新颖性和创造性，生成可追溯的 HTML 报告。Use when 用户要求 prior art search、专利查新、新颖性／创造性分析、X/Y 文献审计或续跑已有查新任务；不用于最终“可专利”保证、法定查新意见、FTO 侵权风险、竞对分析或专利布局。
 ---
 
-# PatSnap 专利查新
+# 查新检索
 
 从完整技术关系出发，找到最值得比较的在先文献，核实区别，再形成结论。
 对话与报告使用用户指定的语言；未指定时使用中文，证据引句保留原语言。
@@ -18,7 +18,7 @@ description: 使用智慧芽专利工具，根据完整技术交底检索最接�
 | `extract_technical_features` | 从原始交底提取特征及出处 |
 | `search_patent` | 语义、关键词、过滤、布尔及引证检索 |
 | `fetch_patent` | 读取已知专利的书目信息、正文及按需媒体 |
-| `compare_technical_disclosure_to_solution` | 用同一交底和特征逐篇或批量对比 |
+| `assess_feature_disclosure` | 用同一交底和特征逐篇或批量对比 |
 
 专利检索、正文、附图和 PDF 均使用上述工具返回的材料；本地脚本仅整理记录和生成报告。
 缺少所需工具时说明阻塞步骤，不猜造旧工具名、不切换其他专利服务。
@@ -82,7 +82,7 @@ description: 使用智慧芽专利工具，根据完整技术交底检索最接�
 ## 4. 正式对比
 
 正式对比前读取 [公开判断与事实核查](references/comparison.md)。
-调用 `compare_technical_disclosure_to_solution`，沿用原交底和同一份特征。
+调用 `assess_feature_disclosure`，沿用原交底和同一份特征。
 已有正文或附图时复用实际材料；否则按工具定义提供专利 ID 或完整公开号。
 批量每次 1–10 篇，按原始索引关联请求与结果；保存成功项，只恢复失败项。
 正式调用前做两级核对：`source_features` 与提取工具有效回执在内容和顺序上完全一致；请求中的 `features` 与已校验的 `comparison_units[].feature` 完全一致。任一不一致时停止比较。

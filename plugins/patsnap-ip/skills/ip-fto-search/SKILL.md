@@ -1,11 +1,11 @@
 ---
 name: ip-fto-search
-description: 使用 PatSnap IP 标准 Tool 和 FTO Screening 能力，围绕产品或技术方案开展自由实施检索、候选 Screening、权利要求覆盖比对及报告，也支持从查询、候选名单、指定专利、已有 CC 或 FTO 报告继续。Use when 用户提出“FTO、自由实施、侵权风险、上市前专利风险、设计规避前检索、供应链 FTO”；不用于单篇专利摘要、纯统计、查新或最终法律意见。
+description: 使用 Patsnap IP 标准 Tool 和 FTO Screening 能力，围绕产品或技术方案开展自由实施检索、候选 Screening、权利要求覆盖比对及报告，也支持从查询、候选名单、指定专利、已有 CC 或 FTO 报告继续。Use when 用户提出“FTO、自由实施、侵权风险、上市前专利风险、设计规避前检索、供应链 FTO”；不用于单篇专利摘要、纯统计、查新或最终法律意见。
 metadata:
   version: "1.0.0"
 ---
 
-# FTO Search
+# 防侵权检索
 
 ## MCP 协议边界
 

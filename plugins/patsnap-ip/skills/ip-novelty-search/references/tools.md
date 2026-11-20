@@ -6,7 +6,7 @@
 - `extract_technical_features`
 - `search_patent`
 - `fetch_patent`
-- `compare_technical_disclosure_to_solution`
+- `assess_feature_disclosure`
 
 ## 通用规则
 
@@ -159,7 +159,7 @@
 
 `format=markdown` 时读取 `response.markdown`。媒体链接只有实际取得并阅读后才能作为图证。
 
-## `compare_technical_disclosure_to_solution`
+## `assess_feature_disclosure`
 
 含义：以同一原始交底和同一特征清单逐篇核对专利公开事实；输出逐特征判断、引文、阅读范围和同一技术安排，不替代最终法律结论。
 
