@@ -6,9 +6,9 @@ Run only for `evidence_mode=fulltext`. Retrieval here means obtaining selected p
 
 Follow the main Skill's A1 routing and current MCP protocol, reusing identical-identity/version receipts first. For numbers alone, verify complete publication identity through search, then obtain text through the full-text tool's supported identity route. Do not infer required identifiers/content options from the Skill. Check complete claims/descriptions and retain document, original language, version, complete receipt and provenance. No silent family substitution or summary-as-fulltext. Translate locally with provenance without overwriting originals.
 
-For client number lists requesting import and originals, first pass the list-import gate through Boolean construction/search, then call `fetch_patent` for every verified object. Disclose complete, partial, failed and unresolved objects individually. Original-text-only delivery does not require Screening first.
+For client number lists requesting import and originals, first pass the list-import gate through Boolean construction/search, then call `patsnap-ip:fetch_patent` for every verified object. Disclose complete, partial, failed and unresolved objects individually. Original-text-only delivery does not require Screening first.
 
-Call `claim_chart` under the current protocol, keeping the frozen solution separate from patent identity. Do not mix patent text into product facts or present local text as the tool's own original source. Full-text enhancement first acquires, reads and records descriptions locally. Uncovered dependent claims and interpretation opinions remain separate local reviews, without claimed tool writeback. Verify actual evidence on both sides and claim coverage.
+Call `patsnap-ip:build_claim_chart` under the current protocol, keeping the frozen solution separate from patent identity. Do not mix patent text into product facts or present local text as the tool's own original source. Full-text enhancement first acquires, reads and records descriptions locally. Uncovered dependent claims and interpretation opinions remain separate local reviews, without claimed tool writeback. Verify actual evidence on both sides and claim coverage.
 
 ## Minimum per-patent analysis
 
@@ -38,9 +38,11 @@ Acquire/analyze the current batch, then official CC and review; do not wait for 
 Complete requires actual acquisition and finished analysis, not successful calls alone. Missing/partial/failed states include reasons and do not validate as complete. Hash with the script's `sha(canonical(selection))`: UTF-8 JSON, sorted keys, compact separators, Unicode unescaped.
 
 ```bash
-python3 scripts/select_cc.py validate --catalog /absolute/path/cc-catalog.json --selection /absolute/path/cc-selection.json --batch 1 --evidence /absolute/path/fulltext-review.json
+python3 scripts/select_cc.py validate --catalog /absolute/path/cc-catalog.json --selection /absolute/path/cc-selection.json --lifecycle /absolute/path/lifecycle-gate.json --batch 1 --evidence /absolute/path/fulltext-review.json
 ```
 
 The script checks batch IDs, record versions, source/analysis hashes and completion, not authenticity/fulltext completeness/interpretation correctness. Other incomplete batches do not block a ready batch's validation; skipped failures cannot be called whole-case completion.
 
 Report description acquired/analyzed/missing separately with objects, sources and effects on opinions. Use the shared local report template and distinguish official results from local evidence/interpretation/review. Fulltext may strengthen interpretation; do not promise a predetermined accuracy gain.
+
+In the four-column table, use “Description support / claim interpretation basis,” prioritizing original description/prosecution quotations and paragraph numbers.

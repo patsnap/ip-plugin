@@ -1,95 +1,171 @@
-# FTO analysis / review report
+# {{Solution or product name}}
 
-Case: {{CASE_NAME}} | Version: {{REPORT_VERSION}} | Date: {{DELIVERY_DATE}}
+## Patent freedom-to-operate (FTO) report
 
-> Template instruction — remove before delivery: retain these six sections and use adopted materials only. Unknown means “Unavailable / pending verification”; unexecuted means “Not executed.” Replace all placeholders; do not invent content. Label partial-task scope in the title. Use the input card's output_language throughout headers, notes and opinions (English by default), preserving evidence originals with itemwise translations. Separate original tool results from local review. Section 4 directly reuses verified CC rows without summarizing them again.
+Case: {{Case name}} | Version: {{Report version}} | Date: {{Delivery date}}
 
-## 1. Task and factual basis
+Target markets/activity countries: {{Actual countries; an EP-document route alone does not establish European-market coverage}}
 
-| Item | Adopted for this report |
+Task type: {{Complete FTO / partial analysis / specified-patent comparison / existing-report review}}
+
+Scope summary: {{Plain-language actual route count, Screening submitted/returned counts, CC selected/completed/incomplete counts and decisive unknowns; cite each source without inferring one count from another}}
+
+<!-- Remove these instructions and all placeholders after filling from adopted evidence. Unknown means not obtained/needs confirmation; unexecuted means not run. Do not fabricate content to fill sections. Label partial scope in titles. All customer-visible text follows output_language and references/plain-language.md. Preserve originals separately with complete itemwise translations; important evidence uses original/complete translation/plain explanation. Separate raw tool results from local review. Reuse verified complete CC without resummarizing to reduce length. Generate a customer HTML preview first; only confirmed content/format becomes final. Follow references/report-format.md for sections, orientations, fonts, tables and pagination. -->
+
+## Contents
+
+{{Automatic contents for more than 10 body pages; patents at level 2, without individual limitations}}
+
+## 1. Executive summary and fact basis
+
+| Item | Adopted basis |
 |---|---|
-| Decision / R&D stage | {{OBJECTIVE}} |
-| Product, configuration, module / activity | {{OBJECT_AND_ACTIVITY}} |
-| Jurisdictions, assessment date, evidence cutoff | {{SCOPE_AND_DATES}} |
-| EP and actual countries | {{TARGET_MARKETS_SEARCH_AUTHORITIES_AND_CLARIFICATION; separately show national-effect checks/pending items; omit if inapplicable}} |
-| Uncovered markets | {{UNEXECUTED_PENDING_OR_EXPLICITLY_EXCLUDED_REGIONS_AND_BASIS; do not hide worldwide requirements behind completed CN work}} |
-| Input / output language | {{INPUT_OUTPUT_LANGUAGES_AND_DIFFERENT_TOOL_INTERMEDIATE_LANGUAGE}} |
-| Search languages / coverage | {{ACTUAL_QUERY_SEMANTIC_OR_INDEX_BASIS_AND_LANGUAGE_GAPS; do not infer from analysis language}} |
-| Technical facts / sources | {{KEY_FACTS; distinguish customer assertions from independent verification}} |
-| Assumptions / unknowns | {{INFERENCES_PLANS_UNSETTLED_FACTS}} |
-| Changes | {{CHANGES_SINCE_PREVIOUS_VERSION_OR_FIRST_VERSION}} |
-| Route / sources | {{SIMPLIFIED_FULL_OR_PARTIAL_ROUTE_AND_ADOPTED_RECEIPTS}} |
-| CC strategy | {{ALL_OR_PARTIAL_CRITERIA_OR_LIST_COUNT_USER_DECISION_AND_SCREENING_RECEIPT; batches≤10 are local verification, not total/API limits}} |
-| Description strategy | {{ADVANCE_FULLTEXT_YES_NO_AND_ACQUIRED_ANALYZED_UNFINISHED_OBJECTS_GAPS}} |
+| Decision objective / R&D stage | {{Objective}} |
+| Product, configuration, module / activities | {{Object and activities}} |
+| Countries, assessment date, evidence cutoff | {{Scope and dates}} |
+| EP and actual country scope | {{target_markets/search_authorities and clarification source; national effects verified/pending separately; omit if inapplicable}} |
+| Countries not covered | {{Original requested countries not executed, unresolved or explicitly excluded, with basis; do not hide global needs behind completed CN work}} |
+| Input / output language | {{input_language/output_language; explain different intermediate tool language}} |
+| Search languages / coverage | {{search_languages; separate tool-returned Chinese/English from AI-localized lexicon; actual Boolean/semantic/index evidence and missing languages; do not infer from analysis language}} |
+| Technical facts / sources | {{Distinguish customer assertions from independent verification}} |
+| Assumptions / unknowns | {{Inference, plans and unresolved customer facts}} |
+| Version changes | {{Changes since previous version, or first version}} |
+| Execution path / evidence | {{Simplified/full/partial path, adopted materials and receipts}} |
+| Itemwise review scope | {{All/subset, applicant/status conditions or manual list, actual count, client decision and screening receipt; batches ≤10 are local verification, not total/API limits}} |
+| Status checks during retrieval | {{Requested scope, raw returns, pending/active passes, leaks, unknowns and paging continuation; internal codes in appendix}} |
+| Current rights / adopted claim version | {{Selected count, active/pending passes, inactive/withdrawn exclusions, status/text unknowns, assessment date and evidence references}} |
+| Full-description strategy | {{Advance per-patent review or no advance review; actually obtained/analyzed/incomplete objects and gaps}} |
+| Report state / final format | {{HTML preview awaiting confirmation/confirmed; chosen HTML/Word/PDF/Markdown/combination and decision source}} |
 
-Front-page scope: {{PRODUCT_VERSION_CONFIGURATION_COUNTRIES_ACTIVITIES_DATE_ACTUAL_PATENTS_CLAIMS_AND_DECISIVE_UNKNOWNS; partial conclusions are not product-wide clearance}}
+Front-page boundary: {{Product/configuration version, manufacturing/sales/use countries/date, patents/claims actually completed and decisive unknowns. Partial findings do not clear the whole product}}
 
-Product evidence: {{REFERENCE_ELEMENTWISE_CARD_WITH_PRESENT_ABSENT_UNKNOWN_LOCATIONS_AND_CONFIGURATION}}
+Product evidence: {{Input-card element evidence with present/absent/unknown, source location and configuration}}
 
-Step states: {{1–8 completed/reused/not executed under mode/blocked; separately 5.5 disabled/reused/completed/blocked, 6.5 awaiting/confirmed/not analyzing, and description acquisition/analysis; partial routes are not all-eight-step completion}}
+Progress: {{Plain business steps completed/reused/not run/blocked; status/claim-version confirmation, client choice and full-description acquisition. Internal step codes stay in appendix}}
 
-## 2. Search and Screening scope
+### 1.1. Technical solution
 
-Adopted query/list: {{CONTENT_OR_RETRIEVABLE_REFERENCE}}
+{{Coherent purpose/object, components/relationships, operation/conditions, problem/effect and unknowns/alternatives; separate configurations without converting expansions or patent disclosures into product facts}}
 
-Client-list import: {{NOT_APPLICABLE_OR_ORIGINAL_FILE_VERSION_ROWS_BLANKS_MALFORMED_DUPLICATES_NORMALIZATION_UNIQUE_BUILDER_NUMBERS_BOOLEAN_BATCHES_WINDOWS_VERIFIED_RETURNED_UNIQUE_OBJECTS_UNRESOLVED_VERSION_SAME_APPLICATION_MAPPINGS_OUT_OF_INPUT_OBJECTS; separate builder status, actual hits and successful imports}}
+### 1.2. Technical features
 
-Construction basis: {{LOCAL_FEATURE_TO_UNIT_TO_GROUP_TO_EXPRESSION_TO_COMBINED_QUERY_PLAN_AND_SEARCH_RECORD; cite intent, actual reviewable tool output, unchanged execution reference and real counts; untested clauses remain untested, multi-route hit totals are not summed; account for unused features and intent-drift corrections}}
+| ID | Type | Technical feature | Original location | Retrieval purpose/status |
+|---|---|---|---|---|
+| {{E01}} | {{Actual domain/core/implementation/support category}} | {{Verified feature}} | {{Source location}} | {{Retrieval/supplementation/Screening/CC or not adopted with reason}} |
 
-Field prefilter: {{DISABLED_OR_ORIGINAL_POOL_QUERY_FIELDS_AND_OR_LOGIC_BASIS_HARD_LIMIT_PRIORITY_GROUP_NEW_QUERY_PNS_VERSION_UNKNOWNS_REMAINDER_EXCLUSIONS; cite prefilter.json and real receipts; absent metadata is not no risk}}
+## 2. Retrieval and Screening scope
 
-Scope, provenance, official order and window: {{CONDITIONS_TOOLS_ORIGINAL_ORDER_BATCHES_TRUNCATION}}
+Adopted query/list: {{Content or retrievable reference}}
 
-Original hits / filtered hits or retrieved PNs / requested window / known processed / Screening returned / selected / unresolved identities: {{SOURCED_COUNTS; unused prefilter is not applicable; for client lists separately show original rows and actually imported unique objects; distinguish hits, retrieved objects and requested limits; do not infer missing counts}}
+Client-list reconciliation: {{If applicable: original file/version, rows, blanks/malformed/duplicate values, unique numbers submitted as exact OR, returned/verified objects, unresolved numbers, same-application mappings and outsiders. Separate query construction, actual hits and verified counts}}
 
-Screening adjustments/limits: {{ADOPTED_RULES_LOCAL_RESCREENING_UNRETURNED_OR_UNPROCESSED_SCOPE}}
+Query formation: {{Explain product-to-unit logic, OR synonyms and AND concepts needed for one relationship. Plans/receipts/full queries in appendix. Untested expressions are untested; do not sum overlapping routes}}
 
-Window/jurisdiction decision: {{COMPLETE_COVERAGE_PLAN_OR_ADOPTED_LIMITED_WINDOW; disclose unfinished shards and outside-window scope}}
+### 2.1. Actual semantic-convergence inputs for customer review
 
-Selection and unselected list: {{ACTUAL_USER_CHOICE_IDS_PNS_PROVENANCE_CATALOGUE_VERSION_HASH_GROUP_SOURCES_AND_MERGE_RECORD; retain other candidates. No choice means no CC conclusion; unselected is not excluded/low risk}}
+| Item | Actual input |
+|---|---|
+| Broad semantic originals | {{Executed sentences by language, not hashes/references/summaries}} |
+| Relationship phrases | {{Object + decisive relationship + context by language, with source features}} |
+| Input pool | {{Count, source routes, actual windows, version and full PN/ID list link/attachment}} |
+| Countries/dates/statuses | {{Actual scope and client decision source; explicitly label unrestricted items}} |
+| Method | {{Fixed-pool tool reranking/local relationship tiers; absent words mean unknown/lower priority, not deletion}} |
+| Handoff | {{Submission count, retained count and separate design tracks}} |
+
+Convergence result: {{Original pool; largely complete/partial/insufficient/conflicting relationship counts; outsiders, status leaks, submissions and remainder. New whole-database mixed hits remain supplementary recall}}
+
+Extra pre-Screening conditions: {{Adopted companies/countries/statuses/dates, client basis, priority versus exclusion, unknown fields and omitted scope. Detailed logic/records in appendix; missing fields are not low risk}}
+
+Scope, sources, original order and windows: {{Actual conditions/tools/order/batches/truncation}}
+
+Screening execution: {{Plain account of whether it ran, whether requested mode is server-confirmed and gaps; tool/mode codes in appendix/parentheses. Requesting Pro/no error does not prove Pro. PN changes require rowwise same-application/relationship evidence; missing server reasons stay unavailable}}
+
+Stage counts: {{Search returns, retrieved/verified, submitted, explicitly processed, candidates returned, processing unknown, selected and unresolved; every number has object/source. No per-object statuses means not provided; differences are not exclusions/irrelevance/low risk}}
+
+Screening adjustments/boundaries: {{Adopted rules, local rescreening and nonreturned/unprocessed scope}}
+
+Actual windows/country coverage: {{Pages/counts obtained, planned boundary reached or not, uncovered countries/results}}
+
+Selection/unselected list: {{Actual row IDs/PNs, decision source/catalog version and deferred list reference. No selection means no CC conclusion; unselected is not excluded/low risk}}
+
+Outside CC: {{Pending/active/inactive/unknown objects and evidence in plain language. Unknowns do not enter formal CC. Show same-application A/B mapping and basis}}
+
+HTML search-logic overview: {{Features → Chinese/English terms → market-language terms → independent directions → OR synonyms / AND necessary concepts → Boolean/multilingual semantic recall → fixed-pool relationship convergence → countries/statuses. Show convergence inputs directly; codes/full queries may expand}}
 
 ## 3. Results overview
 
-Selected / completed / unfinished: {{COUNTS_OR_LISTS_FOR_FROZEN_SELECTION_ONLY; no stale larger-pool statistics}}
+Selected/completed/incomplete: {{Sourced counts/list for this frozen scope, without older larger denominators}}
 
-Official CC state / strong-evidence review state: {{SEPARATE_COVERAGE_AND_GAPS; official success does not verify applicable originals, full translation, product evidence or interpretation; list pending/major contradictions without converting to low risk}}
+Tool completion / evidence-review status: {{Separate actual completion and gaps; success does not prove original/translation/product/interpretation review. List cc_conclusion_conflict objects; do not adopt summaries conflicting with labels/unresolved rows or convert them to low risk}}
 
-Risk counts: {{CONDITIONAL_EVIDENCE_BASED_LOCAL_RISK_AND_PENDING_COUNTS_WITH_BASIS; separately show identical/possibly equivalent/uncertain/different tool labels, not automatic legal-risk conversion}}
+Risk counts: {{Evidenced local high/medium/low/pending counts with basis/conditions; tool identical/equivalent/questionable/different labels separate from legal risk}}
 
-| Official batch / order | Document / adopted claims | Tool judgment | Local review / evidence gaps |
+| Screening batch/order | Publication / adopted claims | Raw result | Local review / missing evidence |
 |---|---|---|---|
-| {{ORIGINAL_ORDER_NOT_GLOBAL_RANK}} | {{PN_CLAIM_VERSION}} | {{ORIGINAL_LABEL}} | {{OPINION_SOURCE_UNKNOWNS}} |
+| {{Original order; multiple batches are not global ranking}} | {{PN/claim/version}} | {{Original label}} | {{Opinion/source/unknowns}} |
 
-Required objects: {{SOURCE_AND_WHETHER_IN_ADOPTED_LIST; not official rank and no automatic out-of-list additions}}
+Required objects: {{Source and inclusion status; not official rank or automatic out-of-list additions}}
 
-## 4. Claim comparison
+Applicant/owner matrix: {{Only with verified identities and decision value; same completed set, PNs and high/medium/low/pending; never risk from Screening order. Otherwise omit}}
 
-Document / adopted text / claims and dependencies: {{GROUP_IDENTITY}}<br>
-Version baseline: {{PUBLISHED_APPLICATION_ORIGINAL_FILING_OR_AMENDMENT_DATE_OR_PENDING}}<br>
-Coverage: {{OFFICIAL_CC_INDEPENDENT_CLAIMS_ONLY; separately list local dependent-claim review and unfinished claims/units; label excerpts as partial verification}}
+## 4. Itemwise assessment of possible claim coverage
 
-Configuration and interpretation: {{REUSE_CASE_VERSION_ACTUAL_OR_HYPOTHETICAL_FACTS; list disputed adopted/pending interpretations only when relevant}}
+### 4.{{Sequence}} {{PN}} {{Title}}
 
-| Claim limitation (original / translation) | Interpretive evidence | Customer implementation | Comparison opinion |
+| Identity | Adopted information | Identity | Adopted information |
 |---|---|---|---|
-| {{ROW_ID_AND_LOCATION}}<br>Original: {{COMPLETE_VERBATIM_UNIT_NO_ABBREVIATION; display-only change marks}}<br>Translation: {{COMPLETE_SAME_UNIT_IN_OUTPUT_LANGUAGE_WITH_MATCHING_MARKS}}<br>Translation source: {{ACTUAL_TOOL_AI_REVISED_OR_HUMAN_SOURCE; omit duplicate translation/source for same-language original}} | {{ACTUAL_QUOTE_LOCATION_AND_CONDITIONS; label local interpretation, disclose absent quotes}} | {{PRODUCT_ELEMENT_ID_QUOTE_OR_IMAGE_LOCATION_SOURCE_KNOWLEDGE_STATE_AND_DECISIVE_COUNTEREVIDENCE}} | {{CORRESPONDENCE_DIFFERENCE_PENDING_EVIDENCE_INTERPRETATION_OR_EQUIVALENCE_AND_REASON; unknown is not absent}} |
+| Publication/version | {{adopted_pn; current_grant_claims/current_post_grant_claims/current_pending_claims/published_pending_claims; verified original URL or link unavailable}} | Applicant/current owner | {{Identity/source or pending}} |
+| Country/assessment date | {{Country/date}} | Pending or active rights | {{Plain explanation; internal status/evidence in appendix. Unverified objects do not belong here}} |
+| Filing/priority dates | {{Dates/pending}} | Expected expiry | {{Evidenced date/pending, without calculation}} |
 
-**Note ({{ROW_ID}}):** {{CHANGE_STAGE_APPLICATION_TO_GRANT_OR_POST_GRANT_AND_EVIDENCE; missing is pending}}. Details: appendix {{EVIDENCE_ID}}.
+Publication/adopted claims/dependencies: {{Group identity}}<br>
+Version baseline: {{Published/original-filed/amended text and date, or pending}}<br>
+Coverage: {{Whether tool covers independent claims only; local dependent review and gaps; excerpts explicitly labeled partial}}
 
-{{WHEN_RELEVANT_ADD_EXPANDABLE_SUPPORT_COUNTEREVIDENCE_CONCRETE_FWR_WAY_DIFFERENCES_INTERPRETATION_BRANCHES_LINKED_ROWS_AND_INHERITANCE; no empty boilerplate or extra main columns}}
+Configuration/interpretation: {{Reuse input-card version, actual/hypothetical conditions; disputed interpretations/branches only when relevant}}
 
-> Template instruction — remove: repeat rows in original order to cover complete selected claims and inherited limitations, then repeat the group for every selected patent regardless of risk. Keep four columns and notes below rows. No ellipses/paraphrases/summaries in original/translation cells. Expandable claims must retain complete expanded/exported content. Appendix includes full adopted/before-after text, history and locations. Missing CC is incomplete, not an empty-table proof of no risk.
+| Claim limitation (original/translation) | Description support / claim interpretation basis | Product facts | Assessment |
+|---|---|---|---|
+| {{Row/source location}}<br>Original: {{Complete verbatim unit, no abbreviation; display highlighting only}}<br>Translation: {{Complete same-unit output-language translation, matching highlights}}<br>Provenance: {{Tool machine / AI translation or revision / human; omit duplicate translation/provenance if original already in output language}} | {{Prioritize original description/prosecution quotes, paragraph numbers and purpose; state claim-only reliance. No located original means unavailable, without common-knowledge filler; label local interpretation}} | {{Element ID, actual quote/figure, location and knowledge state; decisive contrary evidence too}} | {{Correspondence/difference/pending-evidence/interpretation/candidate-equivalence plus reason; unknown is not absence}} |
 
-## 5. Conclusions and further evidence
+**Note ({{Row}}):** {{Change, application-to-grant/post-grant stage and evidence; missing material pending}}. Details: appendix {{Evidence ID}}.
 
-{{CONCLUSIONS_ONLY_FOR_COMPLETED_SCOPE_AND_ADOPTED_CONFIGURATION_INTERPRETATION; decisive evidence, unknowns and next actions. Search/file success does not establish freedom to operate. Show tool/local disagreements; unresolved major contradictions suspend formal affected conclusions, while bounded issue-review drafts may be delivered}}
+{{Relevant expandable support/counterevidence, concrete FWR way/differences, interpretation branches, linked/inherited rows; no forced empty fields or extra main-table columns}}
 
-{{DISTINGUISH_ORIGINAL_SEARCH_PREFILTER_SCREENING_WINDOW_AND_ALL_PARTIAL_CC_SCOPE; completing selected objects is not whole-pool/global FTO. Separate description-supported interpretation from gaps; no promised accuracy gain}}
+<!-- Repeat original-order rows to cover complete selected claims and inherited limitations, then every adopted patent regardless of risk. Four columns; notes below corresponding rows. Each limitation has its own row; no multi-page vertically merged whole-claim cell. Repeat landscape headers. No ellipses/paraphrases/summaries impersonating originals/translations. Expanded/printed/exported claims must be complete. Appendix contains full adopted/before-after claims, status and locations. Missing CC is incomplete, not an empty table proving safety. -->
 
-For review tasks: {{ORIGINAL_REPORT_CLAIM_LOCATION → VERIFICATION_BASIS → DISAGREEMENT_AND_IMPACT; omit if inapplicable}}
+## 5. Conclusions and unresolved matters
 
-## 6. Evidence appendix
+{{Limit conclusions to completed scope/configuration/interpretation; decisive evidence, unknowns and next steps. Search/file success does not establish clearance. Separate tool/local disagreement. cc_conclusion_conflict summaries are evidence only, not adopted conclusions. Unresolved material contradictions permit issue-review drafts rather than formal findings}}
 
-{{BY_EVIDENCE_ID: document/claim identity, complete adopted originals and inherited sources, source-span-to-row mapping, before/after originals/translations/locations, procedural material/dates, customer evidence, originals/receipts and review state. Include actual content or accessible located files, not merely “see original.” Identify missing materials individually; separate originals, inference and legal effect}}
+{{Distinguish original search scope, extra filters, actual Screening scope and all/subset CC. Completing selected objects does not complete global FTO. Separate description-supported interpretation from gaps; full-text reading does not guarantee accuracy}}
 
-Delivery checks: {{FILE_READBACK_COUNTS_VERSIONS_VERBATIM_FULL_CLAIM_AND_DEPENDENCY_COVERAGE_COMPLETE_TRANSLATIONS_CONSISTENT_NARRATIVE_LANGUAGE_CHANGE_MARKS_NOTES_APPENDIX_AND_UNKNOWNS; configuration/evidence/interpretation/row opinions/risk conclusions agree. Record pass/fail/not checked and gaps for each; failed objects are not complete CC}}
+Review-only comparison: {{Original assertion/location → current evidence → disagreement/impact; omit if inapplicable}}
+
+## 6. Appendices
+
+### A. Keywords and classifications
+
+| Unit | Product feature | Tool Chinese terms | Tool English terms | Local market-language terms | Translation/review basis | Classification | Adoption / actual route |
+|---|---|---|---|---|---|---|---|
+| {{K01}} | {{Feature reference}} | {{Original terms/synonyms}} | {{Original terms/synonyms}} | {{Language, translation, back-translation}} | {{Source term, role, review state}} | {{IPC/CPC}} | {{Adoption/rejection reason and executed route IDs}} |
+
+### B. Strategies and queries
+
+| Route ID | Strategy/language | Intent | Countries/statuses/dates | Actual window | Database/retrieved counts | Evidence |
+|---|---|---|---|---|---|---|
+| {{Q01}} | {{Boolean/semantic/keyword/client-list; actual languages}} | {{Single-focus intent/unit}} | {{Actual scope}} | {{Actual range}} | {{Separate sourced counts}} | {{Raw receipt}} |
+
+Complete queries: {{Verbatim per route, monospaced/naturally wrapped; overlapping totals are not union counts}}
+
+### C. Evidence, claim versions and current rights
+
+{{By evidence ID: patent/claim identity, complete adopted originals/dependencies, source-range-to-row mapping, before/after originals/translations/locations, procedural materials/dates, product evidence, originals/receipts and review state. Include actual content or accessible files/locations, not empty “see original” references. Mark each missing item. Separate originals, inference and legal effects}}
+
+### D. Completeness and delivery verification
+
+{{Actual file inspection, counts/versions, verbatim complete selected/inherited claims, complete translations, output-language/plain-language prose/headers/notes/opinions, traceable changes/notes/appendices/unknowns and consistency of configuration, evidence, interpretations, rows and risk. Record passed/failed/not verified and gaps; failed objects are not complete CC}}
+
+## Disclaimer
+
+{{Search/technical-comparison research, not final legal advice. State database, publication-delay, scope, version, fact and interpretation limits. Do not disclaim intentional/gross negligence absolutely or conceal known body gaps}}

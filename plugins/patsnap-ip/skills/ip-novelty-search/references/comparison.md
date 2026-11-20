@@ -2,7 +2,7 @@
 
 ## Comparison entry
 
-Pass original `disclosure_text`, shared `features` and actual disclosure images to `compare_technical_disclosure_to_solution`. With existing patent materials, provide `patent_text` and `patent_images`, using the publication number as a label. For identifier-based retrieval choose either a patent ID or a complete publication number.
+Pass original `disclosure_text`, shared `features` and actual disclosure images to `assess_feature_disclosure`. With existing patent materials, provide `patent_text` and `patent_images`, using the publication number as a label. For identifier-based retrieval choose either a patent ID or a complete publication number.
 
 Single-patent fields and the `patents` batch field are mutually exclusive. Each batch contains 1–10 documents and may mix identifier retrieval with supplied material. Align by the returned original `index`; do not renumber after dropping failures. Save successes and recover only failed items.
 
@@ -21,9 +21,22 @@ An absent abstract term, zero text matches, unread text or unseen figures cannot
 
 Every limitation in a complete feature must be satisfied. Separate disclosure of components is not disclosure of their combination. Matching numbers/materials cannot conceal unmatched position, connection or sequence.
 
+## Comparison units and source-relationship aggregation
+
+Preserve original extraction entries as source relationships instead of compressing a whole row into a negative finding because of one local difference. When a source relationship contains independently disclosable limitations, compare traceable units before aggregation:
+
+- A unit status records disclosure of that complete local relationship. Retain disclosed units even when another unit in the group differs.
+- For novelty, aggregate a source relationship as fully disclosed only when one date-eligible document discloses every necessary unit in one technical arrangement. Otherwise show partial disclosure and the actual differences.
+- For inventive step, an auxiliary document’s explicit disclosure of a difference unit is a local technical teaching. Separately audit combination motivation, structural compatibility, reasonable expectation of success and obstacles; local disclosure alone does not establish overall obviousness.
+- Preserve a single-source mapping and original disclosure quotation for every unit. Do not recombine source relationships to increase matching.
+
+A genus covers only species it explicitly encompasses; a species cannot supply an unstated specific use or structure for a broader target object. Similar names, a shared industry or possible use do not add specific equipment, workpieces or process limitations to the solution. State the direction of the concept relationship explicitly.
+
 ## Necessary inherency, use and numbers
 
 Inherency requires necessity from conditions disclosed in the same document, without selection, modification or another document. Retain input quotations and explain definitions, units, assumptions, calculations, precision and results. A derivation is not a source quotation.
+
+A usual configuration, possible adoption or an available choice is not necessary inherency. Necessity is possible only when the expressly disclosed arrangement could not be implemented without the feature; otherwise retain `not_mentioned` or `null`. Do not import FTO function–way–result equivalence to fill novelty limitations, or relabel an obvious substitution as disclosure.
 
 Separate inherent structural capability from actual steps. A product's ability does not automatically disclose a method performed in a particular order. Different use names alone are not differences; verify any structure genuinely required by the use without adding models/dimensions absent from the target limitations.
 

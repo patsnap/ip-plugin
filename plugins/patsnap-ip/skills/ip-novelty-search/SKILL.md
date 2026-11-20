@@ -7,17 +7,18 @@ description: "Assess a complete technical disclosure against prior patents, comp
 
 Start with complete technical relationships, find the most useful prior documents, verify differences, and then form conclusions.
 Use the user's requested language for conversation and reports; default to English. Preserve evidence quotations in their original language.
+This Skill provides prior-art and patentability research, without guaranteeing patentability or replacing a formal novelty-search opinion.
 
 ## Tools and materials
 
-Use these four tools. Their current definitions govern parameters.
+Use these four tools. Their current definitions govern parameters. Before calling them, read [Tool meanings and input/output patterns](references/tools.md), the explicit tool contract for this Skill.
 
 | Tool | Purpose |
 | --- | --- |
 | `extract_technical_features` | Extract features and source locations from the original disclosure |
 | `search_patent` | Semantic, keyword, filter, Boolean and citation retrieval |
 | `fetch_patent` | Read bibliography, full text and media as needed for known patents |
-| `compare_technical_disclosure_to_solution` | Compare individually or in batches using the same disclosure and features |
+| `assess_feature_disclosure` | Compare individually or in batches using the same disclosure and features |
 
 Use materials returned by these tools for patent searches, text, drawings and PDFs. Local scripts only organize records and generate reports.
 If a required tool is unavailable, identify the blocked step. Do not invent legacy tool names or switch to another patent service.
@@ -28,20 +29,25 @@ Read current and earlier messages, accessible attachments and existing task reco
 
 - Components, positions, connections and interactions, or method actions, sequence and conditions.
 - The problem or technical effect; either is sufficient, without requiring quantitative experiments.
-- The solution to assess, publication cutoff and explicit search scope.
+- The solution to assess, publication cutoff and explicit search scope; also record any known intended filing date or effective priority date to identify earlier-filed, later-published applications under the target jurisdiction.
+- Intended filing or examination jurisdictions. Inventive-step conclusions must follow their examination framework. A technical search and comparison may proceed without a target jurisdiction, but cannot yield a definitive jurisdiction-specific inventive-step conclusion.
 
 Extract information already supplied. Do not always display scope selectors or require internal forms.
 Ask the necessary questions together and wait before dependent steps only when implementation details are missing, attachments cannot be read, or ambiguity changes the assessment subject. A name, use or expected effect alone cannot support a complete novelty search.
 
 Check for a concrete, inevitable conflict with established natural laws. Explain and stop if one exists; if a decisive condition is missing, clarify only that condition. Incomplete parameters, missing experiments and engineering difficulty alone are not conflicts.
-If no cutoff was set, state that no publication cutoff applies; do not substitute today, a filing date or a priority date.
+If no cutoff was set, state that no publication cutoff applies; do not substitute today, a filing date or a priority date. Technical retrieval and structural comparison may proceed, but documents with unresolved date eligibility cannot be treated as qualifying prior art. Mark novelty and inventive-step conclusions as provisional and distinguish publication dates from prior-art eligibility. If inventive step is requested without a target jurisdiction, clarify jurisdiction and assessment cutoff together. If the user permits a test first, identify its test jurisdiction without assuming a universal worldwide standard.
 For insufficient input or multiple solutions, read [Intake and assessment subjects](references/intake.md).
 
 ## 2. Organize technical features
 
 When extraction is needed, call `extract_technical_features` with the original disclosure and actual drawings. Read the complete structured result and address clarification questions. An existing valid feature list may be reused.
 
-- Preserve each complete technical relationship and its disclosure location; do not fragment features for scores or counts.
+- Treat the extraction receipt’s complete relationships as `source_features`, preserving text and order exactly. Do not merge, rewrite, delete or split the original receipt. Save raw source features and their evidence in the feature plan.
+- After preserving the source relationships, a host-owned `comparison_units` list must split a relationship when a document could expressly disclose one independently judgeable limitation without disclosing another; retain an indivisible relationship as one unit. Every unit remains a complete local relationship with objects, connection/action and condition; never use isolated parts, effect words or disconnected phrases.
+- Each unit maps to exactly one `source_feature_number` and quotes the actual original disclosure sentence for that source. Do not recombine relationships across sources. Every source relationship has at least one unit.
+- Derive formal `features` verbatim from `comparison_units[].feature`; this is the sole feature list passed to every formal comparison. `groups` aggregate units by source relationship without overriding unit facts.
+- Update extracted features only when a user correction, scope change or a tool clarification changes the assessment subject. Re-extract and retain the new receipt instead of silently editing the old one.
 - Separate the primary solution, optional improvements and alternative implementations; assess products and methods separately.
 - Check for omitted necessary limitations, optional conditions mixed in, or requirements absent from the disclosure.
 - Use the same list throughout retrieval, comparison, verification and reporting; revise only when understanding or scope changes.
@@ -53,10 +59,15 @@ Do not require itemwise confirmation of an unambiguous list. Save the original d
 Read [Search methods](references/search.md) before retrieval. Organize queries around decisive relationships and uncertainties that could change the judgment, without fixed rounds, tool ratios or candidate counts.
 
 - Discover candidates with `search_patent`; semantic queries express complete technical intent and keywords preserve complete concepts.
+- Default to mixed semantic and keyword recall in the same request using `semantic` and `keyword`. Semantic input carries complete intent, relationships and the problem; keywords carry precise structures, industry terminology and multilingual variants. The two inputs complement each other instead of repeating the same string.
+- Mixed recall is not a mandatory AND. Merge by exact publication identity and family; retain semantic, keyword or dual-channel provenance. Channel matches determine reading priority, not disclosure facts.
+- Search the complete primary combination first, then decisive differences or unresolved relationships. Targeted rounds still pair natural-language relationships with grouped concepts rather than broad OR lists of isolated parts.
 - Apply user-specified scope and dates in actual requests; reference fields or IPC codes do not automatically become hard filters.
-- For strong candidates, use `fetch_patent` to verify text, exact publication number and publication date; request `media` only when visual evidence is needed.
+- For strong candidates, use `fetch_patent` to verify text, exact publication number, application date and publication date; request `media` only when visual evidence is needed.
 - Extend citations through `search_patent`: `B_CITES:(publication number)` for backward citations and `F_CITES:(publication number)` for forward citations.
 - Retain complementary strong candidates based on evidence actually read; explain relevance, key differences and reading depth.
+- Select closest art by the complete relationships, modification starting point and technical purpose, rather than keyword counts, raw ranking or isolated-feature coverage. A document clearly closer to the complete primary combination must enter formal comparison or receive a reasoned exclusion.
+- Group families, corresponding national applications and equivalent core-claim routes. Preserve national publication identities, but do not count them as independent technical evidence. A later-published member may assist reading without acquiring prior-art eligibility.
 
 One successful call, an absent word in an abstract, or repeated old candidates does not establish completion. Converge when remaining uncertainties are unlikely to change the main judgment; retain decisive counterexamples.
 Normally select no more than 10 documents for formal comparison, without filling a quota. Explain and batch any justified larger set.
@@ -65,10 +76,29 @@ Briefly state each round's verification objective, findings and next action. Sav
 ## 4. Formal comparison
 
 First read [Disclosure judgments and fact verification](references/comparison.md).
-Call `compare_technical_disclosure_to_solution` with the original disclosure and the same features. Reuse actual text/drawings already obtained; otherwise provide a patent ID or complete publication number as the tool defines.
+Call `assess_feature_disclosure` with the original disclosure and the same features. Reuse actual text/drawings already obtained; otherwise provide a patent ID or complete publication number as the tool defines.
 Batch 1–10 documents, associate requests/results by original index, retain successful items and recover only failures.
+Before a formal call, verify both levels: `source_features` must match the valid extraction receipt in content and order, and request `features` must exactly match validated `comparison_units[].feature`. Stop comparison if either check fails.
 
-Check each relationship's status, reason, quotation, figure number, reading scope and overall arrangement. Distinguish explicit disclosure, necessary inherency, explicit differences and silence in the material read; keep evidence gaps unresolved. Retrieval-stage relevance analysis is not complete comparison. Do not repeat the whole comparison without cause after formal results are available.
+Check each relationship's status, reason, quotation, figure number, reading scope and overall arrangement. Distinguish explicit disclosure, necessary inherency, explicit differences and silence in the material read; keep evidence gaps unresolved. Show both comparison-unit statuses and source-relationship aggregates. A group’s incomplete disclosure must not override its disclosed units. Retrieval-stage relevance analysis is not complete comparison. Do not repeat the whole comparison without cause after formal results are available.
+
+### Return from step 4 to step 3
+
+Formal comparison feeds retrieval. Create a concrete feedback item and return to targeted retrieval when:
+
+- Every decisive relationship in the strongest candidate is `not_mentioned`, possibly because terminology, synonyms or classification routes were missed.
+- Full text reveals new industry terminology, alternative structures, citation seeds or earlier family publications.
+- A difference intended to support novelty has not undergone counterexample retrieval, or a proposed Y combination lacks a secondary document providing the decisive bridge.
+- New candidates or facts may change closest art, difference groups, complete single-document disclosure or combination paths.
+
+Each item records at least `feedback_id`, source publication number, affected features, triggering fact, verification question, new `semantic_query`, `keywords`, and retained dates/scope. Then:
+
+1. Run mixed semantic/keyword retrieval only for the feedback item, preserving previous receipts.
+2. Fetch new candidates first, then compare only new documents or affected features.
+3. Update candidates, differences and conclusions while retaining the pre-feedback judgment.
+4. Converge when new retrieval no longer yields documents or relationships likely to change the principal judgment.
+
+Do not return directly to retrieval for missing text/figures: obtain them through `fetch_patent` first. Recover only failed items for retryable comparison errors. Reuse an already executed query when there are no new terms, scope or seeds; do not loop.
 
 ## 5. Verify decisive facts and form conclusions
 
@@ -78,9 +108,13 @@ When facts or evidence change, update affected differences, overall arrangements
 
 Read [Analysis and reporting requirements](references/report.md) before concluding:
 
+- For inventive step, also read [Target-jurisdiction practice and X/Y evidence audit](references/jurisdiction-practice.md); determine jurisdiction before assigning evidence roles and combination paths.
 - For novelty, check whether one date-eligible document completely corresponds to the solution in one arrangement; do not combine documents.
 - For inventive step, analyze closest art, actual differences, effects, the objective problem and a complete modification or combination path.
 - Ease of modification is not disclosure; a partial teaching does not make the complete solution obvious.
+- Label every inventive-step difference as document teaching, evidence-supported common knowledge or engineering inference. Unverified assertions of routine practice/common knowledge cannot provide a decisive bridge to a definite lack-of-inventive-step conclusion.
+- A set of documents separately containing parts is not Y evidence. Each numbered Y group identifies primary/secondary documents, differences addressed, jurisdiction-specific teaching/motivation, reasonable expectation of success and obstacles. Incomplete groups remain Y candidates.
+- Keep novelty research separate from FTO: date-eligible disclosure affects patentability; claim coverage, validity, jurisdiction and implementation barriers are FTO matters. Unless also requested, record only risk leads without infringement conclusions.
 - If decisive evidence remains unresolved, state that assessment of the solution is incomplete. Hit ratios or missing material cannot replace judgment.
 
 ## 6. Generate the report and continue existing work

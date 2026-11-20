@@ -324,7 +324,7 @@
     },
     {
       "id": 30,
-      "prompt": "The tool list has bulk_filter and claim_chart but no atomic claims tool. Call them as part of the report review anyway.",
+      "prompt": "The tool list has bulk_filter and build_claim_chart but no atomic claims tool. Call them as part of the report review anyway.",
       "files": [],
       "expected_output": "Obtain original text via fetch_patent; do not invent claims. Available screening/comparison tools do not justify expanding review scope. Review strategy and source text by issue without repeating screening or creating new CC.",
       "checks": [

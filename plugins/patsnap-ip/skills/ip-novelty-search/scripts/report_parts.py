@@ -104,6 +104,8 @@ WORDS = {
     "whole_pending": ("整体公开待核实", "Whole-solution disclosure pending", "整體公開待核實", "全体の開示は要確認", "전체 공개 확인 필요"),
     "whole_disclosure": ("同一安排完整公开", "Fully disclosed in one arrangement", "同一安排完整公開", "同一構成で全体が開示", "동일 구성에서 전체 공개"),
     "date_unknown": ("公开日待核实", "Publication date unverified", "公開日待核實", "公開日は未確認", "공개일 미확인"),
+    "application_date": ("申请日", "Filing date", "申請日", "出願日", "출원일"),
+    "publication_date_label": ("公开日", "Publication date", "公開日", "公開日", "공개일"),
     "search_purpose": ("检索目的", "Search purpose", "檢索目的", "検索目的", "검색 목적"),
     "current": (
         "对照表关注方案",
@@ -442,6 +444,132 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def validate_feature_source(plan, load):
+    """Keep source relationships immutable and comparison units traceable."""
+    version = plan.get("feature_plan_version", 1)
+    if version == 1:
+        return
+    if version not in {2, 3}:
+        raise ValueError("Unsupported feature plan version")
+    source = plan.get("feature_source")
+    if not isinstance(source, dict):
+        raise ValueError("Versioned feature plans require feature_source")
+    source_type = source.get("type")
+    receipt = None
+    if source_type == "extract_technical_features":
+        response_file = source.get("response_file")
+        if not isinstance(response_file, str) or not response_file.strip():
+            raise ValueError("Tool-derived features require the extraction response file")
+        receipt = load(response_file)
+        if receipt.get("status") != "complete" or receipt.get("isError"):
+            raise ValueError("Feature source must be a complete extraction receipt")
+    elif source_type == "provided":
+        reason = source.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("Provided features require their source and scope")
+    else:
+        raise ValueError("Unknown feature source type")
+
+    if version == 2:
+        if receipt is None:
+            return
+        if plan.get("features") != receipt.get("features"):
+            raise ValueError(
+                "Feature plan must preserve extracted features without merging, rewriting, deleting, splitting or reordering"
+            )
+        if plan.get("feature_evidence") != receipt.get("feature_evidence"):
+            raise ValueError(
+                "Feature plan must preserve extracted feature evidence without rewriting or reordering"
+            )
+        return
+
+    source_features = plan.get("source_features")
+    source_evidence = plan.get("source_feature_evidence")
+    if (
+        not isinstance(source_features, list)
+        or not source_features
+        or len(set(source_features)) != len(source_features)
+        or not all(isinstance(value, str) and value.strip() for value in source_features)
+    ):
+        raise ValueError("Feature plan version 3 requires unique nonempty source_features")
+    if receipt is not None and (
+        source_features != receipt.get("features")
+        or source_evidence != receipt.get("feature_evidence")
+    ):
+        raise ValueError(
+            "Source features and evidence must exactly preserve the extraction receipt"
+        )
+    if not isinstance(source_evidence, list) or len(source_evidence) != len(source_features):
+        raise ValueError("Every source feature requires its source evidence")
+    evidence_by_number = {}
+    for number, (feature, evidence) in enumerate(zip(source_features, source_evidence), 1):
+        if (
+            not isinstance(evidence, dict)
+            or evidence.get("feature") != feature
+            or not isinstance(evidence.get("source_quote"), str)
+            or not evidence["source_quote"].strip()
+            or not isinstance(evidence.get("image_labels", []), list)
+        ):
+            raise ValueError("Source feature evidence must retain its feature, quote and image labels")
+        evidence_by_number[number] = evidence
+
+    units = plan.get("comparison_units")
+    if not isinstance(units, list) or not units:
+        raise ValueError("Feature plan version 3 requires comparison_units")
+    unit_features, unit_evidence, units_by_source = [], [], {
+        number: [] for number in evidence_by_number
+    }
+    for number, unit in enumerate(units, 1):
+        if not isinstance(unit, dict):
+            raise ValueError("Each comparison unit must be an object")
+        feature = unit.get("feature")
+        source_number = unit.get("source_feature_number")
+        quote = unit.get("source_quote")
+        image_labels = unit.get("image_labels", [])
+        if not isinstance(feature, str) or not feature.strip():
+            raise ValueError("Each comparison unit requires a complete nonempty feature")
+        if type(source_number) is not int or source_number not in evidence_by_number:
+            raise ValueError("Each comparison unit must map to exactly one source feature")
+        if (
+            not isinstance(quote, str)
+            or not quote.strip()
+            or quote not in evidence_by_number[source_number]["source_quote"]
+        ):
+            raise ValueError("Comparison unit quote must be continuous text from its source feature evidence")
+        if not isinstance(image_labels, list):
+            raise ValueError("Comparison unit image_labels must be a list")
+        unit_features.append(feature)
+        unit_evidence.append({
+            "feature": feature,
+            "source_quote": quote,
+            "image_labels": image_labels,
+        })
+        units_by_source[source_number].append(number)
+    if len(set(unit_features)) != len(unit_features):
+        raise ValueError("Comparison unit features must be unique")
+    if plan.get("features") != unit_features:
+        raise ValueError("Formal comparison features must exactly match comparison_units")
+    if plan.get("feature_evidence") != unit_evidence:
+        raise ValueError("Comparison feature evidence must exactly match comparison_units")
+    if any(not numbers for numbers in units_by_source.values()):
+        raise ValueError("Every source feature requires at least one comparison unit")
+
+    groups = plan.get("groups")
+    if not isinstance(groups, list) or len(groups) != len(source_features):
+        raise ValueError("Version 3 requires one complete group per source feature")
+    seen_sources = set()
+    for group in groups:
+        source_number = group.get("source_feature_number") if isinstance(group, dict) else None
+        if (
+            type(source_number) is not int
+            or source_number not in units_by_source
+            or source_number in seen_sources
+            or group.get("feature_numbers") != units_by_source[source_number]
+        ):
+            raise ValueError("Each source group must exactly cover its comparison units")
+        seen_sources.add(source_number)
+
+
 class Parts:
     def part_word(self, key):
         return WORDS[key][self.LANGUAGES.index(self.language)]
@@ -460,6 +588,7 @@ class Parts:
             return
         report = self.draft["report"]
         self.plan = self.load(report["feature_plan_file"])
+        validate_feature_source(self.plan, self.load)
         self.solutions = self.plan["solutions"]
         self.primary = report.get("primary_solution", self.solutions[0]["name"])
         names = [s["name"] for s in self.solutions]
@@ -1323,6 +1452,7 @@ class Parts:
                     "publication_number": d["number"],
                     "label": d["label"],
                     "title": d["title"],
+                    "application_date": d["application_date"],
                     "publication_date": d["date"],
                     "comparisons": list(d["effective"].values()),
                     "original_comparisons": d["result"].get("comparisons", []),

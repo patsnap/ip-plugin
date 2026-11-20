@@ -50,7 +50,7 @@ def screening_items(receipt):
     """Read a local, source-linked FTO Screening record without guessing service fields."""
     check_failure(receipt)
     if not isinstance(receipt, dict) or receipt.get("schema_version") != "fto-screening-evidence-2":
-        raise ValueError("Verify complete fto_patent_screening receipts and create local screening records first.")
+        raise ValueError("Verify complete screen_patents_for_FTO receipts and create local screening records first.")
     if receipt.get("results_complete") is not True:
         raise ValueError("Task or result pagination is incomplete; the candidate catalog cannot be frozen.")
     sources = receipt.get("sources")
@@ -174,7 +174,7 @@ def prepare_catalog(paths, case_id, input_version, scope, language="en", metadat
         display = metadata.get("by_patent_id") if isinstance(metadata, dict) else None
         if not isinstance(display, dict):
             raise ValueError("metadata must contain a by_patent_id object.")
-        allowed = {"title", "assignees", "jurisdiction", "legal_status", "text", "url", "source_ref"}
+        allowed = {"title", "assignees", "jurisdiction", "legal_status", "screening_reason", "completeness", "url", "source_ref"}
         for row in candidates:
             data = display.get(row["patent_id"], {})
             if not isinstance(data, dict):
@@ -307,12 +307,57 @@ def validate_selection(catalog, selection):
     return selection["patent_ids"]
 
 
-def ready_batch(selection, batch_number, evidence=None):
+def lifecycle_ready(selection, lifecycle, ids):
+    if not isinstance(lifecycle, dict) or lifecycle.get("schema_version") != "fto-lifecycle-gate-1":
+        raise ValueError("Lifecycle and adopted-text gate records are required before CC.")
+    if lifecycle.get("selection_sha256") != sha(canonical(selection)):
+        raise ValueError("Lifecycle gate records do not match the current client selection version.")
+    if not isinstance(lifecycle.get("assessment_date"), str) or not lifecycle["assessment_date"].strip():
+        raise ValueError("The lifecycle gate requires an assessment date.")
+    reviews = lifecycle.get("reviews")
+    if not isinstance(reviews, list) or not all(isinstance(r, dict) and isinstance(r.get("patent_id"), str) for r in reviews):
+        raise ValueError("Invalid per-patent lifecycle gate records.")
+    indexed = {r["patent_id"]: r for r in reviews}
+    if len(indexed) != len(reviews) or not set(indexed) <= set(selection["patent_ids"]):
+        raise ValueError("The lifecycle gate contains duplicate patents or patents outside the selection.")
+    allowed_text = {
+        "active_grant": {"current_grant_claims", "current_post_grant_claims"},
+        "pending_application": {"current_pending_claims", "published_pending_claims"},
+    }
+    ready = []
+    for pid in ids:
+        review = indexed.get(pid)
+        if not review:
+            raise ValueError(f"Missing lifecycle and adopted-text verification for this batch: {pid}")
+        eligibility = review.get("eligibility")
+        if eligibility not in allowed_text:
+            label = review.get("status_label") or eligibility or "unknown"
+            raise ValueError(f"This batch patent cannot enter CC; exclude it or complete verification first: {pid} ({label})")
+        if review.get("text_basis") not in allowed_text[eligibility]:
+            raise ValueError(f"Adopted text does not match the current rights status: {pid}")
+        if not isinstance(review.get("adopted_pn"), str) or not review["adopted_pn"].strip():
+            raise ValueError(f"Missing adopted CC publication number: {pid}")
+        if not isinstance(review.get("status_label"), str) or not review["status_label"].strip():
+            raise ValueError(f"Missing a source-backed status description: {pid}")
+        for field in ["lifecycle_record", "text_record"]:
+            record = review.get(field)
+            if not isinstance(record, dict) or not record.get("path"):
+                raise ValueError(f"Missing {field}: {pid}")
+            actual, raw = file_record(record["path"])
+            if not raw.strip() or actual != record:
+                raise ValueError(f"Lifecycle or adopted-text source is empty or has changed: {pid}")
+        ready.append({"patent_id": pid, "adopted_pn": review["adopted_pn"],
+                      "eligibility": eligibility, "text_basis": review["text_basis"]})
+    return ready
+
+
+def ready_batch(selection, batch_number, lifecycle=None, evidence=None):
     if type(batch_number) is not int or not 1 <= batch_number <= len(selection["batches"]):
         raise ValueError("Batch does not exist.")
     ids = selection["batches"][batch_number - 1]["patent_ids"]
     if not 0 < len(ids) <= 10:
         raise ValueError("Each local verification batch must contain 1–10 patents.")
+    ready = lifecycle_ready(selection, lifecycle, ids)
     if selection["evidence_mode"] == "fulltext":
         if not isinstance(evidence, dict) or evidence.get("schema_version") != "fto-fulltext-review-1" or evidence.get("selection_sha256") != sha(canonical(selection)):
             raise ValueError("Full-text mode requires evidence/analysis records matching this selection version.")
@@ -329,18 +374,18 @@ def ready_batch(selection, batch_number, evidence=None):
             for field in ["source_record", "analysis_record"]:
                 record = review.get(field)
                 if not isinstance(record, dict) or not record.get("path"):
-                    raise ValueError(f"Missing {field}：{pid}")
+                    raise ValueError(f"Missing {field}: {pid}")
                 actual, raw = file_record(record["path"])
                 if not raw.strip() or actual != record:
-                    raise ValueError(f"Full-text source or analysis file is empty or changed: {pid}")
-    return ids
+                    raise ValueError(f"Full-text source or analysis file is empty or has changed: {pid}")
+    return ready
 
 
 def save_new(path, content):
     path = Path(path)
     if path.exists():
         if path.read_text(encoding="utf-8") != content:
-            raise ValueError(f"A different output already exists; create a new version:{path}")
+            raise ValueError(f"Output already exists with different content; create a new version: {path}")
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
@@ -354,7 +399,7 @@ def render_html(catalog):
     template = (Path(__file__).resolve().parents[1] / "assets" / "cc-selector.html").read_text(encoding="utf-8")
     # Prevent raw document text from closing the JSON script or injecting markup.
     data = json_text(catalog).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
-    title = "确定 CC 范围与全文策略" if catalog["output_language"] == "zh" else "Choose CC scope and evidence depth"
+    title = "选择要进一步逐项检查的候选专利" if catalog["output_language"] == "zh" else "Choose the patents for detailed review"
     return template.replace("__LANG__", catalog["output_language"]).replace("__TITLE__", html.escape(title)).replace("__CATALOG_JSON__", data)
 
 
@@ -378,6 +423,7 @@ def main():
     valid = subs.add_parser("validate", help="Validate frozen selection immediately before CC")
     valid.add_argument("--catalog", type=Path, required=True)
     valid.add_argument("--selection", type=Path, required=True)
+    valid.add_argument("--lifecycle", type=Path, required=True)
     valid.add_argument("--batch", type=int, required=True)
     valid.add_argument("--evidence", type=Path)
     args = parser.parse_args()
@@ -398,9 +444,11 @@ def main():
             catalog = json.loads(args.catalog.read_bytes())
             selection = json.loads(args.selection.read_bytes())
             validate_selection(catalog, selection)
+            lifecycle = json.loads(args.lifecycle.read_bytes())
             evidence = json.loads(args.evidence.read_bytes()) if args.evidence else None
-            ids = ready_batch(selection, args.batch, evidence)
-            result = {"status": "validated_batch_record", "batch": args.batch, "patent_ids": ids,
+            patents = ready_batch(selection, args.batch, lifecycle, evidence)
+            result = {"status": "validated_batch_record", "batch": args.batch,
+                      "patent_ids": [x["patent_id"] for x in patents], "patents": patents,
                       "scope_language_window_and_human_origin": "verify_separately"}
     except (ValueError, OSError, TypeError, KeyError) as exc:
         print(json.dumps({"status": "error", "message": str(exc)}, ensure_ascii=False), file=sys.stderr)

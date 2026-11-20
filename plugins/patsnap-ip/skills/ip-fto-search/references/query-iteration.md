@@ -1,10 +1,12 @@
 # Step 5 — Query iteration
 
-Read only when enabled; default simplified mode skips this step. Use `search_patent`/`fetch_patent` for evidence; fixed sampling, coverage and missed-hit diagnosis are local, not returned tool fields.
+Read only when enabled; default simplified mode skips this step. Use `patsnap-ip:search_patent`/`patsnap-ip:fetch_patent` for evidence; fixed sampling, coverage and missed-hit diagnosis are local, not returned tool fields.
 
 Step 4 feature grouping, plan/expression checks, initial execution and bounded corrections remain mandatory where applicable even when this optional step is skipped. Freeze query-plan and branch provenance so local corrections preserve other adopted risk directions.
 
 Reuse T/L/P/C/LS. Q0 is the adopted starting technical Boolean; Q=Q0. Save jurisdiction, legal-status and date scope separately as frozen `SEARCH_FILTERS`. Keep candidates separate from adopted queries.
+
+All following Boolean + `SEARCH_FILTERS` steps require explicit runtime support for their combination and receipts proving filters effective. If Boolean is exclusive, filters are ignored or the result is an uneditable opaque reference, record `blocked_boolean_scope_unsupported`; do not run 5.1–5.7 and fabricate same-scope metrics. Retain unrestricted Boolean diagnosis separately from scoped semantic/keyword quality checks; they do not share S/U/H metrics. Sample initialization is also blocked if Boolean cannot execute within the same scope. Never edit opaque references to add scope.
 
 ## 5.0 Initialize one fixed sample
 
@@ -40,7 +42,7 @@ If the target is unmet, show actual metrics/gaps and let the user accept the cur
 
 ## 5.3 Diagnose misses
 
-Use `fetch_patent` on at most ten valid misses to check actual titles, abstracts, classifications and necessary text. Diagnose terminology/fields/relationships/omissions locally. Test supported clauses only within the same `SEARCH_FILTERS` and missed set, recording actual queries/hits.
+Use `patsnap-ip:fetch_patent` on at most ten valid misses to check actual titles, abstracts, classifications and necessary text. Diagnose terminology/fields/relationships/omissions locally. Test supported clauses only within the same `SEARCH_FILTERS` and missed set, recording actual queries/hits.
 
 `SEARCH_FILTERS` cannot be relaxed as technical conditions. A blocking clause is a diagnostic clue, not proof that the patent should be retrieved. Without misses/evidence, do not invent edits; missing fields are unknown.
 
@@ -52,7 +54,7 @@ Save complete before/after queries and rationale; Qcandidate does not overwrite 
 
 ## 5.5 Execute and check fixed scope
 
-Under main Step 4, locally verify parentheses, language and technical logic, then execute Qcandidate with Boolean and the same `SEARCH_FILTERS` through `search_patent`. Only successful, scope-preserving candidates proceed to evaluation. Do not invent auto-repair/validity fields. Preserve errors; failed candidates do not replace adopted Q. Syntax fixes still consume attempts.
+Under main Step 4, locally verify parentheses, language and technical logic, then execute Qcandidate with Boolean and the same `SEARCH_FILTERS` through `patsnap-ip:search_patent`. Only successful, scope-preserving candidates proceed to evaluation. Do not invent auto-repair/validity fields. Preserve errors; failed candidates do not replace adopted Q. Syntax fixes still consume attempts.
 
 ## 5.6 Evaluate and adopt
 

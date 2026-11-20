@@ -11,6 +11,7 @@ Read all actually accessible disclosure first; do not ask for information alread
 | Concrete solution but no dimensions, experiments or background | Do not block for that reason or invent quantitative benefits |
 | Concept only, with an explicit request to explore first | Conduct technical research, without a novelty/inventive-step conclusion for a complete solution |
 | Alternatives change the assessment subject | Clarify only ambiguities that change the subject; organize the rest independently |
+| Inventive-step conclusion requested without a target jurisdiction | Ask for the target jurisdiction and assessment cutoff together; if the user asks to test first, identify the test jurisdiction and limit conclusions |
 
 Ask necessary questions together, normally at most three. Wait for an actual response; silence is not confirmation. Once the solution is understood, proceed without another “shall I start?” question.
 
@@ -40,3 +41,11 @@ Extract explicitly supplied cutoffs and scope. With no cutoff, leave it unrestri
 Distinguish “only” from “prioritize/reference.” Hard domain, IPC, assignee, country or status conditions must enter actual requests. For reference-only conditions retain retrieval unrestricted by that condition. Clarify material ambiguity about original/current ownership or group scope; do not invent standardized names, entity IDs or subsidiaries.
 
 For example, “check novelty of an intelligent tray improving sterilization efficiency” still lacks implementation. “To prevent tube movement, the tray has two brackets conforming to the coiled tube profile…” supports structural-relationship retrieval without a fixed scope form.
+
+## Target jurisdiction
+
+Inventive step is not a jurisdiction-free score. Record the target office or examination system, such as CN, EP, US, JP, KR or PCT/ISA. For multiple jurisdictions give separate conclusions without substituting one system’s terminology for another’s tests.
+
+- The jurisdiction determines closest-art selection, formulation of the technical problem, combination teaching/motivation, common-knowledge evidence and weighting of advantageous effects.
+- A Y document has an evidence role in a search report, rather than being inherently Y. A document can play different roles for different solutions, combinations or jurisdictions.
+- Without a target jurisdiction, X/Y candidates may be listed, but do not confirm a Y combination or give a definitive inventive-step conclusion.

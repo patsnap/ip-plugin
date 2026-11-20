@@ -8,6 +8,55 @@ Select semantic discovery, exact terms, field filters, Boolean queries, further 
 
 Retrieval and reading are not limited to five documents. Rank strong candidates by decisive-relationship coverage, evidence adequacy, complementary differences and independent-method value; this order is not the service's original ranking. Check other strong candidates after identifying a source family. Converge when remaining uncertainties are unlikely to change the main judgment, without filling a quota.
 
+Choose closest art as the most reasonable starting point for a complete modification, rather than the largest number of matching features. Compare documents with different purpose, overall layout or interfaces against candidates closer to the primary combination even if their local match counts are higher.
+
+Group families and corresponding applications as one technical evidence group while retaining each jurisdiction’s exact publication identity. Count candidates separately from independent technical routes. Check core documents in a supplied prior report/list against the current pool; retrieve missing documents or give an evidenced exclusion reason instead of copying conclusions.
+
+Inventive-step supplementation seeks a complete Y-role teaching, rather than a missing part alone: a reason, functional link or problem-based teaching to adopt the difference under the target jurisdiction, compatible with the primary document’s structure and operating conditions. Search unresolved difference groups separately. Disconnected parts without combination teaching remain A background or Y candidates rather than accumulating document counts.
+
+## Mixed semantic and keyword retrieval
+
+Use mixed retrieval to cover alternative expressions while retaining complete technical relationships; the channels are not a Boolean AND. A single request can enable `semantic` and `keyword`. Deduplicate exact publications and families while retaining channel provenance.
+
+| Input | Content | Avoid |
+| --- | --- | --- |
+| `semantic_query` | Technical object, complete component/step relationships, position/order, problem and overall function in natural language | Synonym piles, field codes, applicant/date/IPC conditions |
+| `keywords` | Complete precise mechanisms, material/parameter concepts, customary industry names, abbreviations and equivalent Chinese/English/Japanese relationship phrases | Independent generic words such as laser, lens or control |
+| `filters` | Confirmed dates, jurisdictions, assignees and statuses | Treating the assessment jurisdiction as an automatic national-only retrieval restriction |
+
+The inputs must complement each other. Semantic input is normally a coherent paragraph; keywords normally comprise 3–8 complete concepts or relationship phrases. Multilingual terms cover real expression differences rather than translating generic words to fill a quota. Dual-channel hits may receive reading priority, but do not establish disclosure or X/Y/A roles.
+
+### Retrieval levels
+
+Choose levels by actual uncertainty, without fixed rounds:
+
+1. **Complete primary combination:** express overall structure and purpose semantically, with 2–5 discriminating relationship groups as keywords to discover overall closest art.
+2. **Key subcombinations:** search independently expressible optical paths, mechanisms, control chains or method steps while retaining connections/order.
+3. **Decisive uncertainties:** pair function/problem semantics with precise structural keywords to seek counterexamples and secondary documents for differences affecting conclusions.
+4. **Terms and citations:** update keywords using actual strong-candidate terminology and extend citations when useful; citation counts do not establish relevance.
+
+Iterate when strong candidates come only from one channel and the other channel’s terms are clearly mismatched, abstracts reveal missing synonyms, decisive relationships remain merely “not mentioned,” or new structures may change conclusions. Low counts, repeated candidates or an unmet round quota alone do not require further retrieval.
+
+Basic request shape:
+
+```json
+{
+  "search_strategy": ["semantic", "keyword", "filter"],
+  "semantic_query": "Complete technical intent, component relationships and problem",
+  "keywords": ["Complete concept in Chinese", "English technical relationship", "Equivalent Japanese technical relationship"],
+  "filters": {"date_type": "publication", "date_to": 20201231},
+  "limit": 20,
+  "offset": 0,
+  "collapse_family": false
+}
+```
+
+If the date is unknown, omit `filter` and `filters`; do not substitute the test or search date.
+
+### Channel records
+
+Record each candidate’s `semantic_hit`, `keyword_hit`, query IDs, original ranking, family group and formal reading status. A dual-channel hit is not “disclosed”; a decisive counterexample found by one channel must remain included.
+
 ## Key `search_patent` bindings
 
 | Value in `search_strategy` | Required parameter |
@@ -66,3 +115,5 @@ Field directions: [Patsnap Types of Citation](https://help.patsnap.com/hc/en-us/
 `fetch_patent` returns text/bibliography by default; include `media` only for original images/PDFs. Media URLs are source leads; obtain, read and save actual material before using it as visual evidence. Technical summaries are not originals; do not measure ratios from undimensioned schematic drawings.
 
 Each round states “verification objective → actual retrieval/reading → findings and next step.” Preserve real requests, complete structured receipts and failures. Count total hits, current-page returns, deduplicated candidates and formal comparisons separately. Failure is not zero hits; unknown counts remain unknown.
+
+If the assessment date is unknown, publication dates can be recorded and sorted, but prior-art eligibility remains unresolved. Publication before the search date does not replace eligibility relative to intended filing or priority.

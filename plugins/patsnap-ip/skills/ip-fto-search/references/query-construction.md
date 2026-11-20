@@ -31,7 +31,7 @@ Retain numbers, sequence and entity roles in product records and Screening/CC in
 
 ## 2. Expanded terms to unit expressions
 
-Step 3 submits complete feature mappings under the current protocol. Read actual expansion receipts, without inferring structure from old field names.
+Step 3 prioritizes direct runtime-compatible transfer of actual extracted elements. For string features and open downstream objects without internal required fields, preserve each original in the service-verifiable `element_description`, one-to-one in order, with mapping and both raw receipts saved separately. Do not guess `description` or invent types, levels, scores, classifications or facts. Stop if lossless transfer is impossible. Verify actual nonempty expansion by source index/text; success with all-empty terms or lost originals is `keyword_handoff_failed`, with at most one identical-map retry. Missing optional types/levels/scores remain unavailable and cannot drive logic. Read complete receipts rather than assuming old field names.
 
 1. A root term, synonyms and language equivalents form OR group Gi. Preserve language/provenance relationships; actual Q must cover adopted languages.
 2. AND distinct concepts needed for one unit, such as “conductive contact object AND floating/tilting relationship.” They are not synonyms to flatten into OR.
@@ -39,7 +39,7 @@ Step 3 submits complete feature mappings under the current protocol. Read actual
 4. Established terms such as `pogo pin` may be phrases. Do not combine roots into a nonexistent exact long phrase; retain “floating AND probe holder,” without forcing “floating probe holder.”
 5. Effects such as error compensation/stability usually supplement expression or verification, without another mandatory effect gate. Trade names, narrow uses and AI-inferred terms are not automatic global constraints. Preserve explicit genuine material/object restrictions.
 6. Check meaning and entity roles. Broad terms such as “restoration,” “adsorption” or “base” cannot form isolated routes without unit context.
-7. Using `target_markets/search_languages`, perform one targeted translation round. Check roots, synonyms, broader terms and decisive relationships in each priority language, without context-free literal translation. OR language equivalents within concepts; do not require bilingual documents. For EP prioritize English/German/French, supplementing actual countries by local language and verified index coverage.
+7. After freezing the expansion receipt, perform Step 3.5 local translation using confirmed `target_markets/search_languages`. Save source element/term/language, target language, translation, back-translation, role and review state. Adopt only reviewed terms. Check roots, synonyms, broader terms and decisive relationships in each priority language, without context-free literal translation. OR language equivalents within concepts; do not require bilingual documents. For EP prioritize English/German/French, supplementing actual countries by local language and verified index coverage. Adopted translations must actually enter Boolean intent or independent target-language QuerySpecs, not only a report list.
 
 For duplicates, blanks, nested results or multiple expression forms, map by element descriptions, technical meaning and originals rather than assumed array positions. An empty display layer does not delete a unit. Explain adopted paths for conflicting forms; record gaps or rerun expansion when unrecoverable. Local additions require sources and remain separate from raw receipts.
 
@@ -57,27 +57,27 @@ C_cls = verified relevant classifications, with IPC/CPC distinguished
 B_text = D AND K
 B_class = C_cls AND (D OR K)
 Q_tech = B_text OR B_class
-SEARCH_FILTERS = confirmed structured jurisdiction/legal_status/date scope
+SEARCH_FILTERS = confirmed jurisdiction/date + default pending/active-rights structured scope
 ```
 
-This is an evidenced baseline, not a fixed recipe or backend format. Independent implementation/support risks may join Ki or a separate contextual supplementary route. For multidimensional solutions, OR separate `Dj/Kj/Cj` routes rather than requiring hardware, algorithms and materials simultaneously. All branches use the same `SEARCH_FILTERS`.
+This is an evidenced baseline, not a fixed recipe or backend format. Independent implementation/support risks may join Ki or a separate contextual supplementary route. For multidimensional solutions, OR separate `Dj/Kj/Cj` routes rather than requiring hardware, algorithms and materials simultaneously. Reuse the same `SEARCH_FILTERS` only where runtime support and receipts permit verification; exclusive Boolean cannot be represented as scoped.
 
 - **Domain fallback:** B_class admits relevant patents lacking a narrow product name through classifications and technical units. Do not AND D outside the entire query and defeat this branch.
 - **Classification is not a global gate:** OR related classifications and combine them with meaningful technical expressions. Do not AND C_cls to the whole Q or add a bare C_cls OR branch retrieving an entire class. For explicit classification-only scope, prefer supported structured classification capabilities, otherwise a verified technical classification expression.
 - **Do not AND everything:** `D AND K1 AND K2 AND implementation AND support AND classification` can be an explicit precision route, not the default sole route. A precision branch contained in a broad branch adds no union recall; do not claim new hits.
 - **No reliable classification:** mark classification supplementation not run. If D is too narrow, add a route grounded in original generic component/relationship context and explain differences. Do not invent classes or claim equivalent restoration of the missing route.
 - **No clear D:** use traceable components/technical context and record why. Clarify only gaps affecting direction; do not default to trade names or invention titles.
-- **Scope preserved:** set countries/status/dates only from authorization and apply the same `SEARCH_FILTERS` to all technical branches. CN/patent-type defaults from examples or previous cases are not general defaults.
-- **No scope:** omit unapproved jurisdiction/authority, status and date filters and execute technical queries. Input/output language, location, past queries, GT origin and initial-hit countries are not scope sources. Do not enumerate “global” as an unconfirmed finite country set.
+- **Scope preserved:** set countries/dates from authorization; default FTO status is pending/active grants at the assessment date, using verified runtime enums and supported `SEARCH_FILTERS`. CN/patent-type defaults from examples or previous cases are not general defaults.
+- **No geography:** omit unconfirmed jurisdiction/authority/date restrictions but retain pending/active status gating where supported. Unsupported status permits technical exploration with status-unverified candidates and later verification. Input/output language, location, past queries, GT origin and initial-hit countries are not scope sources. Do not enumerate “global” as an unconfirmed finite country set.
 - **Europe:** Europe/EU/EP/EPO is not one executable market. For market FTO confirm actual countries, then plan EP and necessary national routes. Explicit EP-document-only requests remain document scope, without European-country clearance conclusions.
 
 Account for each adopted feature through a query unit, supplementary retrieval, Screening verification or explicit gap. Broad retrieval still requires the complete adopted P for Screening and CC.
 
 ## 4. Builder requests and result checks
 
-Local `query-plan.json` records at least solution/feature/expansion versions and receipt locations, feature mappings, term/classification groups, `SEARCH_FILTERS` and sources, unit/combined logic, adopted/pending units, query version and execution/retrieval plan. Freeze before construction and record reasons for later changes.
+Local `query-plan.json` records at least solution/feature/expansion versions and receipt locations, Step 3.5 translated-lexicon version/review status, feature mappings, term/classification groups, `SEARCH_FILTERS` and sources, unit/combined logic, adopted/pending units, query version and execution/retrieval plan. Freeze before construction and record reasons for later changes.
 
-Send the complete natural-language plan to `build_patent_boolean_query` under the current protocol. Logical group names may explain structure, but define every group in the same intent rather than saying “refer to the previous message.” Example:
+Send the complete natural-language plan to `patsnap-ip:build_patent_boolean_query` under the current protocol. Logical group names may explain structure, but define every group in the same intent rather than saying “refer to the previous message.” Example:
 
 ```text
 Build the technical Boolean for candidate retrieval. Jurisdiction, legal status and dates
@@ -88,7 +88,7 @@ K2: both [entity group] and [action group], synonyms as alternatives.
 C: any code in [verified IPC list] or [verified CPC list].
 Branch 1: D, and at least one of K1/K2.
 Branch 2: C, and at least one of D/K1/K2.
-Union the branches. Match text in titles, abstracts or claims; listed languages are alternatives.
+Union the branches. Match text in titles, abstracts or claims; listed languages are alternatives; market-language terms come from the frozen, back-translation-reviewed local lexicon.
 Preserve this logic; do not require both K1 and K2, add classifications/product details,
 or join independent terms into long exact phrases.
 ```
@@ -103,15 +103,15 @@ Check actual Boolean semantics through reviewable runtime content rather than fo
 | Only C true; D and K false | Classification alone cannot admit |
 | K1 has “floating” without required contact object; D/C/K2 false | Isolated action cannot admit |
 
-Also verify root phrases, languages, IPC/CPC fields, unauthorized geography/status/dates and missing dimensions. Reject intent drift, retain receipts and resubmit once with the complete plan and specific corrections. If still drifting, build frozen independent branches separately, completely defining each and using the same `SEARCH_FILTERS`; do not drop a route. Report remaining invalid branches without unlimited retries.
+Also verify root phrases, languages, IPC/CPC fields, unauthorized geography/status/dates and missing dimensions. Adopted translated terms must actually occur in the correct concepts in the review expression; missing, role-shifted or explanation-only terms are drift. Reject intent drift, retain receipts and resubmit once with the complete plan and specific corrections. If still drifting, build frozen independent branches separately, completely defining each and using the same `SEARCH_FILTERS`; do not drop a route. Report remaining invalid branches without unlimited retries.
 
 Check structured scope separately: omit geographical filters when unconfirmed. Any unauthorized country in builder output is intent drift. Expansion regional preferences do not authorize geography.
 
-Use opaque execution references unchanged only through current-protocol paths, without editing, decoding or concatenation. Execute existing executable queries directly; make a new plan/baseline only when reconstruction is requested.
+Use opaque execution references unchanged only through current-protocol paths, without editing, decoding or concatenation. Never append geography/status/date or other fields to `BOOLEAN_QUERY_ID`. If runtime makes Boolean exclusive and ignores filters, the reference executes unrestricted technical diagnosis only. Use supported semantic/keyword/filter routes for formal scope and record `boolean_scope_unsupported`. Execute existing executable queries directly; make a new plan/baseline only when reconstruction is requested.
 
 ## 5. Execution, diagnosis and candidate handoff
 
-After combined-query checks, run a small-window execution check, then retrieve within actual capability. To compare breadth or diagnose zero hits, construct complete relevant unit/branch queries, execute with identical scope and record counts separately. Untested clauses are “not measured,” not zero.
+After combined-query checks, run a small-window execution check, then retrieve within actual capability. To compare breadth or diagnose zero hits, construct complete relevant unit/branch queries, reuse identical scope only when supported. Exclusive Boolean counts are unrestricted diagnostics, neither directly comparable with scoped routes nor merged into formal candidates. Record counts separately. Untested clauses are “not measured,” not zero.
 
 Local record: `sequence | unit/combined/precision | source unit | complete intent | actual executable reference | real hit count | status | adoption reason`. These records are not tool receipts.
 

@@ -25,21 +25,121 @@ Minimum `feature-plan.json`:
 
 ```json
 {
+  "feature_plan_version": 3,
   "disclosure_sha256": "SHA256 of original disclosure.txt",
-  "features": ["Complete technical relationship 1", "Complete technical relationship 2"],
+  "feature_source": {
+    "type": "extract_technical_features",
+    "response_file": "calls/extract_features_response.json"
+  },
+  "source_features": [
+    "Source relationship 1",
+    "Source relationship 2"
+  ],
+  "source_feature_evidence": [
+    {
+      "feature": "Source relationship 1",
+      "source_quote": "Original sentence supporting 1A and 1B",
+      "image_labels": []
+    },
+    {
+      "feature": "Source relationship 2",
+      "source_quote": "Original sentence 2",
+      "image_labels": []
+    }
+  ],
+  "comparison_units": [
+    {
+      "feature": "Independently judgeable complete relationship 1A",
+      "source_feature_number": 1,
+      "source_quote": "supporting 1A",
+      "image_labels": []
+    },
+    {
+      "feature": "Independently judgeable complete relationship 1B",
+      "source_feature_number": 1,
+      "source_quote": "and 1B",
+      "image_labels": []
+    },
+    {
+      "feature": "Indivisible complete relationship 2",
+      "source_feature_number": 2,
+      "source_quote": "Original sentence 2",
+      "image_labels": []
+    }
+  ],
+  "features": [
+    "Independently judgeable complete relationship 1A",
+    "Independently judgeable complete relationship 1B",
+    "Indivisible complete relationship 2"
+  ],
   "feature_evidence": [
-    {"feature": "Complete technical relationship 1", "source_quote": "Actual continuous disclosure quotation", "image_labels": []}
+    {
+      "feature": "Independently judgeable complete relationship 1A",
+      "source_quote": "supporting 1A",
+      "image_labels": []
+    },
+    {
+      "feature": "Independently judgeable complete relationship 1B",
+      "source_quote": "and 1B",
+      "image_labels": []
+    },
+    {
+      "feature": "Indivisible complete relationship 2",
+      "source_quote": "Original sentence 2",
+      "image_labels": []
+    }
   ],
   "solutions": [
-    {"name": "Primary solution", "kind": "product", "description": "Complete combination supported by the disclosure", "feature_numbers": [1, 2]}
+    {
+      "name": "Primary solution",
+      "kind": "product",
+      "description": "Complete combination supported by the disclosure",
+      "feature_numbers": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "title": "Source relationship 1",
+      "source_feature_number": 1,
+      "feature_numbers": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Source relationship 2",
+      "source_feature_number": 2,
+      "feature_numbers": [
+        3
+      ]
+    }
   ],
   "coverage": [
-    {"quote": "Complete continuous original disclosure text", "treatment": "evaluated", "feature_numbers": [1, 2], "reason": "Included in the primary solution"}
+    {
+      "quote": "Complete continuous original disclosure text",
+      "treatment": "evaluated",
+      "feature_numbers": [
+        1,
+        2,
+        3
+      ],
+      "reason": "Included in the primary solution"
+    }
   ]
 }
 ```
 
-`features` must match every comparison request. `feature_evidence` contains actual sources only; retain a source for each feature where possible. Image labels come from actual disclosure images. `solutions` selects shared relationships by 1-based numbers; define products (`product`) and methods (`method`) separately.
+New tasks use `feature_plan_version: 3`. For tool extraction, `feature_source.type` is `extract_technical_features` and points to the actual complete receipt. `source_features` and `source_feature_evidence` must match its content and order exactly. For an already determined user-provided list, use `{"type":"provided","reason":"Source and applicable scope"}` and also preserve that list in `source_features`.
+
+Split `comparison_units` only within one source relationship at a judgeable granularity. Each unit maps to exactly one `source_feature_number`; its `source_quote` is continuous original text from that source’s evidence. Do not recombine sources or reduce relationships to component/effect words. Every source needs at least one unit.
+
+`features` must equal ordered `comparison_units[].feature` and every formal comparison request. Generate `feature_evidence` verbatim from each unit’s `feature/source_quote/image_labels`. Each `groups` entry corresponds to one source and its `feature_numbers` exactly covers that source’s units. `solutions` and `coverage` use 1-based comparison-unit numbers.
+
+The renderer validates version-3 source receipts, unit mappings, original quotations and complete groups. Receipt/source mismatches, cross-source units or mismatched requests fail validation. Versions 1 and 2 support historical reports only; upgrade to version 3 when continuing and regenerating a report.
 
 `coverage` accounts for disclosure passages using `evaluated`, `optional` or `background`, with reasons. Do not hide necessary relationships as optional; resolve decisive ambiguities first. A complete report requires coverage of the original disclosure. Save UTF-8 `disclosure.txt`; `disclosure_sha256` must be its actual SHA256.
 
@@ -82,13 +182,13 @@ Minimum `feature-plan.json`:
 }
 ```
 
-Example paths represent genuinely saved task files. Omit `reviews` if no verification was performed. Omit `metadata_file` when identifier-based comparison already returns identity. For supplied-material comparisons, supplement title/publication date from an exact-publication-matched raw `fetch_patent` receipt, reading `response.bibliography`. Text and images must reflect material actually used in comparison; later retrieval does not mean that text was compared.
+Example paths represent genuinely saved task files. Omit `reviews` if no verification was performed. Omit `metadata_file` when identifier-based comparison already returns identity. For supplied-material comparisons, supplement title, filing date and publication date from an exact-publication-matched raw `fetch_patent` receipt, reading `response.bibliography`. Mark missing filing/publication dates in formal comparison documents as awaiting verification rather than silently omitting them. Text and images must reflect material actually used in comparison; later retrieval does not mean that text was compared.
 
 Batch documents share the complete request/receipt and each adds `document_index` using the original zero-based `index`. Include successful items only in the formal table. Identify failures from original batch records and show them in the appendix; remaining failures mean `partial`. After recovery of the same document, cite new results without renumbering the original batch.
 
 The search appendix reads actual `search_strategy`, parameters, `data.docs`, `total_hits` and `returned_count`. Accumulate actual documents, deduplicate exact publication numbers, and retain page size/offset/family-collapse scope. Unknown totals are not zero. Detect citation directions from actual `B_CITES`/`F_CITES` expressions.
 
-`publication_date` is an inclusive ISO publication cutoff, supplied only when set by the user. Conclusion statuses are `supported`, `not_supported`, `pending` or `not_assessed`; exactly one finding per solution. Overall status is `complete` only when all required assessments, disclosure coverage and decisive checks are finished; otherwise `partial`.
+`publication_date` is an inclusive ISO publication cutoff, supplied only when set by the user. A known intended filing date or effective priority date may be recorded separately as `target_filing_date` for jurisdiction-specific earlier-application audits; it does not replace publication-date filtering. Conclusion statuses are `supported`, `not_supported`, `pending` or `not_assessed`; exactly one finding per solution. Overall status is `complete` only when all required assessments, disclosure coverage and decisive checks are finished; otherwise `partial`.
 
 For negative novelty fill `novelty.whole_disclosure` with the decisive publication number and explain the common arrangement in `arrangement_reason`. Inherency requires valid verification. Positive novelty needs a valid difference against each document; unverified decisive silence is insufficient.
 

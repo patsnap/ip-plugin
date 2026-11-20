@@ -7,17 +7,34 @@ Read existing material first. Use short prompts such as “I understand the main
 | Topic | Clarify | Execution impact |
 |---|---|---|
 | Decision | R&D exploration, design freeze, launch/export, old-report review | Exploration, formal scope or review |
-| Object/scope | Product/module/configuration, manufacturing/sales/use countries, dates | Separate cases, search scope, applicable claims |
+| Object/scope | Product/module/configuration, manufacturing/sales/use countries, dates, and whether to include a separate design-right track | Separate cases, search scope, applicable claims and comparison tracks |
 | Existing assets | Proposal, query, patent list, CC, report; column meanings, original order and changes this time | Entry/list-import gate/reuse |
 | Tradeoffs | Unsettled technology, required objects, deadline/budget, first deliverable | Evidence gaps and batches |
 
 Usually 3–5 exchanges suffice; combine topics and reuse known answers. Wait only for ambiguity affecting current correctness; mark other items pending. Without jurisdictions, unrestricted technical exploration is possible but is not country-specific FTO. Chinese input does not imply CN.
 
+### Scope card before the first formal call
+
+Show and save plain-language `product/configuration | manufacturing countries | import countries | sales countries | use countries | search authorities | assessment date | evidence cutoff | unresolved items`.
+
+- **Assessment date:** when rights must be pending/active and conclusions apply. If absent, propose the current date explicitly and obtain confirmation; do not silently insert it.
+- **Evidence cutoff:** last relevant collection date for searches/lifecycle/other evidence. Update with evidence; it is not automatically the assessment date.
+- **Patent-date filters:** filing/publication/priority/grant restrictions need a client request or evidenced case rule. Neither assessment nor evidence cutoff is an automatic filing/publication lower bound.
+
+Unconfirmed items permit only clearly labeled technical exploration. Missing activity countries, actual European countries or assessment date must be resolved before formal jurisdiction retrieval, Screening or CC. Pure report review still discloses whether the original report’s countries and dates are known.
+
+After scope confirmation record `execution_mode=continuous_ai` or `execution_mode=stage_confirm`.
+
+- Continuous AI execution optimizes and advances within confirmed scope, pausing for mandatory client decisions, scope changes, decisive missing facts or result conflicts. It does not authorize new countries, rewritten facts, expanded client lists, skipped lifecycle checks or AI-selected CC scope.
+- Stage confirmation shows adopted input, changes, reasons, expected effects and gaps before the next major stage and waits for confirmation. Pagination, reading, formatting and one bounded retry within a stage do not need repeated confirmation unless scope, cost or result meaning changes.
+
+Do not begin the first formal business call before the execution-mode choice. Show the choice once, separately from later mandatory decisions. Switch at safe points and record time/effective stage.
+
 Distinguish priority competitors from exclusive assignee scope. Industry/group inference is not a hard filter. Reuse explicit assignee/classification/country/status/date conditions; clarify only unresolved hard-limit/priority and AND/OR logic, without a forced extra question. Separate products/mutually exclusive implementations.
 
 ## 2. Minimum card
 
-- **Requirements:** decision/stage, configuration/module boundary, activities/jurisdictions/date, assets, priority/exclusive scope, deadline/budget and first result.
+- **Requirements:** decision/stage, configuration/module boundary, manufacturing/import/sales/use activities and respective jurisdictions, search authorities, assessment date, evidence cutoff, execution mode, assets, priority/exclusive scope, deadline/budget and first result.
 - **Evidence:** technical quote/faithful excerpt + location + nature (actual assertion/plan/customer uncertainty/AI inference) + verification state (not independently checked/verified/conflicting).
 - **Process:** simplified/full/partial route, T/input version, query/list, client-list import disclosure, steps 1–8, 5.5 rule version and original/new pools, 6.5 awaiting/confirmed/not analyzing, all/partial conditions/list, full-description option and acquisition/analysis state, interpretation sources, changes/next step.
 
@@ -66,6 +83,8 @@ One clarification suffices: “Is this EP-document retrieval only, or FTO for sp
 
 After Screening, independently resolve `CC all/some (conditions/list)` and `advance full-description analysis yes/no`. Both all+fulltext and partial+claims are supported. Ask only missing choices; fulltext does not automatically expand selection.
 
+Use one combined prompt from the main Skill’s customer-prompts reference when needed. Reuse existing answers rather than asking to demonstrate the process. Customer-facing text follows the plain-language reference; template language does not fix delivery language.
+
 ## 3. Technical clarification: six optional angles
 
 Understand who does what to whom, under which conditions and by which means. Check **objects/components, actions/connections, materials/processes, control/timing, application boundaries, problems/effects**.
@@ -83,4 +102,4 @@ Order: **purpose/object → components/relationships → operation/conditions �
 
 Keep fact/plan/unknown/search-only sections within one adopted P rather than freely rewriting it between stages. Version proposal changes and revisit affected downstream work. Save sent-version/original mappings. Clear simplified input may bypass Step 1; full mode/difficult text/images use local preparation and verify no lost conditions. Preserve images; unread images remain pending. Submit text and attachments under the extraction tool’s current protocol, preserving their correspondence; image interpretation is not verbatim evidence.
 
-Do not insert jurisdiction, interpretive preferences or custom CC prompts into P and claim they override backend rules. Call `claim_chart` under the current protocol with frozen solution and selected patent identities clearly distinguished. Verify jurisdiction, interpretation and dependent claims against actual claims/lifecycle evidence; do not claim local opinions were written back to the tool.
+Do not insert jurisdiction, interpretive preferences or custom CC prompts into P and claim they override backend rules. Call `patsnap-ip:build_claim_chart` under the current protocol with frozen solution and selected patent identities clearly distinguished. Verify jurisdiction, interpretation and dependent claims against actual claims/lifecycle evidence; do not claim local opinions were written back to the tool.

@@ -4,11 +4,15 @@ Applies to all/some candidates actually adopted by the user, with no fixed total
 
 ## 1. Identify the comparison text
 
-Bind product configuration, assessed activity, jurisdiction/date, document/claim numbers, dependencies and adopted text. Check publication/grant/amended versions of the same application. Other family applications, divisionals and continuations are not one claim set. Latest returned text is not automatically applicable.
+First pass `lifecycle_and_text_gate`: verify target-jurisdiction/date pending or active rights with `patsnap-ip:fetch_patent_lifecycle`, and adopted text with `patsnap-ip:fetch_patent`. Inactive, expired, terminated, withdrawn, abandoned, rejected or revoked/invalidated objects are excluded by default. Unknown status/text blocks CC; do not compare first and verify later. Explicit historical comparisons remain separate from current blocking-risk counts.
+
+Bind product configuration, assessed activity, jurisdiction/date, document/claim numbers, dependencies and adopted text. Use effective granted/post-grant-amended claims for active rights and latest available published/sourced amended claims for pending applications. A publication draft alone is publication-time text and may not be current prosecution text. Check publication/grant/amended versions of the same application. Other family applications, divisionals and continuations are not one claim set. Latest returned text is not automatically applicable.
 
 State whether the comparison baseline is original filing, published application or an amendment. Align by actual text/dependencies, allowing renumbering, splits/merges and dependent limitations incorporated into independent claims. Do not pair by identical numbers alone. Missing baseline permits bounded CC with differences pending.
 
-Reuse confirmed case facts without per-patent questioning. Call `claim_chart` under the current MCP protocol and inspect actual receipts for analyzed objects, claims, limitations and evidence; do not assume all dependent claims are covered. When requested claims are not covered, perform sourced local review and list gaps. Local interpretation/jurisdiction conditions are not automatically adopted server-side. Hypothetical configurations remain conditional; plans/AI inference are not implementation evidence.
+Reuse confirmed case facts without per-patent questioning. Call `patsnap-ip:build_claim_chart` under the current MCP protocol and inspect actual receipts for analyzed objects, claims, limitations and evidence; do not assume all dependent claims are covered. When requested claims are not covered, perform sourced local review and list gaps. Local interpretation/jurisdiction conditions are not automatically adopted server-side. Hypothetical configurations remain conditional; plans/AI inference are not implementation evidence.
+
+Tool `legal_status` or equivalent simplified codes do not replace jurisdiction/date lifecycle verification. `include_in_report` controls tool-report adoption, not client selection, eligibility or low risk. Tool capability to compare inactive patents does not authorize current blocking-risk CC. Reconcile every submitted object with returns; list nonreturns, unresolved identities, errors and mismatches explicitly.
 
 ## 2. Decompose originals before translating
 
@@ -51,6 +55,26 @@ Check preambles, open/closed transitions, functional limitations, Markush/Jepson
 
 Official call success does not pass these checks. An unknown row does not automatically make a patent low risk, nor automatically invalidate a separate decisive, evidenced nonmatch. Where another necessary limitation is decisively unmet and interpretation/equivalence questions are resolved, give a configuration-bounded conclusion while disclosing remaining unknowns.
 
+### Stricter inference-label review
+
+- `IMPLIED`: identify actual frozen product facts making the element logically necessary in the same configuration. Product category, common structures, intended use or “needed for the function” alone becomes product fact unknown.
+- `HYPERNYM`: use only when the actual object is an evidenced species of the claim genus, with roles, connections and steps established. Capability is not actual method performance; do not transfer concept relations across components.
+- `FUNCTIONAL`/equivalence: check specific way/structure, FWR and target-jurisdiction interpretation, not function/result alone. Without interpretation evidence, retain candidate correspondence rather than complete coverage.
+- Numeric status codes, automatic expiry, risk levels and implementation advice are neither product facts nor lifecycle evidence. Preserve originals, but do not adopt them before lifecycle/text/row gates pass.
+
+If a necessary limitation becomes unknown, record `cc_inference_unsupported`. Show the raw whole-claim result separately, without asserting every limitation satisfied, coverage established or definite implementation advice.
+
+### Label–row–conclusion consistency gate
+
+Before adopting any official summary, check whole-patent/claim risk, row statuses and summary text together.
+
+- Medium/high risk alongside “not covered,” “no implementation obstacle” or “free to operate” is `cc_conclusion_conflict`; do not adopt the summary.
+- `QUESTIONABLE_RISK`, unknown product facts, unsupported FWR/equivalence or possible/common mislabeled necessary preclude definite exclusion.
+- `include_in_report=false`, `risk=false`, similarity or simplified codes cannot cure conflicts.
+- An independent local exclusion is permissible only with explicit contrary product evidence for another necessary limitation, resolved construction/equivalence and failure of the complete claim in the same actual configuration. Limit it to configuration, claim and time; retain the raw tool summary unchanged.
+
+Conflicted objects may show originals, full raw results and local issues, but remain conclusion-conflict/pending and outside confirmed-low-risk/free-to-operate counts.
+
 Ordinary gaps/adopted conditional interpretations may remain pending rather than treated as transport failures. Decisive errors such as unknown→absent, unsupported equivalence, invented sequence or label/conclusion conflict require preserving official results, listing local issues and suspending affected conclusions/formal reports. Independent checks and partial review may continue.
 
 Use available official material first. Ask only for customer-held decisive facts/configurations, not mandatory confirmation of every patent decomposition. User preference cannot establish legal effect; unresolved interpretation stays conditional. Gap acceptance does not validate unsupported judgments.
@@ -62,7 +86,7 @@ Each local row records stable ID, full-text location, complete original unit, tr
 | Column | Content |
 |---|---|
 | Claim limitation (original/translation) | Row ID/location, complete original and complete translation, with corresponding additions/changes highlighted relative to the application baseline. |
-| Interpretive evidence | Actual specification/prosecution quote, location and purpose; concise adopted conditions; local views labeled “Local interpretation.” If relying only on the claim, say so. Missing external quotes stay unavailable; detailed branches may expand. |
+| Description support / claim interpretation basis | Prioritize actual description/prosecution quotes, paragraph numbers, location and purpose; concise adopted conditions; local views labeled “Local interpretation.” If relying only on the claim, say so. Missing external quotes stay unavailable; model common-knowledge reasoning cannot replace original support; detailed branches may expand. |
 | Customer implementation | Actual configuration's quote/image location, source and verification state. Supplier-report retellings are not original process facts. |
 | Comparison opinion | Correspondence/difference and decisive basis; brief pending-evidence/interpretation/equivalence labels with reasons rather than forced low risk. Put detailed support/counterevidence/FWR/linked rows below. |
 
