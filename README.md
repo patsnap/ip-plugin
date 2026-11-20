@@ -46,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.9.2**，中文版发布标签为 `v0.9.2-cn`。
+当前插件版本 **0.10.0**，中文版发布标签为 `v0.10.0-cn`。
 中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitive-patent-analysis：竞对专利分析
@@ -105,7 +105,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 |---|---|
 | `competitive-patent-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
 | `ip-EOU-investigation` | 可独立打开的 HTML，含产品型号与核心保护点的证据矩阵、逐格依据和待核条件。 |
-| `ip-fto-search` | 六部分 Markdown／HTML 审阅稿，按需提供 Word。权项比对主表四列。 |
+| `ip-fto-search` | 先交付自包含 HTML 预览，内容确认后按所选 HTML、Word、PDF、Markdown 或组合交付。权项比对主表四列。 |
 | `ip-novelty-search` | 查新结论与单文件 HTML，含实际检索、逐特征证据、Agent 核查、分别的新颖性/创造性评述及未决事项。 |
 | `ip-portfolio-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
 | `ip-innovation-harvesting` | 对话用 Markdown，完整报告用浅色 HTML，保留 CP-0 六字段与六个月路线图。 |
@@ -420,7 +420,7 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
 
 ```bash
-release_tag=v0.9.2-cn
+release_tag=v0.10.0-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")

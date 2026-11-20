@@ -1,6 +1,6 @@
 {
   "name": "patsnap-ip",
-  "version": "0.9.2",
+  "version": "0.10.0",
   "description": "面向研发与知识产权团队，集成智慧芽专利检索、科技文献与分析工具，提供技术方案查新、竞对专利分析、研发专利布局、专利挖掘、FTO 检索与分析、EoU 侵权线索调查和报告审核工作流。",
   "author": {
     "name": "Patsnap"
