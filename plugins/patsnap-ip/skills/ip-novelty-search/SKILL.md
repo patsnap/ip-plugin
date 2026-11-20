@@ -17,7 +17,7 @@ description: "检索已有技术，梳理差异、趋势与证据，形成可复
 | `extract_technical_features` | 从原始交底提取特征及出处 |
 | `search_patent` | 语义、关键词、过滤、布尔及引证检索 |
 | `fetch_patent` | 读取已知专利的书目信息、正文及按需媒体 |
-| `compare_technical_disclosure_to_solution` | 用同一交底和特征逐篇或批量对比 |
+| `assess_feature_disclosure` | 用同一交底和特征逐篇或批量对比 |
 
 专利检索、正文、附图和 PDF 均使用上述工具返回的材料；本地脚本仅整理记录和生成报告。
 缺少所需工具时说明阻塞步骤，不猜造旧工具名、不切换其他专利服务。
@@ -69,7 +69,7 @@ description: "检索已有技术，梳理差异、趋势与证据，形成可复
 ## 4. 正式对比
 
 正式对比前读取 [公开判断与事实核查](references/comparison.md)。
-调用 `compare_technical_disclosure_to_solution`，沿用原交底和同一份特征。
+调用 `assess_feature_disclosure`，沿用原交底和同一份特征。
 已有正文或附图时复用实际材料；否则按工具定义提供专利 ID 或完整公开号。
 批量每次 1–10 篇，按原始索引关联请求与结果；保存成功项，只恢复失败项。
 

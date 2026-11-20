@@ -50,7 +50,7 @@ def screening_items(receipt):
     """Read a local, source-linked FTO Screening record without guessing service fields."""
     check_failure(receipt)
     if not isinstance(receipt, dict) or receipt.get("schema_version") != "fto-screening-evidence-2":
-        raise ValueError("须先核对完整 fto_patent_screening 回执并建立本地筛选记录。")
+        raise ValueError("须先核对完整 screen_patents_for_FTO 回执并建立本地筛选记录。")
     if receipt.get("results_complete") is not True:
         raise ValueError("任务或结果分页未完成，不能冻结候选目录。")
     sources = receipt.get("sources")

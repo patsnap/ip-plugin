@@ -2,7 +2,7 @@
 
 ## 比较入口
 
-用 `compare_technical_disclosure_to_solution` 传原始 `disclosure_text`、共同 `features` 和实际交底图片。已有专利材料时提供 `patent_text`、`patent_images`，公开号用于标注；按编号取文时，专利 ID 与完整公开号选一种。
+用 `assess_feature_disclosure` 传原始 `disclosure_text`、共同 `features` 和实际交底图片。已有专利材料时提供 `patent_text`、`patent_images`，公开号用于标注；按编号取文时，专利 ID 与完整公开号选一种。
 
 单篇字段与 `patents` 批量字段互斥；每批 1–10 篇，可混合编号取文和已有材料。按返回的原始 `index` 对齐，不把失败项丢弃后重新编号；成功结果先保存，只恢复失败项。
 

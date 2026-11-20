@@ -14,7 +14,7 @@
 
 - 下游需要复用上游结果时，仅使用两个 Tool 当前协议都支持的接力方式。无法无损接力时停止，不将显示摘要或本地推断重建成伪输入。
 - 特征扩展固定使用主文路由中的技术特征 Tool 再接关键词扩展 Tool。优先直接接力兼容结构；无法按当前两端协议无损承载特征原文时停止。不得在握手层补造类型、等级、分数、分类号或新事实，也不改用其他扩展 Tool。
-- `patsnap-ip:keyword_expansion` 的中英文原始回执先冻结。已确认目标市场还需要其他优先检索语言时，由 AI 在本地建立带源词、回译、技术角色和审核状态的目标语言词表；该词表不写回 Tool 回执，只能在审核后进入 Boolean 意图和独立语义 QuerySpec。
+- `patsnap-ip:expand_patent_search_terms` 的中英文原始回执先冻结。已确认目标市场还需要其他优先检索语言时，由 AI 在本地建立带源词、回译、技术角色和审核状态的目标语言词表；该词表不写回 Tool 回执，只能在审核后进入 Boolean 意图和独立语义 QuerySpec。
 - 不透明查询引用只按协议允许的路径使用，不解析、拼接或冒充原始查询。
 - 搜索结果进入 Screening 或 CC 前，核对完整专利身份、文献版本、来源分支和实际取数窗口。
 - 需要权利要求、说明书或其他原文时必须调用全文 Tool；搜索片段、Screening 摘要和第三方转述不是原文。
@@ -26,25 +26,25 @@
 
 | Tool | 本阶段完成至少需要 | 不能据此推断 |
 |---|---|---|
-| `patsnap-ip:extract_technical_features` | 特征结果可解析、非空，采用特征能回到冻结方案事实，并对实际元素数、证据和缺口完成核对 | 调用完成或特征数量不证明特征完整；普通字符串特征也不自动等于 `patsnap-ip:keyword_expansion` 可接收的结构化元素 |
-| `patsnap-ip:keyword_expansion` | 输入形状由当前协议允许，或在开放对象协议下使用主文定义的 `element_description` 无损原文映射；每个采用特征与中英文扩展词可按上游索引和原文定位接回；至少一个采用元素取得非空关键词／同义词，空结果与字段缺失已对账 | `success`、总数或服务端宽松接受不证明接力完整；使用未识别的 `description` 可能得到成功但零扩词；空类型／等级／分数只能记未提供，不能参与类型驱动逻辑；也不证明目标市场其他语言已覆盖 |
+| `patsnap-ip:extract_technical_features` | 特征结果可解析、非空，采用特征能回到冻结方案事实，并对实际元素数、证据和缺口完成核对 | 调用完成或特征数量不证明特征完整；普通字符串特征也不自动等于 `patsnap-ip:expand_patent_search_terms` 可接收的结构化元素 |
+| `patsnap-ip:expand_patent_search_terms` | 输入形状由当前协议允许，或在开放对象协议下使用主文定义的 `element_description` 无损原文映射；每个采用特征与中英文扩展词可按上游索引和原文定位接回；至少一个采用元素取得非空关键词／同义词，空结果与字段缺失已对账 | `success`、总数或服务端宽松接受不证明接力完整；使用未识别的 `description` 可能得到成功但零扩词；空类型／等级／分数只能记未提供，不能参与类型驱动逻辑；也不证明目标市场其他语言已覆盖 |
 | `patsnap-ip:build_patent_boolean_query` | 不透明查询引用和人工审阅式均已取得；审阅式保持冻结分支、AND／OR、字段、语种和分类体系，且未混入地域、状态或日期 | 构式成功不证明技术意图正确，不证明查询已执行或有命中 |
 | `patsnap-ip:search_patent` | 所选策略有真实回执；全部采用页已取得；逐件身份、来源路线、原始排名、`jurisdiction` 与 `legal_status` 已对账；地域／状态泄漏和范围未知已分离；Boolean 独占时已与正式法域池分开 | 请求带过滤、`status=success`、`total_hits` 或单页数量不证明范围过滤生效、窗口完整或对象具备当前阻断权利；Boolean 回执说明 filters 被忽略时，不得手改不透明引用或把其结果并入正式法域池 |
 | `patsnap-ip:fetch_patent` | 采用文献身份与书目一致；所需权项原文已取得且可定位，说明书策略要求的内容也已取得或明确缺失 | 标题、摘要、技术概括或返回成功不证明权项完整；同族文本不能自动替代采用文本 |
 | `patsnap-ip:fetch_patent_lifecycle` | 目标法域、评估时点、采用文献和法律／程序事件已对应；状态依据与缺口可定位 | 单个事件名、简化状态或没有无效记录不单独证明当前有效；生命周期回执也不替代权项原文 |
-| `patsnap-ip:fto_patent_screening` | 过滤工具来源已确认；提交、解析、返回、未解析和处理状态已对账；模式按服务端凭据归类 | PN 入口不继承检索过滤；返回对象不自动具备有效权利；请求 `mode=pro`、无报错或结果顺序不证明 Pro 已执行或全部输入已逐件处理 |
-| `patsnap-ip:claim_chart` | 只提交已通过选择、生命周期和采用文本门的冻结对象；每个对象有完成结果或明确错误；权项覆盖、证据和缺口可核对；`IMPLIED/HYPERNYM/FUNCTIONAL` 等推理有产品事实与解释依据；风险标签、逐行状态和总结已经过一致性门 | 风险级别、简化法律状态码或 `include_in_report` 不替代生命周期资格、客户采用范围、当前权项版本或最终法律意见；常见结构不能冒充必然隐含，功能相同不能独自证明覆盖，与逐行未决项冲突的确定性总结不得采用 |
+| `patsnap-ip:screen_patents_for_FTO` | 过滤工具来源已确认；提交、解析、返回、未解析和处理状态已对账；模式按服务端凭据归类 | PN 入口不继承检索过滤；返回对象不自动具备有效权利；请求 `mode=pro`、无报错或结果顺序不证明 Pro 已执行或全部输入已逐件处理 |
+| `patsnap-ip:build_claim_chart` | 只提交已通过选择、生命周期和采用文本门的冻结对象；每个对象有完成结果或明确错误；权项覆盖、证据和缺口可核对；`IMPLIED/HYPERNYM/FUNCTIONAL` 等推理有产品事实与解释依据；风险标签、逐行状态和总结已经过一致性门 | 风险级别、简化法律状态码或 `include_in_report` 不替代生命周期资格、客户采用范围、当前权项版本或最终法律意见；常见结构不能冒充必然隐含，功能相同不能独自证明覆盖，与逐行未决项冲突的确定性总结不得采用 |
 
 ## Screening 握手状态
 
-- Screening 调用 `patsnap-ip:fto_patent_screening`，运行时须确认它来自 `@PatSnap IP`，不在其他同名 Tool 之间选择或回退。该 Tool 当前协议不支持本案要求时停止受影响链路。
+- Screening 调用 `patsnap-ip:screen_patents_for_FTO`，运行时须确认它来自 `@PatSnap IP`，不在其他同名 Tool 之间选择或回退。该 Tool 当前协议不支持本案要求时停止受影响链路。
 - 依次记录 `protocol_checked → request_accepted → mode_acknowledged → processing_reconciled`。传出 `mode=pro`、MCP `isError=false` 或返回候选都不等于 `mode_acknowledged`。
 - 模式状态只使用 `pro_confirmed / pro_requested_unverified / mode_mismatch`。没有服务端实际模式凭据时不得使用 `pro_confirmed`；当前回执无模式确认时使用 `pro_requested_unverified`，候选可继续用于后续强证据核验，但须披露模式未确认；模式不符时不静默回退。
 - 模式握手与处理完整性是两道独立门。即使 `pro_confirmed`，仍须核对提交、解析、明确处理、返回、未解析、评分失败和状态未取得对象。
 
 ## 关键业务边界
 
-- AI 目标语言补充不是 `patsnap-ip:keyword_expansion` 的 Tool 输出，也不改变产品事实。地区语言偏好不是专利检索地域；用户未确认地域时不根据语言、所在地或命中结果推断。
+- AI 目标语言补充不是 `patsnap-ip:expand_patent_search_terms` 的 Tool 输出，也不改变产品事实。地区语言偏好不是专利检索地域；用户未确认地域时不根据语言、所在地或命中结果推断。
 - Boolean、语义和关键词路线独立执行，只做身份并集；法域和日期使用已确认范围，申请中／有效授权是 FTO 默认状态门。Boolean 若为独占策略或回执说明 filters 被忽略，只作未限定范围诊断，不进入正式法域池。对实际带结构化范围的路线仍逐件核对返回 `jurisdiction` 和 `legal_status`；泄漏件排除且不占合格窗口，未知件待核。任一非空页全部落在目标受理局之外时停止该路线扩页并记 `route_degraded`。枚举不明时不猜码值，并在 CC 前取得生命周期证据。
 - 单一路线的范围过滤失效只降级该路线。语义路线满足替代充分性门时可继续 Screening；不满足时不能用“语义命中很多”代替覆盖证据。
 - 客户号码列表先做精确 OR 导入和身份核对；不扩词、不默认同族替换、不增加未授权范围。

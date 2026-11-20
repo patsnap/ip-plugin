@@ -2,11 +2,11 @@
 
 ## 适用时机
 
-仅在 Skill 安装、`patsnap-ip:fto_patent_screening` 协议或服务版本变化，或怀疑 Tool 绑定／排序行为异常时运行。它是受控验收，不替代真实案件，也不在每次 FTO 中重复消耗调用。
+仅在 Skill 安装、`patsnap-ip:screen_patents_for_FTO` 协议或服务版本变化，或怀疑 Tool 绑定／排序行为异常时运行。它是受控验收，不替代真实案件，也不在每次 FTO 中重复消耗调用。
 
 ## 1. 绑定验收
 
-- 实际调用必须是 `@PatSnap IP` 提供的 `patsnap-ip:fto_patent_screening`；自然语言叙述或另一个提供方的同名 Tool 回执不能作为证明。
+- 实际调用必须是 `@PatSnap IP` 提供的 `patsnap-ip:screen_patents_for_FTO`；自然语言叙述或另一个提供方的同名 Tool 回执不能作为证明。
 - 保存完整请求、Tool 调用来源、案件／批次标识和原始回执。`isError=false` 只证明本次调用未报错。
 - 要求 Pro 时显式发送 `mode=pro`。没有服务端 `effective_mode=pro` 或等价凭据时，状态仍为 `pro_requested_unverified`。
 
@@ -32,7 +32,7 @@
 
 | 检查 | 通过条件 |
 |---|---|
-| Tool 绑定 | 调用来源为 `@PatSnap IP` 的 `patsnap-ip:fto_patent_screening` |
+| Tool 绑定 | 调用来源为 `@PatSnap IP` 的 `patsnap-ip:screen_patents_for_FTO` |
 | 身份集合 | 五件有效输入均以原 PN 或已核验版本映射返回；缺件与输入外对象单列 |
 | 相关项前置 | 等级 3 位于所有等级 2／1／0 之前；全部等级≥2进入前三 |
 | 噪音后置 | 等级 0 位于末位，等级 1 不高于任何等级≥2对象 |

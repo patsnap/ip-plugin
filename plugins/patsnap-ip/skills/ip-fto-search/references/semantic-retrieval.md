@@ -134,7 +134,7 @@ query_text_hash｜法域/状态范围版本｜标题/摘要证据｜convergence_
 3. 去重后达到预算即停，余集另存；
 4. 用户指定市场、模块或路线优先级时另建选择版本，不覆盖原池。
 
-`patsnap-ip:fto_patent_screening` 只处理实际提交的候选。Screening 返回数量不证明召回完整；未提交、未返回和未筛候选必须保留，不能标低风险。
+`patsnap-ip:screen_patents_for_FTO` 只处理实际提交的候选。Screening 返回数量不证明召回完整；未提交、未返回和未筛候选必须保留，不能标低风险。
 
 ### 6.1 替代充分性门
 
