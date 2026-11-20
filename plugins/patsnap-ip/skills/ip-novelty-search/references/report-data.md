@@ -25,21 +25,48 @@
 
 ```json
 {
+  "feature_plan_version": 3,
   "disclosure_sha256": "原始disclosure.txt的SHA256",
-  "features": ["完整技术关系1", "完整技术关系2"],
+  "feature_source": {
+    "type": "extract_technical_features",
+    "response_file": "calls/extract_features_response.json"
+  },
+  "source_features": ["源关系1", "源关系2"],
+  "source_feature_evidence": [
+    {"feature": "源关系1", "source_quote": "工具返回的交底原句1", "image_labels": []},
+    {"feature": "源关系2", "source_quote": "工具返回的交底原句2", "image_labels": []}
+  ],
+  "comparison_units": [
+    {"feature": "可独立判断的完整关系1A", "source_feature_number": 1, "source_quote": "原句1中支持1A的连续文字", "image_labels": []},
+    {"feature": "可独立判断的完整关系1B", "source_feature_number": 1, "source_quote": "原句1中支持1B的连续文字", "image_labels": []},
+    {"feature": "不需拆分的完整关系2", "source_feature_number": 2, "source_quote": "工具返回的交底原句2", "image_labels": []}
+  ],
+  "features": ["可独立判断的完整关系1A", "可独立判断的完整关系1B", "不需拆分的完整关系2"],
   "feature_evidence": [
-    {"feature": "完整技术关系1", "source_quote": "真实交底连续原句", "image_labels": []}
+    {"feature": "可独立判断的完整关系1A", "source_quote": "原句1中支持1A的连续文字", "image_labels": []},
+    {"feature": "可独立判断的完整关系1B", "source_quote": "原句1中支持1B的连续文字", "image_labels": []},
+    {"feature": "不需拆分的完整关系2", "source_quote": "工具返回的交底原句2", "image_labels": []}
   ],
   "solutions": [
-    {"name": "主方案", "kind": "product", "description": "原交底支持的完整组合", "feature_numbers": [1, 2]}
+    {"name": "主方案", "kind": "product", "description": "原交底支持的完整组合", "feature_numbers": [1, 2, 3]}
+  ],
+  "groups": [
+    {"title": "源关系1", "source_feature_number": 1, "feature_numbers": [1, 2]},
+    {"title": "源关系2", "source_feature_number": 2, "feature_numbers": [3]}
   ],
   "coverage": [
-    {"quote": "原始交底完整连续文字", "treatment": "evaluated", "feature_numbers": [1, 2], "reason": "纳入主方案"}
+    {"quote": "原始交底完整连续文字", "treatment": "evaluated", "feature_numbers": [1, 2, 3], "reason": "纳入主方案"}
   ]
 }
 ```
 
-`features` 必须与各篇请求一致。`feature_evidence` 只填真实出处，每条特征尽可能保留对应出处；图片标签来自实际交底图片。`solutions` 用 1 基编号选择共同关系；产品 `product`、方法 `method` 分别定义。
+`feature_plan_version` 新建任务使用 `3`。调用过提取工具时，`feature_source.type` 必须为 `extract_technical_features` 并指向实际完整回执；`source_features` 和 `source_feature_evidence` 必须与该回执在内容及顺序上完全相同。用户直接提供了已确定清单时，可使用 `{"type":"provided","reason":"来源及适用范围"}`，并把该清单同时保存为 `source_features`。
+
+`comparison_units` 只能在单个源关系内做可判断粒度的拆分，每项用 `source_feature_number` 回指唯一源关系，`source_quote` 必须是该源关系出处中的连续原文。不跨源关系重组，不拆成失去技术关系的部件名或效果词。每条源关系至少对应一个比对单元。
+
+`features` 必须等于按顺序取得的 `comparison_units[].feature`，并与各篇正式比对请求一致。`feature_evidence` 由比对单元的 `feature/source_quote/image_labels` 原样生成。`groups` 每组对应一条源关系，其 `feature_numbers` 必须恰好覆盖该源关系的所有比对单元。`solutions` 和 `coverage` 均引用1基的比对单元编号。
+
+渲染器会核对版本3的源回执、比对单元映射、原文出处及分组完整性。工具回执与源关系不一致、单元跨源关系或请求清单与单元不一致时直接报错。版本1、2仅用于历史报告兼容；续跑并重新生成报告时升级为版本3。
 
 `coverage` 逐段交代交底去向，`treatment` 使用 `evaluated`、`optional` 或 `background`，保留理由；必要关系不能藏到可选项，决定性歧义先解决。完整报告要求覆盖原始交底。保存 UTF-8 原始 `disclosure.txt`，`disclosure_sha256` 必须是该文件实际内容的 SHA256。
 
@@ -82,13 +109,13 @@
 }
 ```
 
-示例文件名表示任务中真实保存的文件；没有核查时省略 `reviews`。按编号对比结果已带身份时可省略 `metadata_file`；按已有材料对比时，用精确匹配公开号的 `fetch_patent` 原始回执补标题、公开日，读取 `response.bibliography`。正文和图片以本次对比实际使用的材料为准；不要把补取全文冒充已经比较。
+示例文件名表示任务中真实保存的文件；没有核查时省略 `reviews`。按编号对比结果已带身份时可省略 `metadata_file`；按已有材料对比时，用精确匹配公开号的 `fetch_patent` 原始回执补标题、申请日和公开日，读取 `response.bibliography`。正式比较文献缺申请日或公开日时明确标为待核实，不静默省略。正文和图片以本次对比实际使用的材料为准；不要把补取全文冒充已经比较。
 
 批量调用共用整批请求和回执，每篇增加 `document_index`，使用原始 `index`（0 基）；正式表只纳入成功项。失败项由同批原始记录识别并在附录展示，仍有失败时报告为 `partial`；成功恢复同一文献后引用新结果，不重编号原批次。
 
 检索附录直接读取 `search_strategy` 和实际参数、`data.docs`、`total_hits`、`returned_count`。累计条目用实际文献数，按精确公开号去重，保留页大小、偏移和同族折叠口径；未知总数不写零。引用/被引策略根据实际 `B_CITES`、`F_CITES` 表达式识别。
 
-`publication_date` 为含当天的 ISO 公开日上限，仅用户给定时填写。结论状态为 `supported`、`not_supported`、`pending`、`not_assessed`；每个方案恰好一项。整体只有所有应评价内容、交底覆盖和决定性核查均完成时才为 `complete`，否则为 `partial`。
+`publication_date` 为含当天的 ISO 公开日上限，仅用户给定时填写。拟申请日或有效优先权日已确定时可另存 `target_filing_date`，供目标法域抵触申请审计；它不能替代公开日过滤。结论状态为 `supported`、`not_supported`、`pending`、`not_assessed`；每个方案恰好一项。整体只有所有应评价内容、交底覆盖和决定性核查均完成时才为 `complete`，否则为 `partial`。
 
 否定新颖性另填 `novelty.whole_disclosure` 为决定性公开号，`arrangement_reason` 解释同一安排。隐含公开必须有有效核查。肯定新颖性须逐篇有有效区别；未核查的决定性“未提及”不够。
 
