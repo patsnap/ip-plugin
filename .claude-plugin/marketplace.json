@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "patsnap-ip",
+      "name": "patsnap-ip-plugin",
       "displayName": "智慧芽 IP 专家套件",
       "author": { "name": "Patsnap" },
       "source": "./plugins/patsnap-ip",

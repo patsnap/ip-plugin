@@ -3,7 +3,7 @@
   "mcpServers": {
     "patsnap-ip": {
       "type": "streamable-http",
-      "url": "https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap"
+      "url": "https://connect.zhihuiya.com/2b0355/logic-mcp"
     }
   }
 }

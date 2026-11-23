@@ -30,14 +30,14 @@ s-search-agent-plugins/
 └── README.md
 ```
 
-市场名称为 `patsnap-plugins`，包含 `patsnap-ip` 插件。
+在 `patsnap-plugins` 市场中，各客户端统一使用插件标识 `patsnap-ip-plugin`。
 
 ## MCP 说明
 
 `plugins/patsnap-ip/mcp.json` 与兼容配置 `.mcp.json` 定义同一个 `patsnap-ip` 服务，分别使用 `streamable-http` 和 `http` 传输标识，连接地址保持一致：
 
 ```text
-https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
+https://connect.zhihuiya.com/2b0355/logic-mcp
 ```
 
 客户端所在网络需要能够访问该服务。Skills 围绕专利检索、文献、全文、法律记录和聚合分析工具定义工作流程；工具参数以实际暴露的 schema 为准。
@@ -46,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.10.2**。
+当前插件版本 **0.10.3**。
 中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitive-patent-analysis：竞对专利分析
@@ -116,7 +116,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 [WorkBuddy](#workbuddy国内版) · [WorkBuddy AI](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
 - 中文版：`main`；英文版：`release-en`。两版采用相同的交付格式、章节、必填字段及模板结构。对话和交付默认分别使用中文和英文，用户明确指定语种时优先。检索语言、法域和证据原文独立保留。
-- 市场：`patsnap-plugins`；插件：`patsnap-ip`。同一客户端选择一个语言版本安装。
+- 同一客户端选择一个语言版本安装。两个语言版本在同一客户端使用相同的插件标识。
 - 本地安装使用已有仓库目录；示例中的 `/absolute/path/...` 替换为实际路径。GitLab 安装需要公司网络访问权限及 SSH 凭据。
 - 命令在终端执行，示例适用于 macOS / Linux / Git Bash。正式版本安装包从[插件版本与安装包](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb)获取；本地开发打包方式见下文。
 
@@ -137,7 +137,7 @@ pwd
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
 2. 在 **市场源** 填入 `pwd` 输出的仓库根目录，点击 **提交**。
-3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
+3. 选择 `patsnap-plugins → patsnap-ip-plugin → 安装`，启用后新建任务。
 
 ## GitLab 安装
 
@@ -145,7 +145,7 @@ pwd
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。
 2. 在 **市场源** 填入以下仓库地址，点击 **提交**。
-3. 选择 `patsnap-plugins → patsnap-ip → 安装`，启用后新建任务。
+3. 选择 `patsnap-plugins → patsnap-ip-plugin → 安装`，启用后新建任务。
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
@@ -170,7 +170,7 @@ pwd
 
 1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
 2. 在 **Marketplace Source** 填入 `pwd` 输出的仓库根目录，点击 **Submit**。
-3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+3. 选择 `patsnap-plugins → patsnap-ip-plugin → Install`，启用后新建任务。
 
 ## GitLab 安装
 
@@ -178,7 +178,7 @@ pwd
 
 1. 打开 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
 2. 在 **Marketplace Source** 填入以下仓库地址，点击 **Submit**。
-3. 选择 `patsnap-plugins → patsnap-ip → Install`，启用后新建任务。
+3. 选择 `patsnap-plugins → patsnap-ip-plugin → Install`，启用后新建任务。
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
@@ -217,7 +217,7 @@ cd /absolute/path/s-search-agent-plugins
 branch=main # 中文版；英文版改为 release-en
 git switch "$branch"
 codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-ip@patsnap-plugins
+codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
 安装完成后重启桌面端并新建对话。
@@ -243,7 +243,7 @@ git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
 ```bash
 branch=main # 中文版；英文版改为 release-en
 codex plugin marketplace add 'git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git' --ref "$branch"
-codex plugin add patsnap-ip@patsnap-plugins
+codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
 安装完成后重启桌面端并新建对话。
@@ -294,7 +294,7 @@ cd /absolute/path/s-search-agent-plugins
 branch=main # 中文版；英文版改为 release-en
 git switch "$branch"
 claude plugin marketplace add "$(pwd)"
-claude plugin install patsnap-ip@patsnap-plugins --scope user
+claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
 ```
 
 安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
@@ -314,7 +314,7 @@ claude plugin install patsnap-ip@patsnap-plugins --scope user
    ```
 
 4. 点击 **Sync**，等待市场同步完成；此页面没有单独的分支选择字段。
-5. 在插件目录中搜索 `patsnap-ip`，确认来源为 `patsnap-plugins`，点击 **＋ / Install**，按提示完成安装。
+5. 在插件目录中搜索 `patsnap-ip-plugin`，确认来源为 `patsnap-plugins`，点击 **＋ / Install**，按提示完成安装。
 6. 完成 MCP 连接提示后，在 **Code** 页新建会话。
 
 出现 `Network access to "git.patsnap.com" is blocked by egress settings.` 时，表示同步请求被出站网络策略拦截，市场尚未添加成功。需要由管理该同步环境的管理员核查域名访问策略；不要反复点击 Sync。可选择本机 CLI 安装，或在允许上传插件的账号中上传单插件 ZIP。
@@ -326,7 +326,7 @@ claude plugin install patsnap-ip@patsnap-plugins --scope user
 ```bash
 branch=main # 中文版；英文版改为 release-en
 claude plugin marketplace add "git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#$branch"
-claude plugin install patsnap-ip@patsnap-plugins --scope user
+claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
 ```
 
 安装后打开 **Claude 桌面应用 → Code**，在同一系统用户下新建本地项目会话，按提示连接 MCP。
@@ -376,7 +376,7 @@ claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
 
 ### 安装与能力加载
 
-1. 在插件管理中确认 `patsnap-ip` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-plugins`。
+1. 在插件管理中确认`patsnap-ip-plugin` 已安装并启用，版本与仓库中的 `plugin.json` 一致；通过 Marketplace 安装时，来源为 `patsnap-plugins`。
 2. 新建对话，确认上述七个 Skill 均可被发现，并确认本插件提供的 MCP 工具已加载。
 3. 检查实际调用的工具来源、服务地址与连接状态，确认使用的是本插件提供的 MCP。
 
@@ -384,9 +384,9 @@ claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
 
 分别验证七个流程：
 
-> 使用 patsnap-ip 插件中的 competitive-patent-analysis 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
+> 使用智慧芽 IP 专家套件中的 competitive-patent-analysis 技能，为一家指定公司生成技术与专利报告。先按技能要求确认技术方向，再完成检索和报告。
 
-> 使用 patsnap-ip 插件中的 patent-search-report-reviewer 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
+> 使用智慧芽 IP 专家套件中的 patent-search-report-reviewer 技能，审核我提供的专利报告，重点核对检索式与引用专利原文。
 
 > 使用 ip-novelty-search，对我提供的完整方案检索、逐特征对比并核查决定性事实，分别评价新颖性和创造性，生成 HTML；明确实际范围和证据缺口。
 
@@ -422,7 +422,7 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
 
 ```bash
-release_tag=v0.10.2-cn
+release_tag=v0.10.3-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")

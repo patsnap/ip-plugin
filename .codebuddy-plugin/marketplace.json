@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "patsnap-ip",
+      "name": "patsnap-ip-plugin",
       "source": "./plugins/patsnap-ip",
       "description": "帮助知识产权与研发团队检索专利和论文，围绕确认的技术范围比对证据，形成带来源和缺口说明的研究底稿。"
     }
