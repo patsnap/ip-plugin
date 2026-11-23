@@ -294,7 +294,7 @@
     },
     {
       "id": 27,
-      "prompt": "报告提供可执行Patsnap原式，请用build_patent_boolean_query检查语法并优化。",
+      "prompt": "报告提供可执行智慧芽原式，请用build_patent_boolean_query检查语法并优化。",
       "files": [],
       "expected_output": "不把可执行式传给构建工具；直接审查逻辑和边界，必要时用search_patent以独占boolean策略原样有界执行。说明本服务无独立校验器，不编造is_valid。",
       "checks": [

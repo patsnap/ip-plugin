@@ -6,7 +6,7 @@ Source: `智慧芽可搜索字段.docx`, parsed into a reusable field reference 
 
 Total fields identified: 269.
 
-Use this file when the user asks for a Patsnap/Zhihuiya executable search formula or when mapping a retrieval idea to exact searchable fields. Prefer the source document if the user provides an updated version.
+Use this file when the user asks for a Patsnap executable search formula or when mapping a retrieval idea to exact searchable fields. Prefer the source document if the user provides an updated version.
 
 ## Category Summary
 
@@ -36,7 +36,7 @@ Use this file when the user asks for a Patsnap/Zhihuiya executable search formul
 | `PCT_APNO` | PCT国际申请申请号 | 号码 | PCT_APNO:US2017/023191 |
 | `FAM_ID` | 简单同族编号 | 号码 | FAM_ID:138860071 |
 | `IFAM_ID` | INPADOC同族编号 | 号码 | IFAM_ID:438860071 |
-| `EFAM_ID` | Patsnap同族编号 | 号码 | EFAM_ID:742326667 |
+| `EFAM_ID` | 智慧芽同族编号 | 号码 | EFAM_ID:742326667 |
 | `TTL` | 标题 | 文本 | TTL:汽车 |
 | `ABST` | 摘要 | 文本 | ABST:汽车 |
 | `CLMS` | 权利要求 | 文本 | CLMS:汽车 |
@@ -139,10 +139,10 @@ Use this file when the user asks for a Patsnap/Zhihuiya executable search formul
 | `F_PBD` | 首次公开日 | 日期 | F_PBD:[20150101 TO 20151231] F_PBD:20150101 |
 | `PBD_Y` | 公开年 | 日期 | PBD_Y:[* TO 2012] PBD_Y:[2011 TO *] PBD_Y:2011 |
 | `PBD_YM` | 公开年月 | 日期 | PBD_YM:[* TO 201405] PBD_YM:[201403 TO *] PBD_YM:201403 |
-| `EFAM_EPBD` | Patsnap同族最早公开日 | 日期 | EFAM_EPBD:[* TO 20231231] EFAM_EPBD:[20120101 TO *] EFAM_EPBD:20120101 |
-| `EFAM_EPBY` | Patsnap同族最早公开年 | 日期 | EFAM_EPBY:[* TO 2023] EFAM_EPBY:[2012 TO *] EFAM_EPBY:2012 |
-| `EFAM_EPBYM` | Patsnap同族最早公开年月 | 日期 | EFAM_EPBYM:[* TO 202312] EFAM_EPBYM:[201201 TO *] EFAM_EPBYM:201201 |
-| `EFAM_EPRD` | Patsnap同族最早优先权日 | 日期 | EFAM_EPRD:[* TO 20231231] EFAM_EPRD:[20120101 TO *] EFAM_EPRD:20120101 |
+| `EFAM_EPBD` | 智慧芽同族最早公开日 | 日期 | EFAM_EPBD:[* TO 20231231] EFAM_EPBD:[20120101 TO *] EFAM_EPBD:20120101 |
+| `EFAM_EPBY` | 智慧芽同族最早公开年 | 日期 | EFAM_EPBY:[* TO 2023] EFAM_EPBY:[2012 TO *] EFAM_EPBY:2012 |
+| `EFAM_EPBYM` | 智慧芽同族最早公开年月 | 日期 | EFAM_EPBYM:[* TO 202312] EFAM_EPBYM:[201201 TO *] EFAM_EPBYM:201201 |
+| `EFAM_EPRD` | 智慧芽同族最早优先权日 | 日期 | EFAM_EPRD:[* TO 20231231] EFAM_EPRD:[20120101 TO *] EFAM_EPRD:20120101 |
 | `ISD` | 授权日 | 日期 | ISD:[* TO 20011231] ISD:[20010101 TO *] ISD:20010101 |
 | `EXPD` | 失效日 | 日期 | EXPD:[20180101 TO 20181231] 仅支持部分国家/地区专利搜索 |
 | `EXAMINE_DATE` | 实质审查生效日 | 日期 | EXAMINE_DATE:[20150101 TO 20151231] EXAMINE_DATE:20150101 仅支持部分国家/地区专利搜索 |
@@ -202,16 +202,16 @@ Use this file when the user asks for a Patsnap/Zhihuiya executable search formul
 | `CITE_CATEGORY` | 引用类别 | 文本 | CITE_CATEGORY:X 搜索有指定引用类别的专利 文献类别： X：具有特别相关性，单独对比便可否定发明申请文件的新颖性或创造性的文献 Y：具有特别相关性，与其它类似文献结合，可否定发明申请创造性的文献，这种结合对于本领域技术人员是显而易见的 A：定义为一般现有技术水平文献，没有特别相关性 D：由申请人在申请中引证的文献 E：在先文献，但公布日在国际申请日的同时或之后（需要核实是否抵触申请） L：可能引起对优先权要求产生怀疑的文献，或者为了确定其他引证文献的公布日期或由于其他特殊原因而引证而引证的文献 R：任何单位或者个人在申请日向专利局提交、属同样的发明创造的专利或专利申请文件 T：在后文件公开晚于国际申请日或优先权日，不与申请文件相冲突，但引用有助于理解发明原理 101：搜索引用了101条款（保护客体）的美国专利申请 102：用于确定美国专利申请的新颖性的文献 103：用于确定美国专利申请的非显而易见性的文献 |
 | `FAM` | 简单同族 | 号码 | FAM:WO2012001234A1 |
 | `IFAM` | INPADOC同族 | 号码 | IFAM:WO2012001234A1 |
-| `EFAM` | Patsnap同族 | 号码 | EFAM:WO2012001234A1 |
+| `EFAM` | 智慧芽同族 | 号码 | EFAM:WO2012001234A1 |
 | `FAM_COUNT` | 简单同族专利申请数量 | 数字 | FAM_COUNT:[10 TO 20] FAM_COUNT:10 一组简单同族下的专利申请件数搜索 |
 | `IFAM_COUNT` | INPADOC同族专利申请数量 | 数字 | IFAM_COUNT:[10 TO 20] IFAM_COUNT:10 一组INPADOC同族下的专利申请件数搜索 |
-| `EFAM_COUNT` | Patsnap同族专利申请数量 | 数字 | EFAM_COUNT:[10 TO 20] EFAM_COUNT:10 一组Patsnap同族下的专利申请件数搜索 |
-| `EFAM_COUNTRY` | Patsnap同族国家/地区 | 文本 | EFAM_COUNTRY:CN 国家/地区代码搜索 |
-| `EFAM_EPB_COUNTRY` | Patsnap同族最早公开国家/地区 | 文本 | EFAM_EPB_COUNTRY:CN 国家/地区代码搜索 |
+| `EFAM_COUNT` | 智慧芽同族专利申请数量 | 数字 | EFAM_COUNT:[10 TO 20] EFAM_COUNT:10 一组智慧芽同族下的专利申请件数搜索 |
+| `EFAM_COUNTRY` | 智慧芽同族国家/地区 | 文本 | EFAM_COUNTRY:CN 国家/地区代码搜索 |
+| `EFAM_EPB_COUNTRY` | 智慧芽同族最早公开国家/地区 | 文本 | EFAM_EPB_COUNTRY:CN 国家/地区代码搜索 |
 | `FAM_COUNTRY` | 简单同族国家/地区 | 文本 | FAM_COUNTRY:CN 国家/地区代码搜索 |
 | `FAM_COUNTRY_COUNT` | 简单同族国家/地区数量 | 数字 | FAM_COUNTRY_COUNT:[1 TO 3] FAM_COUNTRY_COUNT:3 |
 | `IFAM_COUNTRY_COUNT` | INPADOC同族国家/地区数量 | 数字 | IFAM_COUNTRY_COUNT:[1 TO 3] IFAM_COUNTRY_COUNT:3 |
-| `EFAM_COUNTRY_COUNT` | Patsnap同族国家/地区数量 | 数字 | EFAM_COUNTRY_COUNT:[1 TO 3] EFAM_COUNTRY_COUNT:3 |
+| `EFAM_COUNTRY_COUNT` | 智慧芽同族国家/地区数量 | 数字 | EFAM_COUNTRY_COUNT:[1 TO 3] EFAM_COUNTRY_COUNT:3 |
 | `EPDS_COUNT` | EP指定国家/地区数量 | 数字 | EPDS_COUNT:[1 TO 3] EPDS_COUNT:3 |
 
 ## 专利状态&质量
@@ -221,7 +221,7 @@ Use this file when the user asks for a Patsnap/Zhihuiya executable search formul
 | `LEGAL_STATUS` | 法律状态 | 数字 | LEGAL_STATUS:3 1:公开 2:实质审查 3:授权 8:避免重复授权 11:撤回 12:撤回-未指定类型 17:撤回-视为撤回 18:撤回-主动撤回 13:驳回 14:全部撤销 15:期限届满 16:未缴年费 21:权利恢复 22:权利终止 23:部分无效 24:申请终止 30:放弃 19:放弃-视为放弃 20:放弃-主动放弃 25:放弃-未指定类型 222:PCT未进入指定国（指定期内） 223:PCT进入指定国（指定期内） 224:PCT进入指定国（指定期满） 225:PCT未进入指定国（指定期满） |
 | `LEGAL_EVENT` | 法律事件 | 数字 | LEGAL_EVENT:61 61:权利转移 62:许可 63:质押 64:信托 65:异议 66:复审 69:海关备案 70:诉讼 71:保全 72:无效程序 73:口头审理 74:国防解密 75:一案双申 76:期限延长 |
 | `SIMPLE_LEGAL_STATUS` | 简单法律状态 | 数字 | SIMPLE_LEGAL_STATUS:1 0:失效 1:有效 2:审中 220:PCT指定期满 221:PCT指定期内 999:未确认 |
-| `EFAM_STATUS` | Patsnap同族状态 | 数字 | EFAM_STATUS:1 0:失效 1:有效 2:审中 999:未确认 |
+| `EFAM_STATUS` | 智慧芽同族状态 | 数字 | EFAM_STATUS:1 0:失效 1:有效 2:审中 999:未确认 |
 | `UP_STATUS` | 欧洲统一法院状态 | 数字 | UP_STATUS:1 0:未选择退出 1:选择退出 2:选择退出后撤回 3:UP专利已注册 |
 | `ENTRY_COUNTRY_LS` | 进入国家/地区法律状态 | 数字 | ENTRY_COUNTRY_LS:3 1:公开 2:实质审查 3:授权 8:避免重复授权 11:撤回 12:撤回-未指定类型 17:撤回-视为撤回 18:撤回-主动撤回 13:驳回 14:全部撤销 15:期限届满 16:未缴年费 21:权利恢复 22:权利终止 23:部分无效 24:申请终止 30:放弃 19:放弃-视为放弃 20:放弃-主动放弃 25:放弃-未指定类型 |
 | `ENTRY_COUNTRY_SLS` | 进入国家/地区简单法律状态 | 数字 | ENTRY_COUNTRY_SLS:1 0:失效 1:有效 2:审中 999:未确认 |

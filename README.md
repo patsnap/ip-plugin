@@ -1,4 +1,4 @@
-# Patsnap Plugins
+# 智慧芽插件市场
 
 面向研发与知识产权团队的插件市场，提供专利检索、分析与报告工作流。
 
@@ -46,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.10.0**，中文版发布标签为 `v0.10.0-cn`。
+当前插件版本 **0.10.1**。
 中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitive-patent-analysis：竞对专利分析
@@ -192,6 +192,8 @@ git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
 
 ### 界面：Marketplace → 插件
 
+中文版市场和插件分别显示为 **智慧芽插件市场**、**智慧芽 IP 专家套件**；英文版分别显示为 **Patsnap Plugins**、**Patsnap IP Plugin**。下文界面名称以中文版为例。
+
 在已有仓库中选择中文或英文分支：
 
 ```bash
@@ -205,7 +207,7 @@ pwd
 2. 在 **Source / 来源** 中填写 `pwd` 输出的仓库根目录绝对路径。该目录须包含 `.agents/plugins/marketplace.json`。
 3. 在 **Git ref / 分支** 中按语言选择对应分支：中文版为 `main`，英文版为 `release-en`，与上方切换的本地分支保持一致。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 在市场列表选择 **Patsnap Plugins**，找到 **Patsnap IP**，点击 **＋ / Install** 安装。
+5. 在市场列表选择 **智慧芽插件市场**，找到 **智慧芽 IP 专家套件**，点击 **＋ / Install** 安装。
 6. 完成连接提示，确认插件已安装并启用，然后新建对话。
 
 ### CLI：Marketplace → 插件
@@ -230,7 +232,7 @@ codex plugin add patsnap-ip@patsnap-plugins
 2. 在 **Source / 来源** 中填写以下 GitLab 仓库地址。
 3. 在 **Git ref** 中填写所需语言分支：`main` 为中文版，`release-en` 为英文版。
 4. 点击 **Add marketplace / 添加市场**，等待市场加载完成。
-5. 选择 **Patsnap Plugins → Patsnap IP → ＋ / Install**，完成连接提示后新建对话。
+5. 选择 **智慧芽插件市场 → 智慧芽 IP 专家套件 → ＋ / Install**，完成连接提示后新建对话。
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
@@ -420,7 +422,7 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
 
 ```bash
-release_tag=v0.10.0-cn
+release_tag=v0.10.1-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")

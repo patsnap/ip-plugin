@@ -1,6 +1,6 @@
 # Complete Search Report Template
 
-Use this template as the required output structure for a Patsnap/Zhihuiya technology-topic retrieval report. Do not deliver only a final formula unless the user explicitly asks for a formula-only answer.
+Use this template as the required output structure for a Patsnap technology-topic retrieval report. Do not deliver only a final formula unless the user explicitly asks for a formula-only answer.
 
 ## 0. 执行方式与确认门
 
@@ -269,7 +269,7 @@ N_STABLE_INDUSTRY_NOISE =
 
 ### 噪音完整展开式（必须提供）
 
-Provide an expanded noise expression without unresolved `N1/N2` placeholders. This is required even when the shorthand noise formula is also shown, because the user may need to paste it directly into Patsnap/Zhihuiya Expert Search.
+Provide an expanded noise expression without unresolved `N1/N2` placeholders. This is required even when the shorthand noise formula is also shown, because the user may need to paste it directly into Patsnap Expert Search.
 
 ```text
 NOISE_TOTAL_EXPANDED =
