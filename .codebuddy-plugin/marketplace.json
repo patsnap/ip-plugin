@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "patsnap-ip",
+      "name": "patsnap-ip-plugin",
       "source": "./plugins/patsnap-ip",
       "description": "Patent search, analytics and IP intelligence in your AI assistant, for prior art, FTO, landscapes and more. Every finding traceable to its source."
     }

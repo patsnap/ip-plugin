@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "patsnap-ip",
+      "name": "patsnap-ip-plugin",
       "source": {
         "source": "local",
         "path": "./plugins/patsnap-ip"

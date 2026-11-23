@@ -5,7 +5,7 @@
   },
   "plugins": [
     {
-      "name": "patsnap-ip",
+      "name": "patsnap-ip-plugin",
       "displayName": "Patsnap IP Plugin",
       "author": { "name": "Patsnap" },
       "source": "./plugins/patsnap-ip",
