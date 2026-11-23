@@ -46,7 +46,7 @@ https://ai-fabric.zhihuiya.com/logic-mcp/patsnap-ip?APP_ID=Patsnap
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.10.1**。
+当前插件版本 **0.10.2**。
 中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitive-patent-analysis：竞对专利分析
@@ -422,7 +422,7 @@ Skill 的目录组织、工具适配、文件清理和检查要求见 [Skill 维
 正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
 
 ```bash
-release_tag=v0.10.1-cn
+release_tag=v0.10.2-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
