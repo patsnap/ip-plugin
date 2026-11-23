@@ -46,7 +46,7 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.10.0**. Chinese edition: `main`; English edition: `release-en`.
+Current plugin version: **0.10.1**. Chinese edition: `main`; English edition: `release-en`.
 
 ### ip-novelty-search: Novelty Search
 
@@ -178,6 +178,8 @@ Install `patsnap-ip`, enable it and start a new task. This uses the default bran
 
 ### Marketplace UI
 
+The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**; the Chinese versions appear as **智慧芽插件市场** and **智慧芽 IP 专家套件**. The interface names below use the English version.
+
 ```bash
 cd /absolute/path/s-search-agent-plugins
 branch=release-en # English; use main for Chinese
@@ -189,7 +191,7 @@ pwd
 2. Enter the absolute repository root in **Source**. It must contain `.agents/plugins/marketplace.json`.
 3. Set **Git ref** to `release-en` for English or `main` for Chinese, matching the local branch.
 4. Click **Add marketplace** and wait for loading.
-5. Select **Patsnap Plugins → Patsnap IP → ＋ / Install**.
+5. Select **Patsnap Plugins → Patsnap IP Plugin → ＋ / Install**.
 6. Complete connection prompts, confirm it is installed and enabled, and start a new chat.
 
 ### Marketplace CLI
@@ -208,7 +210,7 @@ Restart the desktop app and start a new chat.
 
 ### Marketplace UI
 
-The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **Patsnap Plugins → Patsnap IP → ＋ / Install**, complete connection prompts and start a new chat.
+The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **Patsnap Plugins → Patsnap IP Plugin → ＋ / Install**, complete connection prompts and start a new chat.
 
 ```text
 git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
@@ -378,7 +380,7 @@ Client adapters coexist within each branch. `main` and `release-en` share the de
 Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
 
 ```bash
-release_tag=v0.10.0-en
+release_tag=v0.10.1-en
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
