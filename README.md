@@ -46,7 +46,7 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.10.1**. Chinese edition: `main`; English edition: `release-en`.
+Current plugin version: **0.10.2**. Chinese edition: `main`; English edition: `release-en`.
 
 ### ip-novelty-search: Novelty Search
 
@@ -380,7 +380,7 @@ Client adapters coexist within each branch. `main` and `release-en` share the de
 Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
 
 ```bash
-release_tag=v0.10.1-en
+release_tag=v0.10.2-en
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")

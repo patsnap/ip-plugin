@@ -1,6 +1,7 @@
 {
   "name": "patsnap-ip",
-  "version": "0.10.1",
+  "displayName": "Patsnap IP Plugin",
+  "version": "0.10.2",
   "description": "Patent search, analytics and IP intelligence in your AI assistant, for prior art, FTO, landscapes and more. Every finding traceable to its source.",
   "author": {
     "name": "Patsnap"
