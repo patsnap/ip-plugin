@@ -1,5 +1,5 @@
 ---
-name: ip-EOU-investigation
+name: ip-eou-investigation
 description: "EoU Investigation helps companies identify potential patent infringement leads by matching their own patents with evidence from third-party products. It discovers relevant patents, explains key claim features, researches competing products, and maps supporting evidence into a clear comparison matrix. Findings are delivered in a standalone HTML report with traceable sources, evidence gaps, and recommended next steps to support further review."
 metadata:
   version: "0.1.3"

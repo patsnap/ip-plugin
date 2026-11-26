@@ -24,7 +24,7 @@ s-search-agent-plugins/
 │           ├── ip-portfolio-analysis/  # Patent Portfolio Analysis
 │           ├── ip-innovation-harvesting/  # Innovation Harvesting
 │           ├── ip-fto-search/  # FTO Search
-│           └── ip-EOU-investigation/  # EOU Investigation
+│           └── ip-eou-investigation/  # EOU Investigation
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md
 └── README.md
@@ -78,9 +78,9 @@ File: [SKILL.md](plugins/patsnap-ip/skills/ip-fto-search/SKILL.md)
 
 Use for FTO research on a single confirmed product configuration and specified manufacturing, sales or use countries. Bind the separate fto-search service, run official screening, preserve client-selected claim-analysis scope and produce the actual official report plus evidence review. Disclose coverage and product gaps; do not guarantee non-infringement or exhaustive retrieval. Proposed workflow; apply the local MC/Skill/ip-fto-search execution contract. Runtime binding and channel availability remain unverified.
 
-### ip-EOU-investigation: EOU Investigation
+### ip-eou-investigation: EOU Investigation
 
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-EOU-investigation/SKILL.md)
+File: [SKILL.md](plugins/patsnap-ip/skills/ip-eou-investigation/SKILL.md)
 
 EoU Investigation helps companies identify potential patent infringement leads by matching their own patents with evidence from third-party products. It discovers relevant patents, explains key claim features, researches competing products, and maps supporting evidence into a clear comparison matrix. Findings are delivered in a standalone HTML report with traceable sources, evidence gaps, and recommended next steps to support further review.
 
@@ -105,7 +105,7 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 |---|---|
 | `competitive-patent-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
 | `ip-fto-search` | A self-contained HTML preview first; after content confirmation, deliver the selected HTML, Word, PDF, Markdown or combination. The main claim comparison table has four columns. |
-| `ip-EOU-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
+| `ip-eou-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
 | `ip-novelty-search` | Novelty conclusions and single-file HTML with actual retrieval, per-feature evidence, Agent verification, separate novelty/inventive-step assessments and unresolved issues. |
 | `ip-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
 | `ip-innovation-harvesting` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
@@ -356,7 +356,7 @@ Try the seven workflows individually:
 
 > Use ip-fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
 
-> Use ip-EOU-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
+> Use ip-eou-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
 
 Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
 
