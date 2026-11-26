@@ -46,7 +46,7 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.10.3**. Chinese edition: `main`; English edition: `release-en`.
+Current plugin version: **0.10.5**. Chinese edition: `main`; English edition: `release-en`.
 
 ### ip-novelty-search: Novelty Search
 
@@ -58,19 +58,19 @@ Assess a complete technical disclosure against prior patents, compare its featur
 
 File: [SKILL.md](plugins/patsnap-ip/skills/ip-portfolio-analysis/SKILL.md)
 
-Use when planning patent protection for a defined project. Analyze portfolios, competitors and technical spaces using explicit dates and jurisdictions; produce a layout matrix and evidence-backed recommendations. Proposed workflow; apply the local MC/Skill/ip-portfolio-analysis execution contract. Runtime binding and channel availability remain unverified.
+Use when planning patent protection for a project or company. Combine your own coverage with competitor activity across set dates and countries to recommend technical directions, patent groups, filing priorities and target countries in an HTML report.
 
 ### competitive-patent-analysis: Competitive Patent Analysis
 
 File: [SKILL.md](plugins/patsnap-ip/skills/competitive-patent-analysis/SKILL.md)
 
-Use when analyzing one company’s strongest technology directions and representative patents. Confirm directions and assignee scope, verify family identities where data permits, explain selected patents and disclose missing valuation or legal data. This does not replace FTO research. Proposed workflow; apply the local MC/Skill/competitive-patent-analysis execution contract. Runtime binding and channel availability remain unverified.
+Use when analyzing one company's strongest technology directions and representative patents. Confirm the company and its subsidiaries, verify patent families where data permits, explain each selected patent, and deliver an HTML report. Does not replace FTO research.
 
 ### ip-innovation-harvesting: Innovation Harvesting
 
 File: [SKILL.md](plugins/patsnap-ip/skills/ip-innovation-harvesting/SKILL.md)
 
-Use when organizing real R&D results into potential invention ideas. Preserve supplied facts, support quick or deep exploration, compare prior art and identify differences, experiments and next actions. Do not invent technical achievements or guarantee patent grant. Proposed workflow; apply the local MC/Skill/ip-innovation-harvesting execution contract. Runtime binding and channel availability remain unverified.
+Use when turning real R&D problems, proposals or invention disclosures into patentable ideas. Keep the supplied facts, compare them with prior art, and list differences, experiments still needed and next steps. Supports quick and deep modes. Does not invent results or guarantee a grant.
 
 ### ip-fto-search: FTO Search
 
@@ -119,6 +119,16 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 - Install one language edition per client. Both editions use the same identifiers for that client.
 - Replace `/absolute/path/...` with actual paths. GitLab access requires the company network and SSH credentials.
 - Run commands in a terminal; examples target macOS, Linux or Git Bash. Obtain release packages from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb); local development packaging is described below.
+
+### GitHub marketplace
+
+The public repository is [patsnap/ip-plugin](https://github.com/patsnap/ip-plugin). The marketplace ID is `patsnap-plugins`. Choose the edition when adding the source.
+
+| Client | GitHub marketplace source and edition |
+| --- | --- |
+| Codex | Set Source to `patsnap/ip-plugin` and Git ref to `main` for Chinese or `release-en` for English. |
+| Claude Code | Use `patsnap/ip-plugin#main` for Chinese or `patsnap/ip-plugin#release-en` for English. |
+| WorkBuddy domestic and international | Enter `patsnap/ip-plugin` for the default Chinese edition (`main`). |
 
 # WorkBuddy domestic edition
 
@@ -380,7 +390,7 @@ Client adapters coexist within each branch. `main` and `release-en` share the de
 Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
 
 ```bash
-release_tag=v0.10.3-en
+release_tag=v0.10.5-en
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
