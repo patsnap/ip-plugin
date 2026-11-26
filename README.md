@@ -24,7 +24,7 @@ s-search-agent-plugins/
 │           ├── ip-portfolio-analysis/  # 专利布局分析
 │           ├── ip-innovation-harvesting/  # 专利挖掘
 │           ├── ip-fto-search/  # 防侵权检索
-│           └── ip-EOU-investigation/  # 侵权线索发现
+│           └── ip-eou-investigation/  # 侵权线索发现
 ├── .gitignore
 ├── SKILL_MAINTENANCE.md              # Skill 编写、工具适配与维护规则
 └── README.md
@@ -85,9 +85,9 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 围绕产品或技术方案检索潜在专利风险，开展初筛、权项比对和报告分析。
 
-### ip-EOU-investigation：侵权线索发现
+### ip-eou-investigation：侵权线索发现
 
-文件：[SKILL.md](plugins/patsnap-ip/skills/ip-EOU-investigation/SKILL.md)
+文件：[SKILL.md](plugins/patsnap-ip/skills/ip-eou-investigation/SKILL.md)
 
 用自有专利调查第三方产品，梳理核心权利要求、检索产品证据，并生成专利与产品的对照矩阵及 HTML 报告。
 
@@ -104,7 +104,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 | Skill | 交付产物 |
 |---|---|
 | `competitive-patent-analysis` | 可离线打开的单文件 HTML，使用正式模板，代表专利表保留估值和布局国家。 |
-| `ip-EOU-investigation` | 可独立打开的 HTML，含产品型号与核心保护点的证据矩阵、逐格依据和待核条件。 |
+| `ip-eou-investigation` | 可独立打开的 HTML，含产品型号与核心保护点的证据矩阵、逐格依据和待核条件。 |
 | `ip-fto-search` | 先交付自包含 HTML 预览，内容确认后按所选 HTML、Word、PDF、Markdown 或组合交付。权项比对主表四列。 |
 | `ip-novelty-search` | 查新结论与单文件 HTML，含实际检索、逐特征证据、Agent 核查、分别的新颖性/创造性评述及未决事项。 |
 | `ip-portfolio-analysis` | 13 章 HTML，布局矩阵八列。行动计划仅在用户要求时提供。 |
@@ -396,7 +396,7 @@ claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
 
 > 使用 ip-fto-search，对我提供的技术方案进行FTO检索与分析，落实实际国家与检索语言，筛选后确认CC范围和全文策略，再分批比对并生成报告。
 
-> 使用 ip-EOU-investigation，从我方公司及自有专利出发调查指定第三方产品。依次确认公司范围、专利组合、核心保护点和保留线索，交付含型号、逐格证据及待核条件的 HTML。
+> 使用 ip-eou-investigation，从我方公司及自有专利出发调查指定第三方产品。依次确认公司范围、专利组合、核心保护点和保留线索，交付含型号、逐格证据及待核条件的 HTML。
 
 检查技能是否加载、工具调用与参数是否正确、证据是否可追溯。竞对报告应披露分页、同族与估值限制；审核流程应按争点取证。补充网页材料须记录来源、时点和实际读取范围。
 
