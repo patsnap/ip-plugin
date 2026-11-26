@@ -52,7 +52,7 @@ Current plugin version: **0.10.5**. Chinese edition: `main`; English edition: `r
 
 File: [SKILL.md](plugins/patsnap-ip/skills/ip-novelty-search/SKILL.md)
 
-Assess a complete technical disclosure against prior patents, compare its features, verify decisive evidence, and report novelty and inventive step separately in a traceable HTML report. Supports continuation of an existing search.
+Use when checking whether an invention or technical proposal is new. Compare its features with the closest patents, verify the decisive evidence, and report novelty and inventive step separately in a traceable HTML report. Can continue an existing search.
 
 ### ip-portfolio-analysis: Patent Portfolio Analysis
 
@@ -76,19 +76,19 @@ Use when turning real R&D problems, proposals or invention disclosures into pate
 
 File: [SKILL.md](plugins/patsnap-ip/skills/ip-fto-search/SKILL.md)
 
-Use for FTO research on a single confirmed product configuration and specified manufacturing, sales or use countries. Bind the separate fto-search service, run official screening, preserve client-selected claim-analysis scope and produce the actual official report plus evidence review. Disclose coverage and product gaps; do not guarantee non-infringement or exhaustive retrieval. Proposed workflow; apply the local MC/Skill/ip-fto-search execution contract. Runtime binding and channel availability remain unverified.
+Use for freedom-to-operate research on a confirmed product and its target countries. Screen candidate patents, let the user choose which ones go into claim analysis, build claim charts, and produce a risk report with sources and coverage gaps. Does not guarantee non-infringement.
 
 ### ip-eou-investigation: EOU Investigation
 
 File: [SKILL.md](plugins/patsnap-ip/skills/ip-eou-investigation/SKILL.md)
 
-EoU Investigation helps companies identify potential patent infringement leads by matching their own patents with evidence from third-party products. It discovers relevant patents, explains key claim features, researches competing products, and maps supporting evidence into a clear comparison matrix. Findings are delivered in a standalone HTML report with traceable sources, evidence gaps, and recommended next steps to support further review.
+Use when looking for third-party products that may use your own patents. Find relevant patents, explain their key claim features, research competing products, and map the evidence into a comparison matrix in an HTML report with sources, evidence gaps and next steps.
 
 ### patent-search-report-reviewer: Patent Search Report Reviewer
 
 File: [SKILL.md](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md)
 
-Use to independently review an existing report, citations and process records. Check document identity, quoted source text, evidence support and scope/count consistency. Return located issues, coverage and missing evidence. Unavailable sources do not prove fabrication. Additional retrieval or independent FTO searching requires a separately defined scope. Proposed workflow; apply the local MC/Skill/patent-search-report-reviewer execution contract. Runtime binding and channel availability remain unverified.
+Use to review an existing patent search, novelty, FTO, evidence-of-use or invalidity report. Check the search strategy, cited documents, quoted source text and counts, and return located issues, coverage and missing evidence as written comments. Does not run a new search from scratch.
 
 ### File responsibilities
 
