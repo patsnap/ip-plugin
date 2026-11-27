@@ -11,7 +11,7 @@ s-search-agent-plugins/
 ├── .agents/plugins/marketplace.json   # Codex marketplace
 ├── plugins/
 │   └── patsnap-ip/
-│       ├── plugin.json                  # Standard manifest for ZIP upload and compatible clients
+│       ├── plugin.json                  # Standard plugin manifest
 │       ├── mcp.json                     # Standard MCP configuration
 │       ├── .codebuddy-plugin/plugin.json
 │       ├── .claude-plugin/plugin.json
@@ -117,7 +117,7 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 
 Plugin version **0.10.5** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
 
-The installation guide includes screenshots for GitHub marketplace installation, ZIP uploads and first-time authorization. Searches use your organization's API credits. The tools you can access depend on your organization and member permissions. [Installation guide](https://xa3hdkuita.feishu.cn/docx/Lu2idopIwou9eVxdSYYcaQeenTb)
+Searches use your organization's API credits. The tools you can access depend on your organization and member permissions.
 
 # WorkBuddy domestic edition
 
@@ -189,14 +189,6 @@ codex plugin marketplace add patsnap/ip-plugin --ref "$branch"
 codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
-## ZIP installation
-
-Your workspace must allow uploads of plugins that include a custom MCP service.
-
-1. Choose the release you want and download the English or Chinese ZIP from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb).
-2. Open **Plugins → Add → Upload plugin archive**, select the downloaded ZIP and click **Add plugin**.
-3. On the plugin details page, confirm that the plugin is installed and enabled.
-
 ## Local installation
 
 In a terminal, open your existing clone and select the language branch.
@@ -236,22 +228,6 @@ To install from GitHub using the CLI, run these commands in a terminal.
 branch=release-en  # Use main for Chinese
 claude plugin marketplace add "patsnap/ip-plugin#$branch"
 claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
-```
-
-## ZIP installation
-
-### Upload through the desktop app
-
-1. Choose the release you want and download the English or Chinese ZIP from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb).
-2. In the Claude desktop app, open **Customize → Plugins → Add → Upload plugin**. Select the downloaded ZIP and enable the plugin. In the Cowork layout, open **Cowork** first.
-3. Sign in to Claude Code v2.1.273 or later with the same Claude account. If your organization allows plugin synchronization, start a new Code session and confirm that the plugin has loaded.
-
-### Load a ZIP for the current CLI session
-
-Replace the example path with the path to the ZIP you downloaded.
-
-```bash
-claude --plugin-dir "/absolute/path/to/plugin.zip"
 ```
 
 ## Local installation
@@ -356,10 +332,8 @@ The ZIP root contains the standard manifest, three hidden client manifests, both
 - [WorkBuddy AI quickstart](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
 - [Codex plugin structure and local marketplaces](https://developers.openai.com/plugins/build/plugins)
 - [Codex plugin UI](https://learn.chatgpt.com/docs/plugins)
-- [Codex and ChatGPT upload permissions](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
 - [Codex CLI commands](https://learn.chatgpt.com/docs/developer-commands)
 - [Claude Code desktop plugin installation](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude uploads and account synchronization](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 - [Claude Code installation and private marketplaces](https://code.claude.com/docs/en/plugins/install)
 - [Claude Code marketplace hosting](https://code.claude.com/docs/en/plugins/host-marketplace)
 - [Claude Code plugin CLI](https://code.claude.com/docs/en/plugins/cli-reference)
