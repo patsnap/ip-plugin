@@ -46,7 +46,7 @@ The client network must reach this service. Skills organize patent search, liter
 
 MCP supplies tools; skills define workflows. The manifest distributes both together.
 
-Current plugin version: **0.10.6**. Chinese edition: `main`; English edition: `release-en`.
+Current plugin version: **0.10.7**. Chinese edition: `main`; English edition: `release-en`.
 
 ### ip-novelty-search: Novelty Search
 
@@ -115,7 +115,7 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 
 [WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
-Plugin version **0.10.6** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
+Plugin version **0.10.7** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
 
 Searches use your organization's API credits. The tools you can access depend on your organization and member permissions.
 
@@ -317,7 +317,7 @@ git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/p
 Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
 
 ```bash
-release_tag=v0.10.6-en
+release_tag=v0.10.7-en
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
