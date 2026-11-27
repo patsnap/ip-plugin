@@ -113,11 +113,43 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ## 安装方式
 
-[WorkBuddy（国内版）](#workbuddy国内版) · [WorkBuddy AI（国际版）](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
+[Agent直接安装](#agent直接安装) · [WorkBuddy（国内版）](#workbuddy国内版) · [WorkBuddy AI（国际版）](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
 插件版本为 **0.10.7**。中文版使用 `main`，英文版使用 `release-en`。两个版本共用插件标识 `patsnap-ip-plugin`，同一客户端选择一个语言版本即可。本地安装示例中的 `/absolute/path/s-search-agent-plugins` 请替换为实际仓库路径。
 
 使用检索服务会消耗当前企业的 API 积分，可用工具取决于企业和成员权限。
+
+### Agent直接安装
+
+选择要安装的语言版本，将对应指令复制给 Agent。如果客户端提示需要授权，请按提示完成授权。受模型能力影响，Agent 可能无法完成安装或连接 MCP。遇到问题时，可按下方对应客户端的步骤继续操作。
+
+**中文**
+
+```text
+请从 https://github.com/patsnap/ip-plugin 安装中文版插件，连接其 MCP 服务并确认连接成功。
+```
+
+**English**
+
+```text
+Please install the English plugin from the release-en branch of https://github.com/patsnap/ip-plugin, connect to its MCP server, and verify the connection.
+```
+
+#### 安装后验证
+
+安装后新建会话，将对应的验证指令发给 Agent。
+
+**中文**
+
+```text
+请确认 patsnap-ip-plugin 已启用、插件技能已加载，并调用一个只读 MCP 工具验证连接；如果需要授权，请提示我，授权后继续验证。
+```
+
+**English**
+
+```text
+Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
+```
 
 # WorkBuddy（国内版）
 
