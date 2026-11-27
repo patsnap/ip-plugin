@@ -113,11 +113,43 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 
 ## Installation
 
-[WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
+[Install directly with an agent](#install-directly-with-an-agent) · [WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
 Plugin version **0.10.7** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
 
 Searches use your organization's API credits. The tools you can access depend on your organization and member permissions.
+
+### Install directly with an agent
+
+Copy the prompt for your preferred edition into your agent. Follow any authorization prompts in your client. Depending on the model’s capabilities, the agent may need help completing installation or connecting to MCP. If a step fails, follow the instructions for your client below.
+
+**English**
+
+```text
+Please install the English plugin from the release-en branch of https://github.com/patsnap/ip-plugin, connect to its MCP server, and verify the connection.
+```
+
+**中文**
+
+```text
+请从 https://github.com/patsnap/ip-plugin 安装中文版插件，连接其 MCP 服务并确认连接成功。
+```
+
+#### Verify after installation
+
+After installation, start a new chat and send the verification prompt to your agent.
+
+**English**
+
+```text
+Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
+```
+
+**中文**
+
+```text
+请确认 patsnap-ip-plugin 已启用、插件技能已加载，并调用一个只读 MCP 工具验证连接；如果需要授权，请提示我，授权后继续验证。
+```
 
 # WorkBuddy domestic edition
 
