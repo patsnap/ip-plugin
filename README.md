@@ -113,244 +113,186 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 
 ## Installation
 
-[WorkBuddy](#workbuddy-domestic-edition) · [WorkBuddy AI](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
+[WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
-- Chinese edition: `main`; English edition: `release-en`. Both editions share delivery formats, required sections and fields, template structure and styling. Dialogue and deliverables default to Chinese in `main` and English in `release-en`. An explicit output-language request takes precedence. Preserve original evidence and determine search languages and jurisdictions separately.
-- Install one language edition per client. Both editions use the same identifiers for that client.
-- Replace `/absolute/path/...` with actual paths. GitLab access requires the company network and SSH credentials.
-- Run commands in a terminal; examples target macOS, Linux or Git Bash. Obtain release packages from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb); local development packaging is described below.
+Plugin version **0.10.5** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
 
-### GitHub marketplace
-
-The public repository is [patsnap/ip-plugin](https://github.com/patsnap/ip-plugin). The marketplace ID is `patsnap-plugins`. Choose the edition when adding the source.
-
-| Client | GitHub marketplace source and edition |
-| --- | --- |
-| Codex | Set Source to `patsnap/ip-plugin` and Git ref to `main` for Chinese or `release-en` for English. |
-| Claude Code | Use `patsnap/ip-plugin#main` for Chinese or `patsnap/ip-plugin#release-en` for English. |
-| WorkBuddy domestic and international | Enter `patsnap/ip-plugin` for the default Chinese edition (`main`). |
+The installation guide includes screenshots for GitHub marketplace installation, ZIP uploads and first-time authorization. Searches use your organization's API credits. The tools you can access depend on your organization and member permissions. [Installation guide](https://xa3hdkuita.feishu.cn/docx/Lu2idopIwou9eVxdSYYcaQeenTb)
 
 # WorkBuddy domestic edition
 
+## GitHub marketplace installation
+
+1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
+2. Enter `patsnap/ip-plugin` in **市场源** (Marketplace Source) and click **提交** (Submit). This installs the Chinese edition by default.
+3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **安装** (Install) and enable the plugin.
+
 ## Local installation
 
-Select the language branch in an existing clone:
+In a terminal, open your existing clone and select the language branch.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
+git switch release-en  # Use git switch main for Chinese
 pwd
 ```
 
-1. Open **Experts · Skills · Connectors → Skills → Suites → Add Marketplace** (domestic UI: **专家·技能·连接器 → 技能 → 套件 → 添加市场**).
-2. Enter the repository root printed by `pwd` in **Marketplace Source / 市场源**, then click **Submit / 提交**.
-3. Select **patsnap-plugins → patsnap-ip-plugin → Install / 安装**, enable it and start a new task.
+1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
+2. Enter the repository root printed by `pwd` in **市场源** (Marketplace Source) and click **提交** (Submit).
+3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
 
-## GitLab installation
+## Connect to Patsnap MCP
 
-Use the same marketplace UI, entering this source instead of a local path:
-
-```text
-git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
-```
-
-Install `patsnap-ip-plugin`, enable it and start a new task. This method uses the repository’s default branch. For a specific language edition, switch branches locally and add the directory.
+Open **专家·技能·连接器 → 连接器 → 自定义连接器 → 我的 MCP** and find the `patsnap-ip` service from `patsnap-ip-plugin`. If it shows **需要认证** (Needs authentication), click **连接** (Connect), sign in to the Patsnap Open Platform in your browser and allow access. Return to WorkBuddy. A green indicator and an enabled tool count mean you can start a new task.
 
 # WorkBuddy AI international edition
 
+## GitHub marketplace installation
+
+1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+2. Enter `patsnap/ip-plugin` in **Marketplace Source** and click **Submit**. This installs the Chinese edition by default.
+3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **Install** and enable the plugin.
+
 ## Local installation
+
+In a terminal, open your existing clone and select the language branch.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
+git switch release-en  # Use git switch main for Chinese
 pwd
 ```
 
 1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter the repository root printed by `pwd` in **Marketplace Source**, then click **Submit**.
-3. Select **patsnap-plugins → patsnap-ip-plugin → Install**, enable it and start a new task.
+2. Enter the repository root printed by `pwd` in **Marketplace Source** and click **Submit**.
+3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
 
-## GitLab installation
+## Connect to Patsnap MCP
 
-Use the same UI with this marketplace source:
-
-```text
-git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
-```
-
-Install `patsnap-ip-plugin`, enable it and start a new task. This uses the default branch; use a local directory after switching branches to select a particular language edition.
+Open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find `patsnap-ip` labeled **From plugin patsnap-ip-plugin**. If it shows **Needs authentication**, click **Connect**, sign in and allow access in your browser. Return to WorkBuddy AI. A green indicator and an enabled tool count mean you can start a new task.
 
 # Codex ChatGPT desktop
 
+The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**. The Chinese edition appears as **智慧芽插件市场** and **智慧芽 IP 专家套件**.
+
+## GitHub marketplace installation
+
+1. Open **Plugins → Add → Add a marketplace**.
+2. Enter `patsnap/ip-plugin` in **Source**. Set **Git ref** to `release-en` for English or `main` for Chinese. Leave **Sparse paths** blank and click **Add marketplace**.
+3. Open the marketplace for your edition, select the plugin and click **Install**.
+
+To install from GitHub using the CLI, run these commands in a terminal.
+
+```bash
+branch=release-en  # Use main for Chinese
+codex plugin marketplace add patsnap/ip-plugin --ref "$branch"
+codex plugin add patsnap-ip-plugin@patsnap-plugins
+```
+
+## ZIP installation
+
+Your workspace must allow uploads of plugins that include a custom MCP service.
+
+1. Choose the release you want and download the English or Chinese ZIP from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb).
+2. Open **Plugins → Add → Upload plugin archive**, select the downloaded ZIP and click **Add plugin**.
+3. On the plugin details page, confirm that the plugin is installed and enabled.
+
 ## Local installation
 
-### Marketplace UI
-
-The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**; the Chinese versions appear as **智慧芽插件市场** and **智慧芽 IP 专家套件**. The interface names below use the English version.
+In a terminal, open your existing clone and select the language branch.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
+git switch release-en  # Use git switch main for Chinese
 pwd
 ```
 
 1. Open **Plugins → Add → Add a marketplace**.
-2. Enter the absolute repository root in **Source**. It must contain `.agents/plugins/marketplace.json`.
-3. Set **Git ref** to `release-en` for English or `main` for Chinese, matching the local branch.
-4. Click **Add marketplace** and wait for loading.
-5. Select **Patsnap Plugins → Patsnap IP Plugin → ＋ / Install**.
-6. Complete connection prompts, confirm it is installed and enabled, and start a new chat.
+2. Enter the repository root printed by `pwd` in **Source**. This directory contains `.agents/plugins/marketplace.json`. Click **Add marketplace**.
+3. Open the marketplace for your edition, select the plugin and click **Install**.
 
-### Marketplace CLI
+To install using the CLI, run these commands from the same repository root. Restart the desktop app and start a new chat.
 
 ```bash
-cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
 codex plugin marketplace add "$(pwd)"
 codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
-Restart the desktop app and start a new chat.
+## Connect to Patsnap MCP
 
-## GitLab installation
-
-### Marketplace UI
-
-The machine requires company GitLab access and SSH credentials. Open **Plugins → Add → Add a marketplace**, enter the following **Source**, set **Git ref** to `release-en` or `main`, and click **Add marketplace**. Then select **Patsnap Plugins → Patsnap IP Plugin → ＋ / Install**, complete connection prompts and start a new chat.
-
-```text
-git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git
-```
-
-### Marketplace CLI
-
-```bash
-branch=release-en # English; use main for Chinese
-codex plugin marketplace add 'git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git' --ref "$branch"
-codex plugin add patsnap-ip-plugin@patsnap-plugins
-```
-
-Restart the desktop app and start a new chat.
-
-## ZIP installation
-
-Package one plugin from the repository root. The target branch must already contain committed manifests and MCP configuration; `git archive` excludes staged and uncommitted changes.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
-```
-
-The repository maintains two supported formats. Agent Plugins uses root `plugin.json` with the Agent Plugins 1.0 schema, `mcp.json` and `skills/`. Codex compatibility uses `.codex-plugin/plugin.json` pointing to `skills/` and `.mcp.json`, without requiring an additional root manifest. Package the complete plugin directory; repository marketplace files and manual extraction are unnecessary.
-
-1. Open **Plugins → Add → Upload plugin archive**.
-2. Select `patsnap-ip-release-en.zip` (English) or `patsnap-ip-main.zip` (Chinese), then **Add plugin**.
-3. Install or confirm installation on the plugin detail page, connect MCP and start a new chat.
-
-The workspace must permit plugin uploads and plugins with custom MCP services.
+After installation, sign in and allow access when the browser opens. If it does not open automatically, find **MCP servers → patsnap-ip** on the plugin details page and click the settings gear. Under **From plugins**, click **Authenticate** for `patsnap-ip`. When the browser shows **Authentication complete**, return to Codex. Confirm that the service no longer shows the **Authenticate** button, then start a new chat.
 
 # Claude Code CC
 
+## GitHub marketplace installation
+
+1. In the Claude desktop app, open **Customize → Plugins → Discover**. Click **＋ (Add marketplace) → Add from a repository**.
+2. Enter `patsnap/ip-plugin#release-en` for English or `patsnap/ip-plugin#main` for Chinese in **URL**, then click **Sync**.
+3. Under **Personal → patsnap-plugins**, find the plugin published by **Patsnap** and click **Install**.
+
+To install from GitHub using the CLI, run these commands in a terminal.
+
+```bash
+branch=release-en  # Use main for Chinese
+claude plugin marketplace add "patsnap/ip-plugin#$branch"
+claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
+```
+
+## ZIP installation
+
+### Upload through the desktop app
+
+1. Choose the release you want and download the English or Chinese ZIP from [Plugin versions and packages](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb).
+2. In the Claude desktop app, open **Customize → Plugins → Add → Upload plugin**. Select the downloaded ZIP and enable the plugin. In the Cowork layout, open **Cowork** first.
+3. Sign in to Claude Code v2.1.273 or later with the same Claude account. If your organization allows plugin synchronization, start a new Code session and confirm that the plugin has loaded.
+
+### Load a ZIP for the current CLI session
+
+Replace the example path with the path to the ZIP you downloaded.
+
+```bash
+claude --plugin-dir "/absolute/path/to/plugin.zip"
+```
+
 ## Local installation
 
-### Load directly for development
+In a terminal, open your existing clone and select the language branch.
 
 ```bash
 cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
-claude --plugin-dir "$(pwd)/plugins/patsnap-ip"
+git switch release-en  # Use git switch main for Chinese
 ```
-
-This applies only to the current terminal session and does not persistently install the desktop plugin.
 
 ### Install for subsequent local sessions
 
-Register the local marketplace, then install:
+Register the local marketplace and install the plugin from the repository root.
 
 ```bash
-cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git switch "$branch"
 claude plugin marketplace add "$(pwd)"
 claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
 ```
 
-Open **Claude desktop → Code**, start a local project session under the same system user and complete MCP connection prompts.
+Open **Claude desktop → Code** under the same system user and start a local project session.
 
-## GitLab installation
+### Load from source for the current session
 
-### Repository UI
-
-This first synchronizes the marketplace, then installs a selected plugin. The synchronization environment must allow outbound access to `git.patsnap.com`; local-machine access alone is insufficient. It uses the default branch, which installs Chinese when that branch is `main`.
-
-1. Open **Claude desktop → Code → ＋ → Add plugins → Directory → Plugins**.
-2. Click **＋ / Add marketplace** beside **Filter by**, then **Add from a repository**.
-3. Expand **URL / Select a repository**, paste this into **Search GitHub or paste a repository URL**, and select it:
-
-   ```text
-   https://git.patsnap.com/search-engine/search-service/s-search-agent-plugins.git
-   ```
-
-4. Click **Sync**. This page has no separate branch selector.
-5. Search for `patsnap-ip-plugin`, verify the `patsnap-plugins` source and click **＋ / Install**.
-6. Complete MCP connection prompts and start a new **Code** session.
-
-`Network access to "git.patsnap.com" is blocked by egress settings.` means synchronization was blocked and the marketplace was not added. Ask the environment administrator to check domain access policy instead of repeatedly syncing. Alternatives are local CLI installation or a single-plugin ZIP upload where permitted.
-
-### GitLab CLI
-
-Local Git requires access to `git.patsnap.com` and SSH credentials with repository read permission.
+To test the plugin during development, run this command from the repository root.
 
 ```bash
-branch=release-en # English; use main for Chinese
-claude plugin marketplace add "git@git.patsnap.com:search-engine/search-service/s-search-agent-plugins.git#$branch"
-claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
+claude --plugin-dir "$(pwd)/plugins/patsnap-ip"
 ```
 
-Open **Claude desktop → Code**, start a local project session under the same system user and connect MCP.
+## Connect to Patsnap MCP
 
-## ZIP installation
-
-### Upload through the UI
-
-Package one plugin; no marketplace archive is required. Commit `.claude-plugin/plugin.json`, skills and MCP configuration first because `git archive` excludes uncommitted changes.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-branch=release-en # English; use main for Chinese
-git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
-```
-
-1. Open **Claude desktop → Customize → Plugins → Add → Upload plugin**. In the Cowork layout, select **Cowork** first, then **Customize**.
-2. Select the English or Chinese ZIP, upload and enable it.
-3. Start a new Code session under the same Claude account, confirm synchronization and availability, then connect the service.
-
-This saves the plugin to the Claude account. Claude Code synchronization requires v2.1.273 or newer, Claude-account sign-in and organizational permission for plugin synchronization. A successful upload does not prove loading in Code; verify in the target session.
-
-### Load a ZIP for the current CLI session
-
-Use the packaging command above, manually transfer the ZIP to the installation machine, then load it without extracting or adding a marketplace:
-
-```bash
-branch=release-en # English; use main for Chinese
-claude --plugin-dir "/absolute/path/packages/patsnap-ip-$branch.zip"
-```
-
-This affects only the current terminal session and does not persistently install the desktop plugin.
+In the Claude desktop app, open the plugin details and select **Connectors → patsnap-ip**. If it shows **Not connected**, click **Connect**, sign in and allow access in your browser. Return to the connector details. When the status reads **Connected**, start a new Code session.
 
 # Verification and maintenance
 
-## Verification
+## Check the installation
 
-1. Confirm `patsnap-ip-plugin` is installed and enabled and its version matches `plugin.json`. Marketplace installations should show `patsnap-plugins` as the source.
-2. Start a new chat and verify discovery of all seven skills and loading of this plugin’s MCP tools.
-3. If the same MCP was configured separately, check actual tool attribution; an existing connection’s success does not prove the plugin connection loaded.
+Confirm that the version on the plugin details page matches the release or marketplace source you selected. Marketplace installations should list `patsnap-plugins` as the source. Start a new task or chat, check that all seven skills are available, and run a query with one of the plugin’s read-only MCP tools to confirm it returns a result.
+
+### Verify skill and MCP workflows for maintenance
 
 Try the seven workflows individually:
 
@@ -372,7 +314,7 @@ Check skill loading, calls/parameters and evidence traceability. Competitor repo
 
 ### Troubleshooting
 
-- **Marketplace addition fails:** check the local repository-root path or reachable Git URL, SSH permissions and pushed files.
+- **Marketplace addition fails:** for a GitHub marketplace, check that the client can reach the public repository and that the branch matches your edition. For a local marketplace, check that the selected directory is the repository root. [Public repository](https://github.com/patsnap/ip-plugin)
 - **Skill missing:** check plugin enablement and the `skills` path; refresh the marketplace, update the plugin and open a new chat, then restart the client if needed.
 - **MCP connection/call fails:** check the MCP endpoint and network connectivity; diagnose the actual error.
 
@@ -384,6 +326,15 @@ Client adapters coexist within each branch. `main` and `release-en` share the de
 - **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.
 - **New plugins:** create a directory under `plugins/` and register it in all three marketplace files.
 - **Releases:** synchronize versions in the standard and three compatibility manifests. Merge shared changes into `main`, then synchronize/localize `release-en`. Preserve English content and output defaults. Commit and push before asking users to refresh/update.
+
+### Package a local development build
+
+From the repository root, export the latest commit on the selected branch to a single-plugin ZIP for local testing. The archive contains the plugin manifests, MCP configuration and `skills/` at its root.
+
+```bash
+branch=release-en  # Use main for Chinese
+git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
+```
 
 ## Package from release tags
 
