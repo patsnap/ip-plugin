@@ -11,7 +11,7 @@ s-search-agent-plugins/
 ├── .agents/plugins/marketplace.json   # Codex 市场
 ├── plugins/
 │   └── patsnap-ip/
-│       ├── plugin.json              # 标准插件清单，供 ZIP 上传及兼容客户端读取
+│       ├── plugin.json              # 标准插件清单
 │       ├── mcp.json                 # 标准 MCP 配置
 │       ├── .codebuddy-plugin/plugin.json # WorkBuddy / CodeBuddy 插件清单
 │       ├── .claude-plugin/plugin.json    # Claude Code 插件清单
@@ -117,7 +117,7 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 插件版本为 **0.10.5**。中文版使用 `main`，英文版使用 `release-en`。两个版本共用插件标识 `patsnap-ip-plugin`，同一客户端选择一个语言版本即可。本地安装示例中的 `/absolute/path/s-search-agent-plugins` 请替换为实际仓库路径。
 
-GitHub 市场、ZIP 上传和首次授权的界面截图见[安装指南](https://xa3hdkuita.feishu.cn/docx/Lu2idopIwou9eVxdSYYcaQeenTb)。使用检索服务会消耗当前企业的 API 积分，可用工具取决于企业和成员权限。
+使用检索服务会消耗当前企业的 API 积分，可用工具取决于企业和成员权限。
 
 # WorkBuddy（国内版）
 
@@ -189,14 +189,6 @@ codex plugin marketplace add patsnap/ip-plugin --ref "$branch"
 codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
-## ZIP 安装
-
-工作空间需允许上传含自定义 MCP 的插件。
-
-1. 从[插件版本与安装包](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb)选择所需版本，下载中文或英文 ZIP 安装包。
-2. 打开 **Plugins → Add → Upload plugin archive**，选择下载的 ZIP，点击 **Add plugin**。
-3. 在插件详情页确认已安装并启用。
-
 ## 本地安装
 
 在终端进入已有仓库，切换到所需语言分支。
@@ -236,22 +228,6 @@ codex plugin add patsnap-ip-plugin@patsnap-plugins
 branch=main  # 英文版改为 release-en
 claude plugin marketplace add "patsnap/ip-plugin#$branch"
 claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
-```
-
-## ZIP 安装
-
-### 桌面端上传
-
-1. 从[插件版本与安装包](https://xa3hdkuita.feishu.cn/docx/Wc5Dd2mDqoQ3C2xSgYucxWninwb)选择所需版本，下载中文或英文 ZIP 安装包。
-2. 在 Claude 桌面应用打开 **Customize → Plugins → Add → Upload plugin**，选择下载的 ZIP 并启用。在 Cowork 布局中先进入 **Cowork**。
-3. 使用同一 Claude 账号登录 Claude Code v2.1.273 或更高版本。组织允许插件同步时，新建 Code 会话并确认插件已加载。
-
-### CLI 加载 ZIP（仅当前会话）
-
-将示例路径替换为已下载 ZIP 文件的实际路径，再运行以下命令。
-
-```bash
-claude --plugin-dir "/absolute/path/to/plugin.zip"
 ```
 
 ## 本地安装
@@ -358,10 +334,8 @@ ZIP 根目录包含标准清单、三份隐藏客户端清单、两份 MCP 配�
 - [WorkBuddy AI：快速开始](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
 - [Codex（ChatGPT 桌面端）：插件结构与本地市场](https://developers.openai.com/plugins/build/plugins)
 - [Codex（ChatGPT 桌面端）：插件界面](https://learn.chatgpt.com/docs/plugins)
-- [Codex / ChatGPT：插件上传权限](https://learn.chatgpt.com/docs/enterprise/apps-and-connectors)
 - [Codex：CLI 命令](https://learn.chatgpt.com/docs/developer-commands)
 - [Claude Code：桌面端插件安装](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude：上传插件与账号同步要求](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 - [Claude Code：插件安装与私有市场](https://code.claude.com/docs/en/plugins/install)
 - [Claude Code：托管插件市场](https://code.claude.com/docs/en/plugins/host-marketplace)
 - [Claude Code：CLI 参考](https://code.claude.com/docs/en/plugins/cli-reference)
