@@ -121,7 +121,9 @@ Searches use your organization's API credits. The tools you can access depend on
 
 ### Install directly with an agent
 
-Copy the prompt for your preferred edition into your agent. Follow any authorization prompts in your client. Depending on the model’s capabilities, the agent may need help completing installation or connecting to MCP. If a step fails, follow the instructions for your client below.
+In the **ChatGPT desktop app**, open the mode menu in the upper left and select **Codex**. In the **Claude desktop app**, click **Code** in the upper left. After switching modes, send the agent the installation prompt below for your preferred language.
+
+In regular chat mode, the agent may only be able to provide instructions because it runs in a sandbox or lacks access to local plugin management tools. To install manually, follow the GitHub marketplace steps for your client below. If prompted when connecting to MCP, complete authorization in your browser.
 
 **English**
 
