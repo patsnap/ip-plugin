@@ -12,7 +12,7 @@
 
 This is the explicit contract used by this Skill. Current runtime schemas govern changes; update this reference accordingly. Use tool-returned patent search results, text, figures and PDFs. Local scripts organize records and generate reports only.
 
-Identify the blocked step when a required tool is unavailable; do not invent legacy names or switch patent services. Tool failure is not zero hits; missing material is not nondisclosure.
+Look up the short names below in the tool list for the connection selected in the Skill. The host may use a different connection prefix. If a short name is missing, identify the blocked step. Do not guess legacy tool names or switch patent services. Tool failure is not zero hits; missing material is not nondisclosure.
 
 ## `extract_technical_features`
 

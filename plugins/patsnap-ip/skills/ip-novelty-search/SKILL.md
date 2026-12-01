@@ -11,7 +11,7 @@ This Skill provides prior-art and patentability research, without guaranteeing p
 
 ## Tools and materials
 
-Use these four tools. Their current definitions govern parameters. Before calling them, read [Tool meanings and input/output patterns](references/tools.md), the explicit tool contract for this Skill.
+The table lists four tool short names. Use the Patsnap MCP connection specified by the user, or the connection configured by the plugin if the user has not specified one. Find each tool by its short name in that connection’s tool list and call it using the full identifier exposed by the host. Use the parameter definitions supplied by the host. If several connections expose the same tool and its source is still ambiguous, list the candidate connections and ask the user to choose before proceeding with steps that depend on it. Before calling them, read [Tool meanings and input/output patterns](references/tools.md), the explicit tool contract for this Skill.
 
 | Tool | Purpose |
 | --- | --- |
