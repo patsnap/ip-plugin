@@ -36,7 +36,7 @@ Applicable to queries from 4/5, official auxiliary search candidates or supplied
 | Field | Official route | Boundary |
 |---|---|---|
 | Assignee/standard assignee | Available official entity disambiguation, then current search protocol | Different entity identifiers are not interchangeable; applicant field is not necessarily current owner. |
-| Group/company tree | `patsnap-ip:get_corptree_hierarchy` for selected/direct-parent/root mappings | Not a full subsidiary list; use verified identities within requested scope and retain group gaps. |
+| Group/company tree | `get_corptree_hierarchy` for selected/direct-parent/root mappings | Not a full subsidiary list; use verified identities within requested scope and retain group gaps. |
 | IPC | Current supported classification capability or verified Boolean class expression | Adopted user limits are allowed; AI predictions/vocabulary classes are clues. Main IPC does not exclude other classes. |
 | Authority | Current supported structured geography | Reuse C and EP/country rules; grouping cannot delete other adopted markets. |
 | Legal status | Current supported structured legal-status scope | Default all FTO recall routes to pending/active grants under current definitions. Unknown status awaits verification rather than being treated as active; search filters and lifecycle evidence remain distinct. |
@@ -58,7 +58,7 @@ When designs appear, suffix/title alone is not complete rights-type evidence. Re
 ### Two routes
 
 1. **Executable query → candidate list:** preserve original Q/N, technical Boolean and multilingual expressions; update only confirmed structured scope. Check runtime strategy support before scoped execution/paging into Step 6. With exclusive Boolean lacking scope support, retain diagnostic receipts only and build formal candidates using supported routes. Record old/new scope baselines and user basis; never reuse old N.
-2. **Structured/mixed search/client number list → candidate list:** pass client publication/application numbers through the main list-import gate: `patsnap-ip:build_patent_boolean_query` creates exact OR, then `patsnap-ip:search_patent` retrieves and verifies real identities. Apply confirmed structured scope where present. Disclose original rows, duplicates, anomalies, unresolved identities, version mappings and actual windows. Submit verified objects to `patsnap-ip:screen_patents_for_FTO`, without presenting opaque Boolean references as other screening content. Existing lists stay within their original set unless expansion is requested.
+2. **Structured/mixed search/client number list → candidate list:** pass client publication/application numbers through the main list-import gate: `build_patent_boolean_query` creates exact OR, then `search_patent` retrieves and verifies real identities. Apply confirmed structured scope where present. Disclose original rows, duplicates, anomalies, unresolved identities, version mappings and actual windows. Submit verified objects to `screen_patents_for_FTO`, without presenting opaque Boolean references as other screening content. Existing lists stay within their original set unless expansion is requested.
 
 If conditions cannot be expressed or semantics/logic are unverified, preserve original input and resolve the specific gap; do not guess parameters or switch to freeform summary screening. Push negative conditions only with verified Boolean/missing-value semantics, or filter a fully retrieved set locally from evidence.
 
@@ -76,7 +76,7 @@ Old sample metrics belong only to their query/sample. New diagnosis needs an exp
 
 ## 3. Window strategy before Screening
 
-W is the local retrieval window determined by current MCP, case budget and coverage objectives; N is the actual corresponding search total. Retrieve with `patsnap-ip:search_patent`, then submit actually obtained, identity-verified candidates to `patsnap-ip:screen_patents_for_FTO`. Planned window, retrieved count, submitted count and processed count differ. Judge candidates, unresolved objects and completeness only from real receipts; do not assume itemwise exclusion evidence exists for every input.
+W is the local retrieval window determined by current MCP, case budget and coverage objectives; N is the actual corresponding search total. Retrieve with `search_patent`, then submit actually obtained, identity-verified candidates to `screen_patents_for_FTO`. Planned window, retrieved count, submitted count and processed count differ. Judge candidates, unresolved objects and completeness only from real receipts; do not assume itemwise exclusion evidence exists for every input.
 
 | Condition | Action |
 |---|---|
@@ -89,20 +89,20 @@ Reuse explicit quick-review/window-sampling decisions. Do not downgrade requeste
 Use connected official capabilities only:
 - Shard executable queries by supported authorities/dates with verified union coverage and boundary/missing-value treatment. Overlap is allowed with deduplication/provenance. IPC is multivalued, not inherently disjoint; a few classes cannot silently omit the remainder.
 - Retrieve candidates through semantic, keyword, Boolean and structured scope under current MCP pagination/reachable depth. Keep Boolean separate from semantic/keyword routes reusing confirmed structured scope only when explicitly supported. Exclusive Boolean is unrestricted diagnosis only. Record actual retrieval boundaries; beyond reachable windows use verifiable authorized shards or a disclosed limited window, never a full list.
-- Submit actually retrieved and verified candidates to `patsnap-ip:screen_patents_for_FTO` under runtime entry limits. When batching, preserve actual requests, receipts, unresolved objects and original order. Explicit lists cannot recover unsearched objects; nonreturned objects are not evidenced exclusions.
+- Submit actually retrieved and verified candidates to `screen_patents_for_FTO` under runtime entry limits. When batching, preserve actual requests, receipts, unresolved objects and original order. Explicit lists cannot recover unsearched objects; nonreturned objects are not evidenced exclusions.
 - Estimate shard count, reachable bounds and budget first. Resolve a feasible plan before large work with unknown budget; do not recursively exhaust data or add unsupported technical exclusions merely to fit a window.
 
 All hits from one query still do not prove 100% true recall; this addresses known-result window coverage only.
 
 ## 4. Preserve official Screening evidence
 
-New search paths require actual `patsnap-ip:screen_patents_for_FTO` or valid previous receipts for the same solution/scope/query/mode. Save tool name, complete credential-free request, input version, raw receipt, business status, query/window, actual returned list, unresolved and nonreturned objects. For each object check adopted version, claim basis, missing product facts, rationale stability and processing completeness. Unavailable content is “Not returned by tool,” without local fabrication. Completion prose or search/semantic ranking cannot replace receipts.
+New search paths require actual `screen_patents_for_FTO` or valid previous receipts for the same solution/scope/query/mode. Save tool name, complete credential-free request, input version, raw receipt, business status, query/window, actual returned list, unresolved and nonreturned objects. For each object check adopted version, claim basis, missing product facts, rationale stability and processing completeness. Unavailable content is “Not returned by tool,” without local fabrication. Completion prose or search/semantic ranking cannot replace receipts.
 
 Use only Screening entry paths declared by runtime MCP. Do not invent parameters or present opaque Boolean references as other business content. Apply custom criteria in retrieval/local records without claiming tool adoption. If itemwise reasons are absent, do not invent exclusion evidence. Adjust saved actual inputs explicitly for rescreening and create request versions.
 
 User-directed company/module/experience rules may guide rescreening with old/new pools and rationale. Field prefilters follow section 2.5 and never replace Screening. Preserve remainder for priority groups and record hard-scope exclusions separately. IPC, semantic scores, industry context and unknown facts alone cannot justify exclusion.
 
-For explicit direct comparison, first verify identities through the main list-import gate and obtain adopted originals with `patsnap-ip:fetch_patent`, then enter 7 with “Screening not executed: specified-object comparison.” Generic lists/search results/supplier reports do not automatically qualify. Pure review of existing CC may reuse old results.
+For explicit direct comparison, first verify identities through the main list-import gate and obtain adopted originals with `fetch_patent`, then enter 7 with “Screening not executed: specified-object comparison.” Generic lists/search results/supplier reports do not automatically qualify. Pure review of existing CC may reuse old results.
 
 Keep hits, requested window, returned candidates, selected count and actual CC count distinct. If receipts omit processed counts/exclusion reasons, state “Not returned by tool”; submitted minus returned does not prove exclusions. Returned candidates do not prove only those deserve attention.
 
@@ -136,7 +136,7 @@ Keep full raw Screening evidence in case files, without repeating it in dialogue
 
 Requires Python 3 standard library only. Ten per batch is a local verification/current-adapter ceiling, not a permanent MCP claim; obey stricter runtime limits.
 
-Read complete `patsnap-ip:screen_patents_for_FTO` receipts and reconcile submitted, returned, unresolved and nonreturned sets before saving local `step6-final.json`. This is selection-script input, not an MCP response schema:
+Read complete `screen_patents_for_FTO` receipts and reconcile submitted, returned, unresolved and nonreturned sets before saving local `step6-final.json`. This is selection-script input, not an MCP response schema:
 
 ```json
 {
@@ -155,7 +155,7 @@ Read complete `patsnap-ip:screen_patents_for_FTO` receipts and reconcile submitt
 }
 ```
 
-Sources contain genuine Screening receipts; pointers locate actual returned-candidate JSON objects. `records` contains service-returned candidates only, without invented keep/exclude labels. Record identity remaps only after `patsnap-ip:fetch_patent`/`patsnap-ip:fetch_patent_lifecycle` verification; same-application A/B deduplication also needs explicit mapping. Submitted PNs, mappings, unresolved and nonreturned PNs disclose input coverage together. Nonreturned objects are neither low risk nor evidenced exclusions. Set `results_complete=true` only after all planned batches have been obtained and parsed; this means local planned receipts are complete, not that the service processed every input or should return every input.
+Sources contain genuine Screening receipts; pointers locate actual returned-candidate JSON objects. `records` contains service-returned candidates only, without invented keep/exclude labels. Record identity remaps only after `fetch_patent`/`fetch_patent_lifecycle` verification; same-application A/B deduplication also needs explicit mapping. Submitted PNs, mappings, unresolved and nonreturned PNs disclose input coverage together. Nonreturned objects are neither low risk nor evidenced exclusions. Set `results_complete=true` only after all planned batches have been obtained and parsed; this means local planned receipts are complete, not that the service processed every input or should return every input.
 
 `prepare` creates the complete catalog and an unselected strategy page:
 ```bash
@@ -177,7 +177,7 @@ The script validates format, all submitted identities, source/result hashes, poi
 
 ### Lifecycle and adopted-text gate before CC
 
-After client selection, obtain `patsnap-ip:fetch_patent_lifecycle` per selected object for the target jurisdiction/date and `patsnap-ip:fetch_patent` for the actual adopted text. Save local `lifecycle-gate.json` (not MCP response structure):
+After client selection, obtain `fetch_patent_lifecycle` per selected object for the target jurisdiction/date and `fetch_patent` for the actual adopted text. Save local `lifecycle-gate.json` (not MCP response structure):
 
 ```json
 {

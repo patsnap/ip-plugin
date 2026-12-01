@@ -77,7 +77,7 @@ Account for each adopted feature through a query unit, supplementary retrieval, 
 
 Local `query-plan.json` records at least solution/feature/expansion versions and receipt locations, Step 3.5 translated-lexicon version/review status, feature mappings, term/classification groups, `SEARCH_FILTERS` and sources, unit/combined logic, adopted/pending units, query version and execution/retrieval plan. Freeze before construction and record reasons for later changes.
 
-Send the complete natural-language plan to `patsnap-ip:build_patent_boolean_query` under the current protocol. Logical group names may explain structure, but define every group in the same intent rather than saying “refer to the previous message.” Example:
+Send the complete natural-language plan to `build_patent_boolean_query` under the current protocol. Logical group names may explain structure, but define every group in the same intent rather than saying “refer to the previous message.” Example:
 
 ```text
 Build the technical Boolean for candidate retrieval. Jurisdiction, legal status and dates

@@ -6,9 +6,9 @@ Run only for `evidence_mode=fulltext`. Retrieval here means obtaining selected p
 
 Follow the main Skill's A1 routing and current MCP protocol, reusing identical-identity/version receipts first. For numbers alone, verify complete publication identity through search, then obtain text through the full-text tool's supported identity route. Do not infer required identifiers/content options from the Skill. Check complete claims/descriptions and retain document, original language, version, complete receipt and provenance. No silent family substitution or summary-as-fulltext. Translate locally with provenance without overwriting originals.
 
-For client number lists requesting import and originals, first pass the list-import gate through Boolean construction/search, then call `patsnap-ip:fetch_patent` for every verified object. Disclose complete, partial, failed and unresolved objects individually. Original-text-only delivery does not require Screening first.
+For client number lists requesting import and originals, first pass the list-import gate through Boolean construction/search, then call `fetch_patent` for every verified object. Disclose complete, partial, failed and unresolved objects individually. Original-text-only delivery does not require Screening first.
 
-Call `patsnap-ip:build_claim_chart` under the current protocol, keeping the frozen solution separate from patent identity. Do not mix patent text into product facts or present local text as the tool's own original source. Full-text enhancement first acquires, reads and records descriptions locally. Uncovered dependent claims and interpretation opinions remain separate local reviews, without claimed tool writeback. Verify actual evidence on both sides and claim coverage.
+Call `build_claim_chart` under the current protocol, keeping the frozen solution separate from patent identity. Do not mix patent text into product facts or present local text as the tool's own original source. Full-text enhancement first acquires, reads and records descriptions locally. Uncovered dependent claims and interpretation opinions remain separate local reviews, without claimed tool writeback. Verify actual evidence on both sides and claim coverage.
 
 ## Minimum per-patent analysis
 

@@ -13,20 +13,22 @@ The runtime MCP protocol is the sole source of truth for inputs, outputs, enums,
 
 Read the current protocol before each call and use only declared inputs. Save complete raw receipts and verify completion, object coverage and evidence identity against the actual response structure. Follow runtime changes; parameter changes alone do not require rewriting the Skill unless business semantics also change.
 
-The target server is `patsnap-ip`. Claude uses fully qualified `patsnap-ip:tool_name`; Codex uses the exposed equivalent `mcp__patsnap_ip__tool_name`. Tables below use Claude notation. Do not call same-named tools on other servers.
+The tables below use tool short names. Use the Patsnap MCP connection specified by the user, or the connection configured by the plugin if the user has not specified one. Find each tool by its short name in that connection’s tool list and call it using the full identifier exposed by the host. Reuse the tool list when the host has already supplied it.
+
+If several connections expose the same tool and its source is still ambiguous, list the candidate connections and ask the user to choose before proceeding with steps that depend on it. If the selected connection lacks a required tool, identify the missing short name and the affected steps.
 
 ## Tool routing
 
 | Stage | A1 tool | Responsibility |
 |---|---|---|
-| Technical features | `patsnap-ip:extract_technical_features` | Extract traceable technical features |
-| Keyword expansion | `patsnap-ip:expand_patent_search_terms` | Expand Chinese/English keywords, synonyms, related terms and broader terms |
-| Boolean construction | `patsnap-ip:build_patent_boolean_query` | Convert frozen concepts and combination logic into a patent query |
-| Patent retrieval | `patsnap-ip:search_patent` | Execute Boolean, semantic, keyword and structured-scope searches |
-| Patent full text | `patsnap-ip:fetch_patent` | Obtain originals, bibliography and relationship evidence |
-| Lifecycle | `patsnap-ip:fetch_patent_lifecycle` | Verify current claim versions, legal events and ownership records |
-| Screening | `patsnap-ip:screen_patents_for_FTO` | Use the filtering tool for batch screening by technical relevance and possible claim coverage |
-| Claim Chart | `patsnap-ip:build_claim_chart` | Compare claim limitations with target-solution facts item by item |
+| Technical features | `extract_technical_features` | Extract traceable technical features |
+| Keyword expansion | `expand_patent_search_terms` | Expand Chinese/English keywords, synonyms, related terms and broader terms |
+| Boolean construction | `build_patent_boolean_query` | Convert frozen concepts and combination logic into a patent query |
+| Patent retrieval | `search_patent` | Execute Boolean, semantic, keyword and structured-scope searches |
+| Patent full text | `fetch_patent` | Obtain originals, bibliography and relationship evidence |
+| Lifecycle | `fetch_patent_lifecycle` | Verify current claim versions, legal events and ownership records |
+| Screening | `screen_patents_for_FTO` | Use the filtering tool for batch screening by technical relevance and possible claim coverage |
+| Claim Chart | `build_claim_chart` | Compare claim limitations with target-solution facts item by item |
 
 When a required tool is absent or its protocol cannot support a step, record the specific gap and stop the affected dependency chain. Do not guess or fabricate results with another tool. See [Tool usage](references/tool-usage.md).
 
@@ -36,14 +38,14 @@ These are indispensable business materials, not a schema. Read the current proto
 
 | Tool | Required input | Source and non-substitution rule |
 |---|---|---|
-| `patsnap-ip:extract_technical_features` | Complete solution and traceable attachment facts | The input card’s frozen single product/configuration; not an abstract, keywords or query |
-| `patsnap-ip:expand_patent_search_terms` | Same solution and verified original features | Prefer a runtime-compatible direct handoff, preserving one-to-one identity, order and evidence; invent no types, levels, scores or facts. Stop if lossless transfer is impossible |
-| `patsnap-ip:build_patent_boolean_query` | Complete natural-language search intent | Define concept groups, intra/intergroup logic, text fields, languages and classification systems; not an executable field query or jurisdiction/status/date conditions |
-| `patsnap-ip:search_patent` | Defined strategy, corresponding query and frozen scope | Supply only the strategy’s inputs. Pass the builder’s original opaque Boolean reference without adding countries/statuses |
-| `patsnap-ip:fetch_patent` | One identity-verified patent | From real search/Screening receipts with version verification; not a title, snippet or local index |
-| `patsnap-ip:fetch_patent_lifecycle` | Verified identity matching the adopted publication | Not a simplified status, applicant name or another family member |
-| `patsnap-ip:screen_patents_for_FTO` | Frozen solution, actual candidate entry and screening mode | Only retrieved, identity-verified candidates passing the status gate; no fabricated references, hit counts or unretrieved patents |
-| `patsnap-ip:build_claim_chart` | Frozen solution and patents passing client selection, lifecycle and adopted-text gates | Batch in frozen order. No unselected, inactive, withdrawn, status-unknown or text-missing objects; preserve the case chain across batches |
+| `extract_technical_features` | Complete solution and traceable attachment facts | The input card’s frozen single product/configuration; not an abstract, keywords or query |
+| `expand_patent_search_terms` | Same solution and verified original features | Prefer a runtime-compatible direct handoff, preserving one-to-one identity, order and evidence; invent no types, levels, scores or facts. Stop if lossless transfer is impossible |
+| `build_patent_boolean_query` | Complete natural-language search intent | Define concept groups, intra/intergroup logic, text fields, languages and classification systems; not an executable field query or jurisdiction/status/date conditions |
+| `search_patent` | Defined strategy, corresponding query and frozen scope | Supply only the strategy’s inputs. Pass the builder’s original opaque Boolean reference without adding countries/statuses |
+| `fetch_patent` | One identity-verified patent | From real search/Screening receipts with version verification; not a title, snippet or local index |
+| `fetch_patent_lifecycle` | Verified identity matching the adopted publication | Not a simplified status, applicant name or another family member |
+| `screen_patents_for_FTO` | Frozen solution, actual candidate entry and screening mode | Only retrieved, identity-verified candidates passing the status gate; no fabricated references, hit counts or unretrieved patents |
+| `build_claim_chart` | Frozen solution and patents passing client selection, lifecycle and adopted-text gates | Batch in frozen order. No unselected, inactive, withdrawn, status-unknown or text-missing objects; preserve the case chain across batches |
 
 Parameter acceptance, tool success and business-stage completion are distinct. See [Tool usage](references/tool-usage.md) for completion criteria and facts each tool cannot replace.
 
@@ -84,7 +86,7 @@ Create a local case ID and associate complete requests, receipts, input versions
 - Separate language from geography; synonym regional preferences do not define patent scope.
 - Execute Boolean, semantic and keyword routes according to their meanings, without score fusion. Use current structured jurisdiction/status/date capabilities outside technical Boolean. Exclusive Boolean that ignores filters is unrestricted technical diagnosis only, excluded from the formal jurisdiction pool; do not edit opaque references to add scope.
 - Default FTO candidates are pending applications and active grants at the assessment date. Expired, terminated, withdrawn, abandoned, rejected, revoked/invalidated rights enter a status-exclusion list, not blocking Claim Charts. Verify unknown status first.
-- Search status filtering reduces noise; it does not replace lifecycle review. Before CC, every selected object requires `patsnap-ip:fetch_patent_lifecycle` for current status and `patsnap-ip:fetch_patent` for adopted text.
+- Search status filtering reduces noise; it does not replace lifecycle review. Before CC, every selected object requires `fetch_patent_lifecycle` for current status and `fetch_patent` for adopted text.
 - Establish units/logic before new queries; do not AND every product feature or flatten distinct concepts into OR.
 - Count search hits, retrieved patents, Screening returns and CC selections separately.
 - Identity matched, request submitted, batch success, claims obtained per object, screening processed per object and candidate returned are six distinct states. Successful batches do not prove every input was screened when receipts list candidates only.
@@ -99,7 +101,7 @@ For difficult materials, images or multiple configurations, organize “use/obje
 
 ## Step 2: Extract features
 
-Call `patsnap-ip:extract_technical_features`. Check objects, actions/relationships, conditions, configurations, structures, algorithms, materials, processes and applications against the original. Every adopted feature traces to text or attachment locations. Resolve gaps without inventing features.
+Call `extract_technical_features`. Check objects, actions/relationships, conditions, configurations, structures, algorithms, materials, processes and applications against the original. Every adopted feature traces to text or attachment locations. Resolve gaps without inventing features.
 
 Do not repeat ordinary cases to obtain identical wording. For release acceptance, regression testing or omission of explicit source facts, rerun exactly the same input at most once and retain both receipts. Select by source-fact coverage, evidence locations and complete entity relationships, not feature count; do not merge strings into fabricated tool output. If no single receipt covers decisive facts, stop and disclose instability.
 
@@ -107,7 +109,7 @@ Maintain `unit ID | source location | feature pointer | object/relationship/cond
 
 ## Step 3: Expand keywords
 
-Call `patsnap-ip:expand_patent_search_terms`. Prefer direct, runtime-compatible transfer of actual extracted elements. If upstream returns strings and downstream declares open objects without internal required fields, use a **lossless handoff mapping**: put each original feature in the service-verifiable minimal key `element_description`, preserving one-to-one identity, order and source evidence. Save mapping separately from both raw receipts. Do not guess a generic `description` key or invent element types, keyword levels, relevance, classes or technical facts. Future explicit runtime fields govern; stop if no field can carry original text.
+Call `expand_patent_search_terms`. Prefer direct, runtime-compatible transfer of actual extracted elements. If upstream returns strings and downstream declares open objects without internal required fields, use a **lossless handoff mapping**: put each original feature in the service-verifiable minimal key `element_description`, preserving one-to-one identity, order and source evidence. Save mapping separately from both raw receipts. Do not guess a generic `description` key or invent element types, keyword levels, relevance, classes or technical facts. Future explicit runtime fields govern; stop if no field can carry original text.
 
 Verify each input yields nonempty keywords/synonyms aligned to its original index. `success=true` with entirely empty expansion or lost element descriptions is `keyword_handoff_failed`, not completion. Retry the same lossless mapping at most once. Missing optional element/keyword types or relevance are “not provided”; do not use them to delete, weight or construct queries. Their absence alone does not fail an otherwise complete original-text/term handoff.
 
@@ -133,9 +135,9 @@ SCOPE = confirmed jurisdictions/dates + default pending/active-grant rights
 
 With unconfirmed scope, run technical exploration only; do not default to CN or replace “global” with a finite country list. Classification is a technically constrained supplementary branch, not a global AND gate or bare classification route.
 
-Send frozen terms, intra/intergroup logic, text fields and classification systems to `patsnap-ip:build_patent_boolean_query`, excluding jurisdictions/statuses/dates from technical Boolean. Verify generated logic, phrases, classifications and languages. Correct drift through natural-language intent, without editing opaque references.
+Send frozen terms, intra/intergroup logic, text fields and classification systems to `build_patent_boolean_query`, excluding jurisdictions/statuses/dates from technical Boolean. Verify generated logic, phrases, classifications and languages. Correct drift through natural-language intent, without editing opaque references.
 
-Read strategy binding before `patsnap-ip:search_patent`. Submit confirmed authorities and pending/active-grant scope with Boolean only if runtime supports that combination. If Boolean is exclusive, filters are ignored or receipts do not prove filtering, execute the technical reference unchanged and mark `boolean_scope_unsupported`. Use it for expression diagnosis/terms only; unrestricted results cannot enter the formal jurisdiction pool. Never append authority/status/date fields to `BOOLEAN_QUERY_ID` or infer scope from `success`. Build the formal pool through routes actually supporting structured scope; enable combined Boolean/scope only after verifiable runtime support returns.
+Read strategy binding before `search_patent`. Submit confirmed authorities and pending/active-grant scope with Boolean only if runtime supports that combination. If Boolean is exclusive, filters are ignored or receipts do not prove filtering, execute the technical reference unchanged and mark `boolean_scope_unsupported`. Use it for expression diagnosis/terms only; unrestricted results cannot enter the formal jurisdiction pool. Never append authority/status/date fields to `BOOLEAN_QUERY_ID` or infer scope from `success`. Build the formal pool through routes actually supporting structured scope; enable combined Boolean/scope only after verifiable runtime support returns.
 
 For scoped routes, verify actual `jurisdiction` and `legal_status` for every returned object on every page. A requested filter alone proves nothing. Exclude `jurisdiction_filter_leak` and `status_filter_leak`; missing/unknown fields await verification.
 
@@ -143,7 +145,7 @@ Leaks do not consume the frozen eligible-candidate window. Continue paging until
 
 Use [Semantic retrieval](references/semantic-retrieval.md) for independent single-center natural-language routes. Union with Boolean by identity only. Generate from product facts, features and receipted public-patent probes, never GT, missed titles, target patent numbers or client conclusions. Runtime governs windows/paging.
 
-Only after broad semantic recall and pool freezing, softly converge inside that fixed pool using object + decisive relationship + context phrases. New whole-database `semantic+keyword` hits are not convergence. Use `patsnap-ip:search_patent` for reranking only when PN/ID constraints verifiably restrict the original pool; otherwise locally tier traceable titles/abstracts/claim snippets. Missing words mean unknown/lower priority, not deletion based on abstract silence. Preserve original per-route ranks, resulting tiers and unsubmitted remainder. For resource-limited screening, use frozen tiers and round-robin routes within tiers.
+Only after broad semantic recall and pool freezing, softly converge inside that fixed pool using object + decisive relationship + context phrases. New whole-database `semantic+keyword` hits are not convergence. Use `search_patent` for reranking only when PN/ID constraints verifiably restrict the original pool; otherwise locally tier traceable titles/abstracts/claim snippets. Missing words mean unknown/lower priority, not deletion based on abstract silence. Preserve original per-route ranks, resulting tiers and unsubmitted remainder. For resource-limited screening, use frozen tiers and round-robin routes within tiers.
 
 Before convergence, show actual broad semantic sentences, relationship phrases by language, pool count/version, scope, convergence method and retention rules. Hashes/opaque references alone are insufficient. Provide a downloadable long PN/ID list with count/version/link. This is reviewable disclosure, without a repeated confirmation gate when scope is already decided.
 
@@ -157,11 +159,11 @@ Before Screening, reconcile requested status-filter count / raw returned count /
 
 ## Step 6: FTO Screening
 
-Submit retrieved, identity-verified, status-gate-passing search/list candidates to `patsnap-ip:screen_patents_for_FTO` under current runtime protocol. This workflow uses that filtering tool, without switching to other same-named services or substituting `field_analysis`, search ranks or local relevance scores. PN-list inputs do not inherit previous country/status/date filters; exclude inactive objects beforehand. Do not pass builder references as raw screening queries or fabricate absent fields.
+Submit retrieved, identity-verified, status-gate-passing search/list candidates to `screen_patents_for_FTO` under current runtime protocol. This workflow uses that filtering tool, without switching to other same-named services or substituting `field_analysis`, search ranks or local relevance scores. PN-list inputs do not inherit previous country/status/date filters; exclude inactive objects beforehand. Do not pass builder references as raw screening queries or fabricate absent fields.
 
 After Skill/tool/service changes, run controlled [Screening acceptance](references/screening-acceptance.md). Correct binding alone does not verify useful ranking: a frozen graded list must show relevant items before noise, with invalid numbers, version mappings, mode confirmation and processing evidence checked separately. Small-list ordering does not establish production recall or legal risk.
 
-### Fixed endpoint and mode handshake
+### Verify the Screening tool source and execution mode
 
 On first use/protocol change, record protocol confirmation, request acceptance, server mode evidence and processing reconciliation under [Tool usage](references/tool-usage.md), then controlled acceptance. Acceptance is not actual-mode confirmation. Without server evidence, mark mode unconfirmed; an explicit mismatch stops the dependent chain. Timing, count and shape cannot establish mode.
 
@@ -192,7 +194,7 @@ Lifecycle event names/numbers for invalidation, reexamination, limitation, corre
 
 ## Step 7: Claim Chart
 
-Call `patsnap-ip:build_claim_chart` only on the frozen list passing current-status/adopted-text gates. Active grants use effective granted/corrected/reexamined/limited claims. Pending applications use latest available published or sourced amended claims, disclosing potential changes. If only a publication draft is available without proof it is current, make a bounded pending comparison without calling it current claims. Simplified status, risk or `include_in_report` fields cannot replace lifecycle eligibility, selection or adopted text.
+Call `build_claim_chart` only on the frozen list passing current-status/adopted-text gates. Active grants use effective granted/corrected/reexamined/limited claims. Pending applications use latest available published or sourced amended claims, disclosing potential changes. If only a publication draft is available without proof it is current, make a bounded pending comparison without calling it current claims. Simplified status, risk or `include_in_report` fields cannot replace lifecycle eligibility, selection or adopted text.
 
 Save each raw batch receipt and verify results/errors for every object. Partial returns, timeouts and mismatched identities stop dependent batches; IDs/download links do not prove analysis completion. For full-text enhancement first read [Full-text review](references/fulltext-review.md). Follow [Strong-evidence CC](references/claim-chart.md) for original claims, dependencies, complete translations, product evidence, interpretation conditions, unknowns and local opinions. Separate tool results from local legal/technical review.
 
