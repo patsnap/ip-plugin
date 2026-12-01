@@ -46,7 +46,7 @@ https://connect.zhihuiya.com/2b0355/logic-mcp
 
 MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关联并随插件一起分发。
 
-当前插件版本 **0.10.7**。
+当前插件版本 **0.10.8**。
 中文版使用 `main`，英文版使用 `release-en`。
 
 ### competitive-patent-analysis：竞对专利分析
@@ -115,13 +115,15 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 [Agent直接安装](#agent直接安装) · [WorkBuddy（国内版）](#workbuddy国内版) · [WorkBuddy AI（国际版）](#workbuddy-ai国际版) · [Codex（ChatGPT 桌面端）](#codexchatgpt-桌面端) · [Claude Code（CC）](#claude-codecc)
 
-插件版本为 **0.10.7**。中文版使用 `main`，英文版使用 `release-en`。两个版本共用插件标识 `patsnap-ip-plugin`，同一客户端选择一个语言版本即可。本地安装示例中的 `/absolute/path/s-search-agent-plugins` 请替换为实际仓库路径。
+插件版本为 **0.10.8**。中文版使用 `main`，英文版使用 `release-en`。两个版本共用插件标识 `patsnap-ip-plugin`，同一客户端选择一个语言版本即可。本地安装示例中的 `/absolute/path/s-search-agent-plugins` 请替换为实际仓库路径。
 
 使用检索服务会消耗当前企业的 API 积分，可用工具取决于企业和成员权限。
 
 ### Agent直接安装
 
-选择要安装的语言版本，将对应指令复制给 Agent。如果客户端提示需要授权，请按提示完成授权。受模型能力影响，Agent 可能无法完成安装或连接 MCP。遇到问题时，可按下方对应客户端的步骤继续操作。
+在 **ChatGPT 桌面端**，打开左上角的模式菜单，选择 **Codex**。在 **Claude 桌面端**，点击左上角的 **Code** 按钮。切换模式后，将下方对应语言的安装指令发给 Agent。
+
+普通对话模式可能因沙箱隔离或缺少本机插件管理工具，只能给出安装步骤。如需手动安装，可按下方对应客户端的 GitHub 市场步骤操作。连接 MCP 时，如出现授权提示，请在浏览器中完成授权。
 
 **中文**
 
@@ -351,7 +353,7 @@ git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/p
 正式分发使用不可变的发布标签，避免分支后续提交导致同名 ZIP 内容变化。完成版本、RN 和文档的发布提交后，在该提交上创建标签，再从标签导出单插件：
 
 ```bash
-release_tag=v0.10.7-cn
+release_tag=v0.10.8-cn
 mkdir -p outputs/releases
 git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
 (cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
