@@ -2,7 +2,11 @@
   "mcpServers": {
     "patsnap-ip": {
       "type": "http",
-      "url": "https://connect.zhihuiya.com/2b0355/logic-mcp"
+      "url": "https://connect.zhihuiya.com/2b0355/logic-mcp",
+      "headers": {
+        "X-Patsnap-Plugin-Id": "patsnap-ip-plugin",
+        "X-Patsnap-Plugin-Version": "0.10.8"
+      }
     }
   }
 }
