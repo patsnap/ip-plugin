@@ -25,6 +25,8 @@ If a required tool is unavailable, identify the blocked step. Do not invent lega
 
 ## 1. Understand the disclosure and assessment boundary
 
+At the start of a search, check the HTML rendering environment in parallel with intake. Follow [Report data and commands](references/report-data.md) for missing dependencies. Retrieval and evidence collection can continue if rendering is blocked.
+
 Read current and earlier messages, accessible attachments and existing task records to identify:
 
 - Components, positions, connections and interactions, or method actions, sequence and conditions.
@@ -85,6 +87,7 @@ Keep two views. The ledger preserves every publication’s date and jurisdiction
 
 First read [Disclosure judgments and fact verification](references/comparison.md).
 Call `assess_feature_disclosure` with the original disclosure and the same features. Reuse actual text/drawings already obtained; otherwise provide a patent ID or complete publication number as the tool defines.
+When drawings could determine a finding, locate the figure numbers and physical pages in the same published version before the formal call. Check that the request supplies service-readable references or uses retrieval by identifier. Inspect the receipt to confirm which figures and pages were actually read. If automatic selection misses a figure or an asset is expired or access-restricted, follow [Disclosure judgments and fact verification](references/comparison.md) to recover the affected document.
 Batch 1–10 documents, associate requests/results by original index, retain successful items and recover only failures.
 Before a formal call, verify both levels: `source_features` must match the valid extraction receipt in content and order, and request `features` must exactly match validated `comparison_units[].feature`. Stop comparison if either check fails.
 
@@ -129,7 +132,7 @@ Read [Analysis and reporting requirements](references/report.md) before concludi
 
 Read [Report data and commands](references/report-data.md) and use the existing template to generate a standalone HTML report. Set `report_data_version: 2` for new reports and reference the candidate ledger. The renderer reconciles it at the final gate. If validation fails, keep the report `partial`. Do not manually reconstruct the final candidate list from the documents fetched.
 Retain the complete matrix, originals, actual drawings, Agent checks and search appendices. User templates must retain the same evidence and judgments.
-The report scripts require Python 3, `markdown-it-py` and `Pillow`; check dependencies first.
+The report scripts require Python 3.9 or later, `markdown-it-py` and `Pillow`.
 
 Open the finished report and check conclusions, dates, counts, evidence navigation, images and unresolved issues. Deliver an accessible report file. Briefly state the principal conclusions and decisive evidence in conversation rather than pasting the HTML.
 

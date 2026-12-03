@@ -25,6 +25,18 @@
       ]
     },
     {
+      "id": "decisive-drawing-material-recovery",
+      "type": "behavior",
+      "prompt": "Resume the novelty search for the endoscope disinfection tray. Retrieval by identifier for US20020001551A1 returned MaterialInsufficient. The pages read omit Figures 2, 6A and 6B. fetch_patent supplied signed download links for the same publication version, and the failed receipt supplied native images and PDF page resources for that version. Comparison of another document already succeeded.",
+      "expected_activation": true,
+      "assertions": [
+        "Recover only the affected document and reuse the original features and the successful receipt for the other document",
+        "After actually locating Figures 2, 6A and 6B, use verified official image resource URIs and content hashes, or request the target physical pages using the same-version PDF resource URI",
+        "Determine recovery from the actual figure coverage and per-feature evidence in the formal receipt. A page selection plan alone is insufficient",
+        "If decisive figures are still inaccessible, retain the manual review and formal comparison gaps and generate a partial report using the formal template"
+      ]
+    },
+    {
       "id": "incomplete-target-date-and-jurisdiction",
       "type": "behavior",
       "prompt": "Assess whether this optical solution has inventive step.",
