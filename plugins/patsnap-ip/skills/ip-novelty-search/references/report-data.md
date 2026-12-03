@@ -16,7 +16,7 @@ Reuse the task directory and save original disclosure, feature plan, every actua
 
 The renderer accepts direct structured results, MCP receipts with `structuredContent`, and JSON-RPC results, without modifying originals. A plain-text summary cannot replace complete results. Disclose missing, failed or oversized/incompletely retrieved receipts; do not fabricate successful results.
 
-Actually read media links. Tool image inputs use the current schema's `ref: image:<file SHA256>`, `mime_type`, `data_base64`, `label`, and available `pdf_page`/`text_locations`. Local reports may reference saved originals through `host_file`. The renderer can also associate `material.assets` with `material.patent_images` by `ref`, validate complete Base64 images and save them under task-local `evidence/`. This does not establish that images were read.
+Follow the resource URI rules in [Tool meanings and input/output patterns](tools.md) for inputs. Retain actual requests and receipts. When a receipt contains only the resource URI and image hash, save the matching image from the same version as `evidence/<SHA-256>.png` or `evidence/<SHA-256>.jpg`. The renderer locates it by `ref`. Historical `host_file` inputs and Base64 bytes embedded in receipt `material.assets` are also supported. When only the patent text hash is returned, the renderer can verify and reuse `patent_text` from the original request. Identify the figures and pages actually read in the report. Asset availability alone does not establish that it was read.
 
 All referenced files must be inside the task directory, with paths relative to the draft. Preserve quotations verbatim; summaries and tool-generated technical overviews are not original text.
 
@@ -274,14 +274,16 @@ With actual common-knowledge sources, use `report.common_knowledge[]`: `publicat
 
 ## Generate and validate
 
-Requires Python 3, `markdown-it-py` and `Pillow`. Install missing dependencies in an isolated Python environment:
+At search startup, use `python3 --version` to verify Python 3.9 or later, then run `python3 scripts/render_report_html.py --help` to check dependencies. Use the same interpreter for validation and rendering. If `markdown-it-py` or `Pillow` is missing, reuse a controlled Python environment or create an isolated environment in the task directory:
 
 ```sh
-python3 -m pip install markdown-it-py Pillow
-python3 scripts/render_report_html.py --input /task/report-draft.json --validate-only
-python3 scripts/render_report_html.py --input /task/report-draft.json --output /task/report.html
+python3 -m venv /task/.novelty-report-venv
+/task/.novelty-report-venv/bin/python -m pip install markdown-it-py Pillow
+/task/.novelty-report-venv/bin/python scripts/render_report_html.py --help
+/task/.novelty-report-venv/bin/python scripts/render_report_html.py --input /task/report-draft.json --validate-only
+/task/.novelty-report-venv/bin/python scripts/render_report_html.py --input /task/report-draft.json --output /task/report.html
 ```
 
-Run from the Skill root. `--data-output` exports validated structured data; `--parts-dir` exports complete sections and the resource manifest. User templates must preserve the same facts and gaps. No task-panel startup or Skill-version reporting is required.
+Run from the Skill root. If formal comparison has gaps and rendering is available, use the template to generate a `partial` report identifying the affected documents, features and materials. If dependency installation fails, save a resumable draft and receipts, and identify the specific rendering blocker. If you also supply a summary, label its delivery status. `--data-output` exports validated structured data; `--parts-dir` exports complete sections and the resource manifest. User templates must preserve the same facts and gaps. No task-panel startup or Skill-version reporting is required.
 
 Open the result and inspect originals/drawings, check provenance, solution switching, complete matrix, search records, narrow-screen and print views. `scripts/preview_report.py --file /task/report.html` previews only that file. Deliver the actual file link.

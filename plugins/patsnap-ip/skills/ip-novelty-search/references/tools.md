@@ -14,6 +14,8 @@ This is the explicit contract used by this Skill. Current runtime schemas govern
 
 Look up the short names below in the tool list for the connection selected in the Skill. The host may use a different connection prefix. If a short name is missing, identify the blocked step. Do not guess legacy tool names or switch patent services. Tool failure is not zero hits; missing material is not nondisclosure.
 
+For images sent to extraction or comparison, supply `label`, `mime_type`, `ref` and `uri` in the current `disclosure_images` or `patent_images` field. Use the content reference returned for that asset or compute `image:<SHA-256>` from the actual image bytes. Supply a service-readable resource URI returned by the tool or registered by the host. Put the verified physical PDF page number in `pdf_page`, the figure number in `label`, and available description locations in `text_locations`. The current URI interface rejects ordinary HTTPS download links, local paths and Base64. If a decisive image lacks a service-readable URI, obtain access to the asset first. A request missing that image has incomplete materials.
+
 ## `extract_technical_features`
 
 Purpose: extract the solution, complete technical relationships and sources from the disclosure for shared retrieval/comparison use. It does not search patents or decide novelty/inventive step.
@@ -27,15 +29,15 @@ Input:
   "disclosure_images": [{
     "label": "Figure 1",
     "mime_type": "image/png",
-    "data_base64": "Base64 of complete image bytes",
-    "ref": "Image reference identifier",
+    "ref": "image:<SHA-256 of actual image bytes>",
+    "uri": "Readable image resource URI returned by the host or tool",
     "pdf_page": 1,
     "text_locations": ["Disclosure page 3"]
   }]
 }
 ```
 
-`disclosure_images` may be omitted. Read output as follows:
+Omit `disclosure_images` when the text adequately describes the relationship under assessment. If a key relationship appears only in an inaccessible disclosure drawing, record the affected extraction gap. Read output as follows:
 
 ```json
 {
@@ -157,7 +159,7 @@ Input:
 }
 ```
 
-For `format=markdown`, read `response.markdown`. Media links become visual evidence only after the material is actually obtained and read.
+For `format=markdown`, read `response.markdown`. `response.media.figures` or `response.media.pdf` may provide expiring download links for opening and locating the same-version originals. A successful download establishes local access only. Check resource URIs against the respective extraction and comparison tool schemas.
 
 ## `assess_feature_disclosure`
 
@@ -175,7 +177,7 @@ Single-document input:
 }
 ```
 
-Without existing text, choose `publication_number` or `patent_id` for tool retrieval. With supplied text/images, use a publication number as label. Batch input uses `patents`, 1–10 documents per batch, mutually exclusive with top-level single-document fields:
+For automatic retrieval by identifier, choose either `publication_number` or `patent_id`. When explicitly supplying verified text and images, label the document with its publication number and use the image fields above for `patent_images`. Batch input uses `patents`, 1–10 documents per batch, mutually exclusive with top-level single-document fields:
 
 ```json
 {
@@ -188,6 +190,8 @@ Without existing text, choose `publication_number` or `patent_id` for tool retri
   ]
 }
 ```
+
+For additional PDF reading, use single-document `original_reading` according to the current schema. Use the same PDF’s `pdf:<SHA-256>` content reference in `pdf_ref`, a service-accepted and resolvable PDF resource URI in `pdf_uri`, and verified physical page numbers in `pages`. A `plan_only` call returns a page selection plan. A formal comparison requires the actual comparison receipt. Reuse only `checkpoint` and `retry_from` values returned by the current tool for this task.
 
 Read single-document output:
 
