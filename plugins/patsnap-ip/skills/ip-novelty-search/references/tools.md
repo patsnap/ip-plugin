@@ -14,6 +14,8 @@
 
 按主文选定连接后，以该连接实际公布的短名核对下列工具。宿主的连接前缀可以不同。清单中缺少所需短名时说明阻塞步骤，不猜造旧工具名、不切换其他专利服务。工具失败不是零命中，材料缺失不是未公开。
 
+向提取或比对工具传图时，按当前 `disclosure_images` / `patent_images` 字段提供 `label`、`mime_type`、`ref` 和 `uri`。`ref` 使用工具随同一素材返回的内容引用，或以实际图片字节计算 `image:<SHA-256>`。`uri` 使用服务可读取的资源 URI，例如工具返回的资源 URI 或宿主已登记的附件 URI。`pdf_page` 填已核实的 PDF 物理页码，图号放在 `label`，有说明书位置时填 `text_locations`。当前 URI 接口拒绝普通 HTTPS 下载链接、本地路径和 Base64。对没有服务可读 URI 的决定性图片，先补素材接入能力；缺图的请求属于材料不全。
+
 ## `extract_technical_features`
 
 含义：只从交底中提取后续检索和比较共用的技术方案、完整技术关系及出处；不检索专利，不判断新颖性或创造性。
@@ -27,15 +29,15 @@
   "disclosure_images": [{
     "label": "图1",
     "mime_type": "image/png",
-    "data_base64": "完整图片字节的Base64",
-    "ref": "图片引用标识",
+    "ref": "image:<图片实际字节的SHA-256>",
+    "uri": "宿主或工具返回的可读图片资源 URI",
     "pdf_page": 1,
     "text_locations": ["说明书第3页"]
   }]
 }
 ```
 
-`disclosure_images` 可省略。输出读取：
+文字足够表达待评价关系时可省略 `disclosure_images`。关键关系只在交底图中且仍无法接入时，保留受影响的提取缺口。输出读取：
 
 ```json
 {
@@ -157,7 +159,7 @@
 }
 ```
 
-`format=markdown` 时读取 `response.markdown`。媒体链接只有实际取得并阅读后才能作为图证。
+`format=markdown` 时读取 `response.markdown`。`response.media.figures` 或 `response.media.pdf` 可能是带时效的下载链接，用于打开和定位同版原图。链接能下载只说明本地可访问。资源 URI 按提取和比对工具各自的 Schema 核对。
 
 ## `assess_feature_disclosure`
 
@@ -175,7 +177,7 @@
 }
 ```
 
-没有现成正文时，在 `publication_number` 与 `patent_id` 中选一种让工具取文；有正文或图片时用公开号标注。批量输入用 `patents`，每批 1—10 篇，与顶层单篇文献字段互斥：
+按编号自动取材时，在 `publication_number` 与 `patent_id` 中选一种。显式传已核实的正文及图片时，用公开号标注文献，`patent_images` 使用上述图片字段。批量输入用 `patents`，每批 1–10 篇，与顶层单篇文献字段互斥：
 
 ```json
 {
@@ -188,6 +190,8 @@
   ]
 }
 ```
+
+原文 PDF 补读使用单篇 `original_reading`，以当前 Schema 为准。`pdf_ref` 使用同一份 PDF 的内容引用 `pdf:<SHA-256>`，`pdf_uri` 提供当前服务接受且可解析的 PDF 资源 URI。`pages` 填经核实的物理页码。`plan_only` 只拿选页计划，正式比较需要取到实际比较回执。`checkpoint` 和 `retry_from` 只能复用当前工具针对该任务返回的值。
 
 单篇输出读取：
 
