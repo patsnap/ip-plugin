@@ -13,12 +13,14 @@ def comparison_records(request, response=None):
     """Normalize one saved CC call into its independent document records."""
     patents = request.get("patents")
     if patents is None:
-        return [(None, request, response)]
+        if response is None or "results" not in response:
+            return [(None, request, response)]
+        patents = [{}]
     if not isinstance(patents, list) or not 1 <= len(patents) <= 10:
         raise ValueError("Batch CC requires 1–10 patent inputs")
     results = response.get("results") if response is not None else None
     if response is not None and (not isinstance(results, list) or len(results) != len(patents)):
-        raise ValueError("Batch CC receipt does not match its patent inputs")
+        raise ValueError("CC receipt does not match its patent inputs")
     common = {k: v for k, v in request.items() if k != "patents"}
     records = []
     for index, patent in enumerate(patents):
@@ -26,15 +28,15 @@ def comparison_records(request, response=None):
         if results is not None:
             item = results[index]
             if item.get("index") != index:
-                raise ValueError("Batch CC results must retain their input indices")
-            if item.get("status") == "failed":
+                raise ValueError("CC results must retain their input indices")
+            if item.get("status") in {"failed", "pending"}:
                 value = {"isError": True, "content": [{
-                    "type": "text", "text": (item.get("error") or {}).get("message", "CC failed"),
+                    "type": "text", "text": (item.get("error") or {}).get("message", "CC incomplete"),
                 }]}
             else:
                 value = item.get("result")
                 if not isinstance(value, dict) or value.get("status") not in {"complete", "partial"}:
-                    raise ValueError("Batch CC document is missing its comparison result")
+                    raise ValueError("CC document is missing its comparison result")
         records.append((index, {**common, **patent}, value))
     return records
 

@@ -570,17 +570,20 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         for image in images or []:
             image = {**blobs.get(image.get("ref"), {}), **image}
             if not image.get("host_file"):
-                data = base64.b64decode(image.get("data_base64", ""), validate=True)
-                checksum = hashlib.sha256(data).hexdigest()
-                if not data or image.get("ref") != "image:" + checksum:
-                    raise ValueError("Wire image requires matching bytes and SHA256")
+                ref = image.get("ref", "")
+                if not isinstance(ref, str) or not re.fullmatch(r"image:[a-f0-9]{64}", ref):
+                    raise ValueError("Report image requires a content SHA256 reference")
+                checksum = ref.removeprefix("image:")
                 extension = {"image/png": ".png", "image/jpeg": ".jpg"}.get(image.get("mime_type"))
                 if not extension:
                     raise ValueError("Unsupported wire image type")
                 relative = "evidence/" + checksum + extension
                 target = self.path(relative)
-                target.parent.mkdir(parents=True, exist_ok=True)
                 if not target.exists():
+                    data = base64.b64decode(image.get("data_base64", ""), validate=True)
+                    if not data or hashlib.sha256(data).hexdigest() != checksum:
+                        raise ValueError(f"Report image bytes missing or invalid for {ref}. Save the original image as {relative}.")
+                    target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(data)
                 image["host_file"] = relative
             self.image_bytes(image["host_file"], image.get("ref"))
@@ -995,6 +998,10 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 _, request, result = records[index]
                 if result.get("isError"):
                     raise ValueError("Failed batch CC cannot be used as a completed comparison")
+            else:
+                _, request, result = _parts_module.comparison_records(request, result)[0]
+                if result.get("isError"):
+                    raise ValueError("Incomplete single-document CC cannot be used as a completed comparison")
             if request.get("features") != features:
                 raise ValueError("Comparison and report must use the same feature list")
             if (
@@ -1037,6 +1044,11 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 date.fromisoformat(patent["publication_date"])
             if patent.get("application_date"):
                 date.fromisoformat(patent["application_date"])
+            patent_text = material.get("patent_text", "")
+            if not patent_text and material.get("patent_text_sha256") and request.get("patent_text"):
+                patent_text = request["patent_text"]
+                if hashlib.sha256(patent_text.encode("utf-8")).hexdigest() != material["patent_text_sha256"]:
+                    raise ValueError("Compared patent text SHA256 does not match the saved request")
             document = {
                 "spec": item,
                 "request": request,
@@ -1046,7 +1058,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 "title": patent.get("title") or number,
                 "application_date": patent.get("application_date") or "",
                 "date": patent.get("publication_date") or "",
-                "text": material.get("patent_text", ""),
+                "text": patent_text,
                 "images": {x["label"]: x for x in images},
                 "anchor": f"{identifier}-d{i}",
             }
@@ -1289,8 +1301,8 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         if not cover:
             return f'<header class="report-cover">{brand}</header>'
         assessment = cover["assessment"]
-        values = [assessment["novelty"], assessment["inventiveness"]]
-        for value in values:
+        findings = [(key, assessment[key]) for key in ("novelty", "inventiveness")]
+        for _, value in findings:
             if (
                 value["status"]
                 not in {"supported", "not_supported", "pending", "not_assessed"}
@@ -1304,7 +1316,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
                 "pending": "pending",
                 "not_assessed": "not_assessed",
             }[v["status"]]
-            for v in values
+            for _, v in findings
         ]
         overall = (
             "high"
@@ -1319,7 +1331,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         reasons = "".join(
             f'<section class="report-conclusion-reason"><h3 class="report-reason-heading"><span class="report-reason-number" aria-hidden="true">{index:02d}</span><span class="report-reason-name">{self.t(key)}</span>'
             f'{self.finding_badge(key, v)}</h3><div class="report-prose">{self.cover_reason_html(key, v)}</div></section>'
-            for index, (key, v) in enumerate(zip(["novelty", "inventiveness"], values, strict=True), 1)
+            for index, (key, v) in enumerate(findings, 1)
         )
         # 风险只传达已保存状态，不再成为章节弹卡的点击入口。
         cards = "".join(

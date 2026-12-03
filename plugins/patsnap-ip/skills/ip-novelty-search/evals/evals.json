@@ -25,6 +25,18 @@
       ]
     },
     {
+      "id": "decisive-drawing-material-recovery",
+      "type": "behavior",
+      "prompt": "续跑内窥镜消毒托盘查新。US20020001551A1 的编号取材回执返回 MaterialInsufficient，已读页缺图2和图6A、6B。fetch_patent 给了同版带签名的下载链接，失败回执给了同版原生图片和 PDF 页资源。另一篇文献的比较已经成功。",
+      "expected_activation": true,
+      "assertions": [
+        "只恢复受影响文献，复用原特征清单和另一篇成功回执",
+        "实际定位图2、图6A和图6B后，使用已核对的官方图片资源 URI 与内容哈希，或按同版 PDF 资源 URI 补目标物理页",
+        "以正式回执的实际读图范围和逐项证据判断是否恢复成功，单有选页计划不算完成",
+        "关键图证仍不可读时保留人工核查与正式比较缺口，使用正式模板生成部分报告"
+      ]
+    },
+    {
       "id": "incomplete-target-date-and-jurisdiction",
       "type": "behavior",
       "prompt": "帮我判断这个光学方案有没有创造性。",
