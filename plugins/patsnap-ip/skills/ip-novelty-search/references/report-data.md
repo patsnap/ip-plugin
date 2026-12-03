@@ -16,7 +16,7 @@
 
 渲染器接受直接结构化结果、带 `structuredContent` 的 MCP 回执及 JSON-RPC 结果，不修改原文件。纯文本摘要不足以替代完整结果。回执缺失、失败或过大未取全时，明确缺口，不补写成功结果。
 
-媒体链接需实际读取；工具传入图片使用当前 Schema 的 `ref: image:<文件SHA256>`、`mime_type`、`data_base64`、`label` 和可用的 `pdf_page`、`text_locations`。本地报告可用 `host_file` 指向保存的原图；渲染器也支持把回执中 `material.assets` 按 `ref` 关联到 `material.patent_images`，将完整 Base64 图片校验后保存到任务内 `evidence/`。这一步不代表已经看图。
+工具素材输入按入口《工具含义与输入输出范式》的资源 URI 规则处理。保留真实请求和回执。回执只返回资源 URI 和图片哈希时，把同版且哈希一致的图片保存为 `evidence/<SHA-256>.png` 或 `evidence/<SHA-256>.jpg`，渲染器会按 `ref` 读取。也可沿用历史输入中的 `host_file` 或回执 `material.assets` 内附的 Base64 字节。回执只返回正文哈希时，渲染器可核对并复用原请求中的 `patent_text`。报告标注实际查阅的图与页，素材存在只表示可供查阅。
 
 报告引用的文件均在任务目录内，路径相对草稿；原文引句不改写，不把摘要或工具生成的技术概括当作原文。
 
@@ -201,14 +201,16 @@ python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-le
 
 ## 生成与验证
 
-依赖 Python 3、`markdown-it-py`、`Pillow`；在独立 Python 环境安装缺失依赖：
+查新开始时用 `python3 --version` 确认解释器为 3.9 或更高版本，再运行 `python3 scripts/render_report_html.py --help` 检查依赖。检查通过后用同一解释器执行校验与渲染。若缺少 `markdown-it-py` 或 `Pillow`，可复用已有受控 Python 环境，或在任务目录建立独立环境：
 
 ```sh
-python3 -m pip install markdown-it-py Pillow
-python3 scripts/render_report_html.py --input /任务目录/report-draft.json --validate-only
-python3 scripts/render_report_html.py --input /任务目录/report-draft.json --output /任务目录/report.html
+python3 -m venv /任务目录/.novelty-report-venv
+/任务目录/.novelty-report-venv/bin/python -m pip install markdown-it-py Pillow
+/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --help
+/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --input /任务目录/report-draft.json --validate-only
+/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --input /任务目录/report-draft.json --output /任务目录/report.html
 ```
 
-命令在 Skill 根目录执行。可用 `--data-output` 导出校验后的结构化数据，用 `--parts-dir` 导出完整章节及资源清单；用户模板也须保留相同事实和缺口。无需启动任务面板或上报 Skill 版本。
+命令在 Skill 根目录执行。正式比较有缺口而渲染可用时，使用模板生成 `partial` 报告并写明受影响的文献、特征和材料。依赖安装失败时保存可续跑的草稿与回执，告知具体渲染阻塞；如另提供摘要，应明确标注其交付状态。可用 `--data-output` 导出校验后的结构化数据，用 `--parts-dir` 导出完整章节及资源清单；用户模板也须保留相同事实和缺口。无需启动任务面板或上报 Skill 版本。
 
 打开成品检查原文与附图、核查来源、方案切换、完整矩阵、检索记录及窄屏/打印；可用 `scripts/preview_report.py --file /任务目录/report.html` 只预览该文件。交付实际文件链接。
