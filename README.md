@@ -47,10 +47,10 @@ Run novelty and FTO searches from a plain-language request, with every finding c
 ## How it works
 
 ```mermaid
-flowchart LR
-  A["You ask in<br>plain language"] --> B["The plugin picks<br>the right skill"]
-  B --> C["Patsnap tools search,<br>read and compare"]
-  C --> D["You get a cited<br>report to check and share"]
+graph LR;
+  A["You ask in<br>plain language"] --> B["The plugin picks<br>the right skill"];
+  B --> C["Patsnap tools search,<br>read and compare"];
+  C --> D["You get a cited<br>report to check and share"];
 ```
 
 ## See it in action
