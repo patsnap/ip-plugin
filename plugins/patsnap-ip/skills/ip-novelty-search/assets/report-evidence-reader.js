@@ -6,9 +6,15 @@ const EVIDENCE_WORDS = {
   context: ["上下文保留 · 引用内容高亮", "Context retained · Citation highlighted", "上下文保留 · 引用內容高亮", "前後の文脈・引用箇所を強調", "문맥 유지 · 인용 강조"],
   figure: ["引用附图", "Cited figure", "引用附圖", "引用図面", "인용 도면"],
 };
+const readerLanguages = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR"];
+
+function readerLanguageIndex(language) {
+  const index = readerLanguages.indexOf(language);
+  return index < 0 ? readerLanguages.indexOf("en-US") : index;
+}
+
 export function evidenceReaderWord(language, key) {
-  const index = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR"].indexOf(language);
-  return EVIDENCE_WORDS[key][Math.max(0, index)];
+  return EVIDENCE_WORDS[key][readerLanguageIndex(language)];
 }
 
 /** 优先读取明确的来源字段；兼容历史报告标题。 */
@@ -80,7 +86,7 @@ export function formatEvidenceParagraphs(container) {
 }
 
   // 展示已保存的依据；不修改原文、判断，也不发起请求。
-  export function renderEvidenceReader(modal, body, heading, target, context, entries, language = "zh-CN") {
+  export function renderEvidenceReader(modal, body, heading, target, context, entries, language = "en-US") {
     const document = body.ownerDocument;
     const tr = key => evidenceReaderWord(language, key);
     modal.classList.add('report-citation-reader');
@@ -150,13 +156,13 @@ export function resetComparisonReader(modal, heading) {
 }
 
 /** 使用原始对照行构建双栏阅读器；不修改表格、不生成或缩写事实。 */
-export function renderComparisonReader(root, modal, body, heading, row, language = 'zh-CN') {
+export function renderComparisonReader(root, modal, body, heading, row, language = 'en-US') {
   const doc = row.closest('.report-doc-comparison');
   const match = row.id.match(/^(.*)-f(\d+)$/);
   const check = row.querySelector('.report-check');
   if (row.tagName !== 'TR' || !doc || !match || !check) return false;
   const document = body.ownerDocument;
-  const index = Math.max(0, ['zh-CN','en-US','zh-TW','ja-JP','ko-KR'].indexOf(language));
+  const index = readerLanguageIndex(language);
   const tr = key => COMPARISON_WORDS[key][index];
   const word = key => evidenceReaderWord(language, key);
   const make = (tag, className, text) => {

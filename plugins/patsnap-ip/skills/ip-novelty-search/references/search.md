@@ -1,82 +1,63 @@
-# 检索方法
+# Search methods
 
-## 目录
+## Organize queries and converge
 
-- 组织查询与收敛
-- 语义＋关键词混合检索
-- 查询分工与检索层次
-- 关系命题与来源审计
-- 去重后补足有效候选
-- 检索路线重构反思
-- 通道记录与工具参数绑定
-- 字段、布尔式与引证扩展
-- 读文与过程记录
-- 候选保全与弱召回补检
+Investigate decisive structures, connections, positions, action conditions and process relationships of the complete solution. Consider the primary combination, independent methods and valuable alternatives separately; verify disclosure assertions about existing art. Local queries may be compressed but do not represent the whole disclosure.
 
-## 组织查询与收敛
+Select semantic discovery, exact terms, field filters, Boolean queries, further original reading or citation expansion according to uncertainties, without fixed three-round or Top5 rules. If a leading conclusion depends on another document lacking a relationship, seek the counterexample most likely to change it. Do not add fixed recheck rounds once evidence is sufficient.
 
-围绕完整方案的决定性结构、连接、位置、动作条件和工序关系查证。主组合、独立方法和有价值的替代实现分别考虑；核实交底对既有技术的断言。局部查询可压缩，不能把它当全部交底。
+Retrieval and reading are not limited to five documents. Rank strong candidates by decisive-relationship coverage, evidence adequacy, complementary differences and independent-method value; this order is not the service's original ranking. Check other strong candidates after identifying a source family. Converge when remaining uncertainties are unlikely to change the main judgment, without filling a quota.
 
-按疑点选择语义发现、精确词、字段过滤、布尔式、原文补读或引证扩展，不固定三轮或 Top5。前列优势若依赖“另一篇没有某关系”，就找最可能改变判断的反例；证据已充分时不增加固定复查轮次。
+Choose closest art as the most reasonable starting point for a complete modification, rather than the largest number of matching features. Compare documents with different purpose, overall layout or interfaces against candidates closer to the primary combination even if their local match counts are higher.
 
-检索和阅读不局限前五篇。强候选按决定性关系覆盖、证据充分性、互补区别和独立方法价值排序，顺序不等于服务原始排名。最接近技术应当是最合理的完整改造起点，不按“对应特征最多”机械决定；技术目的、整体布局或接口明显不同的文献，即使局部命中较多，也要与更接近主组合的候选并列比较。识别出来源同族后仍查其他强候选。剩余疑点不再有望改变主要判断时收敛，不凑篇数。
+Group families and corresponding applications as one technical evidence group while retaining each jurisdiction’s exact publication identity. Count candidates separately from independent technical routes. Check core documents in a supplied prior report/list against the current pool; retrieve missing documents or give an evidenced exclusion reason instead of copying conclusions.
 
-同族或各国对应申请按“技术证据一组、法域身份分别记录”处理。报告同时保存精确公开号，但候选数量和独立技术路线数量分开统计；不能用同一核心披露的多个国家版本制造检索广度。若用户提供既有检索报告或候选清单，核对其核心文献是否已进入本次候选池；缺少时补查或给出有证据的排除理由，不照抄其结论。
+Inventive-step supplementation seeks a complete Y-role teaching, rather than a missing part alone: a reason, functional link or problem-based teaching to adopt the difference under the target jurisdiction, compatible with the primary document’s structure and operating conditions. Search unresolved difference groups separately. Disconnected parts without combination teaching remain A background or Y candidates rather than accumulating document counts.
 
-围绕创造性补检时，不只搜索“缺失部件”，而要搜索能够承担 Y 角色的完整教导：该文献应在目标国审查框架下给出采用该区别的原因、功能联系或问题导向，并与主文献的结构和运行条件兼容。对每个尚未闭环的区别组分别定点检索；找到零散部件但没有结合启示时，记录为背景 A 或 Y 候选，不继续用篇数堆叠。
+## Mixed semantic and keyword retrieval
 
-## 语义＋关键词混合检索
+Use mixed retrieval to cover alternative expressions while retaining complete technical relationships; the channels are not a Boolean AND. A single request can enable `semantic` and `keyword`. Deduplicate exact publications and families while retaining channel provenance.
 
-混合检索用于扩大表达覆盖并保留完整技术关系，不表示两个召回通道之间存在布尔 AND。一次请求可同时使用 `semantic` 与 `keyword`；工具可能分别召回，结果按公开号和同族去重，并记录命中来源。
-
-- `semantic_query`：使用一段自然语言，写技术对象、完整关系、问题或功能，不堆同义词，不写申请人、日期、IPC 等过滤条件。
-- `keywords`：每项保持一个完整技术概念或关系，优先使用行业惯用表达及中、英、日等价词；不要把每个部件拆成会独立产生大量噪声的单词。
-- `filters`：只放用户已经确定的日期、法域、申请人、状态等元数据；目标国审查不等于只检索目标国专利。
-- 混合命中排序仅用于发现候选。语义和关键词双命中可以提高阅读优先级，但不能替代全文证据，也不能直接决定 X/Y/A 角色。
-
-### 查询分工
-
-同一轮中的两种输入必须互补：
-
-| 输入 | 应承载的内容 | 避免 |
+| Input | Content | Avoid |
 | --- | --- | --- |
-| `semantic_query` | 技术对象、关键部件/步骤关系、位置或顺序、要解决的问题及整体作用 | 同义词堆砌、字段代码、申请人或日期条件 |
-| `keywords` | 精确机构名称、材料/参数、行业惯用词、缩写及中英日等价关系短语 | 拆成“激光、透镜、控制”等可独立召回的泛词 |
+| `semantic_query` | Technical object, complete component/step relationships, position/order, problem and overall function in natural language | Synonym piles, field codes, applicant/date/IPC conditions |
+| `keywords` | Complete precise mechanisms, material/parameter concepts, customary industry names, abbreviations and equivalent Chinese/English/Japanese relationship phrases | Independent generic words such as laser, lens or control |
+| `filters` | Confirmed dates, jurisdictions, assignees and statuses | Treating the assessment jurisdiction as an automatic national-only retrieval restriction |
 
-语义查询通常是一段完整自然语言；关键词通常为 3—8 个完整概念或关系短语。多语言词项用于覆盖表达差异，不为凑数量逐字翻译所有泛词。
+The inputs must complement each other. Semantic input is normally a coherent paragraph; keywords normally comprise 3–8 complete concepts or relationship phrases. Multilingual terms cover real expression differences rather than translating generic words to fill a quota. Dual-channel hits may receive reading priority, but do not establish disclosure or X/Y/A roles.
 
-### 关系命题与来源审计
+### Relationship propositions and their sources
 
-“补关系”是补足技术谓词和约束，不是给名词列表增加同义词。一个可执行的关系命题至少包含：
+Express each decisive technical relationship as a testable proposition. Record:
 
-- `subject`：发生动作或承担配合的一方；
-- `relation`：动作、连接、位置、传递、触发或配合；
-- `object_or_condition`：关系指向的对象、状态或成立条件；
-- `constraints`：交底实际支持的位置、顺序、方向、数量、大小、间隙或状态切换，可为空数组但不得猜造。
+- `subject` — the component or step that acts or participates.
+- `relation` — the action, connection, position, transmission, trigger or interaction.
+- `object_or_condition` — the object, state or condition to which the relationship applies.
+- `constraints` — the disclosed position, sequence, direction, quantity, size, clearance or state change. An empty array is valid when the disclosure supplies none.
 
-例如，“检测器、第一光栅、第二光栅”只是部件集合；“检测到检测器或两光栅被拆装后触发预备照射，以检测相对位置偏差”才是关系命题。`semantic_query` 表达完整命题和技术目的；`keywords` 使用能够共同表达该关系的行业短语，不把主体、动作和对象拆成独立宽词。
+For example, a detector and two gratings name three parts. A testable relationship specifies that detecting removal or installation of the detector or either grating triggers preliminary irradiation to detect a relative position error. Express the complete proposition and technical purpose in `semantic_query`. Use industry phrases that bind the parts and actions in `keywords`.
 
-每条 `relation` 查询记录 `relation_proposition`：
+Store a `relation_proposition` with each `relation` query:
 
 ```json
 {
-  "subject": "刀具护罩",
-  "relation": "沿手柄导槽纵向滑动",
-  "object_or_condition": "伸出时覆盖刀刃、缩回时露出刀刃",
-  "constraints": ["护罩与刀体可分离"],
+  "subject": "blade guard",
+  "relation": "slides lengthwise along the handle guide",
+  "object_or_condition": "extended to cover the blade and retracted to expose the blade",
+  "constraints": ["the guard is detachable from the knife body"],
   "source": "disclosure",
   "source_refs": ["feature-plan.json#comparison_units/2"]
 }
 ```
 
-`source` 只使用 `disclosure`、`user_clarification` 或 `candidate_feedback`。使用 `candidate_feedback` 时，同时记录 `source_publication_number`，并让 `source_refs` 指向已保存的正文回执和具体位置。评分参考、隐藏 GT、参考答案或事后看到的目标摘要不得成为正式查询来源；确需用它们诊断检索能力时，单独标记为标签暴露实验，不把结果写成盲测召回提升。
+Use only `disclosure`, `user_clarification` or `candidate_feedback` as the source. For `candidate_feedback`, record `source_publication_number` and point `source_refs` to a saved full-text receipt and a specific passage. Keep scoring references, hidden ground truth, answer keys and target abstracts seen after unblinding out of formal queries. If used for diagnostics, label the experiment as having exposed the reference answers. Its results cannot establish a blind-retrieval improvement.
 
-关系同义扩展按以下顺序执行：
+To expand a relationship with synonyms:
 
-1. 用 `derived_from_query_id` 指向唯一的 `relation` 查询，并继承完全相同的 `comparison_unit_numbers` 和关系来源。
-2. 分别填写 `subject_variants`、`relation_variants`、`object_or_condition_variants`。每个原始限定建立一个 `constraint_variant_groups` 项，以 `source_constraint` 回指原限定并在 `variants` 中保留原文和同义表达。这些只能改变表达方式，不能新增原关系没有的技术含义。
-3. 在 `composed_phrases` 中重新绑定各槽。每条记录包含完整 `text`、`language` 和实际采用的各槽变体，并从每个限定变体组各选择一个表达；不能直接笛卡尔积生成语义不自然、缺限定或技术关系错误的短语。
-4. 将 `composed_phrases[].text` 按原顺序作为实际 `keywords`，并用保留完整技术关系的 `semantic_query` 执行混合检索。
+1. Identify one parent `relation` query in `derived_from_query_id`. Inherit its exact `comparison_unit_numbers` and relationship source.
+2. Expand `subject_variants`, `relation_variants` and `object_or_condition_variants` separately. Add one `constraint_variant_groups` entry per original constraint, linking it with `source_constraint` and retaining the original and equivalent expressions in `variants`. Preserve the technical meaning.
+3. Recombine the slots in `composed_phrases`. Record the complete `text`, its `language`, the chosen slot variants and one expression from each constraint group. Avoid mechanically generating every combination of variants, which can produce unnatural phrases, omit constraints or misstate the technical relationship.
+4. Use `composed_phrases[].text` as the actual `keywords` in the same order. Run mixed retrieval with a `semantic_query` that preserves the complete relationship.
 
 ```json
 {
@@ -84,21 +65,21 @@
   "route": "synonym",
   "derived_from_query_id": "Q2",
   "comparison_unit_numbers": [2],
-  "semantic_query": "可拆卸刀具护罩沿纵向导向结构移动以覆盖或露出刀刃",
+  "semantic_query": "A removable blade guard moves along a longitudinal guide to cover or expose the blade.",
   "keywords": [
     "可从刀体分离的刀具护罩沿手柄导槽滑动并覆盖或露出刀刃",
     "removable blade guard sliding in a longitudinal handle guide to cover or expose the blade"
   ],
   "relation_synonym_expansion": {
-    "subject_variants": ["刀具护罩", "removable blade guard"],
-    "relation_variants": ["沿手柄导槽纵向滑动", "沿手柄导槽滑动", "sliding in a longitudinal handle guide"],
+    "subject_variants": ["刀具护罩", "blade guard"],
+    "relation_variants": ["slides lengthwise along the handle guide", "沿手柄导槽滑动", "sliding in a longitudinal handle guide"],
     "object_or_condition_variants": [
       "伸出时覆盖刀刃、缩回时露出刀刃",
       "extended to cover the blade and retracted to expose the blade"
     ],
     "constraint_variant_groups": [{
-      "source_constraint": "护罩与刀体可分离",
-      "variants": ["护罩与刀体可分离", "可从刀体分离", "removable from the knife body"]
+      "source_constraint": "the guard is detachable from the knife body",
+      "variants": ["the guard is detachable from the knife body", "可从刀体分离", "removable from the knife body"]
     }],
     "composed_phrases": [{
       "text": "可从刀体分离的刀具护罩沿手柄导槽滑动并覆盖或露出刀刃",
@@ -110,7 +91,7 @@
     }, {
       "text": "removable blade guard sliding in a longitudinal handle guide to cover or expose the blade",
       "language": "en-US",
-      "subject_variant": "removable blade guard",
+      "subject_variant": "blade guard",
       "relation_variant": "sliding in a longitudinal handle guide",
       "object_or_condition_variant": "extended to cover the blade and retracted to expose the blade",
       "constraint_variants": ["removable from the knife body"]
@@ -119,26 +100,26 @@
 }
 ```
 
-弱召回时在 `retrieval_assessment.decisive_comparison_unit_numbers` 列出仍可能改变结论的比对单元。每个编号必须被至少一条 `relation` 查询覆盖；否则不得结束检索。
+For weak retrieval, list every comparison unit that could still change the conclusion in `retrieval_assessment.decisive_comparison_unit_numbers`. Cover each with at least one `relation` query before ending retrieval.
 
-### 检索层次
+### Retrieval levels
 
-按实际疑点选择层次，不固定轮数：
+Choose levels by actual uncertainty, without fixed rounds:
 
-1. **完整主组合**：语义写整体结构和技术目的，关键词写最有区分力的 2—5 组关系，用于发现整体最接近文献。
-2. **关键子组合**：对完整方案中可能独立表达的光路、机构、控制链或方法步骤分别检索；仍保留内部连接/顺序，不只列部件。
-3. **决定性疑点**：围绕可能改变新颖性或创造性判断的区别，用“功能/问题语义＋精确结构关键词”补检反例和辅文献。
-4. **术语与引证扩展**：从强候选正文提取真实术语更新关键词；必要时再作引证检索，不能用引证数量替代相关性。
+1. **Complete primary combination:** express overall structure and purpose semantically, with 2–5 discriminating relationship groups as keywords to discover overall closest art.
+2. **Key subcombinations:** search independently expressible optical paths, mechanisms, control chains or method steps while retaining connections/order.
+3. **Decisive uncertainties:** pair function/problem semantics with precise structural keywords to seek counterexamples and secondary documents for differences affecting conclusions.
+4. **Terms and citations:** update keywords using actual strong-candidate terminology and extend citations when useful; citation counts do not establish relevance.
 
-当前一轮出现以下情况时再迭代：强候选只来自单一路且另一路术语明显不匹配；摘要显示同义表达遗漏；决定性关系仍只有“未提及”；或出现可能改变结论的新结构。仅因结果数量少、旧候选重复或未达到固定轮数，不自动追加检索。
+Iterate when strong candidates come only from one channel and the other channel’s terms are clearly mismatched, abstracts reveal missing synonyms, decisive relationships remain merely “not mentioned,” or new structures may change conclusions. Low counts, repeated candidates or an unmet round quota alone do not require further retrieval.
 
-基础请求形状：
+Basic request shape:
 
 ```json
 {
   "search_strategy": ["semantic", "keyword", "filter"],
-  "semantic_query": "完整技术意图、部件关系和要解决的问题",
-  "keywords": ["中文完整概念", "English technical relationship", "日本語の技術関係"],
+  "semantic_query": "Complete technical intent, component relationships and problem",
+  "keywords": ["Complete concept in Chinese", "English technical relationship", "Equivalent Japanese technical relationship"],
   "filters": {"date_type": "publication", "date_to": 20201231},
   "limit": 20,
   "offset": 0,
@@ -146,89 +127,82 @@
 }
 ```
 
-日期未知时去掉 `filter` 和 `filters`，不能填入测试日或检索日。
+If the date is unknown, omit `filter` and `filters`; do not substitute the test or search date.
 
-### 去重后补足有效候选
+### Fill the reading queue after deduplication
 
-每条发现路线在首次调用前设置 `target_unique_groups`。召回敏感的 Top 100 测试以 100 个有效技术组为目标；普通客户任务按计划快审容量设定，但必须在看到结果前冻结，不能因目标文献是否出现而改变。
+Set `target_unique_groups` before the first call on each discovery route. For a recall-sensitive Top 100 evaluation, target 100 distinct technical groups. For client work, use the planned review capacity. Keep the target fixed regardless of which documents appear.
 
-首次返回后按以下顺序建立两个并行视图：
+Build two views from the first and subsequent pages:
 
-1. **身份台账**：同一结果的 `pn`／公开号别名归为一个精确身份；不同公开号仍分别入账并保存原始排名、页码和查询编号。
-2. **阅读队列**：优先按工具提供的同族 ID 或已核实同族归组；没有同族信息时，仅把规范化后完全相同的标题作为临时簇；仍无法归组时按精确身份保留。每组先保留原始排名最高的代表。
+1. **Publication ledger.** Treat the publication aliases in one result, including its `pn` array, as one identity. Keep distinct publications separately with their original rank, page and query ID.
+2. **Reading queue.** Group by a tool-supplied family ID or a verified family. When family information is missing, provisionally group only exact normalized title matches. Otherwise use the publication identity. Start with the highest-ranked representative of each group.
 
-完全同题临时簇只抑制阅读队列中的重复，不能据此断定同族、删除其他公开号或合并日期／法域身份。后续取得同族证据时更新分组；发现同题但技术内容不同则拆簇。
+An exact-title group suppresses duplicate reading only. Preserve every publication, its date and jurisdiction. Update groups as family evidence becomes available and split same-title groups when the technical content differs.
 
-若 `unique_group_count < target_unique_groups`，使用**完全相同**的 `semantic_query`、`keywords`、`filters`、排序和折叠设置继续分页，只改变 `offset`；每页原始回执均保存并追加到身份台账。不得为了补数量切换语言、静默放宽关系或生成新查询。达到以下任一条件才停止：
+While `unique_group_count < target_unique_groups`, change only `offset`. Keep semantics, keywords, filters, sort order, language and family-collapse settings fixed. Save each original receipt and append its results to the publication ledger. Stop when:
 
-- 去重后有效技术组达到预设目标；
-- 当前页少于请求 `limit`，或已达到工具返回的总命中量；
-- 达到工具允许的分页窗口；
-- 用户已明确的预算／时间边界；
-- 工具失败且按原请求恢复仍失败。
+- The number of distinct technical groups reaches the target.
+- The current page returns fewer results than the requested `limit` or the reported total is reached.
+- The tool’s pagination window is exhausted.
+- The user’s stated time or budget limit is reached.
+- The tool fails and recovery with the original request also fails.
 
-未补足时必须记录实际停止原因；预算边界或工具错误导致的不足进入报告限制，不得写成“检索充分”。使用 `scripts/dedup_fill_results.py` 汇总连续页面并读取 `status` 和 `next_offset`：
+If the target is not met, record the actual stopping reason. Disclose any shortfall caused by budget limits or tool errors in the report limitations. Such a shortfall cannot support a claim that retrieval was sufficient. Use `scripts/dedup_fill_results.py` to summarize consecutive pages and read `status` and `next_offset`.
 
 ```sh
 python3 scripts/dedup_fill_results.py calls/Q1-page-*.json --target 100 --page-size 100 --output calls/Q1-dedup-fill.json
 ```
 
-脚本输出的 `exact_title_provisional` 仅代表临时阅读簇；所有精确公开号仍须进入 `candidate-ledger.json`。
+The script’s `exact_title_provisional` label applies only to the reading queue. Preserve all exact publication identities in `candidate-ledger.json`.
 
-### 检索路线重构反思
+### Review and reconstruct search routes
 
-完成去重补足后、决定收敛或改写前，对合并后的前列至少20个有效技术组做一次可审计反思。这里记录可核对的样本事实和决策，不要求输出隐性思维过程。
+After filling the queue, review at least 20 distinct technical groups from the combined leading results before rewriting the queries or deciding to stop. Record verifiable observations and the decision in a route review entry:
 
-反思卡至少回答：
+- Participating query IDs and sample receipts.
+- Number of distinct families or provisional groups, and number of results sharing the dominant mechanism.
+- Decisive relationship coverage as `covered`, `partial` or `missing`.
+- Whether the leading results echo the name, use or effects such as “improve,” “allocate” or “control” while missing the disclosed structure or action.
+- Missing dimensions of implementation, such as structure, position, connection, motion, sequence, condition, control, material, path, interface or mechanism.
+- Decision and follow-up query IDs.
 
-- 参与判断的查询及样本回执；
-- 样本中的独立同族／临时组数量和最大核心机理数量；
-- 决定性关系是 `covered`、`partial` 还是 `missing`；
-- 前列是否主要复述名称、用途或“提高、分配、控制”等效果词，而未覆盖交底中的结构／动作；
-- 缺少的实现维度：结构、位置、连接、运动、顺序、条件、控制、材料、路径、接口或机理；
-- 决策及后续查询编号。
+Change course if one core mechanism accounts for at least 60% of the sample and decisive coverage is partial or missing, or if `effect_term_echo=true` and results miss the decisive structural relationship. Also change course if several routes repeat the same subject–action–object relationship without adding an implementation dimension, or if the same verified family dominates across languages and titles despite exact-title deduplication. Continuing the same pagination or concluding the search would leave the issue unresolved.
 
-出现以下任一情形，不得直接 `converge`，也不得只继续相同查询补页：
+Choose one primary action:
 
-1. 单一核心机理占样本60%以上，且决定性关系只部分覆盖或未覆盖；
-2. `effect_term_echo=true`，即前列主要复述方案名称／效果词，而决定性结构关系未覆盖；
-3. 多条路线虽文字不同，实际使用相同主体—动作—对象骨架，未形成任何新的实现维度；
-4. 真实同族跨语言、跨标题占位，完全同题临时去重无法识别。
+- `family_expand` — the technical family is established. Read its members and identify the publications eligible by date and jurisdiction.
+- `term_rewrite` — the structure is the same but the field uses different terminology. Rewrite using expressions found in candidate full text.
+- `route_reconstruct` — search a different dimension supported by the disclosure, such as position, movement, control dependencies or step order. Temporarily remove a frequent effect term if it anchors the results to one mechanism.
+- `request_input` — ask for specific structural detail when the disclosure does not support an alternative route.
+- `converge` — stop only when the decisive relationship is covered, one mechanism no longer unduly constrains the results, and further routes are unlikely to change the principal finding.
 
-按原因选择且只选择一个主决策：
+For `route_reconstruct` or `term_rewrite`, identify the new query and retain its complete proposition and source. Use the original disclosure, user clarification or a retrieved candidate’s full text. Exclude scoring references, hidden ground truth and target abstracts seen after unblinding from both review evidence and query sources.
 
-- `family_expand`：技术族已找到，仅需读取真实同族并回填日期／法域合格公开号；
-- `term_rewrite`：结构相同但行业术语不同，用候选正文的真实表达重写；
-- `route_reconstruct`：从交底支持的另一维度建立新路线，例如从效果改为结构、位置、运动、控制链或步骤顺序，并可暂时删除造成锁定的高频效果词；
-- `request_input`：交底没有支持另一实现维度，停止猜测并请求具体结构；
-- `converge`：只有决定性关系已覆盖、没有机理锁定且新增路线不再可能改变主要判断时使用。
+For example, three searches for “heat transfer efficiency” might all return one mechanism that repeats those words. If the disclosure specifies coolant splitting across staggered microchannels and rejoining in a manifold, choose `route_reconstruct` and search the channel positions, branching and rejoining without the effect term. If the disclosure gives only a name, choose `request_input` and ask for the missing structure.
 
-`route_reconstruct` 和 `term_rewrite` 必须指向新查询。新查询仍保存完整关系命题和来源；来源只能是原交底、用户澄清或已取文候选反馈。评分参考、隐藏GT或揭盲后的目标摘要不得作为反思证据或查询来源。
+### Channel records
 
-中性示例：如果“提高换热效率”的三条路线均被直接复述 `heat transfer efficiency` 的同一核心机理主导，而交底另有“冷却液沿交错微通道分流并在汇流区重新合流”的结构事实，则反思应选择 `route_reconstruct`，新路线围绕流道位置、分流和合流关系，并暂时去掉“提高换热效率”。如果交底只有名称，没有该结构事实，则选择 `request_input`，不能从评分参考或事后目标摘要反推。
+Record each candidate’s `semantic_hit`, `keyword_hit`, query IDs, original ranking, family group and formal reading status. A dual-channel hit is not “disclosed”; a decisive counterexample found by one channel must remain included.
 
-### 通道记录
+## Key `search_patent` bindings
 
-每轮为候选记录：`semantic_hit`、`keyword_hit`、使用的查询编号、原始排名、同族组、正式阅读状态。不得把双通道命中写成“已公开”，也不得因只被一路召回而排除决定性反例。
-
-## `search_patent` 的关键绑定
-
-| `search_strategy` 中的值 | 必须提供的参数 |
+| Value in `search_strategy` | Required parameter |
 | --- | --- |
 | `semantic` | `semantic_query` |
 | `keyword` | `keywords` |
-| `filter` | 至少有一个实际字段的 `filters` 或受支持的 `domain_filters` |
-| `boolean` | `boolean_query`，且策略只能为 `["boolean"]` |
+| `filter` | `filters` with at least one actual field, or supported `domain_filters` |
+| `boolean` | `boolean_query`, with strategy exactly `["boolean"]` |
 
-未选策略不传对应参数。布尔模式不混入语义、关键词、过滤或专业域参数。
-普通技术主题优先结合语义与关键词：语义保留完整意图，关键词每项保留完整概念和必要限定，不拆成能各自独立召回的宽泛部件词。未限制语言时，按工具要求提供核心概念的中、英、日等价表达。
+Do not pass parameters for unselected strategies. Boolean mode must not mix semantic, keyword, filter or domain parameters.
+For ordinary technical topics prefer semantic plus keyword retrieval: preserve complete intent in semantic text and complete concepts/necessary limitations in each keyword, rather than broad component words that retrieve independently. Without language restrictions, supply core-concept equivalents in Chinese, English and Japanese as the tool requires.
 
-语义与关键词可能分别召回，不能把其中一路当另一路的硬约束。元数据限定放进实际 `filters`；把申请人、日期或 IPC 写进语义文本不构成过滤。
+Semantic and keyword routes may retrieve independently; one is not a hard constraint on the other. Put metadata restrictions in actual `filters`; assignee/date/IPC prose in semantic text is not a filter.
 
 ```json
 {
   "search_strategy": ["semantic", "keyword", "filter"],
-  "semantic_query": "托盘左右两侧的托架共同承托开启的盖板，防止盖板下垂",
+  "semantic_query": "Brackets on the left and right sides of a tray jointly support an open lid to prevent it from sagging",
   "keywords": ["托架承托开启盖板", "brackets supporting an open lid", "開いた蓋を支持するブラケット"],
   "filters": {"date_type": "publication", "date_to": 20201231},
   "limit": 20,
@@ -237,49 +211,47 @@ python3 scripts/dedup_fill_results.py calls/Q1-page-*.json --target 100 --page-s
 }
 ```
 
-示例日期仅演示用户已给定截止日的情况，不是默认条件。按当前工具定义使用 `limit`、`offset` 分页，记录实际返回范围；一页去重后不足时按上述规则继续补足。一般按相关性排序；用户要求日期或引证数量顺序时再切换。
+The example date illustrates a user-supplied cutoff, not a default. Paginate with `limit` and `offset` under the current definition and record actual returned scope; continue paging the fixed query if deduplication leaves the queue below target. Normally rank by relevance; switch to dates/citation counts when requested.
 
-## 字段与布尔式
+## Fields and Boolean queries
 
-按当前工具字段说明构造可执行智慧芽表达式，不依赖额外构式工具。只用已核实字段和语法；用户给出的可执行式保持原样。预生成的不透明引用必须完整原样传入，不解析或拼接。
+Construct executable Patsnap expressions using current field documentation, without requiring another query-builder tool. Use verified fields/syntax only; preserve user-provided executable queries. Pass pregenerated opaque references completely unchanged, without parsing or concatenation.
 
-- 日期用公开日 `filters.date_type=publication`，布尔式用 `PBD`；申请日、优先权日不能代替公开资格。
-- 未知评价日时，可以按公开日排序和记录，但日期资格保持未决；不得用“检索日以前公开”替代相对于拟申请日或优先权日的在先技术判断。
-- 名字尚未标准化时用支持的名称字段，不猜造 `assignee_ids` 或公司树。
-- `ANC` 是当前归属名称，`ANCS`、`ANCS_ID` 要求已解析身份；仅确认集团范围时用支持的 `TREE@`。
-- `IPC` 与 `CPC` 不同，只用用户允许的分类范围，不自行收窄全部召回。
-- 零命中先查术语、实体口径和字段，不静默去掉硬限定。
-- 当前工具要求先描述专业能力、但目标 MCP 未暴露对应工具时，不构造 `domain_filters`；用已支持的普通检索并说明专业过滤覆盖限制。
+- Use publication dates through `filters.date_type=publication` or Boolean `PBD`; filing/priority dates do not replace publication eligibility.
+- For unresolved names use supported name fields; do not invent `assignee_ids` or company trees.
+- `ANC` is current-assignee name; `ANCS` and `ANCS_ID` require resolved identities. Use supported `TREE@` only for confirmed group scope.
+- IPC and CPC differ. Use only allowed classification restrictions; do not narrow all retrieval independently.
+- For zero hits, first check terminology, entity scope and fields; do not silently drop hard restrictions.
+- If the current tool requires describing domain capabilities first but the target MCP exposes no corresponding tool, do not construct `domain_filters`. Use supported ordinary retrieval and disclose specialized-filter coverage limits.
 
-## 引用与被引
+## Backward and forward citations
 
-引证扩展直接使用 `search_patent`，方向以种子文献为中心：
+Use `search_patent` directly, with direction relative to the seed:
 
 ```json
 {"search_strategy":["boolean"],"boolean_query":"B_CITES:(US6394621B1)","limit":20,"offset":0,"collapse_family":false}
 ```
 
-`B_CITES` 返回种子引用的文献；`F_CITES` 返回引用种子的文献。公开截止日放入同一布尔式，例如 `B_CITES:(US6394621B1) AND PBD:[* TO 20000101]`；`*` 保持下界不限，不另造用户未指定的下界。
+`B_CITES` returns documents cited by the seed; `F_CITES` returns documents citing the seed. Put publication cutoffs in the same Boolean, e.g. `B_CITES:(US6394621B1) AND PBD:[* TO 20000101]`. Keep `*` unrestricted below, without inventing a lower date boundary.
 
-保存种子、方向、表达式、日期处理及分页范围。后公开的被引文献只作线索，不直接作在先证据。取得候选后用 `fetch_patent` 读正文，不能用数量阈值、主题相近或共同申请人冒充引证关系。无需通过 `fetch_patent.relations` 获取引证列表。
+Save seed, direction, expression, date handling and pagination. Later forward citations are leads, not automatically prior evidence. Read candidates with `fetch_patent`; citation-count thresholds, topical similarity or shared assignees do not establish citation relationships. There is no need to obtain citation lists through `fetch_patent.relations`.
 
-字段方向依据：[智慧芽 Types of Citation](https://help.patsnap.com/hc/en-us/articles/12479407137949-Types-of-Citation)。
+Field directions: [Patsnap Types of Citation](https://help.patsnap.com/hc/en-us/articles/12479407137949-Types-of-Citation).
 
-## 读文与过程记录
+## Reading and process records
 
-`fetch_patent` 默认返回正文和书目，需要原图/PDF时才包含 `media`。媒体 URL 是来源线索，实际取得、阅读并保存后才作图证；不把技术摘要当原文，不从无尺寸示意图测比例。
+`fetch_patent` returns text/bibliography by default; include `media` only for original images/PDFs. Media URLs are source leads; obtain, read and save actual material before using it as visual evidence. Technical summaries are not originals; do not measure ratios from undimensioned schematic drawings.
 
-每轮说明“查证目标 → 实际检索或阅读 → 发现和下一步”。保留真实请求、完整结构化回执和失败信息。命中总量、当前页返回、去重候选和正式比较分别计数。失败不等于零命中，数量未知不填零。
+Each round states “verification objective → actual retrieval/reading → findings and next step.” Preserve real requests, complete structured receipts and failures. Count total hits, current-page returns, deduplicated candidates and formal comparisons separately. Failure is not zero hits; unknown counts remain unknown.
 
-## 候选保全与弱召回补检
+If the assessment date is unknown, publication dates can be recorded and sorted, but prior-art eligibility remains unresolved. Publication before the search date does not replace eligibility relative to intended filing or priority.
 
-每轮结果直接追加到 `candidate-ledger.json`，不等到取文后凭记忆重建。前列、范围内、用户给定或整体关系接近的候选，不得因为后续发现了另一篇文献而无记录地被替换。具体字段、阶段闸门和校验见入口文档直接链接的 `references/candidate-ledger.md`。
+## Candidate retention and follow-up for weak retrieval
 
-如果前列候选对决定性关系整体偏弱，或某个必要比对单元没有被任何查询以完整关系表达，不得直接收敛。记录弱召回原因，至少增加一条主体—动作／配合—对象／条件的关系查询，再独立选择同义／替代结构、分类或引证路线中至少一条。补检仍使用完整技术关系，不把部件词堆叠成宽泛 OR。
+Append each round to `candidate-ledger.json` as results arrive. Keep leading hits, in-scope and user-supplied candidates, and candidates close to the overall relationship traceable as new documents appear. See [Candidate ledger and stage checks](candidate-ledger.md) for the fields, stage transitions and validation command.
 
-同一轮结果建立两个视图，并对阅读队列执行“去重后补足”：
+If leading results fail to cover decisive relationships, or no query expresses a necessary comparison unit as a complete relationship, record why retrieval is weak. Run at least one query preserving subject, action or interaction, and object or condition, plus an independent synonym or alternative-structure, classification or citation route. Keep each technical relationship intact during follow-up.
 
-- **身份台账**：`collapse_family: false`，保留每个精确公开号及法域、日期和原始排名。
-- **阅读队列**：使用工具的同族折叠视图，或对不折叠回执在本地按已知家族／完全同题临时簇分组，优先阅读不同技术族；不足时保持原查询继续翻页。不用折叠视图删除身份台账。
+For each round, retain the publication ledger from `collapse_family: false`, including dates, jurisdictions and original ranks. Use the tool’s family-collapsed view or group uncollapsed receipts locally by known family or provisional exact title for the reading queue. Prioritize distinct groups and fill the queue by paging the original request. Keep the uncollapsed ledger throughout.
 
-对前列至少 10 件快审：记录独立家族数、最大家族占比和仍保留目标技术对象链的文献数。最大家族超过样本一半，或对象保留率低于 60%，就是弱召回：前者增加折叠阅读和独立关系分支，后者把领域对象链重新放回语义句和关键词短语。命中总量不用于规避该闸门。
+Review at least ten leading results. Record the number of distinct families, the largest family’s share and how many results preserve the target chain of technical objects. If one family exceeds half the sample, mark retrieval as weak, read across grouped families and add an independent relationship route. If fewer than 60% retain the target object chain, mark retrieval as weak and restore the domain objects to the semantic query and keyword phrases. Apply these checks regardless of total hits.

@@ -1,3 +1,3 @@
 interface:
-  display_name: "竞对专利分析"
-  short_description: "分析单一企业或集团的优势技术、技术路线及专利布局演进，解读代表专利并生成 HTML 研判报告。"
+  display_name: "Competitive Patent Analysis"
+  short_description: "Use when analyzing one company's strongest technology directions and representative patents. Confirm the company and its subsidiaries, verify patent families where data permits, explain each selected patent, and deliver an HTML report. Does not replace FTO research."
