@@ -6,9 +6,15 @@ const EVIDENCE_WORDS = {
   context: ["上下文保留 · 引用内容高亮", "Context retained · Citation highlighted", "上下文保留 · 引用內容高亮", "前後の文脈・引用箇所を強調", "문맥 유지 · 인용 강조"],
   figure: ["引用附图", "Cited figure", "引用附圖", "引用図面", "인용 도면"],
 };
+const readerLanguages = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR"];
+
+function readerLanguageIndex(language) {
+  const index = readerLanguages.indexOf(language);
+  return index < 0 ? readerLanguages.indexOf("zh-CN") : index;
+}
+
 export function evidenceReaderWord(language, key) {
-  const index = ["zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR"].indexOf(language);
-  return EVIDENCE_WORDS[key][Math.max(0, index)];
+  return EVIDENCE_WORDS[key][readerLanguageIndex(language)];
 }
 
 /** 优先读取明确的来源字段；兼容历史报告标题。 */
@@ -156,7 +162,7 @@ export function renderComparisonReader(root, modal, body, heading, row, language
   const check = row.querySelector('.report-check');
   if (row.tagName !== 'TR' || !doc || !match || !check) return false;
   const document = body.ownerDocument;
-  const index = Math.max(0, ['zh-CN','en-US','zh-TW','ja-JP','ko-KR'].indexOf(language));
+  const index = readerLanguageIndex(language);
   const tr = key => COMPARISON_WORDS[key][index];
   const word = key => evidenceReaderWord(language, key);
   const make = (tag, className, text) => {
