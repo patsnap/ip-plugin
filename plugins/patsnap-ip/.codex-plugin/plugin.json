@@ -11,6 +11,10 @@
     "displayName": "智慧芽 IP 专家套件",
     "shortDescription": "专利与文献研究",
     "developerName": "Patsnap",
-    "category": "Productivity"
+    "category": "Productivity",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png",
+    "composerIcon": "./assets/logo.png",
+    "composerIconDark": "./assets/logo-dark.png"
   }
 }
