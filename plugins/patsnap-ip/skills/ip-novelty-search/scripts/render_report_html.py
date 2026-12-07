@@ -183,14 +183,20 @@ COPY = {
         "事実確認",
         "사실 확인",
     ),
-    "date": (
-        "在先公开边界",
-        "Publication date boundary",
-        "在先公開邊界",
-        "公開日の上限",
-        "공개일 기준",
+    "cover_publication_date": (
+        "在先公开边界：{date}（含当天）",
+        "Publication date boundary: {date} (inclusive)",
+        "在先公開邊界：{date}（含當天）",
+        "公開日の上限：{date}（当日を含む）",
+        "공개일 기준：{date}（당일 포함）",
     ),
-    "inclusive": ("含当天", "inclusive", "含當天", "当日を含む", "당일 포함"),
+    "cover_no_publication_date": (
+        "在先公开边界：{notice}",
+        "Publication date boundary: {notice}",
+        "在先公開邊界：{notice}",
+        "公開日の上限：{notice}",
+        "공개일 기준：{notice}",
+    ),
     "no_date": (
         "未设置，需核实日期资格",
         "Not set; eligibility requires verification",
@@ -1356,11 +1362,9 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         publication_date = cover.get("publication_date")
         if publication_date:
             date.fromisoformat(publication_date)
-        date_label = (
-            f"{esc(publication_date)}（{self.t('inclusive')}）"
-            if publication_date
-            else self.t("no_date")
-        )
+            date_label = self.t("cover_publication_date").format(date=publication_date)
+        else:
+            date_label = self.t("cover_no_publication_date").format(notice=self.t("no_date"))
         notice = (
             f'<div class="report-delivery-notice">{esc(cover["notice"])}</div>'
             if cover.get("notice")
@@ -1382,7 +1386,7 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
             tone=tone,
             symbol=symbol,
             headline=headline,
-            date_label=self.t("date") + "：" + date_label,
+            date_label=esc(date_label),
             reasons=reasons,
             recommendation_label=self.t("recommendation"),
             recommendation_body=self.markdown(cover["recommendation"], cover=True),

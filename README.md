@@ -113,7 +113,7 @@ Novelty scripts organize report data and receipts; HTML rendering requires Pytho
 
 ## Installation
 
-[Install directly with an agent](#install-directly-with-an-agent) · [WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
+[Install directly with an agent](#install-directly-with-an-agent) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
 
 Plugin version **1.0.0** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
 
@@ -136,58 +136,6 @@ After installation, start a new chat and send the verification prompt to your ag
 ```text
 Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
 ```
-
-# WorkBuddy domestic edition
-
-## GitHub marketplace installation
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter `patsnap/ip-plugin` in **Marketplace Source** and click **Submit**. This installs the Chinese edition by default.
-3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **Install** and enable the plugin.
-
-## Local installation
-
-In a terminal, open your existing clone and select the language branch.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-pwd
-```
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter the repository root printed by `pwd` in **Marketplace Source** and click **Submit**.
-3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
-
-## Connect to Patsnap MCP
-
-Open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find the `patsnap-ip` service from `patsnap-ip-plugin`. If it shows **Needs authentication**, click **Connect**, sign in to the Patsnap Open Platform in your browser and allow access. Return to WorkBuddy. A green indicator and an enabled tool count mean you can start a new task.
-
-# WorkBuddy AI international edition
-
-## GitHub marketplace installation
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter `patsnap/ip-plugin` in **Marketplace Source** and click **Submit**. This installs the Chinese edition by default.
-3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **Install** and enable the plugin.
-
-## Local installation
-
-In a terminal, open your existing clone and select the language branch.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-pwd
-```
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter the repository root printed by `pwd` in **Marketplace Source** and click **Submit**.
-3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
-
-## Connect to Patsnap MCP
-
-Open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find `patsnap-ip` labeled **From plugin patsnap-ip-plugin**. If it shows **Needs authentication**, click **Connect**, sign in and allow access in your browser. Return to WorkBuddy AI. A green indicator and an enabled tool count mean you can start a new task.
 
 # Codex ChatGPT desktop
 
@@ -346,8 +294,6 @@ The ZIP root contains the standard manifest, three hidden client manifests, both
 
 ## References
 
-- [WorkBuddy plugins](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI quickstart](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
 - [Codex plugin structure and local marketplaces](https://developers.openai.com/plugins/build/plugins)
 - [Codex plugin UI](https://learn.chatgpt.com/docs/plugins)
 - [Codex CLI commands](https://learn.chatgpt.com/docs/developer-commands)
