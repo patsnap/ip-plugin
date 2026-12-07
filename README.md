@@ -121,45 +121,29 @@ Searches use your organization's API credits. The tools you can access depend on
 
 ### Install directly with an agent
 
-In the **ChatGPT desktop app**, open the mode menu in the upper left and select **Codex**. Send the agent the installation prompt below for your preferred language.
+In the **ChatGPT desktop app**, open the mode menu in the upper left and select **Codex**. Send the agent the installation prompt below.
 
 In regular chat mode, the agent may only be able to provide instructions because it runs in a sandbox or lacks access to local plugin management tools. To install manually, follow the GitHub marketplace steps for your client below. If prompted when connecting to MCP, complete authorization in your browser.
 
-**English**
-
 ```text
 Please install the English plugin from the release-en branch of https://github.com/patsnap/ip-plugin, connect to its MCP server, and verify the connection.
-```
-
-**中文**
-
-```text
-请从 https://github.com/patsnap/ip-plugin 安装中文版插件，连接其 MCP 服务并确认连接成功。
 ```
 
 #### Verify after installation
 
 After installation, start a new chat and send the verification prompt to your agent.
 
-**English**
-
 ```text
 Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
-```
-
-**中文**
-
-```text
-请确认 patsnap-ip-plugin 已启用、插件技能已加载，并调用一个只读 MCP 工具验证连接；如果需要授权，请提示我，授权后继续验证。
 ```
 
 # WorkBuddy domestic edition
 
 ## GitHub marketplace installation
 
-1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
-2. Enter `patsnap/ip-plugin` in **市场源** (Marketplace Source) and click **提交** (Submit). This installs the Chinese edition by default.
-3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **安装** (Install) and enable the plugin.
+1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+2. Enter `patsnap/ip-plugin` in **Marketplace Source** and click **Submit**. This installs the Chinese edition by default.
+3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **Install** and enable the plugin.
 
 ## Local installation
 
@@ -171,13 +155,13 @@ git switch release-en  # Use git switch main for Chinese
 pwd
 ```
 
-1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
-2. Enter the repository root printed by `pwd` in **市场源** (Marketplace Source) and click **提交** (Submit).
+1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+2. Enter the repository root printed by `pwd` in **Marketplace Source** and click **Submit**.
 3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
 
 ## Connect to Patsnap MCP
 
-Open **专家·技能·连接器 → 连接器 → 自定义连接器 → 我的 MCP** and find the `patsnap-ip` service from `patsnap-ip-plugin`. If it shows **需要认证** (Needs authentication), click **连接** (Connect), sign in to the Patsnap Open Platform in your browser and allow access. Return to WorkBuddy. A green indicator and an enabled tool count mean you can start a new task.
+Open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find the `patsnap-ip` service from `patsnap-ip-plugin`. If it shows **Needs authentication**, click **Connect**, sign in to the Patsnap Open Platform in your browser and allow access. Return to WorkBuddy. A green indicator and an enabled tool count mean you can start a new task.
 
 # WorkBuddy AI international edition
 
@@ -207,7 +191,7 @@ Open **Experts · Skills · Connectors → Connectors → Custom connectors → 
 
 # Codex ChatGPT desktop
 
-The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**. The Chinese edition appears as **智慧芽插件市场** and **智慧芽 IP 专家套件**.
+The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**.
 
 ## GitHub marketplace installation
 
