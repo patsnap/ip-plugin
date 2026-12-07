@@ -48,9 +48,9 @@ Run novelty and FTO searches from a plain-language request, with every finding c
 
 ```mermaid
 graph LR;
-  A["You ask in<br>plain language"] --> B["The plugin picks<br>the right skill"];
-  B --> C["Patsnap tools search,<br>read and compare"];
-  C --> D["You get a cited<br>report to check and share"];
+  A["You ask in plain language"] --> B["The plugin picks the right skill"];
+  B --> C["Patsnap tools search, read and compare"];
+  C --> D["You get a cited report to check and share"];
 ```
 
 ## See it in action
