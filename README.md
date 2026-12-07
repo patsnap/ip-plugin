@@ -1,374 +1,322 @@
-# Patsnap Plugins
+<!-- mcp-name: <REGISTRY_NAME> -->
+<!-- TODO: from=github follows the Open "from" convention; confirm the value and that it survives sign-up redirects -->
+<div align="center">
 
-A plugin marketplace for R&D and intellectual property teams, providing patent search, analysis and reporting workflows.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo-light.svg" alt="Patsnap" height="48">
+</picture>
 
-## Repository structure
+# Patsnap IP Plugin
 
-```text
-s-search-agent-plugins/
-├── .codebuddy-plugin/marketplace.json # WorkBuddy / CodeBuddy marketplace
-├── .claude-plugin/marketplace.json    # Claude Code marketplace
-├── .agents/plugins/marketplace.json   # Codex marketplace
-├── plugins/
-│   └── patsnap-ip/
-│       ├── plugin.json                  # Standard plugin manifest
-│       ├── mcp.json                     # Standard MCP configuration
-│       ├── .codebuddy-plugin/plugin.json
-│       ├── .claude-plugin/plugin.json
-│       ├── .codex-plugin/plugin.json
-│       ├── .mcp.json                    # Compatibility MCP configuration
-│       └── skills/
-│           ├── competitive-patent-analysis/  # Competitive Patent Analysis
-│           ├── patent-search-report-reviewer/  # Patent Search Report Reviewer
-│           ├── ip-novelty-search/  # Novelty Search
-│           ├── ip-portfolio-analysis/  # Patent Portfolio Analysis
-│           ├── ip-innovation-harvesting/  # Innovation Harvesting
-│           ├── ip-fto-search/  # FTO Search
-│           └── ip-eou-investigation/  # EOU Investigation
-├── .gitignore
-├── SKILL_MAINTENANCE.md
-└── README.md
+### Turn your AI agent into a patent expert.
+
+Search and analyze patents in Claude, ChatGPT and Codex.<br>
+Run novelty and FTO searches from a plain-language request, with every finding cited.
+
+<p>
+  <!-- TODO: show after the Claude directory listing goes live
+  <a href="<CLAUDE_DIRECTORY_LINK>"><img src="https://img.shields.io/badge/Add_to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a>
+  -->
+  <!-- TODO: show after the new ChatGPT plugin goes live
+  <a href="<CHATGPT_PLUGIN_LINK>"><img src="https://img.shields.io/badge/ChatGPT-Plugin-10A37F?style=for-the-badge" alt="ChatGPT plugin"></a>
+  -->
+  <a href="#installation"><img src="https://img.shields.io/badge/Install_in-Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Install in Claude Code"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/Install_in-Codex-1F2328?style=for-the-badge" alt="Install in Codex"></a>
+</p>
+
+<p>
+  <a href="https://open.patsnap.com/product/ip-plugin?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
+  <img src="https://img.shields.io/badge/version-1.0.0-0A5BFF" alt="Version 1.0.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
+  <a href="https://github.com/patsnap/ip-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-中文-555" alt="中文文档"></a>
+</p>
+
+[How it works](#how-it-works) · [Install](#installation) · [What's inside](#whats-inside) · [Which skill](#which-skill-should-i-use) · [Data & trust](#data--trust) · [Troubleshooting](#troubleshooting)
+
+</div>
+
+<br>
+
+| <img src="https://api.iconify.design/lucide/circle-x.svg?color=%23CF222E&height=18" width="18" alt="" align="top"> Without Patsnap IP Plugin | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%231A7F37&height=18" width="18" alt="" align="top"> With Patsnap IP Plugin |
+|-|-|
+| General-purpose AI has no patent database to search, so it can make up publication numbers. | Your AI searches Patsnap's patent and scientific literature data directly. |
+| A novelty or FTO search means switching between several tools. | Built-in workflows take you from a plain-language request to a finished report. |
+| Every citation in a report has to be checked by hand. | Every finding links to its publication number and source record. |
+
+## How it works
+
+```mermaid
+graph LR;
+  A["You ask in plain language"] --> B["The plugin picks the right skill"];
+  B --> C["Patsnap tools search, read and compare"];
+  C --> D["You get a cited report to check and share"];
 ```
 
-The plugin ID in the `patsnap-plugins` marketplace is `patsnap-ip-plugin` for all clients.
+## See it in action
 
-## MCP service
+<p align="center">
+  <img src="assets/scenarios.gif" alt="Six sample runs: novelty search, FTO search, portfolio planning, competitor analysis, invention harvesting and report review, each with its prompt and the real report" width="800">
+</p>
 
-`plugins/patsnap-ip/mcp.json` and `.mcp.json` define the same `patsnap-ip` service using the `streamable-http` and `http` transport labels respectively, with the same endpoint:
-
-```text
-https://connect.patsnap.com/2b0355/logic-mcp
-```
-
-The client network must reach this service. Skills organize patent search, literature, full-text, legal-record and aggregation tools into workflows. Actual parameters follow the runtime tool schemas.
-
-## Skills
-
-MCP supplies tools; skills define workflows. The manifest distributes both together.
-
-Current plugin version: **1.0.0**. Chinese edition: `main`; English edition: `release-en`.
-
-### ip-novelty-search: Novelty Search
-
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-novelty-search/SKILL.md)
-
-Use when checking whether an invention or technical proposal is new. Compare its features with the closest patents, verify the decisive evidence, and report novelty and inventive step separately in a traceable HTML report. Can continue an existing search.
-
-### ip-portfolio-analysis: Patent Portfolio Analysis
-
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-portfolio-analysis/SKILL.md)
-
-Use when planning patent protection for a project or company. Combine your own coverage with competitor activity across set dates and countries to recommend technical directions, patent groups, filing priorities and target countries in an HTML report.
-
-### competitive-patent-analysis: Competitive Patent Analysis
-
-File: [SKILL.md](plugins/patsnap-ip/skills/competitive-patent-analysis/SKILL.md)
-
-Use when analyzing one company's strongest technology directions and representative patents. Confirm the company and its subsidiaries, verify patent families where data permits, explain each selected patent, and deliver an HTML report. Does not replace FTO research.
-
-### ip-innovation-harvesting: Innovation Harvesting
-
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-innovation-harvesting/SKILL.md)
-
-Use when turning real R&D problems, proposals or invention disclosures into patentable ideas. Keep the supplied facts, compare them with prior art, and list differences, experiments still needed and next steps. Supports quick and deep modes. Does not invent results or guarantee a grant.
-
-### ip-fto-search: FTO Search
-
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-fto-search/SKILL.md)
-
-Use for freedom-to-operate research on a confirmed product and its target countries. Screen candidate patents, let the user choose which ones go into claim analysis, build claim charts, and produce a risk report with sources and coverage gaps. Does not guarantee non-infringement.
-
-### ip-eou-investigation: EOU Investigation
-
-File: [SKILL.md](plugins/patsnap-ip/skills/ip-eou-investigation/SKILL.md)
-
-Use when looking for third-party products that may use your own patents. Find relevant patents, explain their key claim features, research competing products, and map the evidence into a comparison matrix in an HTML report with sources, evidence gaps and next steps.
-
-### patent-search-report-reviewer: Patent Search Report Reviewer
-
-File: [SKILL.md](plugins/patsnap-ip/skills/patent-search-report-reviewer/SKILL.md)
-
-Use to review an existing patent search, novelty, FTO, evidence-of-use or invalidity report. Check the search strategy, cited documents, quoted source text and counts, and return located issues, coverage and missing evidence as written comments. Does not run a new search from scratch.
-
-### File responsibilities
-
-- The plugin’s root `plugin.json` uses Agent Plugins 1.0 and discovers `skills/` and `mcp.json`. Three hidden compatibility manifests declare `./skills/` and `./.mcp.json`, sharing the same skills and service.
-- `SKILL.md` defines scenarios, inputs, workflow, tool choice and deliverables. Short rules stay in the relevant step; longer rules may live in `references/tool-usage.md`. Runtime declarations govern full interfaces.
-- `references/` holds methods/specifications, `assets/` templates, and `scripts/` local conversion programs.
-- Skill directory names match `SKILL.md` names and remain invocation identifiers. `interface.display_name` in `agents/openai.yaml` supplies the business name in this branch’s language, preserving invocation policies where present. `evals/` contains review cases and is not used for routine report generation.
-
-Novelty scripts organize report data and receipts; HTML rendering requires Python 3, `markdown-it-py` and `Pillow`. Keep raw responses separate from local analysis fields.
-
-### Delivery formats
-
-| Skill | Deliverables |
-|---|---|
-| `competitive-patent-analysis` | Standalone offline HTML using the packaged template. Keep valuation and jurisdictional coverage in the representative patent table. |
-| `ip-fto-search` | A self-contained HTML preview first; after content confirmation, deliver the selected HTML, Word, PDF, Markdown or combination. The main claim comparison table has four columns. |
-| `ip-eou-investigation` | Standalone HTML report with a product model by claim point evidence matrix, supporting evidence, and open questions. |
-| `ip-novelty-search` | Novelty conclusions and single-file HTML with actual retrieval, per-feature evidence, Agent verification, separate novelty/inventive-step assessments and unresolved issues. |
-| `ip-portfolio-analysis` | Thirteen-chapter HTML with an eight-column portfolio matrix. Include an action plan only when requested. |
-| `ip-innovation-harvesting` | Markdown in dialogue and light HTML for full reports, retaining six CP-0 fields and a six-month roadmap. |
-| `patent-search-report-reviewer` | Three-part Markdown by default. Preserve the three-part structure when another format is requested. |
+<p align="center"><b>Six sample runs</b> · novelty, FTO, portfolio, competitor, invention harvesting, report review · names blurred</p>
 
 ## Installation
 
-[Install directly with an agent](#install-directly-with-an-agent) · [WorkBuddy domestic edition](#workbuddy-domestic-edition) · [WorkBuddy AI international edition](#workbuddy-ai-international-edition) · [Codex](#codex-chatgpt-desktop) · [Claude Code](#claude-code-cc)
+### Before you start
 
-Plugin version **1.0.0** is available in English (`release-en`) and Chinese (`main`). Install one edition per client. Both use the plugin ID `patsnap-ip-plugin`. For local installation, replace `/absolute/path/s-search-agent-plugins` with the path to your clone.
+- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). New accounts get **10,000 free credits for 90 days**. No credit card required.
+- Searches use your organization's credits, and the tools you can use depend on your organization and member permissions.
+- Novelty reports are rendered on your machine and need Python 3.9 or later with `markdown-it-py` and `Pillow`.
 
-Searches use your organization's API credits. The tools you can access depend on your organization and member permissions.
+### <img src="https://api.iconify.design/lucide/bot.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Quickest: let your AI install it
 
-### Install directly with an agent
+Open Claude Code or Codex, paste this, and your agent does the rest:
 
-In the **ChatGPT desktop app**, open the mode menu in the upper left and select **Codex**. Send the agent the installation prompt below for your preferred language.
-
-In regular chat mode, the agent may only be able to provide instructions because it runs in a sandbox or lacks access to local plugin management tools. To install manually, follow the GitHub marketplace steps for your client below. If prompted when connecting to MCP, complete authorization in your browser.
-
-**English**
-
-```text
-Please install the English plugin from the release-en branch of https://github.com/patsnap/ip-plugin, connect to its MCP server, and verify the connection.
+```
+Install the Patsnap IP Plugin from https://github.com/patsnap/ip-plugin, then help me sign in to Patsnap.
 ```
 
-**中文**
+### <img src="https://cdn.simpleicons.org/claude" width="18" alt="" align="top"> Claude Code
 
-```text
-请从 https://github.com/patsnap/ip-plugin 安装中文版插件，连接其 MCP 服务并确认连接成功。
-```
+**In the Claude desktop app**
 
-#### Verify after installation
-
-After installation, start a new chat and send the verification prompt to your agent.
-
-**English**
-
-```text
-Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
-```
-
-**中文**
-
-```text
-请确认 patsnap-ip-plugin 已启用、插件技能已加载，并调用一个只读 MCP 工具验证连接；如果需要授权，请提示我，授权后继续验证。
-```
-
-# WorkBuddy domestic edition
-
-## GitHub marketplace installation
-
-1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
-2. Enter `patsnap/ip-plugin` in **市场源** (Marketplace Source) and click **提交** (Submit). This installs the Chinese edition by default.
-3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **安装** (Install) and enable the plugin.
-
-## Local installation
-
-In a terminal, open your existing clone and select the language branch.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-pwd
-```
-
-1. Open **专家·技能·连接器 → 技能 → 套件 → 添加市场** (Add Marketplace).
-2. Enter the repository root printed by `pwd` in **市场源** (Marketplace Source) and click **提交** (Submit).
-3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
-
-## Connect to Patsnap MCP
-
-Open **专家·技能·连接器 → 连接器 → 自定义连接器 → 我的 MCP** and find the `patsnap-ip` service from `patsnap-ip-plugin`. If it shows **需要认证** (Needs authentication), click **连接** (Connect), sign in to the Patsnap Open Platform in your browser and allow access. Return to WorkBuddy. A green indicator and an enabled tool count mean you can start a new task.
-
-# WorkBuddy AI international edition
-
-## GitHub marketplace installation
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter `patsnap/ip-plugin` in **Marketplace Source** and click **Submit**. This installs the Chinese edition by default.
-3. Open `patsnap-plugins`, find `patsnap-ip-plugin`, click **Install** and enable the plugin.
-
-## Local installation
-
-In a terminal, open your existing clone and select the language branch.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-pwd
-```
-
-1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter the repository root printed by `pwd` in **Marketplace Source** and click **Submit**.
-3. Open `patsnap-plugins`, install `patsnap-ip-plugin` and enable it.
-
-## Connect to Patsnap MCP
-
-Open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find `patsnap-ip` labeled **From plugin patsnap-ip-plugin**. If it shows **Needs authentication**, click **Connect**, sign in and allow access in your browser. Return to WorkBuddy AI. A green indicator and an enabled tool count mean you can start a new task.
-
-# Codex ChatGPT desktop
-
-The English marketplace and plugin appear as **Patsnap Plugins** and **Patsnap IP Plugin**. The Chinese edition appears as **智慧芽插件市场** and **智慧芽 IP 专家套件**.
-
-## GitHub marketplace installation
-
-1. Open **Plugins → Add → Add a marketplace**.
-2. Enter `patsnap/ip-plugin` in **Source**. Set **Git ref** to `release-en` for English or `main` for Chinese. Leave **Sparse paths** blank and click **Add marketplace**.
-3. Open the marketplace for your edition, select the plugin and click **Install**.
-
-To install from GitHub using the CLI, run these commands in a terminal.
-
-```bash
-branch=release-en  # Use main for Chinese
-codex plugin marketplace add patsnap/ip-plugin --ref "$branch"
-codex plugin add patsnap-ip-plugin@patsnap-plugins
-```
-
-## Local installation
-
-In a terminal, open your existing clone and select the language branch.
-
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-pwd
-```
-
-1. Open **Plugins → Add → Add a marketplace**.
-2. Enter the repository root printed by `pwd` in **Source**. This directory contains `.agents/plugins/marketplace.json`. Click **Add marketplace**.
-3. Open the marketplace for your edition, select the plugin and click **Install**.
-
-To install using the CLI, run these commands from the same repository root. Restart the desktop app and start a new chat.
-
-```bash
-codex plugin marketplace add "$(pwd)"
-codex plugin add patsnap-ip-plugin@patsnap-plugins
-```
-
-## Connect to Patsnap MCP
-
-After installation, sign in and allow access when the browser opens. If it does not open automatically, find **MCP servers → patsnap-ip** on the plugin details page and click the settings gear. Under **From plugins**, click **Authenticate** for `patsnap-ip`. When the browser shows **Authentication complete**, return to Codex. Confirm that the service no longer shows the **Authenticate** button, then start a new chat.
-
-# Claude Code CC
-
-## GitHub marketplace installation
-
-1. In the Claude desktop app, open **Customize → Plugins → Discover**. Click **＋ (Add marketplace) → Add from a repository**.
-2. Enter `patsnap/ip-plugin#release-en` for English or `patsnap/ip-plugin#main` for Chinese in **URL**, then click **Sync**.
+1. Open **Customize → Plugins → Discover**, then click **＋ (Add marketplace) → Add from a repository**.
+2. Enter `patsnap/ip-plugin` as the URL and click **Sync**.
 3. Under **Personal → patsnap-plugins**, find the plugin published by **Patsnap** and click **Install**.
 
-To install from GitHub using the CLI, run these commands in a terminal.
+**In the terminal**
 
 ```bash
-branch=release-en  # Use main for Chinese
-claude plugin marketplace add "patsnap/ip-plugin#$branch"
+claude plugin marketplace add patsnap/ip-plugin
 claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
 ```
 
-## Local installation
+**Sign in:** open the plugin details and select **Connectors → patsnap-ip**. If it shows **Not connected**, click **Connect** and sign in to Patsnap in your browser. When it shows **Connected**, start a new session.
 
-In a terminal, open your existing clone and select the language branch.
+### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
-```bash
-cd /absolute/path/s-search-agent-plugins
-git switch release-en  # Use git switch main for Chinese
-```
+Works in the Codex app, the Codex CLI and Codex mode in the ChatGPT desktop app.
 
-### Install for subsequent local sessions
+**In the app**
 
-Register the local marketplace and install the plugin from the repository root.
+1. Open **Plugins → Add → Add a marketplace**.
+2. Enter `patsnap/ip-plugin` as the **Source**, leave **Git ref** and **Sparse paths** blank, and click **Add marketplace**.
+3. Open **Patsnap Plugins**, select **Patsnap IP Plugin** and click **Install**.
 
-```bash
-claude plugin marketplace add "$(pwd)"
-claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
-```
-
-Open **Claude desktop → Code** under the same system user and start a local project session.
-
-### Load from source for the current session
-
-To test the plugin during development, run this command from the repository root.
+**In the terminal**
 
 ```bash
-claude --plugin-dir "$(pwd)/plugins/patsnap-ip"
+codex plugin marketplace add patsnap/ip-plugin
+codex plugin add patsnap-ip-plugin@patsnap-plugins
 ```
 
-## Connect to Patsnap MCP
+**Sign in:** your browser opens after installation. Sign in and allow access. If it doesn't open, go to the plugin details, find **MCP servers → patsnap-ip**, click the gear and then **Authenticate**. When the browser shows **Authentication complete**, return to Codex and start a new chat.
 
-In the Claude desktop app, open the plugin details and select **Connectors → patsnap-ip**. If it shows **Not connected**, click **Connect**, sign in and allow access in your browser. Return to the connector details. When the status reads **Connected**, start a new Code session.
+### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> WorkBuddy AI
 
-# Verification and maintenance
+1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
+2. Enter `patsnap/ip-plugin` as the **Marketplace Source** and click **Submit**.
+3. Open **patsnap-plugins**, install **patsnap-ip-plugin** and enable it.
 
-## Check the installation
+**Sign in:** open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find **patsnap-ip** (From plugin patsnap-ip-plugin). If it shows **Needs authentication**, click **Connect** and sign in in your browser. A green dot and a tool count mean you're ready.
 
-Confirm that the version on the plugin details page matches the release or marketplace source you selected. Marketplace installations should list `patsnap-plugins` as the source. Start a new task or chat, check that all seven skills are available, and run a query with one of the plugin’s read-only MCP tools to confirm it returns a result.
+<details>
+<summary><b>Can't install plugins in your client? Connect the MCP server directly (tools only, no workflows)</b></summary>
 
-### Verify skill and MCP workflows for maintenance
+<br>
 
-Try the seven workflows individually:
+Connecting only the MCP server gives your AI the core: the 15 tools, without the 7 skills. Install the plugin wherever your client supports it. See [What's inside](#whats-inside).
 
-> Use competitive-patent-analysis from the Patsnap IP Plugin to create a technology and patent report for a specified company. Confirm the technology areas as required before searching and reporting.
+**Claude.ai and ChatGPT:** add a custom connector with this URL.
 
-> Use patent-search-report-reviewer from the Patsnap IP Plugin to review my patent report, focusing on queries and original cited patent text.
+<!-- TODO: after listing, replace with "Find Patsnap IP Plugin in the Claude or ChatGPT directory" -->
 
-> Use ip-novelty-search on my technical disclosure. Search and compare complete technical relationships, verify decisive evidence, assess novelty and inventive step separately, and generate traceable HTML with unresolved issues.
+```
+https://connect.patsnap.com/2b0355/logic-mcp
+```
 
-> Use ip-portfolio-analysis to analyze an R&D patent portfolio for a specified topic and company, preserving all ten phases and 13 report chapters.
+**Other MCP clients** (Cursor, VS Code, Windsurf and others): add this to the client's MCP configuration.
 
-> Use ip-innovation-harvesting in quick mode for my technical proposal. Produce the CP-0 card, then proceed through four blocks and ten steps after confirmation.
+```json
+{
+  "mcpServers": {
+    "patsnap-ip": {
+      "type": "http",
+      "url": "https://connect.patsnap.com/2b0355/logic-mcp"
+    }
+  }
+}
+```
 
-> Use ip-fto-search for my proposal. Resolve actual countries and search languages; after screening, confirm CC scope and full-text strategy, then compare in batches and report.
+</details>
 
-> Use ip-eou-investigation to investigate a third-party product using patents we own. Confirm the company scope, patent portfolio, claim points, and retained leads, then deliver an HTML report with model-specific evidence and open questions.
+### <img src="https://api.iconify.design/lucide/circle-check.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Check it works
 
-Check skill loading, calls/parameters and evidence traceability. Competitor reports must disclose pagination, family and valuation limits; reviews collect evidence according to the issue. Record source, time and actual read coverage for supplementary web materials.
+Start a new chat and send:
 
-### Troubleshooting
+```
+Confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only tools to check the connection. If I need to sign in, tell me and continue afterwards.
+```
 
-- **Marketplace addition fails:** for a GitHub marketplace, check that the client can reach the public repository and that the branch matches your edition. For a local marketplace, check that the selected directory is the repository root. [Public repository](https://github.com/patsnap/ip-plugin)
-- **Skill missing:** check plugin enablement and the `skills` path; refresh the marketplace, update the plugin and open a new chat, then restart the client if needed.
-- **MCP connection/call fails:** check the MCP endpoint and network connectivity; diagnose the actual error.
-
-## Maintenance
-
-Client adapters coexist within each branch. `main` and `release-en` share the delivery contract and use branch-specific default languages, localized wording and MCP endpoints. See [Skill Maintenance](SKILL_MAINTENANCE.md) for structure, tool adaptation, cleanup and checks.
-
-- **MCP changes:** synchronize `mcp.json` and `.mcp.json` service names, endpoints and parameters.
-- **Skill changes:** update `SKILL.md`, referenced resources, tool handoffs and expected results.
-- **New plugins:** create a directory under `plugins/` and register it in all three marketplace files.
-- **Releases:** synchronize versions in the standard and three compatibility manifests. Merge shared changes into `main`, then synchronize/localize `release-en`. Preserve English content and output defaults. Commit and push before asking users to refresh/update.
-
-### Package a local development build
-
-From the repository root, export the latest commit on the selected branch to a single-plugin ZIP for local testing. The archive contains the plugin manifests, MCP configuration and `skills/` at its root.
+### Update or remove
 
 ```bash
-branch=release-en  # Use main for Chinese
-git archive --format=zip --output="../patsnap-ip-$branch.zip" "$branch:plugins/patsnap-ip"
+claude plugin update patsnap-ip-plugin@patsnap-plugins      # restart Claude Code to apply
+claude plugin uninstall patsnap-ip-plugin@patsnap-plugins
 ```
 
-## Package from release tags
+<!-- TODO: add the Codex update / remove commands once confirmed -->
 
-Use immutable release tags for distribution so later branch commits do not change a named ZIP. After the release commit and tag exist, export the plugin directory:
+## What's inside
 
-```bash
-release_tag=v1.0.0-en
-mkdir -p outputs/releases
-git archive --format=zip --output="outputs/releases/patsnap-ip-$release_tag.zip" "$release_tag:plugins/patsnap-ip"
-(cd outputs/releases && shasum -a 256 "patsnap-ip-$release_tag.zip" > "patsnap-ip-$release_tag.zip.sha256")
-unzip -t "outputs/releases/patsnap-ip-$release_tag.zip"
+Patsnap IP Plugin is the next step for **Patsnap Patent & Literature Search MCP**. The same MCP server is still at its core, now with 15 professional tools, and the plugin adds 7 skills on top.
+
+| | Patent & Literature Search MCP (before) | Patsnap IP Plugin (now) |
+|-|-|-|
+| Tools | 2 (`patsnap_search`, `patsnap_fetch`) | 15 professional tools |
+| Workflows | — | 7 skills: novelty, FTO, portfolio, competitor, harvesting, evidence of use, report review |
+| Setup | Add the MCP URL | One install command |
+
+### 1. MCP server: Patsnap data and professional tools
+
+The tools let your AI work the way a patent searcher does, not just run a keyword search:
+
+- **Search like a professional.** Build executable Boolean queries, expand terms into synonyms and other languages, and filter by classification, assignee and date.
+- **Read the source.** Full claims and descriptions, legal events, transfers and licenses, and scientific paper records.
+- **Know who owns what.** Resolve company names and aliases to standard assignees and parent companies.
+- **Compare feature by feature.** Extract technical features, check what a patent discloses against its full text, PDF pages and figures, screen candidates for FTO, and build claim charts.
+
+<details>
+<summary>All 15 tools</summary>
+
+<!-- TODO: tool list follows plugin v1.0.0 -->
+
+| Group | Tool | What it does |
+|-|-|-|
+| Search | `search_patent` | Search patents by semantic query, keywords, filters or a Patsnap Boolean query |
+| Search | `search_literature` | Search scientific papers by topic, keywords, author, institution or date |
+| Search | `build_patent_boolean_query` | Turn a confirmed technical intent into an executable patent Boolean query |
+| Search | `expand_patent_search_terms` | Expand technical features into synonyms, broader terms and other-language equivalents |
+| Search | `describe_search_capability` | Describe the fields and operators of a professional search domain |
+| Read | `fetch_patent` | Get a patent's bibliography, claims and description |
+| Read | `fetch_literature` | Get a paper's bibliographic data and abstract |
+| Read | `fetch_patent_lifecycle` | Get legal events, transfers, licenses and invalidity records |
+| Companies | `get_standard_assignee_name` | Resolve a company name or alias to standard assignees |
+| Companies | `get_corptree_hierarchy` | Find a company's parent and root company |
+| Analyze | `field_analysis` | Count patents by year, assignee, country, classification and more |
+| Screen & compare | `extract_technical_features` | Extract comparable technical features from a disclosure or a selected independent claim, with source quotes |
+| Screen & compare | `screen_patents_for_FTO` | Screen candidate patents for an FTO task, with keep, exclude or review decisions and evidence |
+| Screen & compare | `assess_feature_disclosure` | Check which features of a solution one patent discloses, reading its full text, PDF pages and figures |
+| Screen & compare | `build_claim_chart` | Build an editable claim chart that maps claims or features to prior art or product evidence |
+
+</details>
+
+### 2. Skills: workflows for real IP tasks
+
+Each skill tells your AI how to run the whole task: what to confirm with you first, which tools to call in what order, what to verify against the source, and what goes into the report.
+
+<!-- TODO: add a "Sample" column with public sample report links once they exist -->
+
+| Task | Skill | You get |
+|-|-|-|
+| <img src="https://api.iconify.design/lucide/search-check.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Novelty search before filing | `ip-novelty-search` | Feature-by-feature comparison with the closest prior art, separate novelty and inventive-step assessments, HTML report |
+| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> FTO search before launch | `ip-fto-search` | Risk screening and independent-claim charts; an HTML preview first, then HTML, Word, PDF or Markdown |
+| <img src="https://api.iconify.design/lucide/building-2.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Competitor technology analysis | `competitive-patent-analysis` | A company's strongest technology directions and representative patents, offline HTML report |
+| <img src="https://api.iconify.design/lucide/map.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Patent portfolio planning | `ip-portfolio-analysis` | A portfolio matrix with technical directions, filing priorities and target countries, HTML report |
+| <img src="https://api.iconify.design/lucide/lightbulb.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Invention harvesting | `ip-innovation-harvesting` | Candidate inventions from your R&D results, how they differ from prior art and what to validate next; Markdown in chat, HTML for the full report |
+| <img src="https://api.iconify.design/lucide/scan-search.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Evidence-of-use investigation | `ip-eou-investigation` | An evidence matrix by product model and claim point, HTML report |
+| <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> Search report review | `patent-search-report-reviewer` | A three-part review of a search report's strategy, references, facts and sources, in Markdown |
+
+You can also ask for any patent's claims, family and legal status at any time.
+
+## Which skill should I use?
+
+| I want to… | Use | Try this |
+|-|-|-|
+| Check whether my idea is new before filing | `ip-novelty-search` | *Find prior art for a foldable phone hinge that uses a liquid-metal damper.* |
+| Check patent risk before launching a product | `ip-fto-search` | *Could any active US patents block a wireless earbud with bone-conduction voice pickup?* |
+| Understand a competitor's technology | `competitive-patent-analysis` | *Analyze a leading EV battery maker's strongest technology directions and key patents.* |
+| Plan where to file next | `ip-portfolio-analysis` | *Plan our patent portfolio for solid-state battery electrolytes in the US, EU and China.* |
+| Turn R&D results into inventions | `ip-innovation-harvesting` | *Find candidate inventions in our vibration-detection test results.* |
+| Find products that may use our patents | `ip-eou-investigation` | *Look for evidence that smart-ring products use our heart-rate sensing patents.* |
+| Check an existing search report | `patent-search-report-reviewer` | *Review this novelty report and check every citation against the source.* |
+
+## Tips for better results
+
+- Describe the key technical features, or attach the invention disclosure.
+- Name the target countries or regions and the cutoff date.
+- For FTO, confirm the product version and where it will be made and sold.
+- Say what format you want the report in.
+
+## Data & trust
+
+- <img src="https://api.iconify.design/lucide/database.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Data:** 215M+ patents and 216M+ scientific papers across 174 jurisdictions. Legal status is updated daily. [See data coverage](https://open.patsnap.com/data-coverage)
+- <img src="https://api.iconify.design/lucide/target.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Accuracy:** On PatentBench, our public test on 340 real novelty cases, Patsnap found an examiner-cited X document in the top 100 results in 85% of cases. [How we tested](https://www.patsnap.com/benchmark)
+- <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Security:** Your conversations and files stay in your AI tool. Patsnap receives only what your AI sends to its tools, encrypted in transit, and does not use it to train models. [Trust Center](https://trust.patsnap.com/)
+
+### What the plugin runs and sends
+
+- It connects to one remote MCP server run by Patsnap: `https://connect.patsnap.com/2b0355/logic-mcp`. Your search queries, technical descriptions and patent numbers are sent there to run searches and analysis. Data goes to no other service.
+- You sign in with your Patsnap account in the browser. The plugin stores no credentials.
+- Skills are Markdown instructions. Two skills run local Python scripts: `ip-novelty-search` builds and checks its HTML report, and `ip-fto-search` helps select claims for charting. The plugin has no hooks.
+- Reports are saved as files in your workspace.
+- `ip-eou-investigation` may ask your AI to use its own web search for public product information.
+
+## Limitations
+
+- Results are research support, not legal advice. Have a qualified professional confirm patentability, validity and infringement conclusions.
+- Full text and legal status coverage vary by jurisdiction.
+- Each tool call uses credits. When credits run out, calls pause until you add more.
+- FTO claim charts compare independent claims only.
+
+## Troubleshooting
+
+| Problem | What to do |
+|-|-|
+| Tools don't show up | Restart your AI client after installing, and check that the MCP server is enabled. |
+| Can't connect | Check that the MCP URL matches the one under *Connect the MCP server directly* and that your network allows it. |
+| Sign-in failed | Open the patsnap-ip connector in your client, click **Connect** or **Authenticate** again, and finish signing in in the browser. |
+| A skill is missing | Check that the plugin is enabled, update the marketplace and the plugin, then start a new chat. Restart the client if needed. |
+| Out of credits | Add credits at [open.patsnap.com/pricing](https://open.patsnap.com/pricing?from=github). |
+| A report stops partway through | Ask your AI to continue from the last finished step. |
+
+## Repository layout
+
+```text
+.claude-plugin/marketplace.json      Claude Code marketplace
+.agents/plugins/marketplace.json     Codex marketplace
+.codebuddy-plugin/marketplace.json   WorkBuddy / CodeBuddy marketplace
+plugins/patsnap-ip/
+├── plugin.json, mcp.json            Plugin manifest and MCP service
+├── .claude-plugin/ .codex-plugin/ .codebuddy-plugin/   Client manifests
+└── skills/                          7 skills, one folder each with SKILL.md
 ```
 
-The ZIP root contains the standard manifest, three hidden client manifests, both MCP configurations and seven Skills. Exclude repository marketplace files, release documents and temporary work. Distribute the ZIP with its `.sha256` file. Branch-based packaging above is for local development; use tag packages for formal distribution.
+## Upgrading from Patent & Literature Search MCP
 
-## References
+The MCP server was upgraded in place, at the same address. If you already connect to it, you already have the 15 new tools and nothing to set up. [Install the plugin](#installation) to add the 7 skills.
 
-- [WorkBuddy plugins](https://www.workbuddy.cn/docs/workbuddy/Plugins)
-- [WorkBuddy AI quickstart](https://www.workbuddy.ai/docs/workbuddy/Quickstart)
-- [Codex plugin structure and local marketplaces](https://developers.openai.com/plugins/build/plugins)
-- [Codex plugin UI](https://learn.chatgpt.com/docs/plugins)
-- [Codex CLI commands](https://learn.chatgpt.com/docs/developer-commands)
-- [Claude Code desktop plugin installation](https://code.claude.com/docs/en/desktop#install-plugins)
-- [Claude Code installation and private marketplaces](https://code.claude.com/docs/en/plugins/install)
-- [Claude Code marketplace hosting](https://code.claude.com/docs/en/plugins/host-marketplace)
-- [Claude Code plugin CLI](https://code.claude.com/docs/en/plugins/cli-reference)
-- [Git archive](https://git-scm.com/docs/git-archive)
+If your prompts or scripts call the old tool names, switch to the new ones:
+
+| Old tool | New tool |
+|-|-|
+| `patsnap_search` | `search_patent`, `search_literature` |
+| `patsnap_fetch` | `fetch_patent`, `fetch_literature` |
+
+## Pricing
+
+Pay as you go, no subscription. 10,000 free credits for new accounts, then $100 buys 10,000 credits. [See pricing](https://open.patsnap.com/pricing?from=github)
+
+## Support
+
+- Open an [issue](https://github.com/patsnap/ip-plugin/issues) for bugs and requests.
+<!-- TODO: add "- Security issues: see [SECURITY.md](SECURITY.md)." once SECURITY.md exists -->
+
+## License
+
+[Apache License 2.0](LICENSE)
+
+---
+
+<p align="center">If Patsnap IP Plugin helps your work, please star this repository.</p>

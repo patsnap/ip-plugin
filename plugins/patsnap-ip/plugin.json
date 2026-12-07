@@ -12,7 +12,11 @@
         "displayName": "Patsnap IP Plugin",
         "shortDescription": "Patent & literature research",
         "developerName": "Patsnap",
-        "category": "Productivity"
+        "category": "Productivity",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/logo.png",
+        "composerIconDark": "./assets/logo-dark.png"
       }
     }
   }
