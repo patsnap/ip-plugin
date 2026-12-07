@@ -121,36 +121,20 @@ MCP 提供工具能力，Skill 定义调用流程，两者由 `plugin.json` 关�
 
 ### Agent直接安装
 
-在 **ChatGPT 桌面端**，打开左上角的模式菜单，选择 **Codex**。将下方对应语言的安装指令发给 Agent。
+在 **ChatGPT 桌面端**，打开左上角的模式菜单，选择 **Codex**。将下方的安装指令发给 Agent。
 
 普通对话模式可能因沙箱隔离或缺少本机插件管理工具，只能给出安装步骤。如需手动安装，可按下方对应客户端的 GitHub 市场步骤操作。连接 MCP 时，如出现授权提示，请在浏览器中完成授权。
 
-**中文**
-
 ```text
-请从 https://github.com/patsnap/ip-plugin 安装中文版插件，连接其 MCP 服务并确认连接成功。
-```
-
-**English**
-
-```text
-Please install the English plugin from the release-en branch of https://github.com/patsnap/ip-plugin, connect to its MCP server, and verify the connection.
+请从 https://github.com/patsnap/ip-plugin 的 main 分支安装中文版插件，连接其 MCP 服务并确认连接成功。
 ```
 
 #### 安装后验证
 
-安装后新建会话，将对应的验证指令发给 Agent。
-
-**中文**
+安装后新建会话，将下方的验证指令发给 Agent。
 
 ```text
 请确认 patsnap-ip-plugin 已启用、插件技能已加载，并调用一个只读 MCP 工具验证连接；如果需要授权，请提示我，授权后继续验证。
-```
-
-**English**
-
-```text
-Please confirm that patsnap-ip-plugin is enabled and its skills are loaded, then call one of its read-only MCP tools to verify the connection. If authorization is required, prompt me and resume verification afterward.
 ```
 
 # WorkBuddy（国内版）
