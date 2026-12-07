@@ -1,6 +1,6 @@
 # Patsnap Query Rules
 
-> 字段和语法用于构建检索式；实际调用以工具schema为准，未执行的语法需标明待验证。参见[工具使用要点](tool-usage.md)。
+> Use these fields and syntax to construct queries; actual calls must follow the tool schema. Mark unexecuted syntax as pending validation. See [Tool usage](tool-usage.md).
 
 Use this reference when converting a technical theme into a Patsnap search formula. If the user provides Patsnap's exact field names or examples, follow those over this generic guidance.
 
@@ -25,9 +25,9 @@ These rules are based on Patsnap Search Helper and the Patsnap Help Center. Thes
 
 | Operator | Use | Example |
 | --- | --- | --- |
-| `AND` | Both sides must exist; order does not matter. Also used implicitly between terms with no operator. | `太阳能 AND 电池`; `TTL:纳米 AND AN:清华大学` |
-| `OR` | At least one side must exist. Use for synonyms, alternatives, and equivalent search conditions. | `发动机 OR 引擎`; `TTL:非晶硅电池 OR IPC:H01L31/075` |
-| `NOT` | Exclude records matching the following condition from the preceding result set. | `电视 NOT 等离子`; `AN:华为科技 NOT ABST:手机` |
+| `AND` | Both sides must exist; order does not matter. Also used implicitly between terms with no operator. | `solar AND battery`; `TTL:nano AND AN:"Tsinghua University"` |
+| `OR` | At least one side must exist. Use for synonyms, alternatives, and equivalent search conditions. | `engine OR motor`; `TTL:"amorphous silicon cell" OR IPC:H01L31/075` |
+| `NOT` | Exclude records matching the following condition from the preceding result set. | `television NOT plasma`; `AN:"Huawei Technologies" NOT ABST:phone` |
 | `GAND` | Limit search to matched members in an event group or paired field group. | `EPDS:DE GAND EPDS_SLS:1` |
 
 Use `GAND` only for supported grouped-event fields, including award name/level/session, EP designated state/legal status groups, citation relationship groups, enterprise custom fields, and company workspace fields. For normal keyword logic, use `AND`.
@@ -58,7 +58,7 @@ Common high-value fields and examples:
 
 Patsnap contains many additional fields in Search Helper. If a field is not confirmed by the current MCP declaration or supplied reference, mark it unverified; do not invent unsupported field names.
 
-For the full field abbreviation list parsed from the user's document, read `searchable-fields.md` before producing an executable formula.
+For the full field abbreviation list, read `searchable-fields.md` before producing an executable formula.
 
 ### Classification Field Scope
 
@@ -71,7 +71,7 @@ Be explicit about classification field scope. In Patsnap, `IPC:C22B3/00` is not 
 | Retrieve a broad technology branch from a known parent group | Prefer `_LOW` fields | Prevent missing records classified only in subgroups |
 | Use classification as a precision filter for a specific subgroup | Use exact `IPC/CPC` or the exact lower subgroup | Avoid over-broad main-group recall |
 
-Rule: if the intent is "C22B3/00大组下的所有小组", use `IPC_LOW:C22B3/00`, not `IPC:C22B3/00`. Apply the same logic to `CPC_LOW`.
+Rule: if the intent is "all subgroups under main group C22B3/00", use `IPC_LOW:C22B3/00`, not `IPC:C22B3/00`. Apply the same logic to `CPC_LOW`.
 
 ### Classification-Based Noise Blocks
 
@@ -85,7 +85,7 @@ Examples:
 | Medical/pharmaceutical noise | `IPC_LOW:A61K`, `IPC_LOW:A61P`, `CPC_LOW:A61K`, `CPC_LOW:A61P` | Exclude when the topic is not therapeutic, pharmaceutical, diagnostic, or medical |
 | Food/agriculture noise | `IPC_LOW:A23`, `IPC_LOW:A01` | Exclude when food/agriculture is outside the boundary |
 
-For a non-agriculture topic where pesticide records are confirmed false positives, create a named block:
+For a non-agriculture topic where pesticide records are confirmed false positives, group classification codes with Chinese and English terms found in the records:
 
 ```text
 AGRI_NOISE =
@@ -151,19 +151,19 @@ Use these patterns to avoid flat `AND`/`OR` formulas that are either too noisy o
 
 | Pattern | When to use | Preferred expression |
 | --- | --- | --- |
-| Fixed phrase with minor inserted words | Chinese/English compound scenario terms such as 锂电池回收, 废旧动力电池回收, cathode material recycling | `(对象 $W5-9 动作)` |
+| Fixed phrase with minor inserted words | Compound terms such as lithium battery recycling or cathode material recycling | `(object $W5-9 action)` |
 | Ordered technical relation | A must appear before B, such as precursor -> product, process -> output, or modifier -> object | `(A $PREn B)` |
 | Element/material system | Several materials/elements must co-occur as one system, such as Ni-Co-Mn | `((A $Wn B) $Wn C)` plus order variants |
-| Object-action relation | High-frequency object terms need to be tied to operations, such as metal + separation/recovery | `(对象 $Wn 动作)` |
-| Effect/application relation | A function or effect applies to a product/application | `(对象 $SEN 功效)` or `(对象 $Wn 功效)` |
-| Method-equipment relation | A process is carried out in/on an apparatus | `(方法 $SEN 设备)` or `(方法 $Wn 设备)` |
+| Object-action relation | High-frequency object terms need to be tied to operations, such as metal + separation/recovery | `(object $Wn action)` |
+| Effect/application relation | A function or effect applies to a product/application | `(object $SEN effect)` or `(object $Wn effect)` |
+| Method-equipment relation | A process is carried out in/on an apparatus | `(method $SEN equipment)` or `(method $Wn equipment)` |
 | Description-only background | Relationship may span longer text but should remain related | `$PARA`, or a broader field with later denoising |
 
 Recommended starting windows:
 
 - `$W0-$W2`: tight phrase variants, equivalent to near-exact terms.
 - `$W3-$W5`: common compound technical expressions and element systems.
-- `$W5-$W9`: application scenarios with inserted qualifiers, such as 废旧锂离子动力电池正极材料回收.
+- `$W5-$W9`: application scenarios with inserted qualifiers, such as recovery of cathode materials from spent lithium-ion traction batteries.
 - `$SEN`: when multiple keywords must be in the same sentence but order/distance is uncertain.
 - `$PARA`: only when the concept is often explained across a paragraph; expect more noise and validate precision.
 
@@ -172,15 +172,15 @@ Always tune the window after reading retrieved patent wording. If noise is high,
 Examples:
 
 ```text
-((锂电池 OR 锂离子电池 OR 动力电池 OR 正极材料) $W7 (回收 OR 再生 OR 资源化 OR 湿法 OR 浸出))
+(("lithium battery" OR "lithium-ion battery" OR "traction battery" OR "cathode material") $W7 (recycling OR regeneration OR reclamation OR hydrometallurgy OR leaching))
 
 ((black mass OR cathode powder) $W5 (battery OR lithium OR recycling OR leachate))
 
-((镍 $W5 钴) $W5 锰) OR ((镍 $W5 锰) $W5 钴)
+((nickel $W5 cobalt) $W5 manganese) OR ((nickel $W5 manganese) $W5 cobalt)
 
 ((nickel OR cobalt OR manganese) $W5 (extract* OR separat* OR recover*))
 
-((固态 OR 固体 OR 聚合物) $PRE3 电池)
+(("solid state" OR solid OR polymer) $PRE3 battery)
 ```
 
 ### Feedback-Derived Translation Variants
@@ -237,7 +237,7 @@ Rules:
 Use `$FREQn` to require that a keyword appears at least n times in a specified field:
 
 ```text
-汽车 $FREQ2
+car $FREQ2
 TTL:("car" $FREQ2) AND ABST:("engine")
 ```
 
@@ -282,7 +282,7 @@ Stemming behavior:
 
 ### Corporate Tree Search
 
-Use `TREE@` to search a name and all lower-level companies in the Patsnap corporate tree. The company name after `TREE@` must be the full name of a company node in the Patsnap corporate tree.
+Use `TREE@` to search a name and all lower-level companies in the Patsnap corporate tree. The company name after `TREE@` must be the full name of a company node in the Patsnap corporate tree. The example uses the Chinese node name for Bayer AG.
 
 ```text
 ANCS:(TREE@"拜耳股份公司")

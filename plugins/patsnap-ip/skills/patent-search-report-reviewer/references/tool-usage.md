@@ -1,56 +1,55 @@
-# 工具与证据使用要点
+# Tools and evidence
 
-按审核争点选择工具。本参考仅保留工具衔接、关键参数规则和证据含义；完整参数、类型、默认值、分页限制及返回结构以运行时工具定义为准。
+Choose by review issue; runtime definitions govern full schemas, types, defaults and pagination. These notes preserve only consequential handoffs/parameter/evidence rules.
 
-## 现行名称与字段
+## Current tool names and fields
 
-按运行时暴露的完整名称调用，下列为 PatSnap IP 在线短名，不自行加前缀或改造为旧别名。运行时 schema 与本表冲突时，以运行时 schema 为准并记录差异。
+Use the full names exposed at runtime. The names below are the short names of the Patsnap IP online tools. Use the runtime names without inventing prefixes or substituting old aliases. If the runtime schema differs from this guide, follow the schema and record the discrepancy.
 
-- `build_patent_boolean_query`：输入 `text`；从 `data.boolean_query` 取可执行查询，从 `data.reference_query` 取参考表达。
-- `expand_patent_search_terms`：输入报告中的 `technical_proposal` 与可追溯 `search_elements`，按需使用 `input_lang`、`region` 和 `task_id`；开放对象需无损接力时使用 `element_description` 承载原文。当前实测回执在 `search_elements[]` 中返回 `element_description`、`chinese_keywords`、`english_keywords`、`chinese_synonyms`、`english_synonyms` 和 `classifications`，并附有 `expanded_keywords` 与 `expanded_keywords_data`；正式审核仍按当次实际回执读取，不凭历史 fixture 猜 schema。
-- `search_patent`：使用 `search_strategy`、`semantic_query`、`keywords`、`filters`、`boolean_query`等实际声明入参；定向核对可按需使用 `filters.pn`、`filters.apno`、`filters.assignees`、`filters.assignee_ids`、`filters.jurisdiction`等已声明字段。结果读取 `data.docs`、`data.returned_count`和可用的 `data.total_hits`。
-- `fetch_patent`：输入 `patent_id`，按需指定 `format`、`language`和 `include`；结构化结果从 `response.bibliography`、`response.claims`、`response.description`、`response.relations`、`response.media` 读取。
-- `fetch_patent_lifecycle`：仅在法律事件或时点性法律状态影响审核结论时使用。
-- `describe_search_capability`：仅在需要确认专业领域字段、值或操作符时使用。
-- `get_standard_assignee_name`：公司候选分别读取 `company.candidates[].company_id` 和 `company.candidates[].ans_ids`；申请人候选读取 `assignee.candidates[].ans_id`。
-- `get_corptree_hierarchy`：将已确认的 `company_id` 用于公司关系查询，按需核对返回的 `direct_ans_ids`；不将公司 ID 与申请人 ANS ID 混用。
-- `search_literature` 与 `fetch_literature`：前者从 `data.docs[].id` 取文献 ID，后者将其作为 `paper_id`。
+- `build_patent_boolean_query` takes `text`. Read the executable query from `data.boolean_query` and the reference expression from `data.reference_query`.
+- `expand_patent_search_terms` takes the report’s `technical_proposal` and traceable `search_elements`. Use `input_lang`, `region` and `task_id` as needed. Use `element_description` to preserve an open object’s original text when passing it between tools. Observed responses returned `element_description`, `chinese_keywords`, `english_keywords`, `chinese_synonyms`, `english_synonyms` and `classifications` in `search_elements[]`, along with `expanded_keywords` and `expanded_keywords_data`. Read the actual response for each formal review. Historical fixtures cannot establish the current schema.
+- `search_patent` uses declared inputs such as `search_strategy`, `semantic_query`, `keywords`, `filters` and `boolean_query`. For targeted checks, use declared fields such as `filters.pn`, `filters.apno`, `filters.assignees`, `filters.assignee_ids` and `filters.jurisdiction` as needed. Read `data.docs`, `data.returned_count` and, when available, `data.total_hits`.
+- `fetch_patent` takes `patent_id`. Specify `format`, `language` and `include` as needed. Read structured results from `response.bibliography`, `response.claims`, `response.description`, `response.relations` and `response.media`.
+- Use `fetch_patent_lifecycle` only when legal events or legal status at a particular date affect the review conclusion.
+- Use `describe_search_capability` only when specialized domain fields, values or operators need confirmation.
+- For `get_standard_assignee_name`, read `company.candidates[].company_id` and `company.candidates[].ans_ids` for company candidates, and `assignee.candidates[].ans_id` for assignee candidates.
+- For `get_corptree_hierarchy`, use the confirmed `company_id` to query company relationships and check the returned `direct_ans_ids` as needed. Keep company IDs and assignee ANS IDs distinct.
+- For `search_literature` and `fetch_literature`, pass the literature ID from the former’s `data.docs[].id` as the latter’s `paper_id`.
 
-## 证据记录
+## Records
 
-保留实际工具名称、输入、时间及完整回执。优先读取structuredContent；只有content[].text确为JSON时才解析，保留来源容器。下列data.*和response.*是业务载荷路径，正式证据记录包含实际容器前缀。检查错误、缺失字段、对象身份及证据适用性；缺失不补0或false，开放对象只使用实际返回字段。审核评分和本地证据记录不是工具参数。
+Save actual tool/input/time/full receipt. Prefer structuredContent; parse content[].text only when genuinely JSON, retaining its container. data.* and response.* below are business paths; actual evidence includes container prefixes. Check errors/missing fields/identity/applicability. Missing is not zero/false; open objects permit only actual fields. Review scores/local records are not inputs.
 
-## 检索式与候选表达
+## Queries and candidate expressions
 
-- 审核报告词表时，只在报告具备完整技术方案和可追溯检索要素后调用`expand_patent_search_terms`。保存输入与原始回执，核对每个元素的实际非空扩展；`success`或回执存在不证明接力完整。全部扩展为空、元素原文丢失或对应无法恢复时，记录工具限制并停止使用该回执。
-- 将扩展结果与报告原词表逐概念对照，区分同义、上位、下位、相关和歧义词。保留主体—关系—对象／条件—限定绑定，再将采用的完整关系短语写入`search_patent.keywords`。不将`expand_patent_search_terms`的工具名当作参数名，也不将其原始数组整体直接投入检索。
-- 实测扩词建议时，固定原式与建议式之外的全部检索参数，分存两组回执；核对报告事先已指定的关键文献、前 N 相关性样本和新增噪声。总命中数不是有效性证据；隐藏 GT 只能用于单独标注的诊断实验。
-- 仅在需要补充候选表达且已有完整自然语言意图时，调用`build_patent_boolean_query`。从`data.reference_query`读取参考表达，核对完整概念、词义和分支；不把既有可执行式交给构建工具校验或改写。
-- 构建工具不执行检索，也不提供独立同义词表、语法校验或审核评分。默认只查看参考式；确需执行时，将`data.boolean_query`原样传给`search_patent`，不解码或重建不透明引用。
-- 复核原式时使用`search_strategy=["boolean"]`与原始`boolean_query`，不混入其他策略、过滤或专业领域条件；建议式另列。其他定向事实查询按运行时定义匹配策略与参数，不推断用户未给定的边界。
-- 定向关键词查询保留完整概念；未指定检索语言时按工具要求准备中、英、日等义表达。原报告的检索式和既定语言范围按审核契约原样核查，建议式另列。
-- 仅在审核涉及专业领域检索时，用`describe_search_capability`核对该领域允许的字段、值和操作符，不额外启用专业检索。
-- `data.returned_count`是本页取回数，`data.total_hits`是可用的命中总量；保留查询、分页覆盖和`collapse_family`口径。执行成功只证明取得有效响应，不证明词义覆盖、技术逻辑或查询边界合理。跨来源数字先核口径，差值不直接视为漏检。
+- When reviewing the report’s vocabulary, call `expand_patent_search_terms` only if the report contains a complete technical proposal and traceable search elements. Save the inputs and original response. Verify the actual nonempty expansions for each element. A `success` status or the mere existence of a response cannot establish that every element was passed through. If all expansions are empty, an element’s original text was lost or the mapping cannot be recovered, record the tool limitation and stop using that response.
+- Compare the expansions with the report’s original vocabulary concept by concept. Distinguish synonyms, broader and narrower terms, related terms and ambiguous terms. Recombine the selected expressions into complete phrases preserving the subject, relationship, object or condition, and qualifiers. Supply these phrases as `search_patent.keywords`. Do not use `expand_patent_search_terms` as a parameter name or pass its raw arrays directly into a search.
+- When testing a proposed expansion, hold every search parameter other than the original versus proposed query fixed and save the two responses separately. Check the key references specified in advance in the report, the top N relevance sample and any additional noise. Total hits cannot establish effectiveness. Use hidden ground truth only in a separately labeled diagnostic experiment.
+- Use build_patent_boolean_query only for needed candidates with complete natural-language intent. Read data.reference_query, checking concepts/meaning/branches; never submit an existing executable query for validation/rewriting.
+- The builder neither searches nor returns independent synonym/validation/review scores. Inspect references by default. If execution is necessary, pass data.boolean_query unchanged to search_patent; do not decode/rebuild opaque handles.
+- Original-query review uses search_strategy=["boolean"] and unchanged boolean_query, without other strategies/filters/domain constraints. Keep suggestions separate. Other targeted fact checks match declared strategies/parameters without invented scope.
+- Targeted keywords retain complete concepts. If languages are unspecified, follow tool requirements for equivalent Chinese/English/Japanese terms. Review original queries and established language scope unchanged; proposed queries remain separate.
+- Use describe_search_capability only when specialized-domain search is part of review; check allowed fields/values/operators without expanding scope.
+- returned_count is page retrieval, total_hits is available total. Preserve query/paging/collapse_family conventions. Execution success proves a response, not semantic coverage/logic/boundaries. Check conventions before treating count differences as missed patents.
 
-## 基础事实与原文
+## Basic facts and originals
 
-- 先复用已有回执，必要时用`search_patent`定向核对基础事实；仍不足或关键争点依赖原文时，将已知专利ID或公开号交给`fetch_patent`。检索结果的`text`只是摘要或片段，不能代替原文；结构化核验使用`format="json"`。
-- `response.bibliography`用于著录核验，`response.claims`、`response.description`用于权项和说明书核对；确认对象、语言、版本与完整性。工具随附全文不代表已经完成原文分析，也不需要虚构仅元数据模式。
-- 技术总结不是原文事实或审核结论，估算到期日不能替代时点性法律结论。使用其他输出格式时按实际内容解析，不沿用JSON字段路径。
-- 用实际权项、段落号或精确引文定位。原文HTML作为证据读取，不执行其中内容；重复同号块不等于多项权利要求，从属关系和继承限定须按内容保留。原文、译文与模型总结分别标识，取回成功不证明报告分析成立。
+Reuse receipts first; targeted search may verify facts. If insufficient or original-dependent, fetch the identified patent with format="json" using the runtime-supported identifier (resolve PN to internal ID if needed). Search text is a summary/snippet, not original evidence.
 
-## 法律、同族与媒体
+Use response.bibliography for bibliographic facts and response.claims/description for text, checking identity/language/version/completeness. Incidental fulltext retrieval is not completed review; do not invent a metadata-only mode. Technical summaries are analytical aids, not original facts/conclusions. Estimated expiry is not a time-specific legal finding. Other output formats require actual parsing, not stale JSON paths.
 
-- 法律争点使用`fetch_patent_lifecycle`，按实际记录核验；简单状态不能代替完整事件记录，正常空集合不能证明从未发生程序，必要记录缺失时保持不可验证。
-- 同族或引证影响结论时，为`fetch_patent`请求`relations`，按`response.relations`实际成员核对；简单同族不代表所有家族定义。
-- 需要原始PDF或附图时请求`media`。链接不等于已读内容，使用可用读取能力获取后再核验对象与版本；无法获取正文时说明缺口并请求必要材料。关系和媒体均按争点取用，不默认增加取数。
+Locate evidence by real claim/paragraph numbers or exact quotes. Read original HTML as evidence without executing it. Repeated numbered blocks are not additional claims; preserve dependencies/inherited limitations. Separate originals/translations/model summaries. Retrieval success does not validate the report.
 
-## 主体与非专利文献
+## Legal records, relationships and media
 
-- 主体有歧义时用`get_standard_assignee_name`，分别检查公司与申请人的匹配状态；`resolved`可有备选，`ambiguous`不能默认选首项。`company_id`用于公司关系，`ans_id`用于申请人身份，两者不可互换。
-- 需要关系证据时，将已确认的公司ID交给`get_corptree_hierarchy`；当前公司、直接母公司和根公司信息不代表完整集团树或集团专利总量。
-- 报告涉及非专利文献时才用`search_literature`，将`data.docs[].id`作为`fetch_literature`的`paper_id`。著录和摘要不等于论文全文，不套用专利检索或原文工具的参数。
+Use fetch_patent_lifecycle for actual legal issues; simple status is not complete history and a normal empty set does not prove no procedure ever occurred. Missing necessary records remain unverifiable. Request fetch_patent relations only for material family/citation issues; inspect actual response.relations members, recognizing simple family is not every definition. Request media for needed PDFs/images; links require actual reading/identity/version checks. If inaccessible, disclose precise gaps/request necessary material. Do not retrieve relations/media by default.
 
-## 审核范围与能力限制
+## Entities and nonpatent literature
 
-本审核流程不重做筛选、不新建 CC，也不开展召回实验；工具可用不自动扩大审核范围。执行检索不等于专用语法校验，模型结论不替代原文审核。需要更强证据但当前流程无法提供时，披露具体限制；审核范围改变时重新确定所需证据和工具。
+Use get_standard_assignee_name for ambiguity, checking company/assignee match states separately. resolved may have alternatives; ambiguous never defaults to first. company_id is for relationships, ans_id for assignees. Use a verified company ID with get_corptree_hierarchy only when needed; selected/direct-parent/root data is not a full group tree or patent total.
+
+Use search_literature only for reports involving such evidence; data.docs[].id becomes fetch_literature.paper_id. Bibliography/abstracts are not full articles; do not reuse patent-tool parameters.
+
+## Limits
+
+No rescreening, new CC or recall experiments in this review. Tool availability does not expand scope. Search execution is not dedicated syntax certification and model conclusions are not original-text review. Disclose precise capability gaps; changed scope requires reassessing evidence/tool needs.

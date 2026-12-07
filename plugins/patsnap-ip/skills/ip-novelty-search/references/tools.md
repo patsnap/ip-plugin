@@ -1,71 +1,71 @@
-# 工具含义与输入输出范式
+# Tool meanings and input/output patterns
 
-## 目录
+## Contents
 
-- 通用规则
+- General rules
 - `extract_technical_features`
 - `search_patent`
 - `fetch_patent`
 - `assess_feature_disclosure`
 
-## 通用规则
+## General rules
 
-以下是本 Skill 使用的明确契约；工具当前 Schema 更新时以实际 Schema 为准，并同步修订本文件。专利检索、正文、附图和 PDF 使用工具返回的材料；本地脚本只整理记录和生成报告。
+This is the explicit contract used by this Skill. Current runtime schemas govern changes; update this reference accordingly. Use tool-returned patent search results, text, figures and PDFs. Local scripts organize records and generate reports only.
 
-按主文选定连接后，以该连接实际公布的短名核对下列工具。宿主的连接前缀可以不同。清单中缺少所需短名时说明阻塞步骤，不猜造旧工具名、不切换其他专利服务。工具失败不是零命中，材料缺失不是未公开。
+Look up the short names below in the tool list for the connection selected in the Skill. The host may use a different connection prefix. If a short name is missing, identify the blocked step. Do not guess legacy tool names or switch patent services. Tool failure is not zero hits; missing material is not nondisclosure.
 
-向提取或比对工具传图时，按当前 `disclosure_images` / `patent_images` 字段提供 `label`、`mime_type`、`ref` 和 `uri`。`ref` 使用工具随同一素材返回的内容引用，或以实际图片字节计算 `image:<SHA-256>`。`uri` 使用服务可读取的资源 URI，例如工具返回的资源 URI 或宿主已登记的附件 URI。`pdf_page` 填已核实的 PDF 物理页码，图号放在 `label`，有说明书位置时填 `text_locations`。当前 URI 接口拒绝普通 HTTPS 下载链接、本地路径和 Base64。对没有服务可读 URI 的决定性图片，先补素材接入能力；缺图的请求属于材料不全。
+For images sent to extraction or comparison, supply `label`, `mime_type`, `ref` and `uri` in the current `disclosure_images` or `patent_images` field. Use the content reference returned for that asset or compute `image:<SHA-256>` from the actual image bytes. Supply a service-readable resource URI returned by the tool or registered by the host. Put the verified physical PDF page number in `pdf_page`, the figure number in `label`, and available description locations in `text_locations`. The current URI interface rejects ordinary HTTPS download links, local paths and Base64. If a decisive image lacks a service-readable URI, obtain access to the asset first. A request missing that image has incomplete materials.
 
 ## `extract_technical_features`
 
-含义：只从交底中提取后续检索和比较共用的技术方案、完整技术关系及出处；不检索专利，不判断新颖性或创造性。
+Purpose: extract the solution, complete technical relationships and sources from the disclosure for shared retrieval/comparison use. It does not search patents or decide novelty/inventive step.
 
-输入：
+Input:
 
 ```json
 {
-  "disclosure_text": "用户原始技术交底全文",
-  "language": "zh-CN",
+  "disclosure_text": "Complete original user disclosure",
+  "language": "en-US",
   "disclosure_images": [{
-    "label": "图1",
+    "label": "Figure 1",
     "mime_type": "image/png",
-    "ref": "image:<图片实际字节的SHA-256>",
-    "uri": "宿主或工具返回的可读图片资源 URI",
+    "ref": "image:<SHA-256 of actual image bytes>",
+    "uri": "Readable image resource URI returned by the host or tool",
     "pdf_page": 1,
-    "text_locations": ["说明书第3页"]
+    "text_locations": ["Disclosure page 3"]
   }]
 }
 ```
 
-文字足够表达待评价关系时可省略 `disclosure_images`。关键关系只在交底图中且仍无法接入时，保留受影响的提取缺口。输出读取：
+Omit `disclosure_images` when the text adequately describes the relationship under assessment. If a key relationship appears only in an inaccessible disclosure drawing, record the affected extraction gap. Read output as follows:
 
 ```json
 {
   "status": "complete",
-  "technical_solution": "方案概括",
-  "features": ["完整特征关系1"],
+  "technical_solution": "Solution overview",
+  "features": ["Complete feature relationship 1"],
   "feature_evidence": [
-    {"feature": "完整特征关系1", "source_quote": "交底原句", "image_labels": []}
+    {"feature": "Complete feature relationship 1", "source_quote": "Original disclosure sentence", "image_labels": []}
   ],
   "questions": [],
-  "language": "zh-CN",
+  "language": "en-US",
   "audit": []
 }
 ```
 
-`questions` 有会改变评价对象的未决项时按入口第1步处理；不能用概括替代原始交底，也不能在本地静默改写 `features`。
+Handle unresolved `questions` that change the assessment subject under entry step 1. Do not replace the original disclosure with a summary or silently rewrite `features` locally.
 
 ## `search_patent`
 
-含义：发现候选专利及书目信息。支持语义、关键词、结构化过滤和布尔检索；返回摘要或片段，不返回可替代全文比较的完整正文。
+Purpose: discover candidate patents and bibliography through semantic, keyword, structured-filter and Boolean retrieval. Abstracts/snippets do not replace full text for comparison.
 
-语义＋关键词混合输入：
+Mixed semantic/keyword input:
 
 ```json
 {
   "search_strategy": ["semantic", "keyword", "filter"],
-  "semantic_query": "完整技术意图、关系和问题",
-  "keywords": ["中文完整关系短语", "English technical relationship"],
+  "semantic_query": "Complete technical intent, relationships and problem",
+  "keywords": ["Complete Chinese relationship phrase", "English technical relationship"],
   "filters": {"date_type": "publication", "date_to": 20201231},
   "limit": 20,
   "offset": 0,
@@ -74,9 +74,9 @@
 }
 ```
 
-日期未确定时移除 `filter` 和 `filters`。可用 `filters` 包括 `pn`、`apno`、`assignees`、`assignee_ids`、`inventors`、`ipc`、`jurisdiction`、`legal_status`、`date_type`、`date_from`、`date_to`、`cited_min`；只设置用户已确定或本流程已核实的条件。
+Remove `filter` and `filters` when dates are unresolved. Available filters include `pn`, `apno`, `assignees`, `assignee_ids`, `inventors`, `ipc`, `jurisdiction`, `legal_status`, `date_type`, `date_from`, `date_to` and `cited_min`; use only user-confirmed or workflow-verified conditions.
 
-布尔输入与其他策略互斥：
+Boolean input is mutually exclusive with other strategies:
 
 ```json
 {
@@ -88,7 +88,7 @@
 }
 ```
 
-输出读取：
+Read output:
 
 ```json
 {
@@ -100,8 +100,8 @@
       "id": "patent_id",
       "patent_number": "US...A1",
       "pn": ["US...A1"],
-      "title": "标题",
-      "text": "摘要或相关片段",
+      "title": "Title",
+      "text": "Abstract or relevant snippet",
       "publication_date": 20200101,
       "priority_date": [20190101],
       "application_date": 20190101,
@@ -110,31 +110,31 @@
       "ipc": "B23K...",
       "assignees": [],
       "inventors": [],
-      "url": "来源页",
-      "view_url": "浏览链接"
+      "url": "Source page",
+      "view_url": "View link"
     }]
   }
 }
 ```
 
-`total_hits`、本页返回、去重候选和正式比较数量分开记录。`status=error` 或工具失败不等于零命中。
+Record `total_hits`, returned page count, unique candidates and formal comparison count separately. `status=error` and tool failure are not zero hits.
 
 ## `fetch_patent`
 
-含义：读取一个已知专利的精确公开版本、书目信息、权利要求和说明书；需要时附加同族、引证关系或真实媒体。
+Purpose: read the exact publication version, bibliography, claims and description of a known patent, with families, citation relationships or actual media when needed.
 
-输入：
+Input:
 
 ```json
 {
-  "patent_id": "search_patent返回的id",
-  "language": "zh-CN",
+  "patent_id": "id returned by search_patent",
+  "language": "en-US",
   "format": "json",
   "include": ["relations", "media"]
 }
 ```
 
-`include` 可省略；只在需要同族、引证或图证时请求 `relations`、`media`。`format=json` 输出：
+`include` may be omitted; request `relations` or `media` only for needed families, citations or visual evidence. Output for `format=json`:
 
 ```json
 {
@@ -145,74 +145,74 @@
       "publication_number": "US...A1",
       "publication_date": "2020-01-01",
       "priority_dates": ["2019-01-01"],
-      "title": "标题"
+      "title": "Title"
     },
-    "claims": "权利要求全文",
-    "description": "说明书全文",
-    "technical_problem": "可选高价值字段",
-    "technical_solution": "可选高价值字段",
-    "technical_effect": "可选高价值字段",
+    "claims": "Complete claims",
+    "description": "Complete description",
+    "technical_problem": "Optional high-value field",
+    "technical_solution": "Optional high-value field",
+    "technical_effect": "Optional high-value field",
     "relations": {"simple_family": [], "cited_patents": [], "citing_patents": []},
     "media": {"figures": [], "pdf": []}
   },
-  "executed_at": "时间"
+  "executed_at": "Timestamp"
 }
 ```
 
-`format=markdown` 时读取 `response.markdown`。`response.media.figures` 或 `response.media.pdf` 可能是带时效的下载链接，用于打开和定位同版原图。链接能下载只说明本地可访问。资源 URI 按提取和比对工具各自的 Schema 核对。
+For `format=markdown`, read `response.markdown`. `response.media.figures` or `response.media.pdf` may provide expiring download links for opening and locating the same-version originals. A successful download establishes local access only. Check resource URIs against the respective extraction and comparison tool schemas.
 
 ## `assess_feature_disclosure`
 
-含义：以同一原始交底和同一特征清单逐篇核对专利公开事实；输出逐特征判断、引文、阅读范围和同一技术安排，不替代最终法律结论。
+Purpose: verify disclosure facts per patent using the same original disclosure and feature list. It returns feature judgments, quotations, reading scope and common technical arrangement, without replacing final legal conclusions.
 
-单篇输入：
+Single-document input:
 
 ```json
 {
-  "disclosure_text": "原始交底全文",
-  "features": ["完整特征关系1", "完整特征关系2"],
-  "language": "zh-CN",
+  "disclosure_text": "Complete original disclosure",
+  "features": ["Complete feature relationship 1", "Complete feature relationship 2"],
+  "language": "en-US",
   "publication_number": "US...A1",
-  "patent_text": "已取得的权利要求与说明书全文"
+  "patent_text": "Actually obtained complete claims and description"
 }
 ```
 
-按编号自动取材时，在 `publication_number` 与 `patent_id` 中选一种。显式传已核实的正文及图片时，用公开号标注文献，`patent_images` 使用上述图片字段。批量输入用 `patents`，每批 1–10 篇，与顶层单篇文献字段互斥：
+For automatic retrieval by identifier, choose either `publication_number` or `patent_id`. When explicitly supplying verified text and images, label the document with its publication number and use the image fields above for `patent_images`. Batch input uses `patents`, 1–10 documents per batch, mutually exclusive with top-level single-document fields:
 
 ```json
 {
-  "disclosure_text": "原始交底全文",
-  "features": ["完整特征关系1"],
-  "language": "zh-CN",
+  "disclosure_text": "Complete original disclosure",
+  "features": ["Complete feature relationship 1"],
+  "language": "en-US",
   "patents": [
     {"publication_number": "US...A1"},
-    {"publication_number": "CN...A", "patent_text": "完整正文"}
+    {"publication_number": "CN...A", "patent_text": "Complete text"}
   ]
 }
 ```
 
-原文 PDF 补读使用单篇 `original_reading`，以当前 Schema 为准。`pdf_ref` 使用同一份 PDF 的内容引用 `pdf:<SHA-256>`，`pdf_uri` 提供当前服务接受且可解析的 PDF 资源 URI。`pages` 填经核实的物理页码。`plan_only` 只拿选页计划，正式比较需要取到实际比较回执。`checkpoint` 和 `retry_from` 只能复用当前工具针对该任务返回的值。
+For additional PDF reading, use single-document `original_reading` according to the current schema. Use the same PDF’s `pdf:<SHA-256>` content reference in `pdf_ref`, a service-accepted and resolvable PDF resource URI in `pdf_uri`, and verified physical page numbers in `pages`. A `plan_only` call returns a page selection plan. A formal comparison requires the actual comparison receipt. Reuse only `checkpoint` and `retry_from` values returned by the current tool for this task.
 
-单篇输出读取：
+Read single-document output:
 
 ```json
 {
   "status": "complete",
   "comparisons": [{
-    "feature": "完整特征关系1",
+    "feature": "Complete feature relationship 1",
     "judgment": "disclosed | not_disclosed | not_mentioned | null",
     "disclosure_type": "explicit | implicit | combined | null",
-    "evidence": [{"location": "[0020]", "quote": "原文"}],
-    "reason": "完整理由"
+    "evidence": [{"location": "[0020]", "quote": "Original text"}],
+    "reason": "Complete rationale"
   }],
-  "coverage": {"text_scope": "实际阅读范围", "images_read": [], "limitations": []},
+  "coverage": {"text_scope": "Actual reading scope", "images_read": [], "limitations": []},
   "arrangement": {
     "basis": "single_embodiment | linked_combination | incompatible_pieces | not_applicable",
-    "reason": "同一安排理由"
+    "reason": "Common-arrangement rationale"
   },
-  "language": "zh-CN",
+  "language": "en-US",
   "audit": []
 }
 ```
 
-批量输出读取 `status`、`total`、`succeeded`、`failed` 和按输入顺序保存的 `results[]`；每项包含原始 `index`、公开号、`status`，成功项在 `result`，失败项在 `error`。只重试 `retryable=true` 或材料可补足的失败项，不能丢弃成功项后整批重跑。
+For batches, read `status`, `total`, `succeeded`, `failed` and input-ordered `results[]`. Each item preserves its original `index`, publication number and `status`, with success in `result` and failure in `error`. Retry only failed items marked `retryable=true` or recoverable by supplying material. Do not discard successes and rerun the whole batch.

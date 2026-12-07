@@ -1,72 +1,72 @@
-# 标准字段简介
+# Standard fields
 
-本文只说明报告审核中常用字段的角色和接力关系。调用前必须读取运行时 schema；若字段、类型或可选值与本文不同，以运行时 schema 为准并记录差异。
+This guide describes the roles of common report-review fields and how values pass between tools. Read the runtime schema before calling a tool. If fields, types or allowed values differ, follow the runtime schema and record the discrepancy.
 
-## 扩词与检索接力
+## Term expansion and search
 
 ### `expand_patent_search_terms`
 
-| 方向 | 字段 | 用途 |
+| Direction | Field | Use |
 |---|---|---|
-| 输入 | `technical_proposal` | 报告或委托材料中的完整技术方案，不传入仅有标题或孤立关键词。 |
-| 输入 | `search_elements` | 可追溯的检索要素数组；优先复用报告已有结构。 |
-| 输入 | `search_elements[].element_description` | 开放对象需要无损接力时，承载单个要素的原文；不补造类型、分数或新事实。 |
-| 输入 | `input_lang` | 输入方案语言，仅使用运行时允许值。 |
-| 输入 | `region` | 扩词语境或区域偏好；不等于检索法域过滤。 |
-| 输入 | `task_id` | 可选追踪标识，不影响技术事实。 |
-| 输出 | `search_elements[]` | 按元素返回的扩展结果，必须与输入原文对回。 |
-| 输出 | `element_description` | 返回元素身份，用于核对接力是否丢失。 |
-| 输出 | `chinese_keywords` / `english_keywords` | 该元素的根关键词；不能不经审核直接成为检索词。 |
-| 输出 | `chinese_synonyms` / `english_synonyms` | 与根词槽位对应的候选表达；需区分同义、上下位、相关和歧义词。 |
-| 输出 | `classifications` | 候选分类线索，不自动等同于 IPC，也不单独证明技术归属。 |
+| Input | `technical_proposal` | The complete technical proposal from the report or commission materials. A title or isolated keywords are insufficient. |
+| Input | `search_elements` | An array of traceable search elements. Prefer the report’s existing structure. |
+| Input | `search_elements[].element_description` | Carries one element’s original text when an open object must be passed through without loss. Do not invent types, scores or facts. |
+| Input | `input_lang` | The language of the input proposal. Use only values allowed at runtime. |
+| Input | `region` | The context or regional preference for term expansion. It does not filter search jurisdictions. |
+| Input | `task_id` | An optional tracking identifier with no bearing on the technical facts. |
+| Output | `search_elements[]` | Expansion results by element. Match each result to the original input text. |
+| Output | `element_description` | Identifies the returned element so the reviewer can check whether its identity was preserved. |
+| Output | `chinese_keywords` / `english_keywords` | The element’s base keywords. Review them before using them as search terms. |
+| Output | `chinese_synonyms` / `english_synonyms` | Candidate expressions associated with each base keyword. Distinguish synonyms, broader and narrower terms, related terms and ambiguous terms. |
+| Output | `classifications` | Candidate classification leads. They do not automatically represent IPC codes or independently establish a technical classification. |
 
-`expanded_keywords`、`expanded_keywords_data` 等展开容器只按当次真实回执解析。扩词完成后，先作专业取舍，再把采用表达重组成保留“主体—关系—对象／条件—限定”的完整短语。
+Parse expansion containers such as `expanded_keywords` and `expanded_keywords_data` as they appear in the actual response. Review and select expressions, then recombine them into complete phrases preserving the subject, relationship, object or condition, and qualifiers.
 
 ### `search_patent`
 
-| 字段 | 用途 |
+| Field | Use |
 |---|---|
-| `search_strategy` | 声明语义、关键词、过滤或 Boolean 策略；Boolean 为独占策略。 |
-| `semantic_query` | 完整技术意图和关系描述，仅在语义策略中使用。 |
-| `keywords` | 审核后、保留技术关系的关键短语数组；这是检索入参，不应改名为扩词工具。 |
-| `filters` | 结构化边界，常用 `pn`、`apno`、`assignees`、`assignee_ids`、`jurisdiction`、`date_type`、`date_from`、`date_to`、`legal_status`。 |
-| `boolean_query` | 可执行 PatSnap Boolean 查询或构建工具返回的不透明引用；不解码、重建或手改。 |
-| `collapse_family` | 同族折叠口径，A/B 复核时必须固定。 |
-| `limit` / `offset` / `sort` | 分页和排序口径，A/B 复核时必须一致。 |
-| `data.docs` | 本页文献结果。 |
-| `data.returned_count` | 本页取回数，不是命中总数。 |
-| `data.total_hits` | 可用时的命中总数，不单独证明检索有效性。 |
+| `search_strategy` | Declares semantic, keyword, filter or Boolean strategies. Use the Boolean strategy on its own. |
+| `semantic_query` | The complete technical intent and relationships. Use only with the semantic strategy. |
+| `keywords` | An array of reviewed phrases that preserve the technical relationships. Keep this search parameter distinct from the name of the expansion tool. |
+| `filters` | Structured limits. Common fields include `pn`, `apno`, `assignees`, `assignee_ids`, `jurisdiction`, `date_type`, `date_from`, `date_to` and `legal_status`. |
+| `boolean_query` | An executable Patsnap Boolean query or an opaque reference from the builder. Pass it through without decoding, rebuilding or manual edits. |
+| `collapse_family` | Controls patent family collapsing. Keep this setting fixed in A/B checks. |
+| `limit` / `offset` / `sort` | Pagination and sort settings. Keep them identical in A/B checks. |
+| `data.docs` | Documents returned on the current page. |
+| `data.returned_count` | Number of documents returned on the current page. |
+| `data.total_hits` | Total hits when available. This count alone cannot establish search effectiveness. |
 
-## Boolean 构式
+## Building a Boolean query
 
 ### `build_patent_boolean_query`
 
-| 方向 | 字段 | 用途 |
+| Direction | Field | Use |
 |---|---|---|
-| 输入 | `text` | 完整自然语言检索意图；不传入已可执行字段式进行校验或改写。 |
-| 输出 | `data.reference_query` | 人工审阅的参考表达，用于核对概念分组与逻辑。 |
-| 输出 | `data.boolean_query` | 供 `search_patent.boolean_query` 原样接力的可执行查询或不透明引用。 |
+| Input | `text` | The complete natural-language search intent. Do not submit an executable field query for validation or rewriting. |
+| Output | `data.reference_query` | A reference expression for human review of concept groups and logic. |
+| Output | `data.boolean_query` | An executable query or opaque reference to pass unchanged to `search_patent.boolean_query`. |
 
-## 专利原文与证据
+## Patent originals and evidence
 
 ### `fetch_patent`
 
-| 方向 | 字段 | 用途 |
+| Direction | Field | Use |
 |---|---|---|
-| 输入 | `patent_id` | 已核对身份的专利 ID 或公开号。 |
-| 输入 | `format` | `json` 用于结构化核验；`markdown` 时只按实际 markdown 输出解析。 |
-| 输入 | `language` | 原文或译文偏好；译文不冒充原文。 |
-| 输入 | `include` | 只在需要时请求 `relations` 或 `media`；全文不写入该字段。 |
-| 输出 | `response.bibliography` | 书目、日期、主体及简单状态。 |
-| 输出 | `response.claims` | 权利要求原文，需保留从属关系和必要限定。 |
-| 输出 | `response.description` | 说明书原文，不替代权利要求边界。 |
-| 输出 | `response.relations` | 按需核对同族、引证和相似关系。 |
-| 输出 | `response.media` | 原始 PDF 或附图线索；链接不等于已读正文。 |
+| Input | `patent_id` | A patent ID or publication number whose identity has been verified. |
+| Input | `format` | Use `json` for structured checks. For `markdown`, parse the Markdown actually returned. |
+| Input | `language` | Preference for original text or a translation. Identify translations as such. |
+| Input | `include` | Request `relations` or `media` only when needed. Omit full text from this field. |
+| Output | `response.bibliography` | Bibliographic details, dates, parties and simple status. |
+| Output | `response.claims` | Original claims. Preserve dependencies and required limitations. |
+| Output | `response.description` | Original description. Claims determine the claim boundaries. |
+| Output | `response.relations` | Family, citation and similarity relationships to check as needed. |
+| Output | `response.media` | Leads to original PDFs or drawings. A link alone does not establish that the material was read. |
 
-`fetch_patent_lifecycle` 用于法律事件和时点性状态；不以简单状态替代完整事件记录。
+Use `fetch_patent_lifecycle` for legal events and status at a specific date. Simple status cannot substitute for the full event record.
 
-## 主体与非专利文献
+## Entities and nonpatent literature
 
-- `get_standard_assignee_name`：公司候选读取 `company.candidates[].company_id` 和 `company.candidates[].ans_ids`；申请人候选读取 `assignee.candidates[].ans_id`。
-- `get_corptree_hierarchy`：输入已确认 `company_id`，按需核对 `direct_ans_ids`；不混用公司 ID 与申请人 ANS ID。
-- `search_literature` / `fetch_literature`：从 `data.docs[].id` 取文献 ID，作为后者的 `paper_id`。
+- For `get_standard_assignee_name`, read `company.candidates[].company_id` and `company.candidates[].ans_ids` for company candidates, and `assignee.candidates[].ans_id` for assignee candidates.
+- For `get_corptree_hierarchy`, supply the confirmed `company_id` and check `direct_ans_ids` as needed. Keep company IDs and assignee ANS IDs distinct.
+- For `search_literature` / `fetch_literature`, use the literature ID from `data.docs[].id` as the latter tool’s `paper_id`.

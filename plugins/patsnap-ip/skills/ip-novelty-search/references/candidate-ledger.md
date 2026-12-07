@@ -1,22 +1,22 @@
-# 候选台账与阶段对账
+# Candidate ledger and stage checks
 
-## 目录
+## Contents
 
-- 目标与边界
-- 台账数据
-- 阶段对账闸门
-- 弱召回与范围漂移
-- 校验命令
+- Purpose and scope
+- Ledger data
+- Stage checks
+- Weak retrieval and scope drift
+- Validation
 
-## 目标与边界
+## Purpose and scope
 
-台账保证“搜到了什么”与“为什么继续或排除”可追溯，不用原始排名代替技术判断，也不把未知的评分参考专利当作检索目标。每份保留的 `search_patent` 回执都是台账来源；用户给定的候选或旧报告核心文献也要入账。
+Record what each search returned and the evidence for advancing or excluding each candidate. Use every retained `search_patent` receipt, user-supplied candidate and core publication in a previous report. Raw rank cannot replace technical judgment. Unknown scoring reference patents must not be used as search targets.
 
-台账按精确公开号保留记录，同族只用于技术证据归组，不得把不同法域或公开阶段的身份直接删掉。
+Track each exact publication number. Group family members for technical reading while retaining their jurisdiction and publication-stage identities.
 
-## 台账数据
+## Ledger data
 
-任务目录保存 `candidate-ledger.json`，最小结构如下：
+Save `candidate-ledger.json` in the task directory. The minimum structure is shown below.
 
 ```json
 {
@@ -52,13 +52,13 @@
     "query_id": "Q2",
     "route": "relation",
     "comparison_unit_numbers": [2],
-    "semantic_query": "刀具护罩沿手柄导槽纵向滑动，伸出时覆盖刀刃、缩回时露出刀刃",
+    "semantic_query": "A blade guard slides lengthwise along the handle guide, covering the blade when extended and exposing it when retracted.",
     "keywords": ["刀具护罩纵向导槽滑动", "blade guard sliding in longitudinal guide"],
     "relation_proposition": {
-      "subject": "刀具护罩",
-      "relation": "沿手柄导槽纵向滑动",
-      "object_or_condition": "伸出时覆盖刀刃、缩回时露出刀刃",
-      "constraints": ["护罩与刀体可分离"],
+      "subject": "blade guard",
+      "relation": "slides lengthwise along the handle guide",
+      "object_or_condition": "extended to cover the blade and retracted to expose the blade",
+      "constraints": ["the guard is detachable from the knife body"],
       "source": "disclosure",
       "source_refs": ["feature-plan.json#comparison_units/2"]
     },
@@ -76,21 +76,21 @@
     "route": "synonym",
     "derived_from_query_id": "Q2",
     "comparison_unit_numbers": [2],
-    "semantic_query": "可拆卸刀具护罩沿纵向导向结构移动以覆盖或露出刀刃",
+    "semantic_query": "A removable blade guard moves along a longitudinal guide to cover or expose the blade.",
     "keywords": [
       "可从刀体分离的刀具护罩沿手柄导槽滑动并覆盖或露出刀刃",
       "removable blade guard sliding in a longitudinal handle guide to cover or expose the blade"
     ],
     "relation_synonym_expansion": {
-      "subject_variants": ["刀具护罩", "removable blade guard"],
-      "relation_variants": ["沿手柄导槽纵向滑动", "沿手柄导槽滑动", "sliding in a longitudinal handle guide"],
+      "subject_variants": ["刀具护罩", "blade guard"],
+      "relation_variants": ["slides lengthwise along the handle guide", "沿手柄导槽滑动", "sliding in a longitudinal handle guide"],
       "object_or_condition_variants": [
         "伸出时覆盖刀刃、缩回时露出刀刃",
         "extended to cover the blade and retracted to expose the blade"
       ],
       "constraint_variant_groups": [{
-        "source_constraint": "护罩与刀体可分离",
-        "variants": ["护罩与刀体可分离", "可从刀体分离", "removable from the knife body"]
+        "source_constraint": "the guard is detachable from the knife body",
+        "variants": ["the guard is detachable from the knife body", "可从刀体分离", "removable from the knife body"]
       }],
       "composed_phrases": [{
         "text": "可从刀体分离的刀具护罩沿手柄导槽滑动并覆盖或露出刀刃",
@@ -102,7 +102,7 @@
       }, {
         "text": "removable blade guard sliding in a longitudinal handle guide to cover or expose the blade",
         "language": "en-US",
-        "subject_variant": "removable blade guard",
+        "subject_variant": "blade guard",
         "relation_variant": "sliding in a longitudinal handle guide",
         "object_or_condition_variant": "extended to cover the blade and retracted to expose the blade",
         "constraint_variants": ["removable from the knife body"]
@@ -122,13 +122,13 @@
     "route": "relation",
     "reconstructed_from_reflection_id": "R1",
     "comparison_unit_numbers": [2],
-    "semantic_query": "护罩凸缘嵌入手柄纵向槽并受槽壁约束，在两个止挡位置之间平移",
+    "semantic_query": "A guard flange engages a longitudinal slot in the handle. The slot walls constrain its motion as it translates between two stops.",
     "keywords": ["护罩凸缘嵌入纵向槽并在止挡位置之间平移", "guard flange captured in a longitudinal slot and translating between stops"],
     "relation_proposition": {
-      "subject": "护罩凸缘",
-      "relation": "嵌入手柄纵向槽并在槽内平移",
-      "object_or_condition": "由槽壁导向并在两个止挡位置定位",
-      "constraints": ["护罩与刀体可分离"],
+      "subject": "guard flange",
+      "relation": "engages and translates along a longitudinal slot in the handle",
+      "object_or_condition": "guided by the slot walls and located at two stop positions",
+      "constraints": ["the guard is detachable from the knife body"],
       "source": "disclosure",
       "source_refs": ["feature-plan.json#comparison_units/2"]
     },
@@ -144,7 +144,7 @@
   }],
   "retrieval_assessment": {
     "strength": "weak",
-    "reason": "前列候选与决定性关系仍不对应",
+    "reason": "Leading candidates still lack the decisive relationship",
     "family_diversity": {"top_k": 20, "unique_families": 7, "dominant_family_count": 11},
     "object_precision_sample": {"reviewed": 10, "on_object": 5},
     "decisive_comparison_unit_numbers": [2],
@@ -162,7 +162,7 @@
     "evidence_basis": "retrieval_sample",
     "evidence_refs": ["calls/Q1-page-0.json", "calls/Q2-page-0.json", "calls/Q3-page-0.json"],
     "decision": "route_reconstruct",
-    "decision_reason": "前列由复述效果词的同一核心机理主导，位置和运动关系未形成独立路线",
+    "decision_reason": "One mechanism dominates the leading results and echoes the stated effect. Position and motion have yet to be searched independently",
     "followup_query_ids": ["Q4"]
   }],
   "candidates": [{
@@ -176,63 +176,67 @@
     "priority": "high",
     "stage": "compared",
     "decision": "advance",
-    "reason": "整体结构与主组合接近",
+    "reason": "The overall structure is close to the primary combination",
     "evidence_refs": ["calls/fetch-CN1234567A/response.json"]
   }],
   "jurisdiction_reconciliation": {
-    "CN": {"status": "represented", "reason": "范围内高优先级候选已比较", "evidence_refs": ["calls/compare/response.json"]}
+    "CN": {"status": "represented", "reason": "The in-scope high-priority candidate has been compared", "evidence_refs": ["calls/compare/response.json"]}
   },
   "unexplained_drop_count": 0
 }
 ```
 
-新任务使用 `ledger_version: 2`；版本 1 只兼容续跑的历史台账。`route` 使用 `complete_combination`、`relation`、`synonym`、`classification`、`citation` 或 `user_candidate`。`stage` 使用 `searched`、`shortlisted`、`fetched`、`compared`、`final`、`excluded`。`priority` 使用 `high`、`normal`、`background`。
+Use `ledger_version: 2` for new tasks. Version 1 supports continuation of historical ledgers. Use these values:
 
-新任务设置 `dedup_fill_policy: "required"`。除 `user_candidate` 外，每条查询记录 `dedup_fill`：目标有效组数、去除 `offset` 后固定查询的签名、连续分页及回执、原始结果数、精确身份数、有效技术组数和停止状态。停止状态使用 `target_met`、`results_exhausted`、`tool_limit`、`budget_limit` 或 `tool_error`；后两者必须写 `limitation`。完全同题只是临时阅读簇，所有被折叠公开号仍须出现在 `candidates` 和原始回执对账中。
+| Field | Values |
+| --- | --- |
+| `route` | `complete_combination`, `relation`, `synonym`, `classification`, `citation`, `user_candidate` |
+| `stage` | `searched`, `shortlisted`, `fetched`, `compared`, `final`, `excluded` |
+| `priority` | `high`, `normal`, `background` |
 
-新任务同时设置 `route_reflection_policy: "required"`，并在补足后保存至少一张 `route_reflections` 卡。`evidence_basis` 只允许 `disclosure`、`user_clarification`、`candidate_feedback` 或 `retrieval_sample`；不得使用评分参考或隐藏GT。`route_reconstruct`／`term_rewrite` 必须列出后续查询，且后续查询以 `reconstructed_from_reflection_id` 回指反思卡。单一机理达到样本60%且决定性关系未覆盖，或出现效果词回声且关系未覆盖时，只能重构路线或请求补充；仅有同族占位且关系已覆盖时可选择 `family_expand`。
+For new tasks set `dedup_fill_policy: "required"`. Every query except `user_candidate` records its `dedup_fill` target, a signature of the fixed request excluding `offset`, consecutive pages and receipts, raw result count, exact identity count, distinct technical group count and stopping status. Use `target_met`, `results_exhausted`, `tool_limit`, `budget_limit` or `tool_error`. Include a `limitation` for the last two. Identical normalized titles may provisionally share a reading group. Keep all member publications in `candidates` and reconcile them against the original receipts.
 
-版本 2 的 `relation` 查询必须保存实际 `semantic_query`、非空 `keywords` 和完整 `relation_proposition`。关系来源只允许 `disclosure`、`user_clarification`、`candidate_feedback`；候选反馈还必须记录 `source_publication_number`。评分参考或隐藏 GT 不能作为正式关系来源。弱召回必须列出 `decisive_comparison_unit_numbers`，每个决定性单元至少由一条关系查询覆盖。
+Set `route_reflection_policy: "required"` and save at least one entry in `route_reflections` after filling the reading queue. Allowed values for `evidence_basis` are `disclosure`, `user_clarification`, `candidate_feedback` and `retrieval_sample`. Exclude scoring references and hidden ground truth. For `route_reconstruct` and `term_rewrite`, list the follow-up query IDs and link each new query back with `reconstructed_from_reflection_id`. When one mechanism accounts for at least 60% of the sample and decisive coverage is incomplete, reconstruct the route or request more disclosure. If results merely echo the stated effect and coverage is incomplete, reconstruct the route or request input. You may choose `family_expand` when family crowding is the only issue and the decisive relationship is covered.
 
-版本 2 的 `synonym` 查询必须通过 `derived_from_query_id` 引用一条关系查询，继承相同比对单元，并保存 `relation_synonym_expansion`。每个最终短语都要回指已声明的主体、关系、对象／条件和限定变体；实际 `keywords` 必须与 `composed_phrases[].text` 内容及顺序完全一致。这样同义扩展只改变表达，不拆散或改造原技术关系。
+In version 2, each `relation` query records its actual `semantic_query`, nonempty `keywords` and complete `relation_proposition`. Its source must be `disclosure`, `user_clarification` or `candidate_feedback`. For candidate feedback, record `source_publication_number` as well. Exclude scoring references and hidden ground truth from formal queries. For weak retrieval, list `decisive_comparison_unit_numbers` and cover each number with at least one relationship query.
 
-同一条 `search_patent` 结果中的 `pn` 数组是一组等价标识，不是多篇候选。选一个规范 `publication_number`，其余写入 `aliases`；不同候选不得共享别名。逗号、空格、连字符和斜杠只在身份核对时归一化，例如 `US3,457,643` 与 `US3457643` 视为同一标识，报告展示仍保留正确格式。
+Each version 2 `synonym` query references a relationship query in `derived_from_query_id`, inherits its comparison units, and saves `relation_synonym_expansion`. Tie each complete phrase to declared subject, relationship, object or condition, and constraint variants. The actual `keywords` must exactly match `composed_phrases[].text` in content and order.
 
-排除项必须使用 `decision: "exclude"`，写出可复核的 `reason` 和实际 `evidence_refs`。“未选中”、“相关性低”、“排名靠后”不是充分理由；应说明对象、关系、目的、日期、范围或同族证据中哪一项不符合。
+Treat the `pn` array within a single returned document as one alias group. Choose a canonical `publication_number`, store the remaining values in `aliases` and assign each alias to only one candidate. Normalize commas, spaces, hyphens and slashes for identity checks, so `US3,457,643` matches `US3457643`. Preserve the correct display format in the report.
 
-## 阶段对账闸门
+For each exclusion, set `decision: "exclude"`, give a verifiable `reason` and cite actual `evidence_refs`. Identify the specific mismatch in object, relationship, purpose, date, scope or family evidence. A low rank or a bare statement of low relevance leaves the exclusion unexplained.
 
-在三个转换点执行对账：
+## Stage checks
 
-1. **取文前**：核对每轮前列、范围内、用户给定及与主组合明显接近的候选。高优先级项必须取文，或基于已有摘要／书目／范围证据明确排除。
-2. **正式比较前**：所有已取文的高优先级项必须进入比较，或根据正文记录排除理由。
-3. **报告前**：每个候选必须有终态 `final` 或 `excluded`；用户给定、高优先级及范围内前列候选的排除必须带证据。最终文献清单从已对账台账生成，不从已取文文件手工回忆。
+1. **Before full-text retrieval.** Review leading hits from each round, in-scope and user-supplied candidates, and those close to the primary combination. Fetch high-priority candidates or document their exclusion using available abstract, bibliographic or scope evidence.
+2. **Before formal comparison.** Compare each high-priority candidate whose text was obtained, or record an exclusion based on that text.
+3. **Before reporting.** Assign every candidate a terminal stage of `final` or `excluded`. Cite evidence for exclusions, including user-supplied candidates, high-priority candidates and leading in-scope hits. Generate the final list from the reconciled ledger.
 
-同族归并时，当作证据主文本的成员可进入 `final`；其他成员仍保留 `excluded`记录，理由写明同族关系、主文本公开号和日期／法域身份是否仍被保留。
+When grouping family members, the main evidence text can reach `final`. Keep an `excluded` record for each other member, identifying the family relationship, representative publication number and how its date and jurisdiction were accounted for.
 
-## 弱召回与范围漂移
+## Weak retrieval and scope drift
 
-出现以下任一情形，将 `retrieval_assessment.strength` 设为 `weak` 并补检：
+Set `retrieval_assessment.strength` to `weak` and run supplementary searches if any of the following applies:
 
-- 前列候选只命中孤立部件，未覆盖决定性关系；
-- 某个必要比对单元未被任何查询以完整关系表达；
-- 结果高度集中在一个术语、一个分类或一条机理路线；
-- 最强候选的决定性关系均为 `not_mentioned`，或与交底的整体改造起点明显不同。
-- 前列样本中，最大同族占比超过 50%，说明 Top 页被同族版本挤占；
-- 前列至少 10 件的人工快审中，保留目标技术对象链的文献少于 60%，说明关系词已跨领域漂移。
+- Leading hits match only isolated parts and miss decisive relationships.
+- No query expresses a necessary comparison unit as a complete relationship.
+- One term, classification or mechanism dominates results.
+- All decisive relationships in the strongest candidate are `not_mentioned`, or the candidate clearly provides a different starting point for modifying the overall design.
+- One family occupies more than 50% of the leading sample.
+- Fewer than 60% of at least ten manually reviewed leading results preserve the target chain of technical objects.
 
-弱召回补检至少包含：一个保留主体—动作／配合—对象／条件的 `relation` 查询，以及一个独立的 `synonym`、`classification` 或 `citation` 路线。分类号只作召回分支，不静默变成全局硬过滤。
+Run at least one `relation` query linking subject, action or interaction, and object or condition. Also run an independent `synonym`, `classification` or `citation` route. Apply classification codes within their own search route.
 
-用户明确限定公开地域时，范围内候选不得在后续阶段整体消失，却只留范围外文献。如果全部排除，`jurisdiction_reconciliation` 必须逐项引用排除证据，并在报告限制中说明范围内未留下正式比较文献。目标审查法域不等于公开地域硬限定；只有用户确实设定该范围时才触发本闸门。
+When the user explicitly restricts publication jurisdictions, account for all in-scope candidates. If all were excluded, cite the evidence for each exclusion in `jurisdiction_reconciliation` and disclose that no in-scope document remained for formal comparison. A target examination jurisdiction alone does not impose this publication restriction.
 
-设置了 `scope.publication_date` 时，必须同时明确 `publication_date_inclusive`：用户说“之前”通常为 `false`，说“截至／不晚于”通常为 `true`。版本 2 的每个候选写入实际 `publication_date`；校验器据此计算 `eligibility.date`，不采信自报结果。后公开或日期未核实文献可作线索或辅助读文，不得进入日期合格的最终现有技术清单。
+With `scope.publication_date`, specify `publication_date_inclusive`. “Before” normally means `false`. “Through” or “no later than” normally means `true`. Record the actual `publication_date` for each version 2 candidate. The validator computes eligibility from the date and checks `eligibility.date`. Later publications and unverified dates can support leads or reading only.
 
-明确限定公开地域时，版本 2 的每个候选写入实际 `jurisdiction`。校验器据此计算 `eligibility.jurisdiction`，并只用实际法域核对 `represented`，不再从公开号前缀猜测法域。
+For an explicit publication jurisdiction restriction, record each version 2 candidate’s actual `jurisdiction`. The validator checks `eligibility.jurisdiction` and reconciles `represented` against that field. A publication-number prefix cannot supply the jurisdiction.
 
-## 校验命令
+## Validation
 
 ```sh
-python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-ledger.json --root /任务目录 --phase final
+python3 scripts/validate_candidate_ledger.py --ledger /task/candidate-ledger.json --root /task --phase final
 ```
 
-`--phase fetch`、`compare`、`final` 分别用于三个闸门。校验器核对查询引用、阶段、高优先级候选的处置、弱召回补检、明确公开地域的对账，并从检索结果别名组和候选终态重新计算无解释丢弃计数。排除证据文件必须实际出现该候选公开号或别名；这只能确认身份关联，不能自动判断技术相关性或人工排除理由是否专业正确。
+Use `--phase fetch`, `compare` and `final` for the respective stages. The validator checks query references, stages, high-priority dispositions, weak-retrieval follow-up and explicitly required jurisdictions. At the final stage it recomputes unexplained losses from receipt alias groups and candidate dispositions. An exclusion evidence file must contain the publication number or one of its aliases. Human review determines whether the cited material supports the technical reason for exclusion.
