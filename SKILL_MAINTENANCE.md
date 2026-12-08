@@ -45,7 +45,7 @@ Avoid repeatedly stating the plugin name, service endpoint, MCP compatibility or
 
 Use “智慧芽” for Chinese brand text and “Patsnap” for English brand text. In bilingual documents, follow the language of each passage; in reports, follow the output language. Preserve plugin identifiers, directory names, tool names, URLs and connection parameters such as `APP_ID`.
 
-Use the [listing document’s name and introduction table](https://xa3hdkuita.feishu.cn/wiki/PfiXw6a6TiXhMXkBCPFcDxMFnQg) for the official plugin display name and developer identity: “智慧芽 IP 专家套件” in Chinese, “Patsnap IP Plugin” as the English short name, and “Patsnap” for the developer/author. Keep marketplace names localized by branch and retain current plugin identifiers rather than adopting candidate identifiers.
+Use the same display names and developer identity across client manifests. The Chinese name is “智慧芽 IP 专家套件”, the English name is “Patsnap IP Plugin”, and the developer/author is “Patsnap”. Localize marketplace names by branch and retain the existing plugin identifiers. See the [standard plugin manifest](plugins/patsnap-ip/plugin.json).
 
 `main` and `release-en` provide the same English edition. `release-cn` defaults to Chinese. An explicit output-language request takes precedence. Use the adopted output language for dialogue, prose, templates, headers, chart labels and HTML `lang`. Determine search languages and jurisdictions independently. Preserve source originals and locations, with labeled translations where needed.
 
