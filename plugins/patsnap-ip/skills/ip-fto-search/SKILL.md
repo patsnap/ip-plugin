@@ -2,7 +2,7 @@
 name: ip-fto-search
 description: "Use for freedom-to-operate research on a confirmed product and its target countries. Screen candidate patents, let the user choose which ones go into claim analysis, build claim charts, and produce a risk report with sources and coverage gaps. Does not guarantee non-infringement."
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # FTO Search
@@ -101,9 +101,13 @@ For difficult materials, images or multiple configurations, organize “use/obje
 
 ## Step 2: Extract features
 
-Call `extract_technical_features`. Check objects, actions/relationships, conditions, configurations, structures, algorithms, materials, processes and applications against the original. Every adopted feature traces to text or attachment locations. Resolve gaps without inventing features.
+Before the call, freeze source facts in original order at the granularity that can change retrieval, relevance or claim comparison. Include objects, actions/relationships, conditions, configurations, structures, algorithms, materials, processes, quantities/parameters and applications, each with a text/page/figure location. Do not shrink this inventory to match the tool response.
 
-Do not repeat ordinary cases to obtain identical wording. For release acceptance, regression testing or omission of explicit source facts, rerun exactly the same input at most once and retain both receipts. Select by source-fact coverage, evidence locations and complete entity relationships, not feature count; do not merge strings into fabricated tool output. If no single receipt covers decisive facts, stop and disclose instability.
+Call `extract_technical_features`. Reconcile every frozen fact as `tool_covered`, `source_corrected` or `unresolved`. `complete`, a feature count or a prose summary does not establish itemwise coverage. `source_corrected` means the tool omitted a fact that is explicit and locatable in the frozen source; preserve the raw receipt and store the correction separately without calling it tool output. Continue affected retrieval units only when the current downstream protocol can carry that adopted source text losslessly. An unclear source fact or one that cannot be handed off blocks only its dependent units; stop the whole case only when all formal routes depend on the same unresolved fact or the client scope would change.
+
+Do not repeat ordinary cases to obtain identical wording. For release acceptance, regression testing or omission of explicit source facts, rerun exactly the same input at most once and retain both receipts. Select by source-fact coverage, evidence locations and complete entity relationships, not feature count; do not merge strings into fabricated tool output. If decisive facts remain unresolved after permitted source corrections, stop only their dependent routes and disclose instability.
+
+For a summary-only receipt, a source correction may recover explicit facts after the one permitted rerun; do not treat the summary as seven unnamed features or invent their contents. Record the tool defect, adopted source facts and affected routes separately. If the current tool returns itemwise features and evidence, use those actual objects and still reconcile them to the frozen inventory.
 
 Maintain `unit ID | source location | feature pointer | object/relationship/condition | domain/core/implementation/support | linked units/incompatible configurations | retrieval purpose`. Independently protectable components, relationships, methods, materials and algorithms are independent risk directions; scores do not determine globally mandatory features.
 
@@ -111,9 +115,11 @@ Maintain `unit ID | source location | feature pointer | object/relationship/cond
 
 Call `expand_patent_search_terms`. Prefer direct, runtime-compatible transfer of actual extracted elements. If upstream returns strings and downstream declares open objects without internal required fields, use a **lossless handoff mapping**: put each original feature in the service-verifiable minimal key `element_description`, preserving one-to-one identity, order and source evidence. Save mapping separately from both raw receipts. Do not guess a generic `description` key or invent element types, keyword levels, relevance, classes or technical facts. Future explicit runtime fields govern; stop if no field can carry original text.
 
-Verify each input yields nonempty keywords/synonyms aligned to its original index. `success=true` with entirely empty expansion or lost element descriptions is `keyword_handoff_failed`, not completion. Retry the same lossless mapping at most once. Missing optional element/keyword types or relevance are “not provided”; do not use them to delete, weight or construct queries. Their absence alone does not fail an otherwise complete original-text/term handoff.
+Verify each input yields nonempty keywords/synonyms aligned to its original index. `success=true` with entirely empty expansion or lost element descriptions is `keyword_handoff_failed`, not completion. Retry the same lossless mapping at most once. Missing optional element/keyword types or relevance are “not provided”; say so in the audit/customer-facing gap note and do not use them to delete, weight or construct queries. A numeric placeholder such as `0` does not become a relevance judgment unless the runtime explicitly defines it as one. Their absence alone does not fail an otherwise complete original-text/term handoff.
 
-Check meanings, roles and provenance. Expanded terms do not become product facts. OR synonyms inside one concept, AND distinct concepts necessary to a retrieval unit, and normally OR independent risk directions. Do not combine independent roots into invented exact long phrases.
+For every element, create a semantic-slot review from the frozen source: decisive object, action, relationship, direction/position, condition, parameter and mutually exclusive configuration, as applicable. Nonempty output is not sufficient when it drops an exact chemical name, sequence, relationship or other retrieval-changing slot. Remove role-drifting terms and add only source-supported Chinese/English roots or patent expressions needed to cover missing slots. Preserve the raw receipt; label the adopted result `tool_expanded`, `tool_nonempty_ai_corrected`, `tool_empty_ai_completed`, `root_only` or `failed`, with added/removed terms and source references. Never present local corrections as tool output or use candidates, GT, target patent titles or general knowledge to add product facts. Do not repeat the expansion call merely to improve wording.
+
+Check meanings, roles and provenance. Expanded terms do not become product facts. OR synonyms inside one concept, AND distinct concepts necessary to a retrieval unit, and normally OR independent risk directions. Do not combine independent roots into invented exact long phrases. An element is ready for downstream construction only when every decisive semantic slot is covered or the unresolved slots and blocked routes are explicit.
 
 ## Step 3.5: Target-market language supplementation (local)
 
@@ -140,6 +146,8 @@ Send frozen terms, intra/intergroup logic, text fields and classification system
 Read strategy binding before `search_patent`. Submit confirmed authorities and pending/active-grant scope with Boolean only if runtime supports that combination. If Boolean is exclusive, filters are ignored or receipts do not prove filtering, execute the technical reference unchanged and mark `boolean_scope_unsupported`. Use it for expression diagnosis/terms only; unrestricted results cannot enter the formal jurisdiction pool. Never append authority/status/date fields to `BOOLEAN_QUERY_ID` or infer scope from `success`. Build the formal pool through routes actually supporting structured scope; enable combined Boolean/scope only after verifiable runtime support returns.
 
 For scoped routes, verify actual `jurisdiction` and `legal_status` for every returned object on every page. A requested filter alone proves nothing. Exclude `jurisdiction_filter_leak` and `status_filter_leak`; missing/unknown fields await verification.
+
+Before deriving counts or candidate rows from a page, preserve the complete raw receipt or a host-provided immutable resource/download reference plus provenance. When direct display is truncated, parse only the complete saved/resource-backed receipt; never infer totals, identities or completion from the visible prefix. If the host cannot provide the full page, mark that page `receipt_incomplete`, exclude unseen objects from reconciled counts and continue only with independently complete pages/routes. Keep a compact per-page index (`route | query version | offset/page | returned count | identities | raw receipt reference/hash`) so large responses can be audited without pasting them into the conversation.
 
 Leaks do not consume the frozen eligible-candidate window. Continue paging until exhaustion, runtime boundary or the frozen eligible count. If any nonempty page consists entirely of out-of-jurisdiction objects, mark `route_degraded`, save the page and stop blind expansion; enlarging windows cannot mask systematic leaks. Disclose an incomplete eligible window at the boundary. Unsupported filters, unclear enums or missing scope fields permit technical exploration only; mark candidates “scope unverified” and exclude them from formal recall/Screening until verified. Distinguish zero hits, syntax errors and failures; do not remove scope or OR everything to force hits. Deduplicate identities across branches, preserving sources, ranks and actual windows; overlapping counts are not additive union totals.
 
@@ -184,7 +192,7 @@ Keep full requests/raw receipts as audit evidence, without dumping them in conve
 1. All candidates or a conditionally/manually selected subset for CC;
 2. Whether to obtain and analyze complete descriptions before CC.
 
-Without the client decision, do not call Claim Chart or automatically fetch candidate full text. No default all/top-N, silence or timeout. `scripts/select_cc.py` freezes catalogs/selections/batches and validates local records; it does not define MCP or authenticate real human approval.
+Without the client decision, do not call Claim Chart or automatically fetch candidate full text. No default all/top-N, silence or timeout. Before freezing the catalog, use the source-linked local record expected by `scripts/select_cc.py` to account for every submitted PN as returned, verified-remapped, unresolved or nonreturned, and to keep the actual-mode state separate. The script freezes catalogs/selections/batches and validates local records; it does not define MCP, prove actual Pro mode or authenticate real human approval.
 
 If design rights appear and inclusion is unresolved, ask for technical invention/utility-model claims only or a separate design-right track. Do not mix designs into ordinary technical Claim Charts or silently delete them for lacking technical claims.
 

@@ -8,6 +8,12 @@ Read on first use and after protocol changes. Runtime MCP is the sole source of 
 - Save complete actual requests, tool provenance, input versions and raw receipts. Reuse identical completed nodes.
 - Tool success, business completion and evidence sufficiency are separate. Stop affected dependencies for errors, incomplete returns or unparseable content; failure is not zero results.
 
+### Large receipts and truncation
+
+- Direct chat/tool display can be a truncated presentation rather than the complete receipt. Preserve the complete response first through the host's saved output, immutable resource/download reference or another source-verifiable mechanism, then derive counts and records from that complete content.
+- Never reconstruct the missing suffix, count unseen objects or mark a page complete from a visible prefix. If no complete response can be obtained, record `receipt_incomplete`, the visible boundary and affected routes/counts.
+- For each search page, keep a compact index containing tool provenance, request/query version, page or offset, returned count, actual identities and raw-receipt reference/hash. Counts in reports must reconcile to these indexes, not to copied chat text.
+
 ## Handoffs
 
 - Use only transfer forms supported by both tools. Stop when lossless transfer is impossible; do not rebuild inputs from display summaries or inference.
@@ -24,8 +30,8 @@ These are business checks, not response schemas.
 
 | Tool | Completion requires | Does not establish |
 |---|---|---|
-| `extract_technical_features` | Parseable nonempty features traceable to frozen facts, actual element count/evidence/gaps reconciled | Completeness from count/success; string features are not automatically compatible expansion objects |
-| `expand_patent_search_terms` | Runtime-supported input or open-object lossless `element_description` mapping; source-index/text identity and actual Chinese/English terms; at least one adopted element with nonempty terms, with empty/missing fields reconciled | Success/count/permissive acceptance does not prove handoff. Unrecognized `description` can yield empty expansion; missing optional type/level/score cannot drive logic; other languages are not proven covered |
+| `extract_technical_features` | Parseable nonempty features traceable to the pre-frozen source-fact inventory, with every fact marked tool-covered, source-corrected or unresolved and actual evidence/gaps reconciled | Completeness from count/success/prose summary; string features are not automatically compatible expansion objects; source corrections are not tool output |
+| `expand_patent_search_terms` | Runtime-supported input or open-object lossless `element_description` mapping; source-index/text identity; actual Chinese/English terms; per-element decisive semantic-slot review; source-linked local corrections separated from the raw receipt | Success/count/permissive acceptance/nonempty terms do not prove semantic coverage. Unrecognized `description` can yield empty expansion; missing optional type/level/score or undefined zero placeholders cannot drive logic; other languages are not proven covered |
 | `build_patent_boolean_query` | Opaque execution reference and human-review expression preserving frozen branches, logic, fields, languages/classes, excluding geography/status/dates | Correct intent, execution or hits from construction success |
 | `search_patent` | Real receipts for strategies/all adopted pages; per-object identity, route, rank, jurisdiction/status reconciled; leaks/unknowns separated and exclusive Boolean outside formal pool | Scope effectiveness, complete windows or blocking rights from requested filters/success/hit/page counts. Never edit references or merge filter-ignored Boolean into the formal pool |
 | `fetch_patent` | Adopted identity/bibliography match, required located claim originals and required descriptions obtained or explicitly missing | Complete claims from titles/abstracts/summaries/success; automatic family substitution |
