@@ -26,8 +26,8 @@ Run novelty and FTO searches from a plain-language request, with every finding c
 </p>
 
 <p>
-  <a href="https://open.patsnap.com/product/ip-plugin?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <img src="https://img.shields.io/badge/version-1.0.0-0A5BFF" alt="Version 1.0.0">
+  <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-0A5BFF" alt="Version 1.0.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/ip-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-中文-555" alt="中文文档"></a>
 </p>
@@ -253,15 +253,15 @@ You can also ask for any patent's claims, family and legal status at any time.
 
 - <img src="https://api.iconify.design/lucide/database.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Data:** 215M+ patents and 216M+ scientific papers across 174 jurisdictions. Legal status is updated daily. [See data coverage](https://open.patsnap.com/data-coverage)
 - <img src="https://api.iconify.design/lucide/target.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Accuracy:** On PatentBench, our public test on 340 real novelty cases, Patsnap found an examiner-cited X document in the top 100 results in 85% of cases. [How we tested](https://www.patsnap.com/benchmark)
-- <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Security:** Your conversations and files stay in your AI tool. Patsnap receives only what your AI sends to its tools, encrypted in transit, and does not use it to train models. [Trust Center](https://trust.patsnap.com/)
+- <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **Security:** Your client sends tool inputs to Patsnap over HTTPS. For details about how Patsnap handles data, see the [Trust Center](https://trust.patsnap.com/).
 
 ### What the plugin runs and sends
 
-- It connects to one remote MCP server run by Patsnap: `https://connect.patsnap.com/2b0355/logic-mcp`. Your search queries, technical descriptions and patent numbers are sent there to run searches and analysis. Data goes to no other service.
+- The plugin configures one Patsnap MCP server: `https://connect.patsnap.com/2b0355/logic-mcp`. When your client calls a tool, it sends inputs such as search queries, technical descriptions and publication numbers. A comparison can also include selected text or figure references.
 - You sign in with your Patsnap account in the browser. The plugin stores no credentials.
 - Skills are Markdown instructions. Two skills run local Python scripts: `ip-novelty-search` builds and checks its HTML report, and `ip-fto-search` helps select claims for charting. The plugin has no hooks.
-- Reports are saved as files in your workspace.
-- `ip-eou-investigation` may ask your AI to use its own web search for public product information.
+- Depending on the skill, results appear in the conversation or as report files in your workspace.
+- Evidence-of-use investigations and competitor analysis may also use your client’s web search, sending search terms to its provider to find public product or company information.
 
 ## Limitations
 
@@ -311,7 +311,8 @@ Pay as you go, no subscription. 10,000 free credits for new accounts, then $100 
 ## Support
 
 - Open an [issue](https://github.com/patsnap/ip-plugin/issues) for bugs and requests.
-<!-- TODO: add "- Security issues: see [SECURITY.md](SECURITY.md)." once SECURITY.md exists -->
+- To report a security issue, follow the [private reporting instructions](SECURITY.md).
+- [Privacy policy](https://www.patsnap.com/legal/privacy-policy/) · [Changelog](CHANGELOG.md)
 
 ## License
 
