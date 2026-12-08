@@ -25,8 +25,8 @@
 </p>
 
 <p>
-  <a href="https://open.patsnap.com/product/ip-plugin?from=github"><img src="https://img.shields.io/badge/官网-open.patsnap.com-0A5BFF" alt="官网"></a>
-  <img src="https://img.shields.io/badge/版本-1.0.0-0A5BFF" alt="版本 1.0.0">
+  <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/官网-open.patsnap.com-0A5BFF" alt="官网"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.0-0A5BFF" alt="版本 1.0.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/ip-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -235,15 +235,15 @@ claude plugin uninstall patsnap-ip-plugin@patsnap-plugins
 
 - <img src="https://api.iconify.design/lucide/database.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **数据：** 2.15 亿+ 专利、2.16 亿+ 科技文献，覆盖 174 个国家和地区，法律状态每日更新。[查看数据覆盖](https://open.patsnap.com/data-coverage)
 - <img src="https://api.iconify.design/lucide/target.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **准确度：** 在 PatentBench（我们基于 340 个真实查新案例的公开测试）中，Patsnap在前 100 条结果里找到审查员引用的 X 类文献的比例为 85%。[测试方法](https://www.patsnap.com/benchmark)
-- <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **安全：** 对话和文件留在你的 AI 工具里。Patsnap只收到 AI 发给工具的内容，传输全程加密，不用于训练模型。[信任中心](https://trust.patsnap.com/)
+- <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **安全：** 客户端通过 HTTPS 将工具调用所需的内容发给智慧芽。智慧芽的数据处理说明见[信任中心](https://trust.patsnap.com/)。
 
 ### 插件会运行和发送什么
 
-- 只连接一个由 Patsnap 运营的远程 MCP 服务：`https://connect.zhihuiya.com/2b0355/logic-mcp`。你的检索需求、技术描述和专利号会发到这里做检索和分析，不发往其他服务。
+- 插件配置了一个智慧芽 MCP 服务：`https://connect.zhihuiya.com/2b0355/logic-mcp`。客户端在调用工具时会发送检索式、技术描述、公开号等参数。部分比对还会发送选定的正文或附图引用。
 - 你在浏览器里用 Patsnap 账号登录，插件本身不保存任何凭证。
 - Skill 是 Markdown 写的说明。有两个 skill 会在本机运行 Python 脚本：`ip-novelty-search` 用来生成和检查 HTML 报告，`ip-fto-search` 用来帮你选择要比对的权利要求。插件没有 hook。
-- 报告保存为你工作目录里的文件。
-- `ip-eou-investigation` 可能会让 AI 用它自带的网页搜索查公开的产品信息。
+- 按所用 Skill，结果可在对话中返回，或生成为工作目录中的报告文件。
+- 侵权证据调查和竞对技术分析也可能使用客户端的网页搜索，向搜索服务发送查询词以查找公开的产品或企业资料。
 
 ## 局限
 
@@ -291,7 +291,8 @@ MCP 服务是原地升级的，地址没变。已经接入的用户不用做任�
 ## 支持
 
 - 有问题或需求请提 [issue](https://github.com/patsnap/ip-plugin/issues)。
-<!-- TODO：SECURITY.md 建好后加上"- 安全问题请看 [SECURITY.md](SECURITY.md)。" -->
+- 报告安全问题请参阅[安全问题报告方式](SECURITY.md)。
+- [隐私政策](https://www.zhihuiya.com/legal/privacy) · [版本记录](CHANGELOG.md)
 
 ## 许可证
 

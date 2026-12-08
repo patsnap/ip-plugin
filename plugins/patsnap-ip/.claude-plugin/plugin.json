@@ -8,5 +8,12 @@
     "name": "Patsnap"
   },
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "homepage": "https://open.patsnap.com/?from=github",
+  "documentationUrl": "https://github.com/patsnap/ip-plugin#readme",
+  "supportUrl": "https://github.com/patsnap/ip-plugin/issues",
+  "privacyPolicyUrl": "https://www.zhihuiya.com/legal/privacy",
+  "termsOfServiceUrl": "https://www.zhihuiya.com/legal/terms",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/patsnap/ip-plugin"
 }
