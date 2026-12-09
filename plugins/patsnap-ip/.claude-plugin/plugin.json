@@ -11,7 +11,7 @@
   "mcpServers": "./.mcp.json",
   "homepage": "https://open.patsnap.com/?from=github",
   "documentationUrl": "https://github.com/patsnap/ip-plugin#readme",
-  "supportUrl": "https://github.com/patsnap/ip-plugin/issues",
+  "supportUrl": "https://help.patsnap.com/hc/en-us",
   "privacyPolicyUrl": "https://www.patsnap.com/legal/privacy-policy/",
   "termsOfServiceUrl": "https://eureka.patsnap.com/terms-of-service/",
   "license": "Apache-2.0",
