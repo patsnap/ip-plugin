@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1
+
+- **QwenWork support.** Import the ZIP into QwenWork to use the seven skills. If you need to configure the `patsnap-ip` connection manually, use the included JSON example.
+- **Multilingual novelty reports.** The HTML report cover shows the publication cutoff date and its inclusive boundary in the report language. If no date is set, the cover displays a reminder in that language. The evidence reader now falls back to English for unrecognized language codes in the English edition.
+- **FTO screening.** The workflow checks extracted features against the source and flags missing details that affect the search. It also accounts for submitted patent numbers individually and flags incomplete results when a response is truncated.
+
 ## v1.0.0 (2026-12-03)
 
 The initial release brings patent and scientific literature research to Claude Code, Codex and WorkBuddy. The plugin is available in English and Chinese. Users authorize the Patsnap MCP connection in their browser.
