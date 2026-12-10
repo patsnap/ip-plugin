@@ -2,7 +2,10 @@
   "mcpServers": {
     "patsnap-ip": {
       "type": "http",
-      "url": "https://connect.zhihuiya.com/2b0355/logic-mcp"
+      "url": "https://connect.zhihuiya.com/2b0355/logic-mcp",
+      "_setup": {
+        "description": "如需手动配置，请使用下方 JSON 添加智慧芽 MCP 服务。客户端提示授权时，请登录智慧芽并授权。请勿在 JSON 中填写账号、密码或令牌。\n\n```json\n{\n  \"mcpServers\": {\n    \"patsnap-ip\": {\n      \"type\": \"http\",\n      \"url\": \"https://connect.zhihuiya.com/2b0355/logic-mcp\"\n    }\n  }\n}\n```"
+      }
     }
   }
 }

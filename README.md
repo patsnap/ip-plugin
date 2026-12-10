@@ -26,7 +26,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.0-0A5BFF" alt="版本 1.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.1-0A5BFF" alt="版本 1.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/ip-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>

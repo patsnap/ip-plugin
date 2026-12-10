@@ -1,0 +1,26 @@
+{
+  "name": "patsnap-ip-plugin",
+  "icon": "./assets/logo.png",
+  "displayName": "智慧芽 IP 专家套件",
+  "version": "1.0.1",
+  "description": "帮助知识产权与研发团队检索专利和论文，围绕确认的技术范围比对证据，形成带来源和缺口说明的研究底稿。",
+  "author": {
+    "name": "Patsnap"
+  },
+  "skills": [
+    "./skills/competitive-patent-analysis",
+    "./skills/ip-eou-investigation",
+    "./skills/ip-fto-search",
+    "./skills/ip-innovation-harvesting",
+    "./skills/ip-novelty-search",
+    "./skills/ip-portfolio-analysis",
+    "./skills/patent-search-report-reviewer"
+  ],
+  "homepage": "https://open.zhihuiya.com/?from=github",
+  "documentationUrl": "https://github.com/patsnap/ip-plugin#readme",
+  "supportUrl": "https://help.zhihuiya.com/help/",
+  "privacyPolicyUrl": "https://www.zhihuiya.com/legal/privacy",
+  "termsOfServiceUrl": "https://www.zhihuiya.com/legal/terms",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/patsnap/ip-plugin"
+}
