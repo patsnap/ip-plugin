@@ -2,6 +2,17 @@
 
 Read for semantic supplementation of a new solution, requested expression coverage, or GT/missed-hit diagnosis. This extends Steps 2–4; Boolean queries are built independently under `query-construction.md`. Runtime MCP alone defines invocation, pagination and window capabilities.
 
+## Contents
+
+- [Objective and boundaries](#1-objective-and-boundaries)
+- [Semantic facts](#2-semantic-fact-sheet)
+- [QuerySpec axes](#3-queryspec-expression-axes)
+- [Expressions and probes](#4-expanded-terms-and-real-probes)
+- [Execution and windows](#5-execution-and-windows)
+- [Merge and submit](#6-merge-tier-and-submit)
+- [GT evaluation](#7-gt-and-evaluation)
+- [Extensions](#8-register-extensions)
+
 ## 1. Objective and boundaries
 
 Convert the same product facts into complementary, traceable, single-focus natural-language queries to find patents with similar technical relationships but different titles, terms or classifications. Similarity is neither infringement analysis nor claim coverage.

@@ -2,6 +2,18 @@
 
 Read when generating, redesigning or reviewing final reports. These delivery/layout rules do not change retrieval, Screening, Claim Chart or legal assessment, or duplicate MCP protocols.
 
+## Contents
+
+- [Document structure](#1-document-structure)
+- [Page system](#2-page-system)
+- [Cover and contents](#3-cover-and-contents)
+- [Summary and results](#4-summary-and-results)
+- [Solution and features](#5-solution-and-features)
+- [Per-patent Claim Chart](#6-per-patent-claim-chart)
+- [Appendices](#7-appendices)
+- [Visual standards](#8-visual-standards)
+- [Generation and acceptance](#9-generation-and-acceptance)
+
 ## 1. Document structure
 
 Use this order. Omit optional statistics without data; retain required unexecuted sections with their actual status.
