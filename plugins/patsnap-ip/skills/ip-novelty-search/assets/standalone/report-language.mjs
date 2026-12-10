@@ -37,12 +37,6 @@ export function reportLanguage(tag = 'zh-CN', locale) {
   return { language, words };
 }
 
-export function templateName(language = 'zh-CN') {
-  if (typeof language === 'object' || language === 'zh-CN') return 'report-template.html';
-  if (language === 'en-US') return 'report-template.en.html';
-  throw new Error('Unsupported report language: ' + language);
-}
-
 export function labelsFor(language = 'zh-CN') {
   if (typeof language !== 'object') return coverLabels[language];
   return Object.fromEntries(Object.entries(coverLabels['zh-CN']).map(([key, text]) => [key, language.words[text]]));
@@ -86,5 +80,3 @@ export function localizedTemplate(markup, language) {
       return '<html lang="' + tag + '"' + (direction === 'rtl' ? ' dir="rtl"' : '') + '>';
     });
 }
-
-export function englishTemplate(markup) { return localizedTemplate(markup, 'en-US'); }

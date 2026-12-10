@@ -2,7 +2,7 @@
 
 Reuse the saved report draft, candidate ledger, comparison requests and receipts, Agent checks and originals from this task. Run the final checks in [Report data and commands](report-data.md) and use the validated export for authoring. Keep the original records for resumption. If validation fails, state the specific gap and fill the template directly for a partial report.
 
-Use the bundled [English template](../assets/standalone/report-template.en.html) by default or the [Chinese template](../assets/standalone/report-template.html) when requested. For another language, localize the visible text, reader labels and page language while preserving original quotations. Keep the embedded styles, logo and reader script. Output one UTF-8 HTML file.
+Use the [bundled HTML template](../assets/standalone/report-template.html). The author localizes the same template to English by default, or to the requested report language. Keep the embedded styles, logo and reader script. Output one UTF-8 HTML file.
 
 ## Author with Node
 
@@ -26,7 +26,7 @@ Before writing the report, the author binds document identity, feature findings,
 
 ## Fill the template directly
 
-When the host can write files but lacks Node, copy the complete template to the task directory and fill it with the same data. Keep its structure and embedded resources. Repeat rows and cards for the actual solutions, features, documents and searches, and remove sample content. Escape case text and attributes. Use unique in-page anchors and preserve reader data attributes. Encode verified image bytes in the embedded image map or place a data URL in the image element. Include the actual gaps and the final reconciliation result. If the host cannot write a standalone file, keep the finalized draft and receipts and identify the pending deliverable.
+When the host can write files but lacks Node, copy the complete template to the task directory and fill it with the same data. Keep its structure and embedded resources. Repeat rows and cards for the actual solutions, features, documents and searches, and remove sample content. Escape case text and attributes. Use unique in-page anchors and preserve reader data attributes. Encode verified image bytes in the embedded image map or place a data URL in the image element. Include the actual gaps and the final reconciliation result. If the host cannot write a standalone file, keep the finalized draft and receipts and identify the pending deliverable. For a non-Chinese report filled directly, set the page language and localize the visible template text using the bundled [English labels](../assets/standalone/report-static.en.json) or the labels for the requested language. Preserve original quotations.
 
 Use the same findings, matrix, audit trail and evidence when filling a customer template.
 

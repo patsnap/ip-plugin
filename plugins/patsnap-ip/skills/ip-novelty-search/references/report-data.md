@@ -280,4 +280,4 @@ Run the validator with the Python standard library from the Skill root. It check
 python3 scripts/render_report_html.py --input /task/report-draft.json --validate-only --data-output /task/validated-report.json
 ```
 
-Keep the exported data with the original records for resumption. If validation fails, describe the specific gap and keep the report partial. Fill the template directly from the saved records and identify the affected conclusions. See [Standalone HTML authoring](author-html.md) for templates, embedded images and output checks. The legacy `--output` and `--parts-dir` modes remain available for replay in an existing legacy environment.
+Keep the exported data with the original records for resumption. If validation fails, describe the specific gap and keep the report partial. Fill the template directly from the saved records and identify the affected conclusions. See [Standalone HTML authoring](author-html.md) for templates, embedded images and output checks.

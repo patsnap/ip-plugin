@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { URL, pathToFileURL } from 'node:url';
 import { cardLabels, disclosureBadge, patentReader, routeSteps } from './report-cards.mjs';
-import { staticText, labelsFor, templateName, localizedTemplate, localeDraft, reportLanguage } from './report-language.mjs';
+import { staticText, labelsFor, localizedTemplate, localeDraft, reportLanguage } from './report-language.mjs';
 import { reportDocument } from './report-source.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -25,9 +25,11 @@ function readerLabels(language) {
   if (typeof language !== 'object') return language === 'en-US' ? englishCardLabels : cardLabels;
   return Object.fromEntries(Object.entries(cardLabels).map(([key, value]) => [key, staticText(value, language)]));
 }
-const parts = new Map();
+const parts = new Map(
+  Array.from(read('./report-parts.html').matchAll(/<template id="([\w-]+)">([\s\S]*?)<\/template>/g),
+    ([, name, markup]) => [name, markup.trim()]),
+);
 function part(language, name, fields) {
-  if (!parts.has(name)) parts.set(name, read('./report-parts/' + name + '.html').trim());
   const chunks = parts.get(name).split(/(\$\{\w+\}|\$\w+)/g);
   return chunks.map((chunk, index) => {
     if (index % 2 === 0) return staticText(chunk, language);
@@ -773,11 +775,10 @@ export function appendices({ language, search, documents, scope, notice }) {
 }
 
 function reportTemplate(language) {
-  const template = read('./' + templateName(language));
+  const template = localizedTemplate(read('./report-template.html'), language);
   if (typeof language !== 'object') return template;
-  const localized = localizedTemplate(template, language);
   const payload = JSON.stringify(language.words).replaceAll('<', '\\u003c');
-  return localized.replace('</head>', () => '<script type="application/json" id="report-locale">' + payload + '</script></head>');
+  return template.replace('</head>', () => '<script type="application/json" id="report-locale">' + payload + '</script></head>');
 }
 
 // Bind presentation to this Skill's validated receipts. The view owns only prose and layout.
