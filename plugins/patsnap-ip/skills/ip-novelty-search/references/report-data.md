@@ -207,4 +207,4 @@ python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-le
 python3 scripts/render_report_html.py --input /任务目录/report-draft.json --validate-only --data-output /任务目录/validated-report.json
 ```
 
-将导出记录和原始材料一同保存，供续跑核对。校验失败时记录具体缺口，保持阶段性状态，可从已保存的材料直接填写模板并标出受影响的结论。随包模板、原图内嵌及成品检查见[单文件 HTML 出稿](author-html.md)。旧版 `--output` 和 `--parts-dir` 模式可在已有的旧版运行环境中用于历史复现。
+将导出记录和原始材料一同保存，供续跑核对。校验失败时记录具体缺口，保持阶段性状态，可从已保存的材料直接填写模板并标出受影响的结论。随包模板、原图内嵌及成品检查见[单文件 HTML 出稿](author-html.md)。
