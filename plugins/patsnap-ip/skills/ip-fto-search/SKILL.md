@@ -7,223 +7,153 @@ metadata:
 
 # FTO Search
 
-## MCP protocol boundary
+Run a source-traceable FTO workflow for one frozen product/configuration and confirmed activities, countries and assessment date. This Skill coordinates retrieval, Screening, client selection, Claim Charts and reporting; it does not guarantee clearance or replace professional legal review.
 
-The runtime MCP protocol is the sole source of truth for inputs, outputs, enums, limits and response structure. This Skill defines business orchestration, decision rules, evidence boundaries and each tool’s indispensable business inputs and handoff sources. It does not duplicate complete schemas, list optional parameters, assume response paths or turn current limits into permanent rules.
+## Runtime and evidence boundary
 
-Read the current protocol before each call and use only declared inputs. Save complete raw receipts and verify completion, object coverage and evidence identity against the actual response structure. Follow runtime changes; parameter changes alone do not require rewriting the Skill unless business semantics also change.
+The runtime Patsnap MCP definitions are the sole source for tool names, inputs, outputs, enums, limits, pagination and response structure. Use only fields declared at runtime. This Skill defines business order, evidence gates and stopping rules, not MCP schemas.
 
-The tables below use tool short names. Use the Patsnap MCP connection specified by the user, or the connection configured by the plugin if the user has not specified one. Find each tool by its short name in that connection’s tool list and call it using the full identifier exposed by the host. Reuse the tool list when the host has already supplied it.
+Use the Patsnap connection chosen by the user, otherwise the plugin-configured connection. Find tools by the short names below and call the full identifier exposed by the host. If more than one connection matches and provenance is ambiguous, ask the user to choose. If a required tool is absent or incompatible, name the missing capability and stop only dependent work.
 
-If several connections expose the same tool and its source is still ambiguous, list the candidate connections and ask the user to choose before proceeding with steps that depend on it. If the selected connection lacks a required tool, identify the missing short name and the affected steps.
-
-## Tool routing
-
-| Stage | A1 tool | Responsibility |
+| Stage | Tool | Business purpose |
 |---|---|---|
-| Technical features | `extract_technical_features` | Extract traceable technical features |
-| Keyword expansion | `expand_patent_search_terms` | Expand Chinese/English keywords, synonyms, related terms and broader terms |
-| Boolean construction | `build_patent_boolean_query` | Convert frozen concepts and combination logic into a patent query |
-| Patent retrieval | `search_patent` | Execute Boolean, semantic, keyword and structured-scope searches |
-| Patent full text | `fetch_patent` | Obtain originals, bibliography and relationship evidence |
-| Lifecycle | `fetch_patent_lifecycle` | Verify current claim versions, legal events and ownership records |
-| Screening | `screen_patents_for_FTO` | Use the filtering tool for batch screening by technical relevance and possible claim coverage |
-| Claim Chart | `build_claim_chart` | Compare claim limitations with target-solution facts item by item |
+| Features | `extract_technical_features` | Extract traceable solution features |
+| Expansion | `expand_patent_search_terms` | Expand Chinese/English search expressions |
+| Boolean | `build_patent_boolean_query` | Build an opaque executable Boolean reference from reviewed intent |
+| Retrieval | `search_patent` | Execute supported Boolean, semantic, keyword and scoped routes |
+| Full text | `fetch_patent` | Obtain identity, bibliography, claims and descriptions |
+| Lifecycle | `fetch_patent_lifecycle` | Verify current rights, events and claim-version basis |
+| Screening | `screen_patents_for_FTO` | Rank/filter candidates for possible claim coverage |
+| Claim Chart | `build_claim_chart` | Compare adopted claims with frozen product facts |
 
-When a required tool is absent or its protocol cannot support a step, record the specific gap and stop the affected dependency chain. Do not guess or fabricate results with another tool. See [Tool usage](references/tool-usage.md).
+Before first use and after protocol changes, read [Tool usage](references/tool-usage.md). Save complete requests, connection/tool provenance, input versions and raw receipts. Tool success, business completion and evidence sufficiency are separate.
 
-## Required business inputs
+Local scripts are optional standard-library validators, never MCP substitutes or required runtime dependencies. They must not call the network or MCP. If scripts cannot run, perform the same identity, set, hash/version, batch and completeness reconciliation manually and record that manual route.
 
-These are indispensable business materials, not a schema. Read the current protocol before calling; map renamed fields to the same materials without inventing undeclared parameters.
+## Scope and entry
 
-| Tool | Required input | Source and non-substitution rule |
-|---|---|---|
-| `extract_technical_features` | Complete solution and traceable attachment facts | The input card’s frozen single product/configuration; not an abstract, keywords or query |
-| `expand_patent_search_terms` | Same solution and verified original features | Prefer a runtime-compatible direct handoff, preserving one-to-one identity, order and evidence; invent no types, levels, scores or facts. Stop if lossless transfer is impossible |
-| `build_patent_boolean_query` | Complete natural-language search intent | Define concept groups, intra/intergroup logic, text fields, languages and classification systems; not an executable field query or jurisdiction/status/date conditions |
-| `search_patent` | Defined strategy, corresponding query and frozen scope | Supply only the strategy’s inputs. Pass the builder’s original opaque Boolean reference without adding countries/statuses |
-| `fetch_patent` | One identity-verified patent | From real search/Screening receipts with version verification; not a title, snippet or local index |
-| `fetch_patent_lifecycle` | Verified identity matching the adopted publication | Not a simplified status, applicant name or another family member |
-| `screen_patents_for_FTO` | Frozen solution, actual candidate entry and screening mode | Only retrieved, identity-verified candidates passing the status gate; no fabricated references, hit counts or unretrieved patents |
-| `build_claim_chart` | Frozen solution and patents passing client selection, lifecycle and adopted-text gates | Batch in frozen order. No unselected, inactive, withdrawn, status-unknown or text-missing objects; preserve the case chain across batches |
+Default path:
 
-Parameter acceptance, tool success and business-stage completion are distinct. See [Tool usage](references/tool-usage.md) for completion criteria and facts each tool cannot replace.
+`scope card → feature/keyword handoff → Boolean + semantic recall → scoped candidate union → Screening → client chooses CC scope and evidence depth → lifecycle/text gate → Claim Chart → HTML preview → confirmed final format`
 
-## Scope and entry points
+Read [Input and entry points](references/input.md) and [Customer prompts](references/customer-prompts.md). Accept a technical solution, executable query, client patent-number list, specified-patent comparison, existing CC or existing report. Preserve supplied rows, order and versions. A report review does not authorize a new search; a specified-patent comparison may bypass Screening only after identity/full-text verification and must say Screening was not run.
 
-Default path: **input card → features/retrieval units → Chinese/English keyword groups → target-market language supplementation → independent Boolean and semantic recall → keyword convergence within the semantic pool → candidate union → FTO Screening → client chooses CC scope/full-text strategy → Claim Chart → local report.**
+Before formal retrieval, show one plain-language scope card:
 
-| Existing material / objective | Entry |
-|---|---|
-| Technical solution | Feature extraction and search planning |
-| Executable query | Verify technical logic/scope, then execute and retrieve |
-| Client patent/application-number list | Exact OR query from original numbers, then identity verification; fetch originals when requested, or enter Screening for FTO |
-| Direct comparison of specified patents | Verify identities/originals, then Claim Chart; disclose Screening was not run |
-| Existing CC | Verify solution, identities, versions and evidence; redo missing/changed objects only |
-| Existing FTO report | List assertions and evidence first; review alone does not authorize a fresh search |
+- one product/configuration and sourced facts;
+- manufacturing, import, sales and use activities with countries;
+- search authorities, assessment date and evidence cutoff;
+- input, output and search languages;
+- existing assets, unresolved matters and intended deliverable.
 
-Preserve client-list rows, column names, order and file version. OR numbers without keyword expansion, default family substitution or unauthorized jurisdiction/status/date/assignee/technical restrictions. Count only actually returned, identity-verified objects as imported. Separately disclose blanks, malformed entries, duplicates, unresolved identities, version mappings and out-of-input objects. Original-text delivery comes from the full-text tool, not search abstracts/snippets.
+Reuse answered facts. Ask one combined question only for unresolved choices that change jurisdiction, rights scope or downstream work. “Europe,” EU, EPC, EP documents, unitary effect and national rights are not interchangeable. Language or user location never defaults geography to CN. Unconfirmed geography permits labeled technical exploration only, not formal jurisdiction pooling, Screening or CC.
 
-## Stage 0: Input card and scope
+Verify referenced attachments are readable and cite page/figure/text locations. A filename, summary or path is not proof of reading. Missing or undecodable material blocks only dependent facts/routes.
 
-Read the [input card](references/input.md). Fix one product/configuration, assessed activities, manufacturing/sales/use countries, search authorities, assessment date, input/output/search languages, existing assets, CC scope and full-text strategy status.
+After scope confirmation, let the user choose continuous execution or stage-by-stage confirmation. Continuous execution pauses at the mandatory gates below, material scope/product changes and consequential gaps. Stage-by-stage mode additionally confirms each major stage. Apply [Plain language](references/plain-language.md) to every client-facing question, status, table and conclusion.
 
-Before the first formal business tool call, show a plain-language scope card with product/configuration, manufacturing/import/sales/use activities and respective countries, search authorities, assessment date, evidence cutoff and unresolved items. Reuse supplied answers. Ask one combined question from [Customer prompts](references/customer-prompts.md) for missing items affecting jurisdiction or current rights. The assessment date determines pending/active rights; the evidence cutoff states how current retrieval/evidence is. Do not confuse these dates or automatically use the evidence cutoff as a filing/publication-date filter. Unconfirmed scope permits explicitly labeled geographically unrestricted technical exploration only, without formal jurisdiction searches, Screening or Claim Chart.
+## Mandatory gates
 
-For referenced attachments, verify actual readability, page/figure locations and consistency with the input card before the first business call. A filename/path/list is not proof of reading. Name missing, undecodable or unmounted attachments and stop dependent feature extraction/formal retrieval. Do not invent attachment facts from summaries or general knowledge. Continue independent work with explicit limited scope.
+1. **Scope gate:** freeze product/configuration, activities, jurisdictions, assessment date and languages before formal retrieval.
+2. **Feature/term readiness:** every retrieval-changing source fact is tool-covered, source-corrected with a location, or unresolved with dependent routes blocked.
+3. **Formal-pool gate:** only identity-verified objects from routes with verified scope/status behavior enter formal Screening.
+4. **Screening handshake:** record protocol checked, request accepted, server mode evidence and object-processing reconciliation separately.
+5. **Client strategy gate:** after the complete lightweight Screening catalogue, obtain both (a) all/subset candidates for CC and (b) claims-only/full-description evidence depth. Never default to all, top-N, silence or timeout.
+6. **Lifecycle/text gate:** every selected object needs target-jurisdiction/date lifecycle evidence and the adopted claim text/version before CC.
+7. **Strong-evidence gate:** complete claim originals, translations, dependencies, product evidence, interpretation conditions and unknowns must reconcile before adopting conclusions.
+8. **Delivery gate:** issue a self-contained HTML content preview first; final format follows explicit client confirmation.
 
-After scope confirmation and before the first formal business call, ask the client to choose **continuous AI execution** or **stage-by-stage confirmation**. Continuous execution advances autonomously within frozen scope, pausing at mandatory gates, scope/product changes, consequential gaps, and client-owned CC-list/full-text decisions. Stage confirmation presents adopted input, adjustment reasons, expected effects and unresolved items before each major next stage: features/units → keywords/plan → retrieval/pool → Screening → CC scope/full-text strategy → Claim Chart → HTML preview. Await actual confirmation; do not create repeated gates for pagination, harmless reads or same-stage protocol retries. Record the mode in the input card. A later switch changes subsequent orchestration without rewriting frozen receipts/evidence.
+## Evidence invariants
 
-Ask only at decisions affecting later execution and reuse answers. Rewrite all customer questions, updates, technical/search explanations, candidate reasons, itemwise opinions, conclusions, headers, captions and page text under [Plain language](references/plain-language.md), ahead of internal template terminology. Explain the business meaning in the adopted language first; introduce technical terms parenthetically when needed. [Customer prompts](references/customer-prompts.md) covers scope, technical gaps, degraded routes, rights types, missing screening objects, CC scope and final format.
+- Version the solution, scope, query plan, candidate window, Screening catalogue and selection. Downstream work uses frozen versions.
+- Keep product facts, tool output, local correction, patent evidence and local interpretation distinct.
+- Default FTO candidates are pending applications and potentially active grants at the assessment date. Search filters reduce noise but never replace lifecycle review.
+- Separate language from geography. Execute Boolean, semantic and keyword routes according to their meanings; union identities without score fusion.
+- Establish retrieval units and logic before queries: OR synonyms within one concept, AND distinct necessary concepts within a unit, normally OR independent risk directions. Do not AND every product feature.
+- Preserve complete receipts before deriving counts. A truncated chat display is not a complete response. Use a saved/immutable full receipt; otherwise mark `receipt_incomplete`, record the visible boundary and do not infer unseen identities or totals.
+- Count database hits, retrieved/verified objects, submitted objects, explicitly processed objects, Screening returns, selected objects and completed CCs separately.
+- Batch success does not prove every input was processed. Nonreturned, unresolved, failed, unknown-status, unselected or window-external objects are not low risk.
+- Never silently merge application/grant versions, national rights, divisionals, continuations or families. Verify mappings row by row.
+- Screening order is a receipt-specific priority, not a stable legal-risk ranking. Tool labels, scores and summaries are not final legal opinions.
+- Failure is not zero results. Preserve successful independent work and stop affected dependencies.
 
-For “Europe/EU/EP/EPO,” distinguish operating countries from document authorities. EP-only retrieval does not cover every European market or replace national-route, unitary-effect or UPC checks. Input language, user location, earlier cases and initial hits do not default scope to CN.
+## Workflow
 
-Create a local case ID and associate complete requests, receipts, input versions and identities. It is for audit, not automatically an MCP input.
+### 0. Freeze source facts
 
-## Rules throughout
+For difficult material, organize use/object, components/relationships, operation/conditions, problem/effect, configurations and unknowns. Preserve originals and locations; image interpretation is not verbatim evidence. Create a case ID for local audit only.
 
-- Version solution, query, scope, candidate window and selections; downstream uses frozen versions only.
-- Separate language from geography; synonym regional preferences do not define patent scope.
-- Execute Boolean, semantic and keyword routes according to their meanings, without score fusion. Use current structured jurisdiction/status/date capabilities outside technical Boolean. Exclusive Boolean that ignores filters is unrestricted technical diagnosis only, excluded from the formal jurisdiction pool; do not edit opaque references to add scope.
-- Default FTO candidates are pending applications and active grants at the assessment date. Expired, terminated, withdrawn, abandoned, rejected, revoked/invalidated rights enter a status-exclusion list, not blocking Claim Charts. Verify unknown status first.
-- Search status filtering reduces noise; it does not replace lifecycle review. Before CC, every selected object requires `fetch_patent_lifecycle` for current status and `fetch_patent` for adopted text.
-- Establish units/logic before new queries; do not AND every product feature or flatten distinct concepts into OR.
-- Count search hits, retrieved patents, Screening returns and CC selections separately.
-- Identity matched, request submitted, batch success, claims obtained per object, screening processed per object and candidate returned are six distinct states. Successful batches do not prove every input was screened when receipts list candidates only.
-- Nonreturned, unresolved, failed or unselected objects are not low risk.
-- CC covers every client-adopted object. Local verification batches do not authorize a top-N cutoff.
-- Tool judgments are not final legal opinions; verify claims, product facts, versions and lifecycle.
-- Stop affected dependencies for errors, business failures, partial returns or unparseable structures; failure is not an empty result.
+### 1–3. Features, terms and market languages
 
-## Step 1: Organize the solution (local, as needed)
+Follow [Feature and keyword handoff](references/feature-keyword-handoff.md).
 
-For difficult materials, images or multiple configurations, organize “use/object—components/relationships—operation/conditions—problem/effect—unknowns/alternatives.” Preserve originals, locations and fact nature. Image interpretation is not verbatim evidence. Use clear text directly without a polishing tool.
+Freeze source facts before extraction. Reconcile the actual feature receipt item by item as `tool_covered`, `source_corrected` or `unresolved`. A success flag, feature count or summary-only receipt does not establish coverage. Preserve raw output; never rename a local source correction as tool output.
 
-## Step 2: Extract features
+Transfer actual features to expansion only through a lossless runtime-supported form. If open objects accept a minimal text field, use `element_description` one-to-one with original order and evidence; do not guess `description` or invent types, levels, scores or classifications. Stop when no lossless handoff exists.
 
-Before the call, freeze source facts in original order at the granularity that can change retrieval, relevance or claim comparison. Include objects, actions/relationships, conditions, configurations, structures, algorithms, materials, processes, quantities/parameters and applications, each with a text/page/figure location. Do not shrink this inventory to match the tool response.
+Nonempty terms can still omit an exact compound, relationship, sequence, condition or role. Audit decisive semantic slots for every element. Missing optional types/levels or an undefined numeric zero are “not provided,” not failure or weighting evidence. Preserve raw expansion and separately label source-supported corrections.
 
-Call `extract_technical_features`. Reconcile every frozen fact as `tool_covered`, `source_corrected` or `unresolved`. `complete`, a feature count or a prose summary does not establish itemwise coverage. `source_corrected` means the tool omitted a fact that is explicit and locatable in the frozen source; preserve the raw receipt and store the correction separately without calling it tool output. Continue affected retrieval units only when the current downstream protocol can carry that adopted source text losslessly. An unclear source fact or one that cannot be handed off blocks only its dependent units; stop the whole case only when all formal routes depend on the same unresolved fact or the client scope would change.
+Localize only for confirmed markets, recording source term, translation, back-translation, role and review state. Translation does not create product facts or authorize geography.
 
-Do not repeat ordinary cases to obtain identical wording. For release acceptance, regression testing or omission of explicit source facts, rerun exactly the same input at most once and retain both receipts. Select by source-fact coverage, evidence locations and complete entity relationships, not feature count; do not merge strings into fabricated tool output. If decisive facts remain unresolved after permitted source corrections, stop only their dependent routes and disclose instability.
+### 4. Build and execute retrieval
 
-For a summary-only receipt, a source correction may recover explicit facts after the one permitted rerun; do not treat the summary as seven unnamed features or invent their contents. Record the tool defect, adopted source facts and affected routes separately. If the current tool returns itemwise features and evidence, use those actual objects and still reconcile them to the frozen inventory.
+Read [Query construction](references/query-construction.md) and [Semantic retrieval](references/semantic-retrieval.md). Freeze independent retrieval units, languages and route purposes. Boolean intent contains concepts, fields, logic and classifications, not jurisdiction/status/date syntax. Pass opaque builder references unchanged.
 
-Maintain `unit ID | source location | feature pointer | object/relationship/condition | domain/core/implementation/support | linked units/incompatible configurations | retrieval purpose`. Independently protectable components, relationships, methods, materials and algorithms are independent risk directions; scores do not determine globally mandatory features.
+Apply confirmed structured geography/date/status only where the runtime route supports it. Exclusive or filter-ignored Boolean is unrestricted technical diagnosis outside the formal pool. Never edit an opaque reference to add filters.
 
-## Step 3: Expand keywords
+For every page verify actual identity, jurisdiction and legal status; requested filters alone prove nothing. Record requested statuses, raw count, eligible count, scope/status leaks and unknowns. Leaks do not consume the frozen eligible window. Continue within the planned/runtime boundary; disclose unretrieved windows. An all-leak nonempty page degrades that route instead of triggering blind paging.
 
-Call `expand_patent_search_terms`. Prefer direct, runtime-compatible transfer of actual extracted elements. If upstream returns strings and downstream declares open objects without internal required fields, use a **lossless handoff mapping**: put each original feature in the service-verifiable minimal key `element_description`, preserving one-to-one identity, order and source evidence. Save mapping separately from both raw receipts. Do not guess a generic `description` key or invent element types, keyword levels, relevance, classes or technical facts. Future explicit runtime fields govern; stop if no field can carry original text.
+Run semantic QuerySpecs independently from frozen product facts, feature/term receipts and documented public-patent probes—never GT, missed titles, target PNs or client conclusions. Union with Boolean by identity only.
 
-Verify each input yields nonempty keywords/synonyms aligned to its original index. `success=true` with entirely empty expansion or lost element descriptions is `keyword_handoff_failed`, not completion. Retry the same lossless mapping at most once. Missing optional element/keyword types or relevance are “not provided”; say so in the audit/customer-facing gap note and do not use them to delete, weight or construct queries. A numeric placeholder such as `0` does not become a relevance judgment unless the runtime explicitly defines it as one. Their absence alone does not fail an otherwise complete original-text/term handoff.
+Keyword convergence may reprioritize only an already frozen semantic pool. If runtime cannot constrain the exact PN/ID pool, tier locally from traceable text. Missing words do not delete a candidate. Show actual semantic sentences, relationship phrases, scope, pool count/version, method and retained remainder. New whole-database mixed search is a separate recall route.
 
-For every element, create a semantic-slot review from the frozen source: decisive object, action, relationship, direction/position, condition, parameter and mutually exclusive configuration, as applicable. Nonempty output is not sufficient when it drops an exact chemical name, sequence, relationship or other retrieval-changing slot. Remove role-drifting terms and add only source-supported Chinese/English roots or patent expressions needed to cover missing slots. Preserve the raw receipt; label the adopted result `tool_expanded`, `tool_nonempty_ai_corrected`, `tool_empty_ai_completed`, `root_only` or `failed`, with added/removed terms and source references. Never present local corrections as tool output or use candidates, GT, target patent titles or general knowledge to add product facts. Do not repeat the expansion call merely to improve wording.
+Routes may degrade independently. Continue without a failed Boolean/other route only when the replacement-sufficiency gate in [Semantic retrieval](references/semantic-retrieval.md) passes; otherwise ask whether to accept limited scope or wait. Read [Query iteration](references/query-iteration.md) only when optimization is requested.
 
-Check meanings, roles and provenance. Expanded terms do not become product facts. OR synonyms inside one concept, AND distinct concepts necessary to a retrieval unit, and normally OR independent risk directions. Do not combine independent roots into invented exact long phrases. An element is ready for downstream construction only when every decisive semantic slot is covered or the unresolved slots and blocked routes are explicit.
+### 5. Prefilter and candidate window
 
-## Step 3.5: Target-market language supplementation (local)
+Follow [Scope, Screening and selection](references/screening-selection.md). Apply pending/active status by default and only client-confirmed hard restrictions. Assignee/classification/authority/date priorities do not silently delete the remainder. Unknown metadata remains unknown.
 
-After freezing the expansion receipt, localize adopted roots, synonyms, broader terms, decisive objects/actions/relationships and semantic centers only for confirmed markets and search languages. EP routes prioritize English/German/French; supplement actual countries using local languages and verified index coverage. Do not infer geography or generate regional language sets before confirmation.
+Freeze planned window, actually retrieved eligible objects, submitted objects and unretrieved remainder separately. Sharding must use supported, auditable and coverage-preserving boundaries. Overlaps require identity deduplication with provenance.
 
-Save translations separately as `source_element | source_term | source_language | target_language | translated_term | back_translation | technical_role | review_status`; do not overwrite receipts/product facts. Check back-translation, roles, inflections, patent usage and ambiguity. Unchecked literal translations, transliterations or ambiguous terms cannot enter formal queries. OR multilingual variants within a concept; AND distinct relationship concepts.
+For client PN lists, build an exact OR from original numbers, execute it, verify actual identities and disclose blanks, malformed rows, duplicates, mappings, unresolved and out-of-input results. Do not expand or silently substitute family members.
 
-Freeze the adopted translated lexicon, include it in the Boolean builder’s natural-language intent and create independent target-language semantic QuerySpecs from the same facts. Record languages actually executed; a report-only translated list is insufficient. See [Query construction](references/query-construction.md).
+### 6. FTO Screening
 
-## Step 4: Boolean and semantic retrieval
+Call `screen_patents_for_FTO` only with retrieved, identity-verified, status-gate-passing candidates and the frozen solution. Do not substitute search rank, local relevance, another similarly named service or fabricated input fields.
 
-Freeze a search plan. Technical baseline:
+Record `protocol_checked → request_accepted → mode_acknowledged → processing_reconciled`. Requested Pro with no server `effective_mode` or equivalent is `pro_requested_unverified`, never Pro confirmed. A mismatch blocks dependent work.
 
-```text
-K = K1 OR K2 OR ... (independent risk directions)
-Q_tech = (D AND K) OR (C_cls AND (D OR K))
-SCOPE = confirmed jurisdictions/dates + default pending/active-grant rights
-```
+Reconcile submitted, explicitly processed, returned, unresolved, nonreturned, out-of-input and remapped objects. Candidate-only receipts do not prove processing for absent inputs. Verify changed PNs by same-application or explicit relationship evidence, not title/family proximity. After at most one same-input compensating subbatch, preserve remaining gaps as processing status not obtained.
 
-With unconfirmed scope, run technical exploration only; do not default to CN or replace “global” with a finite country list. Classification is a technically constrained supplementary branch, not a global AND gate or bare classification route.
+Do not repeat production requests to accumulate candidates or choose favorable ranks. On installation/protocol/binding changes or suspected ranking faults, use the controlled [Screening acceptance](references/screening-acceptance.md); it tests only that frozen list, not production recall or legal risk.
 
-Send frozen terms, intra/intergroup logic, text fields and classification systems to `build_patent_boolean_query`, excluding jurisdictions/statuses/dates from technical Boolean. Verify generated logic, phrases, classifications and languages. Correct drift through natural-language intent, without editing opaque references.
+### 6.5. Client selection
 
-Read strategy binding before `search_patent`. Submit confirmed authorities and pending/active-grant scope with Boolean only if runtime supports that combination. If Boolean is exclusive, filters are ignored or receipts do not prove filtering, execute the technical reference unchanged and mark `boolean_scope_unsupported`. Use it for expression diagnosis/terms only; unrestricted results cannot enter the formal jurisdiction pool. Never append authority/status/date fields to `BOOLEAN_QUERY_ID` or infer scope from `success`. Build the formal pool through routes actually supporting structured scope; enable combined Boolean/scope only after verifiable runtime support returns.
+Freeze a lightweight catalogue containing every returned candidate’s stable ID, PN, title, assignee, jurisdiction/status, original order/group, brief selection reason and receipt completeness. Keep unresolved/nonreturned inputs outside the candidate list but in reconciliation. Unselected means “not included in this CC,” not no risk.
 
-For scoped routes, verify actual `jurisdiction` and `legal_status` for every returned object on every page. A requested filter alone proves nothing. Exclude `jurisdiction_filter_leak` and `status_filter_leak`; missing/unknown fields await verification.
+Obtain both client choices: all/subset and `claims`/`fulltext`. Then verify selected objects through lifecycle and adopted-text receipts. Inactive rights move to evidenced exclusions; unknown status, national effect or current text blocks CC. Do not silently replace an object with an active family member.
 
-Before deriving counts or candidate rows from a page, preserve the complete raw receipt or a host-provided immutable resource/download reference plus provenance. When direct display is truncated, parse only the complete saved/resource-backed receipt; never infer totals, identities or completion from the visible prefix. If the host cannot provide the full page, mark that page `receipt_incomplete`, exclude unseen objects from reconciled counts and continue only with independently complete pages/routes. Keep a compact per-page index (`route | query version | offset/page | returned count | identities | raw receipt reference/hash`) so large responses can be audited without pasting them into the conversation.
+`scripts/select_cc.py` may prepare/confirm/validate local records with Python standard library only. It does not authenticate a human, read MCP, prove server processing, market coverage, evidence authenticity or legal conclusions. If unavailable, manually reproduce its catalogue-set, version/hash, user-choice, lifecycle, evidence-mode and batch checks. Details and record formats are in [Scope, Screening and selection](references/screening-selection.md).
 
-Leaks do not consume the frozen eligible-candidate window. Continue paging until exhaustion, runtime boundary or the frozen eligible count. If any nonempty page consists entirely of out-of-jurisdiction objects, mark `route_degraded`, save the page and stop blind expansion; enlarging windows cannot mask systematic leaks. Disclose an incomplete eligible window at the boundary. Unsupported filters, unclear enums or missing scope fields permit technical exploration only; mark candidates “scope unverified” and exclude them from formal recall/Screening until verified. Distinguish zero hits, syntax errors and failures; do not remove scope or OR everything to force hits. Deduplicate identities across branches, preserving sources, ranks and actual windows; overlapping counts are not additive union totals.
+### 7. Claim Chart
 
-Use [Semantic retrieval](references/semantic-retrieval.md) for independent single-center natural-language routes. Union with Boolean by identity only. Generate from product facts, features and receipted public-patent probes, never GT, missed titles, target patent numbers or client conclusions. Runtime governs windows/paging.
+Call `build_claim_chart` only for the frozen selected list that passed lifecycle/text gates, in stable local batches. Save and reconcile every object/error. Full-description mode first follows [Full-text review](references/fulltext-review.md).
 
-Only after broad semantic recall and pool freezing, softly converge inside that fixed pool using object + decisive relationship + context phrases. New whole-database `semantic+keyword` hits are not convergence. Use `search_patent` for reranking only when PN/ID constraints verifiably restrict the original pool; otherwise locally tier traceable titles/abstracts/claim snippets. Missing words mean unknown/lower priority, not deletion based on abstract silence. Preserve original per-route ranks, resulting tiers and unsubmitted remainder. For resource-limited screening, use frozen tiers and round-robin routes within tiers.
+Apply [Strong-evidence Claim Charts](references/claim-chart.md): adopted complete claim original before decomposition/translation; lossless row reconstruction; dependencies and alternative branches; complete translations with provenance; product facts and counterevidence; description/prosecution support where material; interpretation and equivalence conditions; unknowns and local opinions.
 
-Before convergence, show actual broad semantic sentences, relationship phrases by language, pool count/version, scope, convergence method and retention rules. Hashes/opaque references alone are insufficient. Provide a downloadable long PN/ID list with count/version/link. This is reviewable disclosure, without a repeated confirmation gate when scope is already decided.
+Keep official output and local review separate. Unsupported `IMPLIED`, `HYPERNYM`, functional/equivalence reasoning, unknown product facts or label–row–conclusion conflicts suspend the affected conclusion. No score, risk flag, `include_in_report` or summary cures missing evidence.
 
-Boolean, semantic and independent keyword searches are recall routes; within-pool keyword convergence is fixed-pool reranking. Routes need not all succeed. Degrade routes with failed jurisdiction/status filtering, zero eligible objects or service errors and exclude their ineligible results completely. Continue to pooling/Screening only if semantic routes pass the [replacement-sufficiency gate](references/semantic-retrieval.md), disclosing the missing route without claiming equivalent Boolean coverage from semantic counts. If the gate fails and continuation materially narrows scope, ask the client via [Customer prompts](references/customer-prompts.md) to continue limited routes or wait.
+### 8. Preview and delivery
 
-Read [Query iteration](references/query-iteration.md) only when optimization is requested. Fixed-sample metrics are local diagnostics, not database recall.
+Use [Report template](assets/report-template.md), [HTML preview](assets/html-report-preview.html) and [Report format](references/report-format.md). The preview must state scope, facts, routes/queries, actual windows, count reconciliation, Screening mode/completeness, selected/unselected/pending objects, lifecycle/text basis, itemwise CCs, conditional conclusions and gaps.
 
-## Step 5.5: Status gate and other field filters
+Create patent links only from verified URLs actually returned by tools/evidence; never synthesize URLs from PNs. Label the HTML as a preview and ask for content confirmation plus HTML, Word, PDF, Markdown or an explicit combination. Format-only changes do not rerun tools; factual/scope/query/selection/evidence changes invalidate affected nodes.
 
-Before Screening, reconcile requested status-filter count / raw returned count / pending-or-active passes / `status_filter_leak` / status-unknown count. Move evidenced expired, withdrawn, abandoned, rejected, revoked/invalidated objects to status exclusions. Unknowns await verification and do not enter formal Screening or become low risk. Other assignee/classification/authority/date conditions follow confirmed client scope only. Distinguish hard restrictions from priority groups; retain the remainder and do not treat missing metadata/inference as nonqualification. Use current supported structured capabilities. See [Scope and selection](references/screening-selection.md).
+Identify unsearched, unretrieved, nonreturned, unselected, CC-failed and evidence-pending objects. Completed CCs do not establish worldwide or product clearance.
 
-## Step 6: FTO Screening
+## Recovery
 
-Submit retrieved, identity-verified, status-gate-passing search/list candidates to `screen_patents_for_FTO` under current runtime protocol. This workflow uses that filtering tool, without switching to other same-named services or substituting `field_analysis`, search ranks or local relevance scores. PN-list inputs do not inherit previous country/status/date filters; exclude inactive objects beforehand. Do not pass builder references as raw screening queries or fabricate absent fields.
-
-After Skill/tool/service changes, run controlled [Screening acceptance](references/screening-acceptance.md). Correct binding alone does not verify useful ranking: a frozen graded list must show relevant items before noise, with invalid numbers, version mappings, mode confirmation and processing evidence checked separately. Small-list ordering does not establish production recall or legal risk.
-
-### Verify the Screening tool source and execution mode
-
-On first use/protocol change, record protocol confirmation, request acceptance, server mode evidence and processing reconciliation under [Tool usage](references/tool-usage.md), then controlled acceptance. Acceptance is not actual-mode confirmation. Without server evidence, mark mode unconfirmed; an explicit mismatch stops the dependent chain. Timing, count and shape cannot establish mode.
-
-Separate batch-call status from object-processing completeness. Reconcile submitted, explicitly processed, returned, unresolved, nonreturned, out-of-input, substituted and many-input-collapsed objects. Only explicit per-object statuses or verifiable equivalent details prove processing. If only candidates are returned, the input-minus-returned difference is “processing status not obtained,” not unavailable patent, screened out, irrelevant or low risk.
-
-For changed returned PNs or unexplained nonreturns in list mode, produce rowwise identity reconciliation. A/B version folding requires the same application number or verified relationship evidence for the same application text; titles, family proximity and rank alone do not suffice. Record input PN, returned PN, application/relationship evidence, adopted version and source. Missing server reasons remain “not returned.” Do not resubmit evidenced mappings. For unexplained differences, run at most one compensating subbatch with the same solution/mode/input version. Add recovered objects with `reconciliation` provenance without altering original ranks. Remaining nonreturns stay “processing status not obtained.” Ask continue/wait only if this gap changes the client’s next scope; no endless retries.
-
-For each candidate verify adopted version, claim basis, missing product facts, rationale stability and processing completeness. Missing tool content remains unavailable. Even all-success batches mean “all batch receipts obtained,” not every input processed.
-
-Screening order is this receipt’s candidate priority, not a stable risk score. Do not repeat production inputs to cherry-pick more candidates. Acceptance/fault reruns compare identity sets, order and version mappings; record changes as `screening_rank_unstable` and preserve all receipts. Do not present one chosen order as certain global risk ranking or a random multi-run union as one complete Pro result.
-
-## Step 6.5: Client selects CC scope and full-text strategy
-
-Once receipts are parseable, handshake state is disclosed and the full catalog is frozen, obtain two independent choices. With `pro_requested_unverified`, label mode unconfirmed; with `mode_mismatch`, remain blocked. No server echo means no “Pro confirmed” claim.
-
-Keep full requests/raw receipts as audit evidence, without dumping them in conversation/report body. Deliver a lightweight selectable catalog first. Fetch full text/lifecycle and run CC only for adopted objects. Unselected objects retain identity, original rank and receipt location without automatic detailed treatment. Label order “this Screening order,” not infringement risk. Show observed same-input ranking instability.
-
-1. All candidates or a conditionally/manually selected subset for CC;
-2. Whether to obtain and analyze complete descriptions before CC.
-
-Without the client decision, do not call Claim Chart or automatically fetch candidate full text. No default all/top-N, silence or timeout. Before freezing the catalog, use the source-linked local record expected by `scripts/select_cc.py` to account for every submitted PN as returned, verified-remapped, unresolved or nonreturned, and to keep the actual-mode state separate. The script freezes catalogs/selections/batches and validates local records; it does not define MCP, prove actual Pro mode or authenticate real human approval.
-
-If design rights appear and inclusion is unresolved, ask for technical invention/utility-model claims only or a separate design-right track. Do not mix designs into ordinary technical Claim Charts or silently delete them for lacking technical claims.
-
-Selection is a scope decision, not status verification. Obtain lifecycle and full-text receipts per selected object before final batches. Move inactive/withdrawn selections to evidenced exclusions; unknown status or missing text blocks CC. A target-jurisdiction pending/active family/application alternative requires verified new identity, without silent substitution.
-
-Lifecycle event names/numbers for invalidation, reexamination, limitation, correction or litigation without decisions, maintained scope and effective claims imply `current_claims_unverified`. An Active label cannot resolve this. Do not use original grant claims in blocking CC without evidence of claims effective at assessment time.
-
-## Step 7: Claim Chart
-
-Call `build_claim_chart` only on the frozen list passing current-status/adopted-text gates. Active grants use effective granted/corrected/reexamined/limited claims. Pending applications use latest available published or sourced amended claims, disclosing potential changes. If only a publication draft is available without proof it is current, make a bounded pending comparison without calling it current claims. Simplified status, risk or `include_in_report` fields cannot replace lifecycle eligibility, selection or adopted text.
-
-Save each raw batch receipt and verify results/errors for every object. Partial returns, timeouts and mismatched identities stop dependent batches; IDs/download links do not prove analysis completion. For full-text enhancement first read [Full-text review](references/fulltext-review.md). Follow [Strong-evidence CC](references/claim-chart.md) for original claims, dependencies, complete translations, product evidence, interpretation conditions, unknowns and local opinions. Separate tool results from local legal/technical review.
-
-Before report adoption, apply the label–row–conclusion consistency gate and inference-label review in [Strong-evidence CC](references/claim-chart.md). Unknown product facts, unsupported equivalence or unresolved interpretation preclude definite exclusion. Risk labels/numeric codes do not replace lifecycle checks.
-
-## Step 8: HTML preview and final delivery
-
-Organize the [unified report](assets/report-template.md) and first generate a self-contained customer HTML preview with [HTML preview template](assets/html-report-preview.html). Apply [Plain language](references/plain-language.md) to headings, notes, headers, statuses, conclusions and questions, understandable on first reading. Explain internal codes/acronyms at first use, then use plain terms. Include scope/facts, features, retrieval units/logic, keywords/synonyms/classes, Boolean/semantic routes and scopes, retrieval/screening count reconciliation, selections, itemwise CCs, conclusions and evidence gaps. Reference full receipts by location without repeating them.
-
-Create “View original” patent links only from accessible URLs actually returned by search/full-text tools or verified official evidence. Do not construct URLs from PNs. Otherwise show “Original link not obtained,” keeping local evidence anchors/source locations.
-
-Deliver HTML as a content-review draft and ask the client to confirm content and choose HTML, Word, PDF, Markdown or an explicit combination. Without confirmation label it preview, not final. Changes to facts, jurisdictions, queries, selections or evidence strategy restart affected nodes and produce a new preview. Layout/format changes alone do not rerun tools.
-
-Before final generation read [Report structure and formatting](references/report-format.md) for cover, portrait/landscape sections, overview, per-patent CC, appendices and pagination. Render and inspect every Word page with available document capabilities; verify print layout for PDF. Cite solution, final queries/scope, actual windows, complete screening receipts, choices, all CC batches, full-text and lifecycle evidence.
-
-Identify unsearched, unretrieved, nonreturned, unselected, CC-failed and evidence-pending objects. Selected CC completion is not worldwide/product clearance or completion of all search hits.
-
-## Failure and recovery
-
-- Record absent tools/unsupported protocol and stop affected chains without cross-stage substitution.
-- Retry harmless reads once. For unknown Screening/CC state, inspect saved receipts before resubmitting.
-- Fetch only basic full text needed for the step by default. If optional relationships fail authentication/permission and are unnecessary, retain the failure and retry once with the same identity excluding optional relations. Do not call it empty full text. Necessary relationship evidence cannot be silently dropped.
-- Reuse completed identical nodes; redo affected downstream work only after solution, jurisdiction, query or candidate-version changes.
-- Mark stages complete, reused, not run, awaiting selection or blocked. Technical analysis is not a final legal opinion.
+- Retry harmless reads once. Before resubmitting unknown Screening/CC work, inspect saved receipts.
+- If optional full-text relationships fail and are unnecessary, preserve the failure and retry basic text once; never call the failed response empty full text. Necessary relationship evidence remains a gap.
+- Reuse identical completed nodes. Product, scope, query or candidate-version changes redo only affected downstream nodes.
+- Mark every stage complete, reused, not run, awaiting user choice, degraded or blocked, with the evidence location and effect.

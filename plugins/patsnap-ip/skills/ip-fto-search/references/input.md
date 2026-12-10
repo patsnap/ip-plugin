@@ -1,5 +1,13 @@
 # Input and intent: a correctable case card
 
+## Contents
+
+- [Questions that change the route](#1-ask-only-questions-that-change-the-route)
+- [Minimum input card](#2-minimum-card)
+- [Language and jurisdiction](#language-and-jurisdiction-are-independent)
+- [Optional technical clarification](#3-technical-clarification-six-optional-angles)
+- [Adopted solution](#4-keep-the-adopted-solution-concise)
+
 ## 1. Ask only questions that change the route
 
 Read existing material first. Use short prompts such as “I understand the main objective is …; is A or B closer?” Allow uncertainty/free text without steering users to a predetermined answer.
