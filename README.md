@@ -27,7 +27,7 @@ Run novelty and FTO searches from a plain-language request, with every finding c
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-0A5BFF" alt="Version 1.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-0A5BFF" alt="Version 1.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/ip-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-中文-555" alt="中文文档"></a>
 </p>
