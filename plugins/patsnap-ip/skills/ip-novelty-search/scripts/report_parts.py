@@ -641,7 +641,8 @@ class Parts:
                 content = path.read_text(encoding="utf-8")
             if not isinstance(content, str):
                 raise TypeError("Report narrative must be Markdown text")
-            self.markdown_tokens(content)
+            if self.presentation:
+                self.markdown_tokens(content)
             self.narratives.append({
                 "part": part["type"],
                 "heading": part.get("heading", HEADINGS.get(part["type"], (part["type"],) * 5)[self.LANGUAGES.index(self.language)]),
@@ -1449,6 +1450,7 @@ class Parts:
             "narratives": getattr(self, "narratives", []),
             "assets": self.draft.get("assets", []),
             "searches": self.search_records,
+            "failed_comparisons": self.failed_comparisons,
             "documents": [
                 {
                     "publication_number": d["number"],
@@ -1463,7 +1465,10 @@ class Parts:
                     "patent_text": d["text"],
                     "disclosure_text": d["request"].get("disclosure_text", ""),
                     "disclosure_images": d["request"].get("disclosure_images", []),
-                    "images": list(d["images"].values()),
+                    "images": [
+                        {**image, "sha256": hashlib.sha256(self.path(image["host_file"]).read_bytes()).hexdigest()}
+                        for image in d["images"].values()
+                    ],
                     "request_file": d["spec"]["request_file"],
                     "response_file": d["spec"]["comparison_file"],
                     **({"document_index": d["spec"]["document_index"]} if "document_index" in d["spec"] else {}),
