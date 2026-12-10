@@ -6,15 +6,11 @@ import base64
 import hashlib
 import html
 import importlib.util
-import io
 import json
 import re
 from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
-
-from markdown_it import MarkdownIt
-from PIL import Image
 
 _parts_spec = importlib.util.spec_from_file_location(
     "novelty_report_parts", Path(__file__).with_name("report_parts.py")
@@ -515,13 +511,12 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         self.image_files, self.image_data = {}, {}
         self.feature_names, self.review_count = set(), 0
         self.failed_comparisons = []
-        self.md = MarkdownIt("commonmark", {"html": False, "breaks": True}).enable(
-            "table"
-        )
-        self.md.renderer.rules["table_open"] = lambda *args: (
-            '<div class="report-table-wrap"><table>\n'
-        )
-        self.md.renderer.rules["table_close"] = lambda *args: "</table></div>\n"
+        if presentation:
+            from markdown_it import MarkdownIt
+
+            self.md = MarkdownIt("commonmark", {"html": False, "breaks": True}).enable("table")
+            self.md.renderer.rules["table_open"] = lambda *args: '<div class="report-table-wrap"><table>\n'
+            self.md.renderer.rules["table_close"] = lambda *args: "</table></div>\n"
         for item in draft.get("assets", []):
             if item["name"] in self.assets:
                 raise ValueError("Duplicate report asset name")
@@ -562,11 +557,14 @@ class Report(_appendices_module.AppendicesPresentation, _comparison_module.Compa
         checksum = hashlib.sha256(data).hexdigest()
         if expected and checksum != expected:
             raise ValueError("Report image SHA256 mismatch")
-        with Image.open(io.BytesIO(data)) as image:
-            if image.format not in {"PNG", "JPEG"}:
-                raise ValueError("Report only embeds PNG/JPEG images")
-            image.verify()
-            mime = "image/png" if image.format == "PNG" else "image/jpeg"
+        # Check the container signature, then keep the original, hash-verified bytes.
+        # Opening the generated report verifies that the browser can decode them.
+        if data.startswith(b"\x89PNG\r\n\x1a\n") and data.endswith(b"IEND\xaeB`\x82"):
+            mime = "image/png"
+        elif data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"):
+            mime = "image/jpeg"
+        else:
+            raise ValueError("Report only embeds PNG/JPEG images")
         return data, mime
 
     def saved_images(self, images, assets=()):
