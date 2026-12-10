@@ -65,7 +65,7 @@ graph LR;
 
 ### Before you start
 
-- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). New accounts get **10,000 free credits for 90 days**. No credit card required.
+- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). New accounts get **10,000 free credits for 14 days**. No credit card required.
 - Searches use your organization's credits, and the tools you can use depend on your organization and member permissions.
 - Novelty reports are rendered on your machine and need Python 3.9 or later with `markdown-it-py` and `Pillow`.
 
@@ -306,7 +306,7 @@ If your prompts or scripts call the old tool names, switch to the new ones:
 
 ## Pricing
 
-Pay as you go, no subscription. 10,000 free credits for new accounts, then $100 buys 10,000 credits. [See pricing](https://open.patsnap.com/pricing?from=github)
+Pay as you go, no subscription. New accounts get 10,000 free credits for 14 days, then $100 buys 10,000 credits valid for 1 year. [See pricing](https://open.patsnap.com/pricing?from=github)
 
 ## Support
 
