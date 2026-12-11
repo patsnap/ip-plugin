@@ -114,16 +114,8 @@ codex plugin add patsnap-ip-plugin@patsnap-plugins
 
 ### WorkBuddy
 
-在终端下载中文分支并查看仓库根目录：
-
-```bash
-git clone --branch release-cn --single-branch https://github.com/patsnap/ip-plugin.git
-cd ip-plugin
-pwd
-```
-
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 在市场源填入 `pwd` 显示的目录并提交，在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
+2. 按需复制 GitHub 链接（[中文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.0-cn.zip) 或 [英文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.0-en.zip)），将完整 URL 粘贴到 **市场源** 并提交。在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
 3. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-ip`，点击**连接**并在浏览器中授权。看到绿点和已启用工具数后新建任务。
 
 <details>
