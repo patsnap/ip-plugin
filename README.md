@@ -116,7 +116,7 @@ codex plugin add patsnap-ip-plugin@patsnap-plugins
 ### <img src="https://api.iconify.design/lucide/blocks.svg?color=%231F2328&height=18" width="18" alt="" align="top"> WorkBuddy AI
 
 1. Open **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**.
-2. Enter `patsnap/ip-plugin` as the **Marketplace Source** and click **Submit**.
+2. Paste the English ZIP URL (`https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.1-en.zip`) into **Marketplace Source** and click **Submit**.
 3. Open **patsnap-plugins**, install **patsnap-ip-plugin** and enable it.
 
 **Sign in:** open **Experts · Skills · Connectors → Connectors → Custom connectors → My MCP** and find **patsnap-ip** (From plugin patsnap-ip-plugin). If it shows **Needs authentication**, click **Connect** and sign in in your browser. A green dot and a tool count mean you're ready.
