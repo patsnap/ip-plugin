@@ -27,7 +27,7 @@ Run novelty and FTO searches from a plain-language request, with every finding c
 
 <p>
   <a href="https://open.patsnap.com/?from=github"><img src="https://img.shields.io/badge/website-open.patsnap.com-0A5BFF" alt="Website"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-0A5BFF" alt="Version 1.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-0A5BFF" alt="Version 1.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-555" alt="Apache License 2.0"></a>
   <a href="https://github.com/patsnap/ip-plugin/tree/release-cn"><img src="https://img.shields.io/badge/docs-中文-555" alt="中文文档"></a>
 </p>
@@ -65,9 +65,9 @@ graph LR;
 
 ### Before you start
 
-- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). New accounts get **10,000 free credits for 90 days**. No credit card required.
+- Create a Patsnap account at [open.patsnap.com](https://open.patsnap.com/?from=github). New accounts get **10,000 free credits for 14 days**. No credit card required.
 - Searches use your organization's credits, and the tools you can use depend on your organization and member permissions.
-- Novelty reports are rendered on your machine and need Python 3.9 or later with `markdown-it-py` and `Pillow`.
+- Novelty reports use bundled standalone HTML templates. Final validation uses Python 3.9 or later. The optional offline author uses Node. Report generation requires no package installation.
 
 ### <img src="https://api.iconify.design/lucide/bot.svg?color=%231F2328&height=18" width="18" alt="" align="top"> Quickest: let your AI install it
 
@@ -259,7 +259,7 @@ You can also ask for any patent's claims, family and legal status at any time.
 
 - The plugin configures one Patsnap MCP server: `https://connect.patsnap.com/2b0355/logic-mcp`. When your client calls a tool, it sends inputs such as search queries, technical descriptions and publication numbers. A comparison can also include selected text or figure references.
 - You sign in with your Patsnap account in the browser. The plugin stores no credentials.
-- Skills are Markdown instructions. Two skills run local Python scripts: `ip-novelty-search` builds and checks its HTML report, and `ip-fto-search` helps select claims for charting. The plugin has no hooks.
+- Skills are Markdown instructions. Two skills run local Python scripts: `ip-novelty-search` validates its report data before HTML authoring, and `ip-fto-search` helps select claims for charting. The plugin has no hooks.
 - Depending on the skill, results appear in the conversation or as report files in your workspace.
 - Evidence-of-use investigations and competitor analysis may also use your client’s web search, sending search terms to its provider to find public product or company information.
 
@@ -306,7 +306,7 @@ If your prompts or scripts call the old tool names, switch to the new ones:
 
 ## Pricing
 
-Pay as you go, no subscription. 10,000 free credits for new accounts, then $100 buys 10,000 credits. [See pricing](https://open.patsnap.com/pricing?from=github)
+Pay as you go, no subscription. New accounts get 10,000 free credits for 14 days, then $100 buys 10,000 credits valid for 1 year. [See pricing](https://open.patsnap.com/pricing?from=github)
 
 ## Support
 

@@ -2,6 +2,15 @@
 
 Applies to all/some candidates actually adopted by the user, with no fixed total. Run serial batches ≤10 for local verification, not as an API limit. Display every adopted object under the same original-text/evidence rules regardless of tool judgment or local risk opinion. Other candidates remain “Not included in this CC.” Resolve scope/fulltext choices first; no CC with pending strategy. For fulltext, complete this batch's acquisition/analysis before official CC and evidence review. Claims mode still requires complete claims and necessary interpretive evidence.
 
+## Contents
+
+- [Comparison text](#1-identify-the-comparison-text)
+- [Originals and translation](#2-decompose-originals-before-translating)
+- [Mapping, evidence and interpretation](#3-review-mapping-evidence-and-interpretation-separately)
+- [Four-column table](#4-four-column-table-and-evidence)
+- [Change notes](#5-change-notes-below-rows)
+- [Delivery checks](#6-delivery-checks-and-reuse)
+
 ## 1. Identify the comparison text
 
 First pass `lifecycle_and_text_gate`: verify target-jurisdiction/date pending or active rights with `fetch_patent_lifecycle`, and adopted text with `fetch_patent`. Inactive, expired, terminated, withdrawn, abandoned, rejected or revoked/invalidated objects are excluded by default. Unknown status/text blocks CC; do not compare first and verify later. Explicit historical comparisons remain separate from current blocking-risk counts.

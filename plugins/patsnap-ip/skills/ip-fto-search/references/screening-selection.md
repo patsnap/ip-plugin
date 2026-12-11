@@ -2,6 +2,15 @@
 
 Read before Steps 4–6.5. Connect user scope, official Screening receipts, user decisions and the current CC list. All record formats and strategy interaction are local orchestration, not new MCP parameters/tools.
 
+## Contents
+
+- [Jurisdictions and status](#1-confirm-jurisdictions-while-preparing-technical-input)
+- [Query checks and prefilter](#2-three-query-checks)
+- [Window strategy](#3-window-strategy-before-screening)
+- [Screening evidence](#4-preserve-official-screening-evidence)
+- [Client strategy and lifecycle gate](#5-step-65--independent-strategy-interaction)
+- [Handoff and delivery](#6-handoff-and-delivery)
+
 ## 1. Confirm jurisdictions while preparing technical input
 
 Map manufacturing/import/sales/use to `activity | requested scope | adopted authorities/regions | pending regions | source/adoption decision | status`.

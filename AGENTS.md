@@ -24,6 +24,7 @@ This repository contains the Patsnap plugin marketplace and the `patsnap-ip` plu
 
 ## Verification and handoff
 
+- Follow the [changelog guide](CHANGELOG_GUIDE.md) when selecting entries and checking edition-specific changes.
 - Run the applicable maintenance checks and `git diff --check`. Wording or link changes alone do not require a new patent search. Distinguish static checks, installation, tool calls and business validation in the handoff.
 - Preserve unrelated changes and stage only the intended files. Avoid bulk staging, automatic stash, force pushes and replacing existing tags. Report the actual changes, checks and outstanding items.
 - Keep this file limited to enduring repository-wide decisions. Link to specialized procedures, consolidate existing guidance where possible, and keep temporary tasks, personnel, version details and activity logs elsewhere.

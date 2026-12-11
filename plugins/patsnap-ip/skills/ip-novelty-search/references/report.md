@@ -74,7 +74,7 @@ Lead with conclusions and explain concrete relationships/documents in connected 
 
 ## Presentation and delivery
 
-Use the existing white Eureka template, six body categories, complete matrix, evidence dialogs, original-text reader and print layout; do not invent another theme. Use safe Markdown for prose, plain text for quotations and actual images with preserved aspect ratio. Do not invent placeholders or diagrams when images are absent.
+Use the existing white Eureka template, six body categories, complete matrix, evidence dialogs, original-text reader and print layout; do not invent another theme. Use escaped text and structured HTML for prose, plain text for quotations and actual images with preserved aspect ratio. Do not invent placeholders or diagrams when images are absent.
 
 Show complete reasons on the cover, both text and color for statuses, and scrolling only within wide tables. Display “Agent verification” and outcomes; retain genuine provenance of older reviews. User templates must use the same verified data.
 

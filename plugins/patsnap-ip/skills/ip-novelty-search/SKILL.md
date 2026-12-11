@@ -25,8 +25,6 @@ If a required tool is unavailable, identify the blocked step. Do not invent lega
 
 ## 1. Understand the disclosure and assessment boundary
 
-At the start of a search, check the HTML rendering environment in parallel with intake. Follow [Report data and commands](references/report-data.md) for missing dependencies. Retrieval and evidence collection can continue if rendering is blocked.
-
 Read current and earlier messages, accessible attachments and existing task records to identify:
 
 - Components, positions, connections and interactions, or method actions, sequence and conditions.
@@ -130,9 +128,8 @@ Read [Analysis and reporting requirements](references/report.md) before concludi
 
 ## 6. Generate the report and continue existing work
 
-Read [Report data and commands](references/report-data.md) and use the existing template to generate a standalone HTML report. Set `report_data_version: 2` for new reports and reference the candidate ledger. The renderer reconciles it at the final gate. If validation fails, keep the report `partial`. Do not manually reconstruct the final candidate list from the documents fetched.
+Run the final reconciliation of the saved draft and candidate ledger using [Report data and commands](references/report-data.md). Set `report_data_version: 2` for new reports. If validation fails, keep the report `partial`. Do not manually reconstruct the final candidate list from the documents fetched. Follow [Standalone HTML authoring](references/author-html.md) to generate the report offline, or fill a template copy directly when Node is unavailable.
 Retain the complete matrix, originals, actual drawings, Agent checks and search appendices. User templates must retain the same evidence and judgments.
-The report scripts require Python 3.9 or later, `markdown-it-py` and `Pillow`.
 
 Open the finished report and check conclusions, dates, counts, evidence navigation, images and unresolved issues. Deliver an accessible report file. Briefly state the principal conclusions and decisive evidence in conversation rather than pasting the HTML.
 
