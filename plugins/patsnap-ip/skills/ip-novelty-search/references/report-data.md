@@ -14,9 +14,9 @@
 
 复用已有任务目录，保存原始交底、特征计划、每次实际请求与完整回执、原图和报告草稿。建议每次调用使用 `calls/唯一标识/request.json`、`response.json`；请求保存工具实际业务参数，工具完整名称和来源另记。目录组织可沿用原任务，不要求宿主特有协议。
 
-渲染器接受直接结构化结果、带 `structuredContent` 的 MCP 回执及 JSON-RPC 结果，不修改原文件。纯文本摘要不足以替代完整结果。回执缺失、失败或过大未取全时，明确缺口，不补写成功结果。
+报告校验器接受直接结构化结果、带 `structuredContent` 的 MCP 回执及 JSON-RPC 结果，不修改原文件。纯文本摘要不足以替代完整结果。回执缺失、失败或过大未取全时，明确缺口，不补写成功结果。
 
-工具素材输入按入口《工具含义与输入输出范式》的资源 URI 规则处理。保留真实请求和回执。回执只返回资源 URI 和图片哈希时，把同版且哈希一致的图片保存为 `evidence/<SHA-256>.png` 或 `evidence/<SHA-256>.jpg`，渲染器会按 `ref` 读取。也可沿用历史输入中的 `host_file` 或回执 `material.assets` 内附的 Base64 字节。回执只返回正文哈希时，渲染器可核对并复用原请求中的 `patent_text`。报告标注实际查阅的图与页，素材存在只表示可供查阅。
+工具素材输入按入口《工具含义与输入输出范式》的资源 URI 规则处理。保留真实请求和回执。回执只返回资源 URI 和图片哈希时，把同版且哈希一致的图片保存为 `evidence/<SHA-256>.png` 或 `evidence/<SHA-256>.jpg`，报告校验器会按 `ref` 读取。也可沿用历史输入中的 `host_file` 或回执 `material.assets` 内附的 Base64 字节。回执只返回正文哈希时，报告校验器可核对并复用原请求中的 `patent_text`。报告标注实际查阅的图与页，素材存在只表示可供查阅。
 
 报告引用的文件均在任务目录内，路径相对草稿；原文引句不改写，不把摘要或工具生成的技术概括当作原文。
 
@@ -30,7 +30,7 @@
 python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-ledger.json --root /任务目录 --phase final
 ```
 
-新报告使用 `report_data_version: 2`。渲染器在 `--validate-only` 和正式生成时都会自动读取 `candidate_ledger_file` 并执行最终校验；版本 2 的 `complete` 报告缺少台账引用会直接失败。只有校验通过时才能将报告状态设为 `complete`。校验失败时保留 `partial`，将未解释丢弃、范围对账或弱召回缺口写入 `limitations`。
+新报告使用 `report_data_version: 2`。报告校验器在 `--validate-only` 时自动读取 `candidate_ledger_file` 并执行最终校验；版本 2 的 `complete` 报告缺少台账引用会直接失败。只有校验通过时才能将报告状态设为 `complete`。校验失败时保留 `partial`，将未解释丢弃、范围对账或弱召回缺口写入 `limitations`。
 
 ## 方案与特征
 
@@ -79,7 +79,7 @@ python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-le
 
 `features` 必须等于按顺序取得的 `comparison_units[].feature`，并与各篇正式比对请求一致。`feature_evidence` 由比对单元的 `feature/source_quote/image_labels` 原样生成。`groups` 每组对应一条源关系，其 `feature_numbers` 必须恰好覆盖该源关系的所有比对单元。`solutions` 和 `coverage` 均引用1基的比对单元编号。
 
-渲染器会核对版本3的源回执、比对单元映射、原文出处及分组完整性。工具回执与源关系不一致、单元跨源关系或请求清单与单元不一致时直接报错。版本1、2仅用于历史报告兼容；续跑并重新生成报告时升级为版本3。
+报告校验器会核对版本3的源回执、比对单元映射、原文出处及分组完整性。工具回执与源关系不一致、单元跨源关系或请求清单与单元不一致时直接报错。版本1、2仅用于历史报告兼容；续跑并重新生成报告时升级为版本3。
 
 `coverage` 逐段交代交底去向，`treatment` 使用 `evaluated`、`optional` 或 `background`，保留理由；必要关系不能藏到可选项，决定性歧义先解决。完整报告要求覆盖原始交底。保存 UTF-8 原始 `disclosure.txt`，`disclosure_sha256` 必须是该文件实际内容的 SHA256。
 
@@ -136,7 +136,7 @@ python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-le
 
 正文可通过顶层 `parts` 配置六类：`overview`、`novelty`、`inventiveness`、`recommendations`、`comparison`、`search`。每类用 `content` 或 `content_file`（任务内 `.md`），二选一；省略 `parts` 时使用默认章节。正文不能代替矩阵、改变事实或覆盖结论。
 
-可选展示字段：`recommendation_detail` 按 `risk/direction/value` 分段建议；方案 `feature_labels`、`feature_summaries` 在特征计划顶层提供等长简述。`report.technical_overview` 可写 `title/technical_problem/technical_solution/technical_effect`；缺乏依据的效果不填写。默认模板已经支持这些数据，不需要重写样式。
+可选展示字段：`recommendation_detail` 按 `risk/direction/value` 分段建议；方案 `feature_labels`、`feature_summaries` 在特征计划顶层提供等长简述。`report.technical_overview` 可写 `title/technical_problem/technical_solution/technical_effect`；缺乏依据的效果不填写。将这些字段填入对应的模板章节。
 
 ## Agent 核查
 
@@ -201,16 +201,10 @@ python3 scripts/validate_candidate_ledger.py --ledger /任务目录/candidate-le
 
 ## 生成与验证
 
-查新开始时用 `python3 --version` 确认解释器为 3.9 或更高版本，再运行 `python3 scripts/render_report_html.py --help` 检查依赖。检查通过后用同一解释器执行校验与渲染。若缺少 `markdown-it-py` 或 `Pillow`，可复用已有受控 Python 环境，或在任务目录建立独立环境：
+在 Skill 根目录用 Python 标准库执行校验。沿用原有特征计划、工具回执、Agent 核查、候选台账最终对账和结论校验，导出供 HTML 出稿使用的记录。
 
 ```sh
-python3 -m venv /任务目录/.novelty-report-venv
-/任务目录/.novelty-report-venv/bin/python -m pip install markdown-it-py Pillow
-/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --help
-/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --input /任务目录/report-draft.json --validate-only
-/任务目录/.novelty-report-venv/bin/python scripts/render_report_html.py --input /任务目录/report-draft.json --output /任务目录/report.html
+python3 scripts/render_report_html.py --input /任务目录/report-draft.json --validate-only --data-output /任务目录/validated-report.json
 ```
 
-命令在 Skill 根目录执行。正式比较有缺口而渲染可用时，使用模板生成 `partial` 报告并写明受影响的文献、特征和材料。依赖安装失败时保存可续跑的草稿与回执，告知具体渲染阻塞；如另提供摘要，应明确标注其交付状态。可用 `--data-output` 导出校验后的结构化数据，用 `--parts-dir` 导出完整章节及资源清单；用户模板也须保留相同事实和缺口。无需启动任务面板或上报 Skill 版本。
-
-打开成品检查原文与附图、核查来源、方案切换、完整矩阵、检索记录及窄屏/打印；可用 `scripts/preview_report.py --file /任务目录/report.html` 只预览该文件。交付实际文件链接。
+将导出记录和原始材料一同保存，供续跑核对。校验失败时记录具体缺口，保持阶段性状态，可从已保存的材料直接填写模板并标出受影响的结论。随包模板、原图内嵌及成品检查见[单文件 HTML 出稿](author-html.md)。

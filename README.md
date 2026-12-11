@@ -26,7 +26,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.0-0A5BFF" alt="版本 1.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.1-0A5BFF" alt="版本 1.0.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/ip-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -66,7 +66,7 @@ graph LR;
 
 - 先注册一个 Patsnap 账号。
 - 检索消耗的是你所在组织的额度；能用哪些工具，取决于组织和成员权限。
-- 查新报告在你的电脑上生成，需要 Python 3.9 或更高版本，以及 `markdown-it-py`、`Pillow`。
+- 查新报告使用随包模板生成单文件 HTML。最终校验使用 Python 3.9 或更高版本，可用 Node 离线出稿。报告生成无需安装依赖包。
 
 ### <img src="https://api.iconify.design/lucide/bot.svg?color=%231F2328&height=18" width="18" alt="" align="top"> 最快：让 AI 帮你装
 
