@@ -26,7 +26,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.1-0A5BFF" alt="版本 1.0.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.2-0A5BFF" alt="版本 1.0.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/ip-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -115,7 +115,7 @@ codex plugin add patsnap-ip-plugin@patsnap-plugins
 ### WorkBuddy
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 按需复制 GitHub 链接（[中文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.1-cn.zip) 或 [英文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.1-en.zip)），将完整 URL 粘贴到 **市场源** 并提交。在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
+2. 按需复制 GitHub 链接（[中文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.2-cn.zip) 或 [英文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.2-en.zip)），将完整 URL 粘贴到 **市场源** 并提交。在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
 3. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-ip`，点击**连接**并在浏览器中授权。看到绿点和已启用工具数后新建任务。
 
 <details>
