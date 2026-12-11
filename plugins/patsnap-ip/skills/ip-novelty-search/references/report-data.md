@@ -14,9 +14,9 @@
 
 Reuse the task directory and save original disclosure, feature plan, every actual request and complete receipt, original images and report draft. Suggested paths are `calls/unique-id/request.json` and `response.json`. Requests contain actual business parameters; record full tool name/provenance separately. Existing task organization is acceptable without a host-specific protocol.
 
-The renderer accepts direct structured results, MCP receipts with `structuredContent`, and JSON-RPC results, without modifying originals. A plain-text summary cannot replace complete results. Disclose missing, failed or oversized/incompletely retrieved receipts; do not fabricate successful results.
+The report validator accepts direct structured results, MCP receipts with `structuredContent`, and JSON-RPC results, without modifying originals. A plain-text summary cannot replace complete results. Disclose missing, failed or oversized/incompletely retrieved receipts; do not fabricate successful results.
 
-Follow the resource URI rules in [Tool meanings and input/output patterns](tools.md) for inputs. Retain actual requests and receipts. When a receipt contains only the resource URI and image hash, save the matching image from the same version as `evidence/<SHA-256>.png` or `evidence/<SHA-256>.jpg`. The renderer locates it by `ref`. Historical `host_file` inputs and Base64 bytes embedded in receipt `material.assets` are also supported. When only the patent text hash is returned, the renderer can verify and reuse `patent_text` from the original request. Identify the figures and pages actually read in the report. Asset availability alone does not establish that it was read.
+Follow the resource URI rules in [Tool meanings and input/output patterns](tools.md) for inputs. Retain actual requests and receipts. When a receipt contains only the resource URI and image hash, save the matching image from the same version as `evidence/<SHA-256>.png` or `evidence/<SHA-256>.jpg`. The report validator locates it by `ref`. Historical `host_file` inputs and Base64 bytes embedded in receipt `material.assets` are also supported. When only the patent text hash is returned, the report validator can verify and reuse `patent_text` from the original request. Identify the figures and pages actually read in the report. Asset availability alone does not establish that it was read.
 
 All referenced files must be inside the task directory, with paths relative to the draft. Preserve quotations verbatim; summaries and tool-generated technical overviews are not original text.
 
@@ -30,7 +30,7 @@ Before generating a report, you can run the final check independently:
 python3 scripts/validate_candidate_ledger.py --ledger /task/candidate-ledger.json --root /task --phase final
 ```
 
-Set `report_data_version: 2` on new reports. Both `--validate-only` and HTML generation run the final check whenever a ledger is referenced. A complete version 2 report requires a ledger reference. Set `status` to `complete` only after validation passes. On failure, keep the draft `partial` and record unexplained losses, scope discrepancies or weak retrieval in `limitations`.
+Set `report_data_version: 2` on new reports. The `--validate-only` command runs the final check whenever a ledger is referenced. A complete version 2 report requires a ledger reference. Set `status` to `complete` only after validation passes. On failure, keep the draft `partial` and record unexplained losses, scope discrepancies or weak retrieval in `limitations`.
 
 ## Solutions and features
 
@@ -152,7 +152,7 @@ Split `comparison_units` only within one source relationship at a judgeable gran
 
 `features` must equal ordered `comparison_units[].feature` and every formal comparison request. Generate `feature_evidence` verbatim from each unit’s `feature/source_quote/image_labels`. Each `groups` entry corresponds to one source and its `feature_numbers` exactly covers that source’s units. `solutions` and `coverage` use 1-based comparison-unit numbers.
 
-The renderer validates version-3 source receipts, unit mappings, original quotations and complete groups. Receipt/source mismatches, cross-source units or mismatched requests fail validation. Versions 1 and 2 support historical reports only; upgrade to version 3 when continuing and regenerating a report.
+The report validator validates version-3 source receipts, unit mappings, original quotations and complete groups. Receipt/source mismatches, cross-source units or mismatched requests fail validation. Versions 1 and 2 support historical reports only; upgrade to version 3 when continuing and regenerating a report.
 
 `coverage` accounts for disclosure passages using `evaluated`, `optional` or `background`, with reasons. Do not hide necessary relationships as optional; resolve decisive ambiguities first. A complete report requires coverage of the original disclosure. Save UTF-8 `disclosure.txt`; `disclosure_sha256` must be its actual SHA256.
 
@@ -209,7 +209,7 @@ For negative novelty fill `novelty.whole_disclosure` with the decisive publicati
 
 Top-level `parts` can configure six categories: `overview`, `novelty`, `inventiveness`, `recommendations`, `comparison`, `search`. Each uses either `content` or task-local Markdown `content_file`, not both. Omit `parts` for default sections. Prose cannot replace the matrix, change facts or override conclusions.
 
-Optional presentation fields: `recommendation_detail` separates `risk/direction/value`; top-level feature-plan `feature_labels` and `feature_summaries` provide equal-length short descriptions. `report.technical_overview` may contain `title/technical_problem/technical_solution/technical_effect`; omit unsupported effects. The default template already supports these fields, without style rewrites.
+Optional presentation fields: `recommendation_detail` separates `risk/direction/value`; top-level feature-plan `feature_labels` and `feature_summaries` provide equal-length short descriptions. `report.technical_overview` may contain `title/technical_problem/technical_solution/technical_effect`; omit unsupported effects. Carry these fields into the corresponding template sections.
 
 ## Agent verification
 
@@ -274,16 +274,10 @@ With actual common-knowledge sources, use `report.common_knowledge[]`: `publicat
 
 ## Generate and validate
 
-At search startup, use `python3 --version` to verify Python 3.9 or later, then run `python3 scripts/render_report_html.py --help` to check dependencies. Use the same interpreter for validation and rendering. If `markdown-it-py` or `Pillow` is missing, reuse a controlled Python environment or create an isolated environment in the task directory:
+Run the validator with the Python standard library from the Skill root. It checks the feature plan, raw receipts, Agent checks, final candidate reconciliation and findings. Export the verified data for HTML authoring.
 
 ```sh
-python3 -m venv /task/.novelty-report-venv
-/task/.novelty-report-venv/bin/python -m pip install markdown-it-py Pillow
-/task/.novelty-report-venv/bin/python scripts/render_report_html.py --help
-/task/.novelty-report-venv/bin/python scripts/render_report_html.py --input /task/report-draft.json --validate-only
-/task/.novelty-report-venv/bin/python scripts/render_report_html.py --input /task/report-draft.json --output /task/report.html
+python3 scripts/render_report_html.py --input /task/report-draft.json --validate-only --data-output /task/validated-report.json
 ```
 
-Run from the Skill root. If formal comparison has gaps and rendering is available, use the template to generate a `partial` report identifying the affected documents, features and materials. If dependency installation fails, save a resumable draft and receipts, and identify the specific rendering blocker. If you also supply a summary, label its delivery status. `--data-output` exports validated structured data; `--parts-dir` exports complete sections and the resource manifest. User templates must preserve the same facts and gaps. No task-panel startup or Skill-version reporting is required.
-
-Open the result and inspect originals/drawings, check provenance, solution switching, complete matrix, search records, narrow-screen and print views. `scripts/preview_report.py --file /task/report.html` previews only that file. Deliver the actual file link.
+Keep the exported data with the original records for resumption. If validation fails, describe the specific gap and keep the report partial. Fill the template directly from the saved records and identify the affected conclusions. See [Standalone HTML authoring](author-html.md) for templates, embedded images and output checks.
