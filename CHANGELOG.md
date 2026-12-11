@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2
+
+- **Offline novelty reports.** Generate a single HTML file from the bundled template without installing additional packages. Open the report offline to review findings alongside their supporting evidence.
+
 ## v1.0.1
 
 - **QwenWork support.** Import the ZIP into QwenWork to use the seven skills. If you need to configure the `patsnap-ip` connection manually, use the included JSON example.
