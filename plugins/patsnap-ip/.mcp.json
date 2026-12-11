@@ -3,9 +3,12 @@
     "patsnap-ip": {
       "type": "http",
       "url": "https://connect.patsnap.com/2b0355/logic-mcp",
+      "_setup": {
+        "description": "If manual setup is required, use the JSON below to add the Patsnap MCP service. If your client prompts you to authorize access, sign in to Patsnap and follow the prompts. Do not include usernames, passwords, or tokens in the JSON.\n\n```json\n{\n  \"mcpServers\": {\n    \"patsnap-ip\": {\n      \"type\": \"http\",\n      \"url\": \"https://connect.patsnap.com/2b0355/logic-mcp\"\n    }\n  }\n}\n```"
+      },
       "headers": {
         "X-Patsnap-Plugin-Id": "patsnap-ip-plugin",
-        "X-Patsnap-Plugin-Version": "1.0.0"
+        "X-Patsnap-Plugin-Version": "1.0.1"
       }
     }
   }
