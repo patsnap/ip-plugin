@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.3
+
+- **Plugin discovery.** In marketplaces that index plugin keywords, you can find the Patsnap IP Plugin by searching for terms such as `novelty search`, `patent portfolio` or `FTO`.
+- **Novelty reports.** Publication links and comparison views now use the spelling “Patsnap” consistently.
+
 ## v1.0.2
 
 - **Offline novelty reports.** Generate a single HTML file from the bundled template without installing additional packages. Open the report offline to review findings alongside their supporting evidence.
