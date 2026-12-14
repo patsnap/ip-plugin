@@ -4,7 +4,7 @@
 
 ## 现行名称与字段
 
-按运行时暴露的完整名称调用，下列为 PatSnap IP 在线短名，不自行加前缀或改造为旧别名。运行时 schema 与本表冲突时，以运行时 schema 为准并记录差异。
+按运行时暴露的完整名称调用，下列为智慧芽 IP 在线短名，不自行加前缀或改造为旧别名。运行时 schema 与本表冲突时，以运行时 schema 为准并记录差异。
 
 - `build_patent_boolean_query`：输入 `text`；从 `data.boolean_query` 取可执行查询，从 `data.reference_query` 取参考表达。
 - `expand_patent_search_terms`：输入报告中的 `technical_proposal` 与可追溯 `search_elements`，按需使用 `input_lang`、`region` 和 `task_id`；开放对象需无损接力时使用 `element_description` 承载原文。当前实测回执在 `search_elements[]` 中返回 `element_description`、`chinese_keywords`、`english_keywords`、`chinese_synonyms`、`english_synonyms` 和 `classifications`，并附有 `expanded_keywords` 与 `expanded_keywords_data`；正式审核仍按当次实际回执读取，不凭历史 fixture 猜 schema。
