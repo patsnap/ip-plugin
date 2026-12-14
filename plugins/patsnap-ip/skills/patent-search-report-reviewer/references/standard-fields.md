@@ -30,7 +30,7 @@
 | `semantic_query` | 完整技术意图和关系描述，仅在语义策略中使用。 |
 | `keywords` | 审核后、保留技术关系的关键短语数组；这是检索入参，不应改名为扩词工具。 |
 | `filters` | 结构化边界，常用 `pn`、`apno`、`assignees`、`assignee_ids`、`jurisdiction`、`date_type`、`date_from`、`date_to`、`legal_status`。 |
-| `boolean_query` | 可执行 PatSnap Boolean 查询或构建工具返回的不透明引用；不解码、重建或手改。 |
+| `boolean_query` | 可执行的智慧芽布尔查询或构建工具返回的不透明引用；不解码、重建或手改。 |
 | `collapse_family` | 同族折叠口径，A/B 复核时必须固定。 |
 | `limit` / `offset` / `sort` | 分页和排序口径，A/B 复核时必须一致。 |
 | `data.docs` | 本页文献结果。 |

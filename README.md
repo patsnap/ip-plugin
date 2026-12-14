@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-  <img src="assets/logo-light.svg" alt="Patsnap" height="48">
+  <img src="assets/logo-light.svg" alt="智慧芽" height="48">
 </picture>
 
 # 智慧芽 IP 专家套件
@@ -26,7 +26,7 @@
 
 <p>
   <a href="https://open.zhihuiya.com/?from=github"><img src="https://img.shields.io/badge/官网-open.zhihuiya.com-0A5BFF" alt="官网"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.2-0A5BFF" alt="版本 1.0.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/版本-1.0.3-0A5BFF" alt="版本 1.0.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-Apache--2.0-555" alt="Apache 2.0 许可证"></a>
   <a href="https://github.com/patsnap/ip-plugin"><img src="https://img.shields.io/badge/docs-English-555" alt="English"></a>
 </p>
@@ -39,7 +39,7 @@
 
 | <img src="https://api.iconify.design/lucide/circle-x.svg?color=%23CF222E&height=18" width="18" alt="" align="top"> 没有 智慧芽 IP 专家套件 | <img src="https://api.iconify.design/lucide/circle-check.svg?color=%231A7F37&height=18" width="18" alt="" align="top"> 有了 智慧芽 IP 专家套件 |
 |-|-|
-| 通用 AI 没有专利库可查，给出的公开号可能是编的。 | AI 直接检索Patsnap的专利和科技文献数据。 |
+| 通用 AI 没有专利库可查，给出的公开号可能是编的。 | AI 直接检索智慧芽的专利和科技文献数据。 |
 | 做一次查新或 FTO，要在好几个系统之间来回切。 | 内置查新、FTO 等工作流，从需求直接做到报告。 |
 | 报告里的每条引用，都得回原文一条条核对。 | 每条结论都带公开号和原文链接。 |
 
@@ -48,7 +48,7 @@
 ```mermaid
 graph LR;
   A["你用大白话提需求"] --> B["插件选对 skill"];
-  B --> C["Patsnap工具检索、读取并对比"];
+  B --> C["智慧芽工具检索、读取并对比"];
   C --> D["交付带引用、可核对的报告"];
 ```
 
@@ -64,7 +64,7 @@ graph LR;
 
 ### 开始之前
 
-- 先注册一个 Patsnap 账号。
+- 先注册一个智慧芽账号。
 - 检索消耗的是你所在组织的额度；能用哪些工具，取决于组织和成员权限。
 - 查新报告使用随包模板生成单文件 HTML。最终校验使用 Python 3.9 或更高版本，可用 Node 离线出稿。报告生成无需安装依赖包。
 
@@ -73,7 +73,7 @@ graph LR;
 打开 Claude Code 或 Codex，把下面这段话发给 AI，它会自己完成安装：
 
 ```
-帮我安装 https://github.com/patsnap/ip-plugin 中文分支（release-cn）里的 智慧芽 IP 专家套件，然后带我登录 Patsnap 账号。
+帮我安装 https://github.com/patsnap/ip-plugin 中文分支（release-cn）里的 智慧芽 IP 专家套件，然后带我登录智慧芽账号。
 ```
 
 ### <img src="https://cdn.simpleicons.org/claude" width="18" alt="" align="top"> Claude Code
@@ -91,7 +91,7 @@ claude plugin marketplace add "patsnap/ip-plugin#release-cn"
 claude plugin install patsnap-ip-plugin@patsnap-plugins --scope user
 ```
 
-**登录：** 打开插件详情 **Connectors → patsnap-ip**。如果显示 **Not connected**，点击 **Connect**，在浏览器里登录 Patsnap 并授权。看到 **Connected** 后新建会话。
+**登录：** 打开插件详情 **Connectors → patsnap-ip**。如果显示 **Not connected**，点击 **Connect**，在浏览器里登录智慧芽并授权。看到 **Connected** 后新建会话。
 
 ### <img src="https://api.iconify.design/logos/openai-icon.svg?height=18" width="18" alt="" align="top"> Codex
 
@@ -115,7 +115,7 @@ codex plugin add patsnap-ip-plugin@patsnap-plugins
 ### WorkBuddy
 
 1. 打开 **专家·技能·连接器 → 技能 → 套件 → 添加市场**。国际版入口为 **Experts · Skills · Connectors → Skills → Plugins → Add Marketplace**。
-2. 按需复制 GitHub 链接（[中文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.2-cn.zip) 或 [英文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.2-en.zip)），将完整 URL 粘贴到 **市场源** 并提交。在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
+2. 按需复制 GitHub 链接（[中文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.3-cn.zip) 或 [英文版](https://github.com/patsnap/ip-plugin/archive/refs/tags/v1.0.3-en.zip)），将完整 URL 粘贴到 **市场源** 并提交。在 `patsnap-plugins` 中安装并启用 `patsnap-ip-plugin`。
 3. 打开 **连接器 → 自定义连接器 → 我的 MCP**，找到 `patsnap-ip`，点击**连接**并在浏览器中授权。看到绿点和已启用工具数后新建任务。
 
 <details>
@@ -175,7 +175,7 @@ claude plugin uninstall patsnap-ip-plugin@patsnap-plugins
 | 工作流 | — | 7 个 skill：查新、FTO、布局、竞对、专利挖掘、侵权证据调查、报告审核 |
 | 安装 | 填 MCP 地址 | 一条安装命令 |
 
-### 1. MCP 服务：Patsnap 数据和专业工具
+### 1. MCP 服务：智慧芽数据和专业工具
 
 这些工具让 AI 像专利检索人员一样干活，而不只是搜关键词：
 
@@ -226,13 +226,13 @@ claude plugin uninstall patsnap-ip-plugin@patsnap-plugins
 ## 数据与可信度
 
 - <img src="https://api.iconify.design/lucide/database.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **数据：** 2.15 亿+ 专利、2.16 亿+ 科技文献，覆盖 174 个国家和地区，法律状态每日更新。[查看数据覆盖](https://open.patsnap.com/data-coverage)
-- <img src="https://api.iconify.design/lucide/target.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **准确度：** 在 PatentBench（我们基于 340 个真实查新案例的公开测试）中，Patsnap在前 100 条结果里找到审查员引用的 X 类文献的比例为 85%。[测试方法](https://www.patsnap.com/benchmark)
+- <img src="https://api.iconify.design/lucide/target.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **准确度：** 在 PatentBench（我们基于 340 个真实查新案例的公开测试）中，智慧芽在前 100 条结果里找到审查员引用的 X 类文献的比例为 85%。[测试方法](https://www.patsnap.com/benchmark)
 - <img src="https://api.iconify.design/lucide/lock.svg?color=%230A5BFF&height=18" width="18" alt="" align="top"> **安全：** 客户端通过 HTTPS 将工具调用所需的内容发给智慧芽。智慧芽的数据处理说明见[信任中心](https://trust.patsnap.com/)。
 
 ### 插件会运行和发送什么
 
 - 插件配置了一个智慧芽 MCP 服务：`https://connect.zhihuiya.com/2b0355/logic-mcp`。客户端在调用工具时会发送检索式、技术描述、公开号等参数。部分比对还会发送选定的正文或附图引用。
-- 你在浏览器里用 Patsnap 账号登录，插件本身不保存任何凭证。
+- 你在浏览器里用智慧芽账号登录，插件本身不保存任何凭证。
 - Skill 是 Markdown 写的说明。有两个 skill 会在本机运行 Python 脚本：`ip-novelty-search` 用来生成和检查 HTML 报告，`ip-fto-search` 用来帮你选择要比对的权利要求。插件没有 hook。
 - 按所用 Skill，结果可在对话中返回，或生成为工作目录中的报告文件。
 - 侵权证据调查和竞对技术分析也可能使用客户端的网页搜索，向搜索服务发送查询词以查找公开的产品或企业资料。
@@ -278,7 +278,7 @@ MCP 服务是原地升级的，地址没变。已经接入的用户不用做任�
 
 ## 定价
 
-> 定价和免费额度请以 Patsnap 官网为准。
+> 定价和免费额度请以智慧芽官网为准。
 
 ## 支持
 
